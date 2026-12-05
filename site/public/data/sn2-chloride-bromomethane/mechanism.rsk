@@ -1250,6 +1250,47 @@
       ],
       "agents": [],
       "annotations": []
+    },
+    {
+      "arrow": 20,
+      "reactants": [
+        {
+          "atoms": [
+            1
+          ],
+          "coefficient": 1
+        },
+        {
+          "atoms": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "atoms": [
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "coefficient": 1
+        },
+        {
+          "atoms": [
+            18
+          ],
+          "coefficient": 1
+        }
+      ],
+      "agents": [],
+      "annotations": []
     }
   ]
 }

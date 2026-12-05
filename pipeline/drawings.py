@@ -20,7 +20,9 @@ final .rsk, .svg and .png. The energy profile and the MO diagrams are ReShiki's 
     hide_charge = [atom]                           atoms whose charge counts but is not printed (a TS drawn with δ marks)
     steps    = [{arrow, reactants, products}]      ReShiki reaction records: `arrow` indexes `arrows`, and reactants
                                                    and products are lists of species, each a list of atoms. A mechanism
-                                                   has one record on its first arrow; the drawn TS takes no role
+                                                   has one record, reactants to products; the drawn TS takes no role.
+                                                   An arrow without a record of its own repeats the first one, so
+                                                   ReShiki never takes the drawn TS for the other side of an arrow
     maps     = [[atom, number]]                    reaction atom-map numbers: the same number on a reactant atom and
                                                    the product atom it becomes (needed when both are one compound)
     show_maps = true                               print the map numbers (ReShiki's default; off here unless asked)
@@ -152,7 +154,10 @@ def decorate(doc: dict, spec: dict) -> None:
             }
         )
     straight = [arrow["id"] for arrow in doc["arrows"] if arrow["kind"] != "curved"]  # in sketch order
-    for step in spec.get("steps", []):
+    steps = spec.get("steps", [])
+    covered = {step["arrow"] for step in steps}
+    steps = steps + [steps[0] | {"arrow": k} for k in range(len(straight)) if steps and k not in covered]
+    for step in steps:
 
         def species(groups: list[list[int]]) -> list[dict]:
             return [{"atoms": [atoms[i]["id"] for i in group], "coefficient": 1} for group in groups]
