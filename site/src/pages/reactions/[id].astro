@@ -2,7 +2,7 @@
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import Drawing from "../../components/Drawing.astro";
 import Motion from "../../components/Motion.astro";
-import { reactions, type Drawing as Files, type Manifest } from "../../lib/data";
+import { reactionKcal, reactions, reverseKcal, type Drawing as Files, type Manifest } from "../../lib/data";
 import { GEOMS, GEOM_NAMES, GEOM_TITLES, dataUrl, ircSvg, letter, minus, num } from "../../scripts/chem.js";
 
 export const getStaticPaths = () => reactions.map((manifest) => ({ params: { id: manifest.id }, props: { manifest } }));
@@ -18,7 +18,10 @@ const sentence = (s: string) => s[0].toUpperCase() + s.slice(1);
 const list = (items: string[]) => (items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
 const names = m.names?.reactant?.length && m.names.product?.length
   ? ` ${sentence(m.names.reactant.join(" + "))} gives ${m.names.product.join(" + ")}.` : "";
-const energy = ` Forward barrier ${num(m.barrier_kcal.forward)} kcal/mol, reaction energy ${num(m.energies_kcal.product)} kcal/mol.`;
+const low = m.product_lowest;
+const energy = ` Forward barrier ${num(m.barrier_kcal.forward)} kcal/mol, reaction energy ${num(reactionKcal(m))} kcal/mol.` + (low
+  ? ` The path ends at ${low.path_end_name ?? "a higher form of the product"} (${num(m.energies_kcal.product)} kcal/mol); the reaction energy uses ${low.name ?? "its lowest form found"}, ${num(m.energies_kcal.product - low.kcal)} kcal/mol lower.`
+  : "");
 
 // Figures are numbered in the order they appear.
 let count = 0;
@@ -42,8 +45,8 @@ const iboArrows = ibo?.arrows ? { n: ++count, files: ibo.arrows } : null;
 
 const facts = [
   ["Forward barrier", `${num(m.barrier_kcal.forward)} kcal/mol`],
-  ["Reverse barrier", `${num(m.barrier_kcal.reverse)} kcal/mol`],
-  ["Reaction energy", `${num(m.energies_kcal.product)} kcal/mol`],
+  ["Reverse barrier", `${num(reverseKcal(m))} kcal/mol${low ? `, from ${low.name ?? "the lowest form of the product"}` : ""}`],
+  ["Reaction energy", `${num(reactionKcal(m))} kcal/mol${low ? `, to ${low.name ?? "the lowest form of the product"}` : ""}`],
   ["Imaginary frequency at the transition state", `${Math.abs(m.imaginary_cm1).toFixed(0)}i cm⁻¹`],
   ["Method", m.level],
   ["Calculated with", `ReShiki ${m.reshiki_version} (${m.engine})`],
@@ -67,7 +70,8 @@ const stems = files.filter((x) => x.endsWith(".rsk")).map((x) => x.slice(0, -4))
 const groups: [name: string, cards: Card[]][] = [
   ["Structures", [
     ...GEOMS.filter((g) => has(`${g}.xyz`)).map((g): Card => ({ image: has(`${g}-2d.svg`) ? `${g}-2d.svg` : undefined, title: GEOM_TITLES[g],
-      text: "Optimized structure, Cartesian coordinates", links: [[`${g}.xyz`, "XYZ"]] })),
+      text: g === "product" && low ? `Where the path ends: ${low.path_end_name ?? "a higher form of the product"}` : "Optimized structure, Cartesian coordinates", links: [[`${g}.xyz`, "XYZ"]] })),
+    ...(low ? [{ title: "Product, lowest form", text: `${low.name ? `${low.name[0].toUpperCase()}${low.name.slice(1)}, ` : ""}${num(low.kcal)} kcal/mol; used for the reaction energy`, links: [[low.xyz, "XYZ"]] } satisfies Card] : []),
     ...(has("irc.xyz") ? [{ curve: true, title: "Reaction path", text: `${e.length} structures along the IRC, in order`, links: [["irc.xyz", "XYZ"]] } satisfies Card] : []),
   ]],
   ["Drawings", stems.map((s): Card => ({ image: has(`${s}.svg`) ? `${s}.svg` : PREVIEWS[s], title: DRAWING_NAMES[s] ?? s, text: "Editable in ReShiki",

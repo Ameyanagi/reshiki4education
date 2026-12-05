@@ -37,3 +37,8 @@ caption = "Ethylene π* (LUMO+1; the diene's own ψ₃ lies lower and is the LUM
 geometry = "ts"
 orbital = "HOMO−1"
 caption = "Diene ψ₂ + ethylene π*: both new C–C σ bonds forming in phase"
+
+# The IRC keeps the TS's mirror symmetry and ends at boat cyclohexene; the half-chair is the lowest form.
+[product_forms]
+path_end = "boat cyclohexene"
+lowest = "half-chair cyclohexene"

@@ -1,13 +1,13 @@
 ---
 // The list of reactions by chapter, and the live orbital beside the page title.
-import { reactions } from "../lib/data";
+import { reactionKcal, reactions } from "../lib/data";
 import { CHAPTERS, chemTitle, dataUrl, num } from "../scripts/chem.js";
 
 const chapters = [...new Set(reactions.map((r) => r.chapter))].sort((a, b) => a - b)
   .map((chapter) => ({ chapter, items: reactions.filter((r) => r.chapter === chapter).sort((a, b) => parseFloat(a.section) - parseFloat(b.section)) }));
 // Reactant, transition state and product as three levels on one energy scale for the whole list,
 // so a taller sketch means a higher barrier.
-const ends = reactions.flatMap((r) => [0, r.energies_kcal.ts, r.energies_kcal.product]);
+const ends = reactions.flatMap((r) => [0, r.energies_kcal.ts, reactionKcal(r)]);
 const lo = Math.min(...ends), hi = Math.max(...ends);
 const y = (e: number) => 4 + (1 - (e - lo) / (hi - lo)) * 48;
 // The 3D figure shows the transition-state orbital that the newest page discusses.
@@ -23,7 +23,7 @@ const feature = reactions.findLast((r) => r.key_orbitals?.some((k) => k.geometry
       <div class="chapter-head"><h2>Chapter {chapter}</h2><p>{items[0].chapter_title ?? CHAPTERS[chapter]}</p></div>
       <ul class="reactions">
         {items.map((r) => {
-          const [a, b, c] = [y(0), y(r.energies_kcal.ts), y(r.energies_kcal.product)];
+          const [a, b, c] = [y(0), y(r.energies_kcal.ts), y(reactionKcal(r))];
           return (
             <li><a class="row" href={`/reactions/${r.id}/`}>
               <span><span class="row-title" set:html={chemTitle(r.title)} /><span class="row-sub">{r.section} {r.section_title}</span></span>

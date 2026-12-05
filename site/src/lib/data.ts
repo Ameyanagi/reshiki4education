@@ -30,6 +30,8 @@ export interface Manifest {
   commands?: string[];
   mechanism: Drawing | null;
   names?: { reactant?: string[]; product?: string[] };
+  // A lower form of the product than the one the path ends at; the reaction energy uses it.
+  product_lowest?: { kcal: number; xyz: string; name?: string; path_end_name?: string; source: string };
   path_orbitals?: string;
   ibo_path?: string;
   figures?: {
@@ -49,3 +51,7 @@ export const reactions: Manifest[] = readdirSync(root, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => JSON.parse(readFileSync(join(root, entry.name, "manifest.json"), "utf8")) as Manifest)
   .sort((a, b) => a.order - b.order);
+
+// Reaction energy and reverse barrier, to the lowest form of the product found.
+export const reactionKcal = (m: Manifest) => m.product_lowest?.kcal ?? m.energies_kcal.product;
+export const reverseKcal = (m: Manifest) => m.energies_kcal.ts - reactionKcal(m);

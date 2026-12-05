@@ -663,7 +663,15 @@
   "orbitals.rsk",
   "path-poster.png",
   "path.mp4",
-  "reshiki-run.rsk"
+  "reshiki-run.rsk",
+  "product-lowest.xyz"
  ],
- "ibo_path": "ibo-path.json"
+ "ibo_path": "ibo-path.json",
+ "product_lowest": {
+  "kcal": -45.88,
+  "xyz": "product-lowest.xyz",
+  "name": "half-chair cyclohexene",
+  "path_end_name": "boat cyclohexene",
+  "source": "conformers/product-half-chair.xyz"
+ }
 }

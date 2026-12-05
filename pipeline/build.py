@@ -16,6 +16,7 @@ import tomllib
 from pathlib import Path
 
 import app_exports
+import conformers
 import drawings
 import path_orbitals
 
@@ -280,6 +281,7 @@ def build(rid: str, mcp: Mcp, version: str, force: bool) -> dict:
         "input.xyz", "reactant.xyz", "ts.xyz", "product.xyz", "irc.xyz", "path-orbitals.json",
     ]  # fmt: skip
     app_exports.apply(rxn_dir, out, manifest)
+    conformers.apply(rxn_dir, out, manifest, spec)
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False))
     print(f"  barrier {manifest['barrier_kcal']['forward']} kcal/mol ({manifest['level']}), {len(irc)} IRC frames", flush=True)
     return manifest

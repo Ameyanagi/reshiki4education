@@ -31,6 +31,7 @@ Atom and orbital indices are zero-based everywhere. Atom order is that of `react
 | `mechanism` | `{svg, png, rsk}`: the curved-arrow mechanism drawing, or `null` if the reaction has none |
 | `structures` | `{reactant, ts, product}` → SVG file of that panel of the mechanism, or `null` |
 | `names` | `{reactant: [...], product: [...]}`: ReShiki's systematic names of the scheme's species, in scheme order |
+| `product_lowest` | `{kcal, xyz, name, path_end_name, source}` or absent: the lowest product form found by `pipeline/conformers.py` (g-xTB minima, same bonds as the path's product) among `reactions/<id>/product.xyz` and `reactions/<id>/conformers/product-*.xyz`; `kcal` is relative to the reactant. `energies_kcal` and `barrier_kcal` stay those of the path's own ends; the page's reaction energy and reverse barrier use `product_lowest` when present. `name` and `path_end_name` come from `reaction.toml`'s `[product_forms]`. No conformer search is run, so it is the lowest of those candidates only |
 | `path_orbitals` | File name of the orbitals along the path |
 | `ibo_path` | File name of the localized orbitals along the path (`ibo-path.json`), if the app's run was exported |
 | `figures.profile` | `{svg, png, rsk}`: energy profile |
