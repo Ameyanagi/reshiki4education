@@ -53,9 +53,15 @@ const facts = [
 const files = m.files ?? [];
 const has = (file: string) => files.includes(file);
 const DRAWING_NAMES: Record<string, string> = { scheme: "Reaction scheme", mechanism: "Mechanism with curved arrows", profile: "Energy profile (schematic)",
+  orbitals: "Orbital pictures", "reshiki-run": "ReShiki run: the IRC with its localized orbitals",
   "mo-reactant": "Orbital energy levels of the reactant", "mo-ts": "Orbital energy levels of the transition state", "mo-product": "Orbital energy levels of the product" };
 const e = m.irc_kcal, lo = Math.min(...e), hi = Math.max(...e);
 const curve = e.map((v, i) => `${i ? "L" : "M"}${(10 + (i / (e.length - 1)) * 100).toFixed(1)},${(68 - ((v - lo) / (hi - lo || 1)) * 56).toFixed(1)}`).join("");
+// ReShiki files without a drawing of their own, previewed by a picture made from them.
+const PREVIEWS: Record<string, string | undefined> = {
+  orbitals: f.orbitals?.find((o) => o.geometry === "ts")?.png,
+  "reshiki-run": f.ibo?.pictures?.find((p) => p.caption?.includes("transition state"))?.png,
+};
 interface Card { image?: string; curve?: boolean; title: string; text: string; links: [file: string, label: string][] }
 const stems = files.filter((x) => x.endsWith(".rsk")).map((x) => x.slice(0, -4)).filter((s) => !(f.mo?.status && s.startsWith("mo-")));
 const groups: [name: string, cards: Card[]][] = [
@@ -64,7 +70,7 @@ const groups: [name: string, cards: Card[]][] = [
       text: "Optimized structure, Cartesian coordinates", links: [[`${g}.xyz`, "XYZ"]] })),
     ...(has("irc.xyz") ? [{ curve: true, title: "Reaction path", text: `${e.length} structures along the IRC, in order`, links: [["irc.xyz", "XYZ"]] } satisfies Card] : []),
   ]],
-  ["Drawings", stems.map((s): Card => ({ image: has(`${s}.svg`) ? `${s}.svg` : undefined, title: DRAWING_NAMES[s] ?? s, text: "Editable in ReShiki",
+  ["Drawings", stems.map((s): Card => ({ image: has(`${s}.svg`) ? `${s}.svg` : PREVIEWS[s], title: DRAWING_NAMES[s] ?? s, text: "Editable in ReShiki",
     links: [[`${s}.rsk`, "ReShiki file"], ...["svg", "png"].filter((x) => has(`${s}.${x}`)).map((x): [string, string] => [`${s}.${x}`, x.toUpperCase()])] }))],
   ["Data", ([[m.ibo_path, "Localized orbitals along the path", "Coefficients for the 3D view (JSON)"],
     [m.path_orbitals, "Canonical orbitals along the path", "Coefficients and energies for the 3D view (JSON)"],
@@ -125,7 +131,7 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
           <div class="fig-body panels">
             {orbitals.items.map((o, i) => (
               <div class="panel">
-                <Drawing id={id} files={o.files} alt={o.alt} />
+                <Drawing id={id} files={o.files} alt={o.alt} raster />
                 <p class="panel-cap"><b>({letter(i)})</b> {o.title}{o.sub && <span>{o.sub}</span>}</p>
                 <p class="fig-tools"><button type="button" class="linklike" data-show3d={JSON.stringify({ geometry: o.files.geometry, orbital: o.files.orbital })} hidden>Turn it in 3D</button></p>
               </div>
@@ -168,7 +174,7 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
               <div class="fig-body panels">
                 {iboPictures.items.map((p, i) => (
                   <div class="panel">
-                    <Drawing id={id} files={p} alt={p.caption ?? "Localized orbital"} />
+                    <Drawing id={id} files={p} alt={p.caption ?? "Localized orbital"} raster />
                     <p class="panel-cap"><b>({letter(i)})</b> {p.caption}</p>
                   </div>
                 ))}

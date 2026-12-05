@@ -218,9 +218,11 @@ function prepare() {
 let wanted = "";
 
 function render() {
-  stage.setAtoms(frames[state.frame], manifest.changing_bonds ?? []);
   const jobs = samples().length ? jobsAt(nearestSample(state.frame)) : [];
   const sample = jobs.length ? jobs[0].sample : -1;
+  // Localized orbitals come from ReShiki's own IRC run: draw the structure they were computed on.
+  const atoms = state.mode === "ibo" && sample >= 0 ? ibo.frames[sample].atoms : frames[state.frame];
+  stage.setAtoms(atoms, manifest.changing_bonds ?? []);
   const key = JSON.stringify(jobs);
   wanted = key;
   // A localized orbital keeps its own colour pair; a canonical orbital uses the two phase colours.

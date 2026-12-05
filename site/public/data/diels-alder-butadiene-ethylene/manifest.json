@@ -507,8 +507,104 @@
    },
    "status": "axis-unverified"
   },
-  "orbitals": [],
-  "animation": null
+  "orbitals": [
+   {
+    "geometry": "reactant",
+    "orbital": "HOMO",
+    "caption": "Diene HOMO, ψ₂",
+    "png": "orbital-reactant-homo.png",
+    "svg": "orbital-reactant-homo.svg",
+    "rsk": "orbitals.rsk"
+   },
+   {
+    "geometry": "reactant",
+    "orbital": "LUMO+1",
+    "caption": "Ethylene π* (LUMO+1)",
+    "png": "orbital-reactant-pistar.png",
+    "svg": "orbital-reactant-pistar.svg",
+    "rsk": "orbitals.rsk"
+   },
+   {
+    "geometry": "ts",
+    "orbital": "HOMO−1",
+    "caption": "ψ₂ and π* combined: both new C–C σ bonds forming in phase",
+    "png": "orbital-ts-homo-1.png",
+    "svg": "orbital-ts-homo-1.svg",
+    "rsk": "orbitals.rsk"
+   },
+   {
+    "geometry": "product",
+    "orbital": "HOMO",
+    "caption": "The new C2=C3 π bond",
+    "png": "orbital-product-pi.png",
+    "svg": "orbital-product-pi.svg",
+    "rsk": "orbitals.rsk"
+   }
+  ],
+  "animation": {
+   "mp4": "path.mp4",
+   "poster": "path-poster.png",
+   "caption": "ReShiki's animation of the diene HOMO (ψ₂) along the IRC, from the separated reactants through the transition state (shown) to cyclohexene and back. Its ΔE readout is measured from the app's own relaxed reactant pair, so the barrier reads 24.3 rather than 24.5 kcal/mol."
+  },
+  "ibo": {
+   "note": "A localized orbital is one electron pair kept in one place: a bond or a lone pair. Three of them carry the Diels–Alder reaction: two π bonds become the two new σ bonds and the third π bond moves to the middle of the diene. In the 3D view below, tick any of them to watch them change along the path.",
+   "pictures": [
+    {
+     "caption": "π C3=C4 → σ C4–C6, reactant",
+     "png": "ibo-c3c4-c4c6-reactant.png",
+     "svg": "ibo-c3c4-c4c6-reactant.svg",
+     "rsk": "reshiki-run.rsk"
+    },
+    {
+     "caption": "π C3=C4 → σ C4–C6, transition state",
+     "png": "ibo-c3c4-c4c6-ts.png",
+     "svg": "ibo-c3c4-c4c6-ts.svg",
+     "rsk": "reshiki-run.rsk"
+    },
+    {
+     "caption": "π C3=C4 → σ C4–C6, product",
+     "png": "ibo-c3c4-c4c6-product.png",
+     "svg": "ibo-c3c4-c4c6-product.svg",
+     "rsk": "reshiki-run.rsk"
+    },
+    {
+     "caption": "π C5=C6 → σ C1–C5, reactant",
+     "png": "ibo-c5c6-c1c5-reactant.png",
+     "svg": "ibo-c5c6-c1c5-reactant.svg",
+     "rsk": "reshiki-run.rsk"
+    },
+    {
+     "caption": "π C5=C6 → σ C1–C5, transition state",
+     "png": "ibo-c5c6-c1c5-ts.png",
+     "svg": "ibo-c5c6-c1c5-ts.svg",
+     "rsk": "reshiki-run.rsk"
+    },
+    {
+     "caption": "π C5=C6 → σ C1–C5, product",
+     "png": "ibo-c5c6-c1c5-product.png",
+     "svg": "ibo-c5c6-c1c5-product.svg",
+     "rsk": "reshiki-run.rsk"
+    },
+    {
+     "caption": "π C1=C2 → π C2=C3, reactant",
+     "png": "ibo-c1c2-c2c3-reactant.png",
+     "svg": "ibo-c1c2-c2c3-reactant.svg",
+     "rsk": "reshiki-run.rsk"
+    },
+    {
+     "caption": "π C1=C2 → π C2=C3, transition state",
+     "png": "ibo-c1c2-c2c3-ts.png",
+     "svg": "ibo-c1c2-c2c3-ts.svg",
+     "rsk": "reshiki-run.rsk"
+    },
+    {
+     "caption": "π C1=C2 → π C2=C3, product",
+     "png": "ibo-c1c2-c2c3-product.png",
+     "svg": "ibo-c1c2-c2c3-product.svg",
+     "rsk": "reshiki-run.rsk"
+    }
+   ]
+  }
  },
  "files": [
   "scheme.png",
@@ -537,6 +633,37 @@
   "ts.xyz",
   "product.xyz",
   "irc.xyz",
-  "path-orbitals.json"
- ]
+  "path-orbitals.json",
+  "ibo-c1c2-c2c3-product.png",
+  "ibo-c1c2-c2c3-product.svg",
+  "ibo-c1c2-c2c3-reactant.png",
+  "ibo-c1c2-c2c3-reactant.svg",
+  "ibo-c1c2-c2c3-ts.png",
+  "ibo-c1c2-c2c3-ts.svg",
+  "ibo-c3c4-c4c6-product.png",
+  "ibo-c3c4-c4c6-product.svg",
+  "ibo-c3c4-c4c6-reactant.png",
+  "ibo-c3c4-c4c6-reactant.svg",
+  "ibo-c3c4-c4c6-ts.png",
+  "ibo-c3c4-c4c6-ts.svg",
+  "ibo-c5c6-c1c5-product.png",
+  "ibo-c5c6-c1c5-product.svg",
+  "ibo-c5c6-c1c5-reactant.png",
+  "ibo-c5c6-c1c5-reactant.svg",
+  "ibo-c5c6-c1c5-ts.png",
+  "ibo-c5c6-c1c5-ts.svg",
+  "orbital-product-pi.png",
+  "orbital-product-pi.svg",
+  "orbital-reactant-homo.png",
+  "orbital-reactant-homo.svg",
+  "orbital-reactant-pistar.png",
+  "orbital-reactant-pistar.svg",
+  "orbital-ts-homo-1.png",
+  "orbital-ts-homo-1.svg",
+  "orbitals.rsk",
+  "path-poster.png",
+  "path.mp4",
+  "reshiki-run.rsk"
+ ],
+ "ibo_path": "ibo-path.json"
 }
