@@ -4,7 +4,7 @@ import { atomShare, orbitalLabel } from "./orbitals.js";
 import { cached, cancelBackground, orbitalMesh } from "./orbital-client.js";
 import { GEOMS, GEOM_NAMES, GEOM_TITLES, dataUrl, esc, letter, minus, niceTicks, num } from "./chem.js";
 import { onThemeChange, reducedMotion, sizeDrawing, zoomDrawing } from "./dom.js";
-import { createStage, PAIRS } from "./stage.js";
+import { createStage, createView, PAIRS } from "./stage.js";
 import { figureMenu, saveBlob } from "./figmenu.js";
 
 const $ = (id) => document.getElementById(id);
@@ -18,6 +18,9 @@ const file = (name) => dataUrl(id, name);
 // canonical orbital (`track`, index into path.tracks, or -1 for none).
 const state = { frame: 0, mode: "mo", ibos: new Set(), track: -1, iso: 0.04, playing: false, waiting: false };
 let manifest, frames, energies, stationFrame, path, ibo, stage, prep, geo;
+// Localized orbitals get one panel each (ibo index -> { el, stage }), all turned and zoomed by one view.
+const view = createView(), panels = new Map();
+const MAX_PANELS = 6;
 
 const json = async (name) => {
   const r = await fetch(file(name));
@@ -41,7 +44,7 @@ async function main() {
   }
 
   $("explore").hidden = false;
-  stage = createStage($("viewer"));
+  stage = createStage($("viewer"), view);
   renderStations();
   renderTracks();
   renderIbos();
@@ -222,11 +225,17 @@ function render() {
   const sample = jobs.length ? jobs[0].sample : -1;
   // Localized orbitals come from ReShiki's own IRC run: draw the structure they were computed on.
   const atoms = state.mode === "ibo" && sample >= 0 ? ibo.frames[sample].atoms : frames[state.frame];
-  stage.setAtoms(atoms, manifest.changing_bonds ?? []);
+  syncPanels();
+  const panelled = state.mode === "ibo" && jobs.length > 0;
+  const stages = panelled ? jobs.map((job) => panels.get(job.ibo).stage) : [stage];
+  stages.forEach((s) => s.setAtoms(atoms, manifest.changing_bonds ?? []));
   const key = JSON.stringify(jobs);
   wanted = key;
-  // A localized orbital keeps its own colour pair; a canonical orbital uses the two phase colours.
-  const show = (meshes) => stage.setSurfaces(meshes.map((mesh, i) => ({ mesh, pair: jobs[i].ibo })));
+  // Each localized orbital in its own panel, in its own colour pair; a canonical orbital in the two phase colours.
+  const show = (meshes) => {
+    if (panelled) meshes.forEach((mesh, i) => stages[i].setSurfaces([{ mesh, pair: jobs[i].ibo }]));
+    else stage.setSurfaces(meshes.map((mesh) => ({ mesh })));
+  };
   const ready = jobs.map(cached);
   if (ready.every(Boolean)) {
     show(ready);
@@ -237,17 +246,41 @@ function render() {
     Promise.all(jobs.map((job) => orbitalMesh(job, { urgent: true }))).then((meshes) => {
       if (wanted !== key || meshes.includes(null)) return;
       show(meshes);
-      stage.render();
+      stages.forEach((s) => s.render());
       $("status").textContent = "";
     }).catch((err) => { if (wanted === key) $("status").textContent = `The orbital could not be drawn (${err.message}).`; });
   }
-  stage.render();
+  stages.forEach((s) => s.render());
   renderReadout(sample);
   updateCursor();
   const geom = stationAt(state.frame);
   document.querySelectorAll("#stations button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.geom === geom)));
   document.querySelectorAll("#tracks button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.track) === state.track)));
   $("isoControl").hidden = !jobs.length;
+}
+
+// One panel per ticked localized orbital, in list order; the single viewer for canonical orbitals.
+function syncPanels() {
+  const want = state.mode === "ibo" ? [...state.ibos].sort((a, b) => a - b) : [];
+  for (const [i, panel] of panels) if (!want.includes(i)) { panel.stage.dispose(); panel.el.remove(); panels.delete(i); }
+  const grid = $("iboGrid");
+  want.forEach((i, k) => {
+    let panel = panels.get(i);
+    if (!panel) {
+      const el = document.createElement("div");
+      el.className = "ibo-panel";
+      el.innerHTML = `<p class="ibo-label">${swatch(i)}${esc(ibo.ibos[i].name)}</p>`;
+      panel = { el, stage: createStage(el, view) };
+      panels.set(i, panel);
+    }
+    if (grid.children[k] !== panel.el) grid.insertBefore(panel.el, grid.children[k] ?? null); // list order
+  });
+  const n = want.length, cols = Math.min(n, 3), rows = Math.ceil(n / cols);
+  grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+  // Square panels: the frame takes the grid's shape (within its maximum height).
+  $("viewer").closest(".viewer-frame").style.aspectRatio = n > 1 ? `${cols} / ${rows}` : "";
+  grid.hidden = !n;
+  $("viewer").hidden = n > 0;
 }
 
 // "Reactant LUMO" -> "the reactant's LUMO"
@@ -332,6 +365,11 @@ function renderIbos() {
       <span class="ibo-delta">${o.delta_population == null ? "" : `${num(o.delta_population, 2, true)} e`}</span></label>`;
   }).join("");
   $("ibos").querySelectorAll("input").forEach((box) => box.addEventListener("change", () => {
+    if (box.checked && state.ibos.size >= MAX_PANELS) {
+      box.checked = false;
+      $("chartNote").textContent = `Up to ${MAX_PANELS} localized orbitals at once: untick one first.`;
+      return;
+    }
     stop();
     state.ibos[box.checked ? "add" : "delete"](Number(box.dataset.ibo));
     prepare();
@@ -534,8 +572,9 @@ function wire() {
     const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
     e.currentTarget.setAttribute("aria-pressed", String(on));
     $("viewer").classList.toggle("touch-on", on);
+    $("iboGrid").classList.toggle("touch-on", on);
   });
-  onThemeChange(() => { stage.retheme(); stage.render(); });
+  onThemeChange(() => view.stages.forEach((s) => { s.retheme(); s.render(); }));
   document.querySelectorAll("#modes button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
   // "Turn it in 3D" under a ReShiki orbital picture: follow that orbital here.
   if (path) document.querySelectorAll("[data-show3d]").forEach((b) => {

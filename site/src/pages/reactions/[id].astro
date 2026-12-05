@@ -201,6 +201,7 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
         <div class="specimen">
           <div class="viewer-frame">
             <div class="viewer" id="viewer"></div>
+            <div class="viewer ibo-grid" id="iboGrid" hidden></div>
             <button type="button" class="chip touch-toggle" id="touchToggle" aria-pressed="false">Turn with touch</button>
             <button type="button" class="chip reset-view" id="resetView">Reset view</button>
             <p class="status" id="status" role="status"></p>

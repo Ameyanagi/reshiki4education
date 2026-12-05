@@ -56,7 +56,12 @@ const OUTLINE_FRAGMENT = `uniform vec3 color; void main() { gl_FragColor = vec4(
 
 const unit = (rgb) => new THREE.Vector3(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255);
 
-export function createStage(element) {
+// What several stages share so they turn and zoom together: rotation, zoom and framing.
+export function createView() {
+  return { quaternion: new THREE.Quaternion(), zoom: 1, radius: 5, centre: new THREE.Vector3(), stages: new Set() };
+}
+
+export function createStage(element, view = createView()) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -88,7 +93,7 @@ export function createStage(element) {
   const sphere = new THREE.SphereGeometry(1, 24, 16);
   const cylinder = new THREE.CylinderGeometry(1, 1, 1, 20, 1, true);
 
-  let radius = 5, zoom = 1, surfaces = [], spinning = 0, queued = false;
+  let surfaces = [], spinning = 0, queued = false;
 
   function theme() {
     const mode = currentTheme();
@@ -103,7 +108,7 @@ export function createStage(element) {
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     pixel.set(1 / w, 1 / h);
-    const half = radius / zoom, aspect = w / h;
+    const half = view.radius / view.zoom, aspect = w / h;
     // Fit the framing sphere in the shorter side.
     const [hx, hy] = aspect >= 1 ? [half * aspect, half] : [half, half / aspect];
     Object.assign(camera, { left: -hx, right: hx, top: hy, bottom: -hy });
@@ -111,6 +116,8 @@ export function createStage(element) {
   }
   function draw() {
     queued = false;
+    turn.quaternion.copy(view.quaternion);
+    content.position.copy(view.centre).negate();
     renderer.render(scene, camera);
   }
   const render = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
@@ -188,27 +195,27 @@ export function createStage(element) {
     if (pointers.size === 1) {
       const dx = e.clientX - last.clientX, dy = e.clientY - last.clientY;
       const angle = Math.hypot(dx, dy) * 0.008;
-      if (angle) turn.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(dy, dx, 0).normalize(), angle));
+      if (angle) view.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(dy, dx, 0).normalize(), angle));
     } else {
       const other = [...pointers.values()].find((p) => p.pointerId !== e.pointerId);
       const gap = (p) => Math.hypot(p.clientX - other.clientX, p.clientY - other.clientY);
-      if (gap(last) > 0) zoom = Math.min(4, Math.max(0.5, (zoom * gap(e)) / gap(last)));
-      frame();
+      if (gap(last) > 0) view.zoom = Math.min(4, Math.max(0.5, (view.zoom * gap(e)) / gap(last)));
     }
     pointers.set(e.pointerId, e);
-    render();
+    refreshAll();
   });
   for (const type of ["pointerup", "pointercancel"]) canvas.addEventListener(type, (e) => pointers.delete(e.pointerId));
   canvas.addEventListener("wheel", (e) => {
     if (!e.ctrlKey && !e.metaKey) return;
     e.preventDefault();
-    zoom = Math.min(4, Math.max(0.5, zoom * Math.exp(-e.deltaY * 0.01)));
-    frame();
-    render();
+    view.zoom = Math.min(4, Math.max(0.5, view.zoom * Math.exp(-e.deltaY * 0.01)));
+    refreshAll();
   }, { passive: false });
-  new ResizeObserver(() => { frame(); draw(); }).observe(element);
+  const resized = new ResizeObserver(() => { frame(); draw(); });
+  resized.observe(element);
+  const refreshAll = () => view.stages.forEach((s) => s.refresh());
 
-  return {
+  const api = {
     // atoms: [{ el, xyz }]; partial: atom index pairs whose bond forms or breaks.
     setAtoms(atoms, partial = []) {
       shown = { atoms, partial };
@@ -226,18 +233,18 @@ export function createStage(element) {
     fit(atoms, reacting = []) {
       const at = atoms.map((a) => new THREE.Vector3(...a.xyz));
       const centre = at.reduce((sum, p) => sum.add(p), new THREE.Vector3()).divideScalar(at.length);
-      content.position.copy(centre).negate();
-      radius = Math.max(...at.map((p) => p.distanceTo(centre))) + LOBE_REACH;
-      zoom = 1;
+      view.centre.copy(centre);
+      view.radius = Math.max(...at.map((p) => p.distanceTo(centre))) + LOBE_REACH;
+      view.zoom = 1;
       let best = null, far = 0;
       for (const a of reacting) for (const b of reacting) {
         const d = at[a].distanceTo(at[b]);
         if (d > far) { far = d; best = at[b].clone().sub(at[a]).normalize(); }
       }
-      turn.quaternion.identity();
-      if (best) turn.quaternion.setFromUnitVectors(best, new THREE.Vector3(1, 0, 0));
-      turn.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.3));
-      frame();
+      view.quaternion.identity();
+      if (best) view.quaternion.setFromUnitVectors(best, new THREE.Vector3(1, 0, 0));
+      view.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.3));
+      refreshAll();
     },
     // Slow turn about the vertical axis, in radians per second; 0 stops it.
     spin(speed) {
@@ -247,14 +254,25 @@ export function createStage(element) {
       let last = performance.now();
       const step = (now) => {
         if (!spinning) return;
-        if (!pointers.size) turn.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (spinning * (now - last)) / 1000));
+        if (!pointers.size) view.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (spinning * (now - last)) / 1000));
         last = now;
-        draw();
+        view.stages.forEach((s) => s.draw());
         requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
     },
     retheme() { drawAtoms(); drawSurface(); },
     render,
+    draw,
+    refresh() { frame(); render(); },
+    dispose() {
+      view.stages.delete(api);
+      resized.disconnect();
+      for (const child of lobes.children) child.geometry.dispose();
+      renderer.dispose();
+      canvas.remove();
+    },
   };
+  view.stages.add(api);
+  return api;
 }
