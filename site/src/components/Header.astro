@@ -1,0 +1,28 @@
+---
+import Search from "@astrojs/starlight/components/Search.astro";
+import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
+import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
+const isHome = Astro.url.pathname === "/";
+---
+
+<div class:list={["site-header", { "home-header": isHome }]}>
+  <a class="wordmark" href="/" aria-label="Reaction Orbitals home"><span class="brand-mark" aria-hidden="true"></span>Reaction Orbitals</a>
+  <a class="made-with" href="https://reshiki.com/">Made with ReShiki</a>
+  <div class="tools"><Search /><a class="reshiki" href="https://reshiki.com/">reshiki.com</a><div class="social"><SocialIcons /></div><ThemeSelect /></div>
+</div>
+
+<style>
+  .site-header { display: flex; align-items: center; gap: 1.2rem; height: 100%; }
+  .home-header { max-width: 72rem; margin-inline: auto; }
+  .wordmark { display: inline-flex; align-items: center; font-size: 1.3rem; font-weight: 750; letter-spacing: -.05em; color: var(--sl-color-white); text-decoration: none; white-space: nowrap; }
+  .brand-mark { width: 2rem; height: 2rem; margin-right: .4rem; flex: none; background: var(--sl-color-accent); mask: url('/mark.png') center / contain no-repeat; }
+  .made-with { font-size: .8rem; color: var(--sl-color-gray-2); text-decoration: none; white-space: nowrap; }
+  .made-with:hover, .reshiki:hover { color: var(--sl-color-text-accent); }
+  .tools, .social { display: flex; align-items: center; gap: 1rem; }
+  .tools { margin-left: auto; }
+  .reshiki { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--sl-color-text); text-decoration: none; font-size: .85rem; font-weight: 600; white-space: nowrap; }
+  .social { gap: .75rem; padding-left: .5rem; }
+  @media (max-width: 64rem) { .made-with { display: none; } }
+  @media (max-width: 50rem) { .site-header { gap: .8rem; } .tools { gap: .3rem; } .social { display: none; } }
+  @media (max-width: 36rem) { .reshiki { display: none; } .wordmark { font-size: 1.15rem; } .brand-mark { width: 1.6rem; height: 1.6rem; } }
+</style>

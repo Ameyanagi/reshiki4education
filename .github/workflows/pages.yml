@@ -21,17 +21,19 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: site
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      # Cloudflare caches assets for hours; versioned URLs make each deploy load its own scripts and styles.
-      - name: Version asset URLs
-        run: |
-          v="${GITHUB_SHA::7}"
-          perl -pi -e "s{([\"'])((?:\./|assets/)[^\"' ?]+\.(?:js|css))\1}{\$1\$2?v=$v\$1}g" \
-            site/*.html site/assets/*.js site/assets/reshiki/embed.js
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      # Scripts, styles and workers get hashed names; data and vendored files get a build stamp or a
+      # version in their URL, so Cloudflare's cache never mixes two deploys.
+      - run: bunx astro build
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: site/dist
       - id: deployment
         uses: actions/deploy-pages@v4

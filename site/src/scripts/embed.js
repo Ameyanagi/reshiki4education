@@ -1,5 +1,5 @@
 // Live, read-only views of ReShiki drawings (.rsk), drawn in the browser by
-// @ameyanagi/reshiki-headless (WebAssembly). See vendor/VENDOR.md.
+// @ameyanagi/reshiki-headless (WebAssembly). See public/vendor/VENDOR.md.
 
 const MAX_ZOOM = 12;
 const STYLE = `
@@ -38,7 +38,8 @@ function darkColor(value) {
 export async function mountRsk(element, rskUrl, { theme = "light", label = "" } = {}) {
   let text;
   try {
-    headless ??= await import("./vendor/reshiki-headless/src/index.js");
+    // The unmodified package is served from /vendor; its version is in the path, so caches stay right.
+    headless ??= await import(/* @vite-ignore */ `${location.origin}/vendor/reshiki-headless-0.17.1/src/index.js`);
     await headless.init();
     const response = await fetch(rskUrl);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);

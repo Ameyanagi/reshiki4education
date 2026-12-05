@@ -1,6 +1,6 @@
 # Vendored: @ameyanagi/reshiki-headless 0.17.1
 
-`reshiki-headless/` is the unmodified npm package, unpacked.
+`reshiki-headless-0.17.1/` is the unmodified npm package, unpacked. The version is in the folder name so that browsers and the CDN never mix files of two versions; `src/scripts/embed.js` names the same folder.
 
 - Version: 0.17.1 (the `latest` tag on 2026-12-05)
 - Source: https://registry.npmjs.org/@ameyanagi/reshiki-headless/-/reshiki-headless-0.17.1.tgz
@@ -19,5 +19,5 @@ To update, replace the folder with a newer tarball and change this file:
 
 ```sh
 curl -sL https://registry.npmjs.org/@ameyanagi/reshiki-headless/-/reshiki-headless-<version>.tgz | tar xz
-mv package reshiki-headless
+mv package reshiki-headless-<version>   # and change the folder name in src/scripts/embed.js
 ```

@@ -1,0 +1,11 @@
+---
+// A ReShiki drawing: its exported image. The page script adds the menu (files, live zoom).
+import type { Drawing } from "../lib/data";
+import { dataUrl } from "../scripts/chem.js";
+interface Props { id: string; files: Drawing; alt: string; scale?: number }
+const { id, files, alt, scale } = Astro.props;
+---
+
+<div class="drawing-frame" data-drawing={JSON.stringify(files)} data-alt={alt} data-scale={files.svg ? scale : 0.5}>
+  <div class="drawing plate"><img src={dataUrl(id, files.svg ?? files.png ?? "")} alt={alt} decoding="async" /></div>
+</div>

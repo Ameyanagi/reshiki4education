@@ -1,0 +1,10 @@
+---
+import { chemTitle } from "../scripts/chem.js";
+// Starlight's page title, with the N of SN1/SN2 set as a subscript, as the book prints it.
+---
+
+<h1 id="_top" set:html={chemTitle(Astro.locals.starlightRoute.entry.data.title)} />
+
+<style>
+  h1 { margin-top: 1rem; font-size: var(--sl-text-h1); line-height: 1.1; font-weight: 600; letter-spacing: -0.045em; color: var(--sl-color-white); text-wrap: balance; }
+</style>

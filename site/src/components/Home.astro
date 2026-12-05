@@ -1,0 +1,53 @@
+---
+// The list of reactions by chapter, and the live orbital beside the page title.
+import { reactions } from "../lib/data";
+import { CHAPTERS, chemTitle, dataUrl, num } from "../scripts/chem.js";
+
+const chapters = [...new Set(reactions.map((r) => r.chapter))].sort((a, b) => a - b)
+  .map((chapter) => ({ chapter, items: reactions.filter((r) => r.chapter === chapter).sort((a, b) => parseFloat(a.section) - parseFloat(b.section)) }));
+// Reactant, transition state and product as three levels on one energy scale for the whole list,
+// so a taller sketch means a higher barrier.
+const ends = reactions.flatMap((r) => [0, r.energies_kcal.ts, r.energies_kcal.product]);
+const lo = Math.min(...ends), hi = Math.max(...ends);
+const y = (e: number) => 4 + (1 - (e - lo) / (hi - lo)) * 48;
+// The 3D figure shows the transition-state orbital that the newest page discusses.
+const feature = reactions.findLast((r) => r.key_orbitals?.some((k) => k.geometry === "ts"));
+---
+
+<div class="not-content ro" id="home" data-feature={feature?.id}>
+  {chapters.length > 3 && (
+    <nav class="chapter-nav" aria-label="Chapters"><span>Chapters</span>{chapters.map(({ chapter }) => <a href={`#chapter-${chapter}`}>{chapter}</a>)}</nav>
+  )}
+  {chapters.map(({ chapter, items }) => (
+    <section class="chapter" id={`chapter-${chapter}`}>
+      <div class="chapter-head"><h2>Chapter {chapter}</h2><p>{items[0].chapter_title ?? CHAPTERS[chapter]}</p></div>
+      <ul class="reactions">
+        {items.map((r) => {
+          const [a, b, c] = [y(0), y(r.energies_kcal.ts), y(r.energies_kcal.product)];
+          return (
+            <li><a class="row" href={`/reactions/${r.id}/`}>
+              <span><span class="row-title" set:html={chemTitle(r.title)} /><span class="row-sub">{r.section} {r.section_title}</span></span>
+              <span class="row-scheme plate"><img src={dataUrl(r.id, "scheme.svg")} alt="" /></span>
+              <span class="row-energy">
+                <svg viewBox="0 0 76 56" aria-hidden="true">
+                  <path d={`M16,${a} C27,${a} 27,${b} 32,${b} M44,${b} C49,${b} 49,${c} 60,${c}`} />
+                  <line x1="2" x2="16" y1={a} y2={a} /><line x1="32" x2="44" y1={b} y2={b} /><line x1="60" x2="74" y1={c} y2={c} />
+                </svg>
+                <span><b>{num(r.barrier_kcal.forward)} kcal/mol</b>barrier, {r.level}</span>
+              </span>
+            </a></li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+
+  <section class="method">
+    <h2>How these pages are made</h2>
+    <p>Every structure, energy, orbital and drawing comes from <a href="https://reshiki.com/">ReShiki</a>: a transition-state search with g-xTB, a fast semiempirical method, in the gas phase. Barriers are useful for comparing reactions but are not experimental values. Each page lists the ReShiki version and the commands that produced it, so you can run them yourself.</p>
+  </section>
+</div>
+
+<script>
+  import "../scripts/home.js";
+</script>

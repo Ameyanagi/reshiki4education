@@ -1,0 +1,272 @@
+---
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import Drawing from "../../components/Drawing.astro";
+import Motion from "../../components/Motion.astro";
+import { reactions, type Drawing as Files, type Manifest } from "../../lib/data";
+import { GEOMS, GEOM_NAMES, GEOM_TITLES, dataUrl, ircSvg, letter, minus, num } from "../../scripts/chem.js";
+
+export const getStaticPaths = () => reactions.map((manifest) => ({ params: { id: manifest.id }, props: { manifest } }));
+interface Props { manifest: Manifest }
+const { manifest: m } = Astro.props;
+const f = m.figures ?? {};
+const id = m.id;
+const url = (file: string) => dataUrl(id, file);
+const book = "https://openstax.org/books/organic-chemistry/pages/";
+const CHART_SCALE = 4; // ReShiki's chart figures are exported small; its drawings use the default
+
+const sentence = (s: string) => s[0].toUpperCase() + s.slice(1);
+const list = (items: string[]) => (items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
+const names = m.names?.reactant?.length && m.names.product?.length
+  ? ` ${sentence(m.names.reactant.join(" + "))} gives ${m.names.product.join(" + ")}.` : "";
+const energy = ` Forward barrier ${num(m.barrier_kcal.forward)} kcal/mol, reaction energy ${num(m.energies_kcal.product)} kcal/mol.`;
+
+// Figures are numbered in the order they appear.
+let count = 0;
+const animation = f.animation?.mp4 || f.animation?.gif ? { n: ++count, files: f.animation } : null;
+const lead: Files = m.mechanism ?? { svg: "scheme.svg", png: "scheme.png", rsk: "scheme.rsk" };
+const mechanism = { n: ++count, alt: `${m.mechanism ? "Mechanism" : "Reaction scheme"}: ${m.title}`,
+  caption: (lead.caption ?? (m.mechanism ? "Mechanism, with curved arrows for the movement of electron pairs." : "Reaction scheme.")) + names };
+const profile = { n: ++count };
+const orbitals = f.orbitals?.length ? { n: ++count, items: f.orbitals.map((o) => {
+  const key = m.key_orbitals?.find((k) => k.geometry === o.geometry && minus(k.orbital) === minus(o.orbital));
+  const title = `${minus(o.orbital)} of the ${GEOM_NAMES[o.geometry]}`;
+  return { files: o, title: o.caption ?? key?.caption ?? title, sub: o.caption || key ? title : "", alt: title };
+}) } : null;
+// ReShiki's MO diagrams stay out of the page while their energy axis is unverified.
+const moGeoms = f.mo?.status ? [] : GEOMS.filter((g) => f.mo?.[g]);
+const mo = moGeoms.length ? { n: ++count } : null;
+const ibo = f.ibo && (f.ibo.animation || f.ibo.pictures?.length || f.ibo.arrows) ? f.ibo : null;
+const iboAnimation = ibo?.animation ? { n: ++count, files: ibo.animation } : null;
+const iboPictures = ibo?.pictures?.length ? { n: ++count, items: ibo.pictures } : null;
+const iboArrows = ibo?.arrows ? { n: ++count, files: ibo.arrows } : null;
+
+const facts = [
+  ["Forward barrier", `${num(m.barrier_kcal.forward)} kcal/mol`],
+  ["Reverse barrier", `${num(m.barrier_kcal.reverse)} kcal/mol`],
+  ["Reaction energy", `${num(m.energies_kcal.product)} kcal/mol`],
+  ["Imaginary frequency at the transition state", `${Math.abs(m.imaginary_cm1).toFixed(0)}i cm⁻¹`],
+  ["Method", m.level],
+  ["Calculated with", `ReShiki ${m.reshiki_version} (${m.engine})`],
+];
+
+// Files, as cards with a preview.
+const files = m.files ?? [];
+const has = (file: string) => files.includes(file);
+const DRAWING_NAMES: Record<string, string> = { scheme: "Reaction scheme", mechanism: "Mechanism with curved arrows", profile: "Energy profile (schematic)",
+  "mo-reactant": "Orbital energy levels of the reactant", "mo-ts": "Orbital energy levels of the transition state", "mo-product": "Orbital energy levels of the product" };
+const e = m.irc_kcal, lo = Math.min(...e), hi = Math.max(...e);
+const curve = e.map((v, i) => `${i ? "L" : "M"}${(10 + (i / (e.length - 1)) * 100).toFixed(1)},${(68 - ((v - lo) / (hi - lo || 1)) * 56).toFixed(1)}`).join("");
+interface Card { image?: string; curve?: boolean; title: string; text: string; links: [file: string, label: string][] }
+const stems = files.filter((x) => x.endsWith(".rsk")).map((x) => x.slice(0, -4)).filter((s) => !(f.mo?.status && s.startsWith("mo-")));
+const groups: [name: string, cards: Card[]][] = [
+  ["Structures", [
+    ...GEOMS.filter((g) => has(`${g}.xyz`)).map((g): Card => ({ image: has(`${g}-2d.svg`) ? `${g}-2d.svg` : undefined, title: GEOM_TITLES[g],
+      text: "Optimized structure, Cartesian coordinates", links: [[`${g}.xyz`, "XYZ"]] })),
+    ...(has("irc.xyz") ? [{ curve: true, title: "Reaction path", text: `${e.length} structures along the IRC, in order`, links: [["irc.xyz", "XYZ"]] } satisfies Card] : []),
+  ]],
+  ["Drawings", stems.map((s): Card => ({ image: has(`${s}.svg`) ? `${s}.svg` : undefined, title: DRAWING_NAMES[s] ?? s, text: "Editable in ReShiki",
+    links: [[`${s}.rsk`, "ReShiki file"], ...["svg", "png"].filter((x) => has(`${s}.${x}`)).map((x): [string, string] => [`${s}.${x}`, x.toUpperCase()])] }))],
+  ["Data", ([[m.ibo_path, "Localized orbitals along the path", "Coefficients for the 3D view (JSON)"],
+    [m.path_orbitals, "Canonical orbitals along the path", "Coefficients and energies for the 3D view (JSON)"],
+    ["manifest.json", "Energies and text of this page", "Barrier, IRC energies, captions and commands (JSON)"]] as const)
+    .flatMap(([file, title, text]): Card[] => (file ? [{ title, text, links: [[file, "JSON"]] }] : []))],
+];
+const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo_path] : [])])];
+---
+
+<StarlightPage frontmatter={{ title: m.title, description: m.summary, tableOfContents: false }}>
+  <div class="not-content ro reaction" id="reaction" data-id={id} data-zip={JSON.stringify(zipFiles)}>
+    <p class="crumb">Chapter {m.chapter} <span aria-hidden="true">/</span>
+      <a href={book + m.openstax}>{m.section} {m.section_title}</a>{(m.also ?? []).map((a) => <>, see also <a href={book + a.openstax}>{a.section} {a.title}</a></>)}</p>
+    <p class="lead">{m.summary}</p>
+
+    <div class="hero-figure-slot">
+      {animation ? (
+        <figure class="fig" id={`figure-${animation.n}`}>
+          <div class="fig-body"><Motion id={id} files={animation.files} alt={`Animation of the reaction path: ${m.title}`} /></div>
+          <figcaption><p><b>Figure {animation.n}.</b> {animation.files.caption ?? `The reaction path from reactant to product, animated by ReShiki (${m.level}).`}</p>
+            <p class="fig-tools"><a href="#explore">Turn it yourself</a></p></figcaption>
+        </figure>
+      ) : (
+        <figure class="fig" id={`figure-${mechanism.n}`}>
+          <div class="fig-body"><Drawing id={id} files={lead} alt={mechanism.alt} /></div>
+          <figcaption><p><b>Figure {mechanism.n}.</b> {mechanism.caption}</p></figcaption>
+        </figure>
+      )}
+    </div>
+
+    <div class="figures">
+      {animation && (
+        <figure class="fig" id={`figure-${mechanism.n}`}>
+          <div class="fig-body"><Drawing id={id} files={lead} alt={mechanism.alt} /></div>
+          <figcaption><p><b>Figure {mechanism.n}.</b> {mechanism.caption}</p></figcaption>
+        </figure>
+      )}
+
+      {/* The energy along the computed IRC: ReShiki's own IRC profile when the data has one, otherwise
+          drawn from the IRC energies. (ReShiki's placed profile is a schematic curve, kept in Files.) */}
+      <figure class="fig fig-half" id={`figure-${profile.n}`}>
+        <div class="fig-body">
+          {f.irc_profile
+            ? <Drawing id={id} files={f.irc_profile} alt={`Energy along the reaction path: ${m.title}`} scale={CHART_SCALE} />
+            : <div class="drawing plate irc" data-irc data-schematic={f.profile?.rsk} role="img" aria-label={`Energy along the computed reaction path: ${m.title}`} set:html={ircSvg(m)} />}
+        </div>
+        <figcaption><p><b>Figure {profile.n}.</b> {f.irc_profile?.caption ?? `Energy along the computed reaction path (IRC, ${m.level}); each point is one IRC step.`}{energy}</p>
+          <p class="fig-tools"><a href="#explore">Follow this path in 3D</a></p></figcaption>
+      </figure>
+      <section class="look fig-half">
+        <h2>What to look for</h2>
+        <ul>{(m.look_for ?? []).map((text) => <li>{text}</li>)}</ul>
+        {m.gas_phase_note && <p class="aside">{m.gas_phase_note}</p>}
+      </section>
+
+      {orbitals && (
+        <figure class="fig" id={`figure-${orbitals.n}`}>
+          <div class="fig-body panels">
+            {orbitals.items.map((o, i) => (
+              <div class="panel">
+                <Drawing id={id} files={o.files} alt={o.alt} />
+                <p class="panel-cap"><b>({letter(i)})</b> {o.title}{o.sub && <span>{o.sub}</span>}</p>
+                <p class="fig-tools"><button type="button" class="linklike" data-show3d={JSON.stringify({ geometry: o.files.geometry, orbital: o.files.orbital })} hidden>Turn it in 3D</button></p>
+              </div>
+            ))}
+          </div>
+          <figcaption><p><b>Figure {orbitals.n}.</b> Orbitals at the reactant, transition state and product, drawn by ReShiki ({m.level}).</p></figcaption>
+        </figure>
+      )}
+
+      {mo && (
+        <figure class="fig" id={`figure-${mo.n}`}>
+          <div class="fig-body panels">
+            {moGeoms.map((g, i) => (
+              <div class="panel">
+                <Drawing id={id} files={f.mo![g]!} alt={`Orbital energy levels of the ${GEOM_NAMES[g]}`} scale={CHART_SCALE} />
+                <p class="panel-cap"><b>({letter(i)})</b> {GEOM_TITLES[g]}</p>
+              </div>
+            ))}
+          </div>
+          <figcaption><p><b>Figure {mo.n}.</b> Orbital energy levels of {list(moGeoms.map((g, i) => `(${letter(i)}) the ${GEOM_NAMES[g]}`))} ({m.level}).</p></figcaption>
+        </figure>
+      )}
+    </div>
+
+    {ibo && (
+      <section class="band" aria-labelledby="iboTitle">
+        <header class="band-head">
+          <h2 id="iboTitle">Localized orbitals</h2>
+          <p>{ibo.note ?? "Localized orbitals keep each electron pair in one place, so they show which bond or lone pair becomes which along the path."}</p>
+        </header>
+        <div class="figures">
+          {iboAnimation && (
+            <figure class="fig" id={`figure-${iboAnimation.n}`}>
+              <div class="fig-body"><Motion id={id} files={iboAnimation.files} alt={`Localized orbitals along the reaction path: ${m.title}`} /></div>
+              <figcaption><p><b>Figure {iboAnimation.n}.</b> {iboAnimation.files.caption ?? `Localized orbitals along the reaction path, animated by ReShiki (${m.level}).`}</p></figcaption>
+            </figure>
+          )}
+          {iboPictures && (
+            <figure class="fig" id={`figure-${iboPictures.n}`}>
+              <div class="fig-body panels">
+                {iboPictures.items.map((p, i) => (
+                  <div class="panel">
+                    <Drawing id={id} files={p} alt={p.caption ?? "Localized orbital"} />
+                    <p class="panel-cap"><b>({letter(i)})</b> {p.caption}</p>
+                  </div>
+                ))}
+              </div>
+              <figcaption><p><b>Figure {iboPictures.n}.</b> Localized orbitals drawn by ReShiki ({m.level}).</p></figcaption>
+            </figure>
+          )}
+          {iboArrows && (
+            <figure class="fig" id={`figure-${iboArrows.n}`}>
+              <div class="fig-body"><Drawing id={id} files={iboArrows.files} alt={`Curly arrows placed by ReShiki: ${m.title}`} /></div>
+              <figcaption><p><b>Figure {iboArrows.n}.</b> {iboArrows.files.caption ?? "Curly arrows placed by ReShiki from the localized orbitals. They are inferences from xTB orbitals, not a verified mechanism."}</p></figcaption>
+            </figure>
+          )}
+        </div>
+      </section>
+    )}
+
+    <section class="band" id="explore" aria-labelledby="exploreTitle" data-pagefind-ignore hidden>
+      <header class="band-head">
+        <h2 id="exploreTitle">Turn it yourself</h2>
+        <p>Drag the model to turn it. Move along the reaction path with the slider, and choose the orbitals to show.</p>
+      </header>
+      <div class="explorer-grid">
+        <div class="specimen">
+          <div class="viewer-frame">
+            <div class="viewer" id="viewer"></div>
+            <button type="button" class="chip touch-toggle" id="touchToggle" aria-pressed="false">Turn with touch</button>
+            <button type="button" class="chip reset-view" id="resetView">Reset view</button>
+            <p class="status" id="status" role="status"></p>
+          </div>
+          <div class="readout" id="readout"></div>
+          <label class="iso" id="isoControl">
+            <span>Surface at |ψ| = <output id="isoValue">0.040</output></span>
+            <input type="range" id="iso" min="0.01" max="0.1" step="0.005" value="0.04" />
+          </label>
+        </div>
+        <div class="pathpanel">
+          <div class="stations" id="stations" role="group" aria-label="Jump to a structure on the path"></div>
+          <div class="chart" id="chart">
+            <svg id="chartSvg" role="img" aria-label="Energy and orbital energies along the reaction path"></svg>
+            <button type="button" class="play" id="play" aria-label="Play the reaction path">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path class="icon-play" d="M4.5 2.5v11l9-5.5z"/><path class="icon-pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>
+            </button>
+            <input type="range" id="frame" min="0" value="0" step="1" aria-label="Position along the reaction path" />
+          </div>
+          <div class="modes" id="modes" role="group" aria-label="Kind of orbital" hidden>
+            <button type="button" data-mode="ibo" aria-pressed="true">Localized orbitals</button>
+            <button type="button" data-mode="mo" aria-pressed="false">Canonical orbitals (advanced)</button>
+          </div>
+          <div class="ibos" id="ibos" role="group" aria-label="Localized orbitals to show" hidden></div>
+          <div class="tracks" id="tracks" role="group" aria-label="Orbital to follow"></div>
+          <p class="chart-note" id="chartNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band calc">
+      <header class="band-head"><h2>Calculation</h2></header>
+      <div class="calc-grid">
+        <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <div>
+          <h3>Run it yourself</h3>
+          <pre tabindex="0">{(m.commands ?? []).join("\n")}</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="filesTitle">
+      <header class="band-head">
+        <h2 id="filesTitle">Files</h2>
+        <p><button type="button" class="btn" id="zipAll">Download everything (.zip)</button> <span id="zipNote" role="status"></span></p>
+      </header>
+      {groups.filter(([, cards]) => cards.length).map(([name, cards]) => (
+        <>
+          <h3>{name}</h3>
+          <ul class="cards">
+            {cards.map((card) => (
+              <li class="card">
+                <div class="card-thumb">
+                  {card.image ? <img src={url(card.image)} alt="" />
+                    : card.curve ? <svg viewBox="0 0 120 80" aria-hidden="true"><path d={curve} /></svg>
+                    : <span class="glyph" aria-hidden="true">{"{ }"}</span>}
+                </div>
+                <p><b>{card.title}</b><span>{card.text}</span>
+                  <span class="card-links">{card.links.map(([file, label]) => <a href={url(file)} download={file}>{label}</a>)}</span></p>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+      <details class="allfiles">
+        <summary>All {files.length} files by name</summary>
+        <ul class="downloads">{files.map((file) => <li><a href={url(file)} download={file}>{file}</a></li>)}</ul>
+      </details>
+    </section>
+  </div>
+</StarlightPage>
+
+<script>
+  import "../../scripts/reaction.js";
+</script>

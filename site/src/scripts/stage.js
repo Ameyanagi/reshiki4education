@@ -1,7 +1,8 @@
 // The 3D view, drawn the way ReShiki draws a placed orbital (crates/model/src/models3d in ReShiki):
 // opaque lobes in its two phase colours with its Lambert shading ramp and a thin outline, over its
 // stick model. Colours are written as sRGB values straight to the canvas, as ReShiki computes them.
-import * as THREE from "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js";
+import * as THREE from "three";
+import { theme as currentTheme } from "./dom.js";
 
 // surface/draw.rs figure_colors: positive, negative.
 const PHASES = { light: [[58, 120, 189], [218, 122, 48]], dark: [[112, 169, 230], [245, 160, 89]] };
@@ -54,7 +55,6 @@ void main() {
 const OUTLINE_FRAGMENT = `uniform vec3 color; void main() { gl_FragColor = vec4(color, 1.0); }`;
 
 const unit = (rgb) => new THREE.Vector3(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255);
-const isDark = () => matchMedia("(prefers-color-scheme: dark)").matches;
 
 export function createStage(element) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -91,7 +91,7 @@ export function createStage(element) {
   let radius = 5, zoom = 1, surfaces = [], spinning = 0, queued = false;
 
   function theme() {
-    const mode = isDark() ? "dark" : "light";
+    const mode = currentTheme();
     const backdrop = getComputedStyle(element).backgroundColor.match(/[\d.]+/g)?.slice(0, 3).map(Number) ?? [255, 255, 255];
     const [ink, alpha] = OUTLINES[mode];
     outlineColor.copy(unit(ink.map((c, k) => c * alpha + backdrop[k] * (1 - alpha))));

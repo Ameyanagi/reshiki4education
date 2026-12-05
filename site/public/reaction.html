@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Reaction Orbitals</title>
+<meta name="robots" content="noindex">
+<!-- Links to the old address, reaction.html?id=<id>, go to the reaction's own page. -->
+<script>
+  const id = new URLSearchParams(location.search).get("id");
+  location.replace(id && /^[a-z0-9-]+$/.test(id) ? `/reactions/${id}/` : "/");
+</script>
+<p><a href="/">Reaction Orbitals</a></p>

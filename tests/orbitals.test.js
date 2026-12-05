@@ -1,8 +1,8 @@
 // Checks the evaluator against the AO contract: on a fine grid, ReShiki's MOs must come out orthonormal.
 import { describe, expect, test } from "bun:test";
-import { evaluate, makeGrid, orbitalIndex, orbitalLabel, prepareBasis } from "../site/assets/orbitals.js";
+import { evaluate, makeGrid, orbitalIndex, orbitalLabel, prepareBasis } from "../site/src/scripts/orbitals.js";
 
-const load = (id, geom) => Bun.file(`${import.meta.dir}/../site/data/${id}/orbitals-${geom}.json`).json();
+const load = (id, geom) => Bun.file(`${import.meta.dir}/../site/public/data/${id}/orbitals-${geom}.json`).json();
 
 function overlaps(orb, indices, spacing) {
   const basis = prepareBasis(orb.shells, orb.atoms);

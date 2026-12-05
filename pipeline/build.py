@@ -1,10 +1,10 @@
 """Generate site data for each reaction in reactions/ with the ReShiki CLI and MCP server.
 
-site/data/README.md describes the output.
+site/public/data/README.md describes the output.
 
 Usage: uv run pipeline/build.py [reaction-id ...] [--force]
 
-Heavy outputs (raw ts runs) go to work/<id>/; files the site serves go to site/data/<id>/.
+Heavy outputs (raw ts runs) go to work/<id>/; files the site serves go to site/public/data/<id>/.
 """
 
 import json
@@ -194,7 +194,7 @@ def names(spec: dict) -> dict:
 def build(rid: str, mcp: Mcp, version: str, force: bool) -> dict:
     rxn_dir = ROOT / "reactions" / rid
     spec = tomllib.loads((rxn_dir / "reaction.toml").read_text())
-    work, out = ROOT / "work" / rid, ROOT / "site" / "data" / rid
+    work, out = ROOT / "work" / rid, ROOT / "site" / "public" / "data" / rid
     print(f"== {rid}", flush=True)
     result_dir, commands = transition_state(rid, spec, rxn_dir, work, force)
     report = json.loads((result_dir / "report.json").read_text())
@@ -288,8 +288,8 @@ def main() -> None:
     force = "--force" in sys.argv
     ids = args or sorted(p.name for p in (ROOT / "reactions").iterdir() if (p / "reaction.toml").exists())
     version = json.loads(run(cli("info")))["versions"]["app"]
-    (ROOT / "site" / "data").mkdir(parents=True, exist_ok=True)
-    mcp = Mcp(ROOT / "site" / "data")
+    (ROOT / "site" / "public" / "data").mkdir(parents=True, exist_ok=True)
+    mcp = Mcp(ROOT / "site" / "public" / "data")
     failed = []
     try:
         for rid in ids:
@@ -301,11 +301,11 @@ def main() -> None:
     finally:
         mcp.close()
     built = sorted(
-        (json.loads(p.read_text()) for p in (ROOT / "site" / "data").glob("*/manifest.json")),
+        (json.loads(p.read_text()) for p in (ROOT / "site" / "public" / "data").glob("*/manifest.json")),
         key=lambda m: m["order"],
     )
     index = [{k: m[k] for k in ("id", "title", "chapter", "section", "section_title", "barrier_kcal", "level")} for m in built]
-    (ROOT / "site" / "data" / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False))
+    (ROOT / "site" / "public" / "data" / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False))
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 

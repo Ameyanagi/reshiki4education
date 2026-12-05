@@ -1,36 +1,34 @@
+// The interactive parts of a reaction page. The page itself (text, figures, files) is built by
+// src/pages/reactions/[id].astro; this adds the figure menus, the zip and the 3D explorer.
 import { atomShare, orbitalLabel } from "./orbitals.js";
 import { cached, cancelBackground, orbitalMesh } from "./orbital-client.js";
-import { chemTitle, esc, num, onThemeChange, reducedMotion, showDrawing, zoomDrawing } from "./chem.js";
+import { GEOMS, GEOM_NAMES, GEOM_TITLES, dataUrl, esc, letter, minus, niceTicks, num } from "./chem.js";
+import { onThemeChange, reducedMotion, sizeDrawing, zoomDrawing } from "./dom.js";
 import { createStage, PAIRS } from "./stage.js";
 import { figureMenu, saveBlob } from "./figmenu.js";
 
 const $ = (id) => document.getElementById(id);
-const GEOMS = ["reactant", "ts", "product"];
-const GEOM_NAMES = { reactant: "reactant", ts: "transition state", product: "product" };
-const GEOM_TITLES = { reactant: "Reactant", ts: "Transition state", product: "Product" };
 const GEOM_SHORT = { reactant: "R", ts: "TS‡", product: "P" };
 const TRACK_PREFIX = { reactant: "Reactant", ts: "TS", product: "Product" };
-const minus = (label) => label.replace("-", "−");
+const list = (items) => (items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
 
-const id = new URLSearchParams(location.search).get("id");
-const base = `data/${encodeURIComponent(id)}/`;
+const id = $("reaction").dataset.id;
+const file = (name) => dataUrl(id, name);
 // `mode` chooses localized orbitals (`ibos`, indices into ibo.ibos, several at once) or one
 // canonical orbital (`track`, index into path.tracks, or -1 for none).
 const state = { frame: 0, mode: "mo", ibos: new Set(), track: -1, iso: 0.04, playing: false, waiting: false };
 let manifest, frames, energies, stationFrame, path, ibo, stage, prep, geo;
 
-const json = async (file) => {
-  const r = await fetch(base + file);
-  if (!r.ok) throw new Error(`${file} did not load (HTTP ${r.status})`);
+const json = async (name) => {
+  const r = await fetch(file(name));
+  if (!r.ok) throw new Error(`${name} did not load (HTTP ${r.status})`);
   return r.json();
 };
 
 async function main() {
+  figures();
   manifest = await json("manifest.json");
-  renderText();
-  renderFigures();
-
-  const xyz = await (await fetch(base + "irc.xyz")).text();
+  const xyz = await (await fetch(file("irc.xyz"))).text();
   frames = parseXyz(xyz).slice(0, manifest.irc_kcal.length);
   energies = manifest.irc_kcal.slice(0, frames.length);
   stationFrame = { reactant: 0, ts: energies.indexOf(Math.max(...energies)), product: energies.length - 1 };
@@ -71,186 +69,10 @@ function parseXyz(text) {
   return out;
 }
 
-/* ---------- Text ---------- */
+/* ---------- Figures and files ---------- */
 
-function renderText() {
-  const book = "https://openstax.org/books/organic-chemistry/pages/";
-  document.title = `${manifest.title} | Reaction Orbitals`;
-  $("crumb").innerHTML = `<a href="./">Reactions</a> <span aria-hidden="true">/</span> Chapter ${esc(manifest.chapter)} <span aria-hidden="true">/</span>
-    <a href="${book}${esc(manifest.openstax)}">${esc(manifest.section)} ${esc(manifest.section_title)}</a>` +
-    (manifest.also ?? []).map((a) => `, see also <a href="${book}${esc(a.openstax)}">${esc(a.section)} ${esc(a.title)}</a>`).join("");
-  $("title").innerHTML = chemTitle(manifest.title);
-  $("summary").textContent = manifest.summary;
-  $("lookFor").innerHTML = (manifest.look_for ?? []).map((t) => `<li>${esc(t)}</li>`).join("");
-  if (manifest.gas_phase_note) { $("gasNote").hidden = false; $("gasNote").textContent = manifest.gas_phase_note; }
-  const rows = [
-    ["Forward barrier", `${num(manifest.barrier_kcal.forward)} kcal/mol`],
-    ["Reverse barrier", `${num(manifest.barrier_kcal.reverse)} kcal/mol`],
-    ["Reaction energy", `${num(manifest.energies_kcal.product)} kcal/mol`],
-    ["Imaginary frequency at the transition state", `${Math.abs(manifest.imaginary_cm1).toFixed(0)}i cm⁻¹`],
-    ["Method", manifest.level],
-    ["Calculated with", `ReShiki ${manifest.reshiki_version} (${manifest.engine})`],
-  ];
-  $("facts").innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
-  renderFiles();
-  $("commands").textContent = (manifest.commands ?? []).join("\n");
-}
-
-/* ---------- Files ---------- */
-
-const DRAWING_NAMES = { scheme: "Reaction scheme", mechanism: "Mechanism with curved arrows", profile: "Energy profile (schematic)",
-  "mo-reactant": "Orbital energy levels of the reactant", "mo-ts": "Orbital energy levels of the transition state", "mo-product": "Orbital energy levels of the product" };
-
-function renderFiles() {
-  const files = manifest.files ?? [];
-  const has = (f) => files.includes(f);
-  const link = (f, text) => `<a href="${base}${esc(f)}" download>${text}</a>`;
-  const e = manifest.irc_kcal, lo = Math.min(...e), hi = Math.max(...e);
-  const curve = `<svg viewBox="0 0 120 80" aria-hidden="true"><path d="${e.map((v, i) => `${i ? "L" : "M"}${(10 + (i / (e.length - 1)) * 100).toFixed(1)},${(68 - ((v - lo) / (hi - lo || 1)) * 56).toFixed(1)}`).join("")}"/></svg>`;
-  const card = ({ thumb, title, text, links }) => `<li class="card"><div class="card-thumb">${thumb}</div>
-    <p><b>${esc(title)}</b><span>${esc(text)}</span><span class="card-links">${links.join("")}</span></p></li>`;
-  const picture = (f) => `<img src="${base}${esc(f)}"alt="">`;
-  // ReShiki's MO diagrams are left out while their energy axis is unverified.
-  const stems = files.filter((f) => f.endsWith(".rsk")).map((f) => f.slice(0, -4)).filter((s) => !(manifest.figures?.mo?.status && s.startsWith("mo-")));
-  const data = [[manifest.ibo_path, "Localized orbitals along the path", "Coefficients for the 3D view (JSON)"],
-    [manifest.path_orbitals, "Canonical orbitals along the path", "Coefficients and energies for the 3D view (JSON)"],
-    ["manifest.json", "Energies and text of this page", "Barrier, IRC energies, captions and commands (JSON)"]].filter(([f]) => f);
-  const groups = [
-    ["Structures", [
-      ...GEOMS.filter((g) => has(`${g}.xyz`)).map((g) => card({ thumb: has(`${g}-2d.svg`) ? picture(`${g}-2d.svg`) : "", title: GEOM_TITLES[g],
-        text: "Optimized structure, Cartesian coordinates", links: [link(`${g}.xyz`, "XYZ")] })),
-      ...(has("irc.xyz") ? [card({ thumb: curve, title: "Reaction path", text: `${e.length} structures along the IRC, in order`, links: [link("irc.xyz", "XYZ")] })] : []),
-    ]],
-    ["Drawings", stems.map((s) => card({ thumb: has(`${s}.svg`) ? picture(`${s}.svg`) : "", title: DRAWING_NAMES[s] ?? s, text: "Editable in ReShiki",
-      links: [link(`${s}.rsk`, "ReShiki file"), ...["svg", "png"].filter((x) => has(`${s}.${x}`)).map((x) => link(`${s}.${x}`, x.toUpperCase()))] }))],
-    ["Data", data.map(([f, title, text]) => card({ thumb: `<span class="glyph" aria-hidden="true">{ }</span>`, title, text, links: [link(f, "JSON")] }))],
-  ];
-  $("files").innerHTML = groups.filter(([, cards]) => cards.length).map(([name, cards]) => `<h3>${name}</h3><ul class="cards">${cards.join("")}</ul>`).join("") +
-    `<details class="allfiles"><summary>All ${files.length} files by name</summary><ul class="downloads">${files.map((f) => `<li>${link(f, esc(f))}</li>`).join("")}</ul></details>`;
-
-  $("zipAll").addEventListener("click", async (ev) => {
-    const names = [...new Set([...files, "manifest.json", manifest.ibo_path].filter(Boolean))];
-    const button = ev.currentTarget;
-    button.disabled = true;
-    $("zipNote").textContent = "Collecting the files…";
-    try {
-      const { zip } = await import("./zip.js");
-      const entries = await Promise.all(names.map(async (name) => {
-        const r = await fetch(base + name);
-        if (!r.ok) throw new Error(name);
-        return { name: `${id}/${name}`, bytes: new Uint8Array(await r.arrayBuffer()) };
-      }));
-      saveBlob(zip(entries), `${id}.zip`);
-      $("zipNote").textContent = "";
-    } catch (err) {
-      $("zipNote").textContent = `${err.message} did not download. Try the single files below.`;
-    }
-    button.disabled = false;
-  });
-}
-
-/* ---------- Figures ---------- */
-
-const CHART_SCALE = 4; // ReShiki's chart figures are exported small; its drawings use the default
 const FORMATS = [["svg", "SVG"], ["png", "PNG"], ["mp4", "MP4 video"], ["gif", "GIF"], ["poster", "Still picture (PNG)"], ["rsk", "ReShiki file (.rsk)"]];
-const fileItems = (files) => FORMATS.filter(([k]) => files[k]).map(([k, label]) => ({ label, href: base + files[k], download: files[k] }));
-let figureCount = 0;
-const figureOf = {};
-
-// One numbered figure in `host`. `fill(body)` adds the picture, which brings its own menu.
-function addFigure(key, host, { caption, fill, half = false, action }) {
-  const n = (figureOf[key] = ++figureCount);
-  const fig = document.createElement("figure");
-  fig.className = `fig${half ? " fig-half" : ""}`;
-  fig.id = `figure-${n}`;
-  const body = document.createElement("div");
-  body.className = "fig-body";
-  fill(body);
-  const cap = document.createElement("figcaption");
-  cap.innerHTML = `<p><b>Figure ${n}.</b> ${caption}</p>`;
-  if (action) {
-    const tools = document.createElement("p");
-    tools.className = "fig-tools";
-    tools.append(action);
-    cap.append(tools);
-  }
-  fig.append(body, cap);
-  host.append(fig);
-  return fig;
-}
-
-function button(text, onClick) {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "linklike";
-  b.textContent = text;
-  b.addEventListener("click", () => onClick(b));
-  return b;
-}
-
-// A ReShiki drawing: its exported image, with the files and the live zoomable drawing in its menu.
-function drawing(files, alt, scale) {
-  const frame = document.createElement("div");
-  frame.className = "drawing-frame";
-  const el = document.createElement("div");
-  el.className = "drawing";
-  frame.append(el);
-  showDrawing(el, base + (files.svg ?? files.png), alt, files.svg ? scale : 0.5);
-  let zoomed = false;
-  figureMenu(frame, () => [
-    ...fileItems(files),
-    files.rsk && !zoomed && { label: "Zoom (live drawing)", run: async () => {
-      zoomed = true;
-      frame.dataset.note = "Loading ReShiki…";
-      try {
-        await zoomDrawing(el, base + files.rsk, alt, scale);
-        delete frame.dataset.note;
-      } catch {
-        zoomed = false;
-        frame.dataset.note = "The live drawing did not load";
-      }
-    } },
-  ].filter(Boolean), alt);
-  return frame;
-}
-
-// ReShiki's own animation: a video with a poster frame, or a GIF. Nothing plays until asked.
-function motion(a, alt) {
-  const el = document.createElement("div");
-  el.className = "plate motion";
-  const poster = a.poster ?? a.png;
-  if (a.mp4)
-    el.innerHTML = `<video controls muted playsinline preload="${poster ? "none" : "metadata"}" ${reducedMotion() ? "" : "loop"}
-      ${poster ? `poster="${base}${esc(poster)}"` : ""} aria-label="${esc(alt)}"><source src="${base}${esc(a.mp4)}" type="video/mp4"></video>`;
-  else if (a.gif && !reducedMotion()) el.innerHTML = `<img src="${base}${esc(a.gif)}" alt="${esc(alt)}" loading="lazy">`;
-  else if (a.gif) el.append(button("Play the animation", () => { el.innerHTML = `<img src="${base}${esc(a.gif)}" alt="${esc(alt)}">`; }));
-  figureMenu(el, () => fileItems(a), alt);
-  return el;
-}
-
-// The computed IRC as a figure in ReShiki's profile style: every IRC step is a point, with level
-// bars at the reactant, transition state and product. Black on white, like ReShiki's exports.
-function ircSvg() {
-  const e = manifest.irc_kcal, n = e.length, ts = e.indexOf(Math.max(...e));
-  const W = 560, H = 370, L = 66, T = 36, B = 52, PAD = 30;
-  const ticks = niceTicks(Math.min(...e), Math.max(...e), 5);
-  const lo = Math.min(...e, ...ticks), hi = Math.max(...e, ...ticks);
-  const x = (i) => L + PAD + (i / (n - 1)) * (W - L - 2 * PAD - 8), y = (v) => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B);
-  const font = `font-family="Helvetica, Arial, sans-serif"`;
-  const level = (i, name, above) => `<line x1="${x(i) - 20}" x2="${x(i) + 20}" y1="${y(e[i])}" y2="${y(e[i])}" stroke="#000" stroke-width="3"/>
-    <text x="${x(i)}" y="${y(e[i]) + (above ? -12 : 22)}" text-anchor="middle" font-size="15" ${font} stroke="#fff" stroke-width="4" paint-order="stroke">${name} ${num(e[i])}</text>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>
-    <line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" stroke="#000"/>
-    ${ticks.map((t) => `<line x1="${L - 5}" x2="${L}" y1="${y(t)}" y2="${y(t)}" stroke="#000"/><text x="${L - 9}" y="${y(t) + 4.5}" text-anchor="end" font-size="13" ${font}>${num(t, 0)}</text>`).join("")}
-    <text transform="translate(16 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="14" ${font}>ΔE (kcal/mol)</text>
-    <line x1="${L}" x2="${W - 8}" y1="${H - B}" y2="${H - B}" stroke="#000"/>
-    ${[0, ts, n - 1].map((i) => `<line x1="${x(i)}" x2="${x(i)}" y1="${H - B}" y2="${H - B + 5}" stroke="#000"/><text x="${x(i)}" y="${H - B + 19}" text-anchor="middle" font-size="13" ${font}>${i}</text>`).join("")}
-    <text x="${(x(0) + x(n - 1)) / 2}" y="${H - 8}" text-anchor="middle" font-size="14" ${font}>Reaction coordinate (IRC step)</text>
-    <text x="${L + 8}" y="${T + 12}" font-size="12" ${font}>${esc(manifest.level.split(",")[0])} IRC, ${n} points</text>
-    <path d="${e.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("")}" fill="none" stroke="#000" stroke-width="1"/>
-    ${e.map((v, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="1.5"/>`).join("")}
-    ${level(0, "R", e[0] >= e[n - 1])}${level(ts, "TS‡", true)}${level(n - 1, "P", e[0] < e[n - 1])}</svg>`;
-}
+const fileItems = (files) => FORMATS.filter(([k]) => files[k]).map(([k, label]) => ({ label, href: file(files[k]), download: files[k] }));
 
 async function png(svgText, scale = 3) {
   const img = new Image();
@@ -264,128 +86,61 @@ async function png(svgText, scale = 3) {
   return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
 }
 
-function ircFigure(schematic) {
-  const svg = ircSvg();
-  const el = document.createElement("div");
-  el.className = "drawing plate irc";
-  el.innerHTML = svg;
-  el.firstElementChild.setAttribute("role", "img");
-  el.firstElementChild.setAttribute("aria-label", `Energy along the computed reaction path: ${manifest.title}`);
-  figureMenu(el, () => [
-    { label: "SVG", run: () => saveBlob(new Blob([svg], { type: "image/svg+xml" }), `${id}-irc.svg`) },
-    { label: "PNG", run: async () => saveBlob(await png(svg), `${id}-irc.png`) },
-    { label: "Path structures (irc.xyz)", href: base + "irc.xyz", download: "irc.xyz" },
-    ...(schematic?.rsk ? [{ label: "ReShiki's schematic profile (.rsk)", href: base + schematic.rsk, download: schematic.rsk }] : []),
-  ], "energy along the reaction path");
-  return el;
-}
-
-const toExplorer = () => $("explore").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
-const show3d = (key) => button("Turn it in 3D", () => {
-  const ti = trackOf(key);
-  setMode("mo");
-  if (ti >= 0) setTrack(ti);
-  goTo(stationFrame[key.geometry]);
-  toExplorer();
-});
-const sentence = (s) => s[0].toUpperCase() + s.slice(1);
-const letter = (i) => String.fromCharCode(97 + i);
-const list = (items) => (items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
-
-// Lettered parts of one figure: pictures of the same kind side by side.
-function strip(body, items) {
-  body.classList.add("panels");
-  items.forEach(({ title, sub, files, alt, action, scale }, i) => {
-    const el = document.createElement("div");
-    el.className = "panel";
-    const cap = document.createElement("p");
-    cap.className = "panel-cap";
-    cap.innerHTML = `<b>(${letter(i)})</b> ${esc(title)}${sub ? `<span>${esc(sub)}</span>` : ""}`;
-    el.append(drawing(files, alt, scale), cap);
-    if (action) {
-      const tools = document.createElement("p");
-      tools.className = "fig-tools";
-      tools.append(action);
-      el.append(tools);
-    }
-    body.append(el);
-  });
-}
-
-function renderFigures() {
-  const f = manifest.figures ?? {};
-  const host = $("figures");
-  const names = manifest.names?.reactant?.length && manifest.names?.product?.length
-    ? ` ${esc(sentence(manifest.names.reactant.join(" + ")))} gives ${esc(manifest.names.product.join(" + "))}.` : "";
-
-  // The ReShiki path animation leads the page when there is one; otherwise the mechanism does.
-  if (f.animation?.mp4 || f.animation?.gif)
-    addFigure("animation", $("heroFigure"), {
-      caption: esc(f.animation.caption ?? `The reaction path from reactant to product, animated by ReShiki (${manifest.level}).`),
-      fill: (body) => body.append(motion(f.animation, `Animation of the reaction path: ${manifest.title}`)),
-      action: button("Turn it yourself", toExplorer),
-    });
-  const lead = manifest.mechanism ?? { svg: "scheme.svg", png: "scheme.png", rsk: "scheme.rsk" };
-  addFigure("mechanism", figureOf.animation ? host : $("heroFigure"), {
-    caption: esc(lead.caption ?? (manifest.mechanism ? "Mechanism, with curved arrows for the movement of electron pairs." : "Reaction scheme.")) + names,
-    fill: (body) => body.append(drawing(lead, `${manifest.mechanism ? "Mechanism" : "Reaction scheme"}: ${manifest.title}`)),
-  });
-
-  // The energy along the computed IRC: ReShiki's own IRC profile when the data has one, otherwise
-  // drawn here from the IRC energies. (ReShiki's placed profile is a schematic curve, kept in Files.)
-  const real = f.irc_profile;
-  const fig = addFigure("profile", host, {
-    caption: esc(real?.caption ?? `Energy along the computed reaction path (IRC, ${manifest.level}); each point is one IRC step.`) +
-      ` Forward barrier ${num(manifest.barrier_kcal.forward)} kcal/mol, reaction energy ${num(manifest.energies_kcal.product)} kcal/mol.`,
-    half: true, fill: (body) => body.append(real ? drawing(real, `Energy along the reaction path: ${manifest.title}`, CHART_SCALE) : ircFigure(f.profile)),
-    action: button("Follow this path in 3D", toExplorer),
-  });
-  // The profile shares its row with the reading notes.
-  $("look").classList.add("fig-half");
-  fig.after($("look"));
-  $("notes").classList.add("alone");
-
-  // ReShiki's pictures of the orbitals at the reactant, transition state and product.
-  if (f.orbitals?.length)
-    addFigure("orbitals", host, {
-      caption: `Orbitals at the reactant, transition state and product, drawn by ReShiki (${esc(manifest.level)}).`,
-      fill: (body) => strip(body, f.orbitals.map((o) => {
-        const key = manifest.key_orbitals?.find((k) => k.geometry === o.geometry && minus(k.orbital) === minus(o.orbital));
-        const title = `${minus(o.orbital)} of the ${GEOM_NAMES[o.geometry]}`;
-        return { title: o.caption ?? key?.caption ?? title, sub: o.caption || key ? title : "", files: o, alt: title, action: path && show3d(o) };
-      })),
-    });
-
-  // ReShiki's MO diagrams stay out of the page while their energy axis is unverified.
-  const mo = f.mo?.status ? [] : GEOMS.filter((g) => f.mo?.[g]);
-  if (mo.length)
-    addFigure("mo", host, {
-      caption: `Orbital energy levels of ${list(mo.map((g, i) => `(${letter(i)}) the ${GEOM_NAMES[g]}`))} (${esc(manifest.level)}).`,
-      fill: (body) => strip(body, mo.map((g) => ({ title: GEOM_TITLES[g], files: f.mo[g], alt: `Orbital energy levels of the ${GEOM_NAMES[g]}`, scale: CHART_SCALE }))),
-    });
-
-  // Localized orbitals: their own animation, pictures and the curly arrows ReShiki infers from them.
-  const ibo = f.ibo; // shadows the path data on purpose: these are the figures
-  if (!ibo || !(ibo.animation || ibo.pictures?.length || ibo.arrows)) return;
-  $("ibo").hidden = false;
-  if (ibo.note) $("iboNote").textContent = ibo.note;
-  const iboHost = $("iboFigures");
-  if (ibo.animation)
-    addFigure("iboAnimation", iboHost, {
-      caption: esc(ibo.animation.caption ?? `Localized orbitals along the reaction path, animated by ReShiki (${manifest.level}).`),
-      fill: (body) => body.append(motion(ibo.animation, `Localized orbitals along the reaction path: ${manifest.title}`)),
-    });
-  if (ibo.pictures?.length)
-    addFigure("iboPictures", iboHost, {
-      caption: `Localized orbitals drawn by ReShiki (${esc(manifest.level)}).`,
-      fill: (body) => strip(body, ibo.pictures.map((p) => ({ title: p.caption ?? "", files: p, alt: p.caption ?? "Localized orbital" }))),
-    });
-  if (ibo.arrows) {
-    addFigure("iboArrows", iboHost, {
-      caption: esc(ibo.arrows.caption ?? "Curly arrows placed by ReShiki from the localized orbitals. They are inferences from xTB orbitals, not a verified mechanism."),
-      fill: (body) => body.append(drawing(ibo.arrows, `Curly arrows placed by ReShiki: ${manifest.title}`)),
-    });
+// Menus on the figures the page was built with, the live zoom, and the zip of every file.
+function figures() {
+  for (const frame of document.querySelectorAll("[data-drawing]")) {
+    const files = JSON.parse(frame.dataset.drawing), alt = frame.dataset.alt;
+    const scale = Number(frame.dataset.scale) || undefined;
+    const el = frame.firstElementChild;
+    sizeDrawing(el, scale);
+    let zoomed = false;
+    figureMenu(frame, () => [
+      ...fileItems(files),
+      files.rsk && !zoomed && { label: "Zoom (live drawing)", run: async () => {
+        zoomed = true;
+        frame.dataset.note = "Loading ReShiki…";
+        try {
+          await zoomDrawing(el, file(files.rsk), alt, scale);
+          delete frame.dataset.note;
+        } catch {
+          zoomed = false;
+          frame.dataset.note = "The live drawing did not load";
+        }
+      } },
+    ].filter(Boolean), alt);
   }
+  for (const el of document.querySelectorAll("[data-motion]")) {
+    if (reducedMotion()) el.querySelector("video")?.removeAttribute("loop");
+    figureMenu(el, () => fileItems(JSON.parse(el.dataset.motion)), el.dataset.alt);
+  }
+  for (const el of document.querySelectorAll("[data-irc]")) {
+    const svg = el.innerHTML, schematic = el.dataset.schematic;
+    figureMenu(el, () => [
+      { label: "SVG", run: () => saveBlob(new Blob([svg], { type: "image/svg+xml" }), `${id}-irc.svg`) },
+      { label: "PNG", run: async () => saveBlob(await png(svg), `${id}-irc.png`) },
+      { label: "Path structures (irc.xyz)", href: file("irc.xyz"), download: "irc.xyz" },
+      ...(schematic ? [{ label: "ReShiki's schematic profile (.rsk)", href: file(schematic), download: schematic }] : []),
+    ], "energy along the reaction path");
+  }
+
+  $("zipAll").addEventListener("click", async (ev) => {
+    const button = ev.currentTarget;
+    button.disabled = true;
+    $("zipNote").textContent = "Collecting the files…";
+    try {
+      const { zip } = await import("./zip.js");
+      const entries = await Promise.all(JSON.parse($("reaction").dataset.zip).map(async (name) => {
+        const r = await fetch(file(name));
+        if (!r.ok) throw new Error(name);
+        return { name: `${id}/${name}`, bytes: new Uint8Array(await r.arrayBuffer()) };
+      }));
+      saveBlob(zip(entries), `${id}.zip`);
+      $("zipNote").textContent = "";
+    } catch (err) {
+      $("zipNote").textContent = `${err.message} did not download. Try the single files below.`;
+    }
+    button.disabled = false;
+  });
 }
 
 /* ---------- Selection ---------- */
@@ -412,8 +167,8 @@ function nearestSample(frame) {
 
 // The surfaces to draw at one sampled structure: each selected localized orbital, or the followed one.
 function jobsAt(sample) {
-  if (state.mode === "ibo") return [...state.ibos].sort((a, b) => a - b).map((i) => ({ url: base + manifest.ibo_path, ibo: i, sample, iso: state.iso }));
-  return state.track >= 0 ? [{ url: base + manifest.path_orbitals, track: state.track, sample, iso: state.iso }] : [];
+  if (state.mode === "ibo") return [...state.ibos].sort((a, b) => a - b).map((i) => ({ url: file(manifest.ibo_path), ibo: i, sample, iso: state.iso }));
+  return state.track >= 0 ? [{ url: file(manifest.path_orbitals), track: state.track, sample, iso: state.iso }] : [];
 }
 
 function setTrack(ti) {
@@ -584,16 +339,6 @@ function renderIbos() {
 }
 
 /* ---------- Chart: ReShiki-style energy profile above, followed orbitals below, one path axis ---------- */
-
-function niceTicks(lo, hi, about) {
-  const raw = (hi - lo) / about;
-  const mag = 10 ** Math.floor(Math.log10(raw));
-  const step = [1, 2, 5, 10].map((m) => m * mag).find((s) => s >= raw);
-  // Ticks run out to the round values that enclose the data, as on ReShiki's axes.
-  const out = [];
-  for (let t = Math.floor(lo / step + 1e-9); t <= Math.ceil(hi / step - 1e-9); t++) out.push(t * step);
-  return out;
-}
 
 function drawChart() {
   const W = $("chart").clientWidth;
@@ -790,6 +535,17 @@ function wire() {
   });
   onThemeChange(() => { stage.retheme(); stage.render(); });
   document.querySelectorAll("#modes button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
+  // "Turn it in 3D" under a ReShiki orbital picture: follow that orbital here.
+  if (path) document.querySelectorAll("[data-show3d]").forEach((b) => {
+    b.hidden = false;
+    b.addEventListener("click", () => {
+      const key = JSON.parse(b.dataset.show3d), ti = trackOf(key);
+      setMode("mo");
+      if (ti >= 0) setTrack(ti);
+      goTo(stationFrame[key.geometry]);
+      $("explore").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+    });
+  });
 
   // Drag anywhere on the chart to move along the path; click a line to follow that orbital.
   const svg = $("chartSvg");
@@ -815,6 +571,6 @@ function wire() {
 }
 
 main().catch((err) => {
-  $("title").textContent = "This reaction did not load";
-  $("summary").innerHTML = `${esc(err.message)}. Check the link, or go back to the <a href="./">list of reactions</a>.`;
+  $("explore").hidden = false;
+  $("explore").querySelector(".explorer-grid").replaceWith(`The 3D view did not load (${err.message}). Reload the page; if it keeps failing, report it on GitHub.`);
 });
