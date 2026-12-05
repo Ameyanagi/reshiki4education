@@ -43,13 +43,16 @@ let embed;
 const live = [];
 onThemeChange(() => live.forEach((h) => h.setTheme(theme())));
 
+// A drawing inside a frame (with its menu button) sizes the frame.
+const sized = (element) => element.closest(".drawing-frame") ?? element;
+
 // Show ReShiki's exported SVG (or PNG) in `element`. It stays on a light plate in dark mode.
 export function showDrawing(element, src, alt, scale = DRAWING_SCALE) {
   const img = new Image();
   img.alt = alt;
   img.decoding = "async";
   img.addEventListener("load", () => {
-    if (img.isConnected) element.style.maxWidth = `${Math.round(img.naturalWidth * scale)}px`;
+    if (img.isConnected) sized(element).style.maxWidth = `${Math.round(img.naturalWidth * scale)}px`;
   });
   img.src = src;
   element.classList.add("plate");
@@ -64,5 +67,5 @@ export async function zoomDrawing(element, rskUrl, alt, scale = DRAWING_SCALE) {
   live.push(await mountRsk(element, rskUrl, { theme: theme(), label: alt }));
   element.classList.remove("plate");
   const width = element.querySelector("svg")?.viewBox.baseVal.width;
-  if (width) element.style.maxWidth = `${Math.round(width * scale)}px`;
+  if (width) sized(element).style.maxWidth = `${Math.round(width * scale)}px`;
 }

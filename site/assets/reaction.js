@@ -1,24 +1,23 @@
-import { atomShare, orbitalIndex, orbitalLabel } from "./orbitals.js";
+import { atomShare, orbitalLabel } from "./orbitals.js";
 import { cached, cancelBackground, orbitalMesh } from "./orbital-client.js";
 import { chemTitle, esc, num, onThemeChange, reducedMotion, showDrawing, zoomDrawing } from "./chem.js";
-import { createStage } from "./stage.js";
+import { createStage, PAIRS } from "./stage.js";
+import { figureMenu, saveBlob } from "./figmenu.js";
 
 const $ = (id) => document.getElementById(id);
 const GEOMS = ["reactant", "ts", "product"];
 const GEOM_NAMES = { reactant: "reactant", ts: "transition state", product: "product" };
 const GEOM_TITLES = { reactant: "Reactant", ts: "Transition state", product: "Product" };
-const GEOM_SHORT = { reactant: "R", ts: "TS", product: "P" };
-const MODEL_VIEWER = "https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js";
+const GEOM_SHORT = { reactant: "R", ts: "TS‡", product: "P" };
+const TRACK_PREFIX = { reactant: "Reactant", ts: "TS", product: "Product" };
 const minus = (label) => label.replace("-", "−");
 
 const id = new URLSearchParams(location.search).get("id");
 const base = `data/${encodeURIComponent(id)}/`;
-// `track` is an orbital followed along the path (index into path.tracks); without one, `label`
-// names a level (HOMO−1, LUMO, …) that is drawn at the reactant, transition state and product only.
-const state = { frame: 0, track: -1, label: "HOMO", iso: 0.04, playing: false, waiting: false };
-const TRACK_PREFIX = { reactant: "Reactant", ts: "TS", product: "Product" };
-const orbs = {}; // geometry -> orbitals-<geometry>.json
-let manifest, frames, energies, stationFrame, path, stage, prep, geo;
+// `mode` chooses localized orbitals (`ibos`, indices into ibo.ibos, several at once) or one
+// canonical orbital (`track`, index into path.tracks, or -1 for none).
+const state = { frame: 0, mode: "mo", ibos: new Set(), track: -1, iso: 0.04, playing: false, waiting: false };
+let manifest, frames, energies, stationFrame, path, ibo, stage, prep, geo;
 
 const json = async (file) => {
   const r = await fetch(base + file);
@@ -34,26 +33,29 @@ async function main() {
   const xyz = await (await fetch(base + "irc.xyz")).text();
   frames = parseXyz(xyz).slice(0, manifest.irc_kcal.length);
   energies = manifest.irc_kcal.slice(0, frames.length);
-  const n = energies.length;
-  stationFrame = { reactant: 0, ts: energies.indexOf(Math.max(...energies)), product: n - 1 };
-  await Promise.all([
-    ...GEOMS.map(async (g) => { orbs[g] = await json(`orbitals-${g}.json`).catch(() => null); }),
-    manifest.path_orbitals && json(manifest.path_orbitals).then((p) => { path = p; }).catch(() => {}),
-  ]);
+  stationFrame = { reactant: 0, ts: energies.indexOf(Math.max(...energies)), product: energies.length - 1 };
+  if (manifest.path_orbitals) path = await json(manifest.path_orbitals).catch(() => null);
+  if (manifest.ibo_path) ibo = await json(manifest.ibo_path).catch(() => null);
+  if (ibo) {
+    // Start with the three localized orbitals that change most.
+    state.mode = "ibo";
+    ibo.ibos.map((o, i) => [Math.abs(o.delta_population ?? 0), i]).sort((a, b) => b[0] - a[0]).slice(0, 3).forEach(([, i]) => state.ibos.add(i));
+  }
 
   $("explore").hidden = false;
-  if (figureOf.profile) $("exploreNote").append(` The energy curve here is the path of Figure ${figureOf.profile}.`);
   stage = createStage($("viewer"));
   renderStations();
-  renderViews();
+  renderTracks();
+  renderIbos();
   wire();
 
+  // Start on the transition-state orbital the page discusses.
   const first = manifest.key_orbitals?.find((k) => k.geometry === "ts") ?? manifest.key_orbitals?.[0];
   state.frame = stationFrame[first?.geometry ?? "ts"];
-  if (first) choose(first.geometry, levelIndex(first.geometry, minus(first.orbital)));
-  stage.setAtoms(frames[stationFrame.ts]);
+  state.track = first ? trackOf(first) : path?.tracks.length ? 0 : -1;
   stage.fit(frames[stationFrame.ts], manifest.reacting_atoms);
   new ResizeObserver(drawChart).observe($("chart"));
+  prepare();
   render();
 }
 
@@ -90,23 +92,73 @@ function renderText() {
     ["Calculated with", `ReShiki ${manifest.reshiki_version} (${manifest.engine})`],
   ];
   $("facts").innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
-  $("downloads").innerHTML = (manifest.files ?? []).map((f) => `<li><a href="${base}${esc(f)}" download>${esc(f)}</a></li>`).join("");
+  renderFiles();
   $("commands").textContent = (manifest.commands ?? []).join("\n");
 }
 
-/* ---------- ReShiki figures ---------- */
+/* ---------- Files ---------- */
+
+const DRAWING_NAMES = { scheme: "Reaction scheme", mechanism: "Mechanism with curved arrows", profile: "Energy profile (schematic)",
+  "mo-reactant": "Orbital energy levels of the reactant", "mo-ts": "Orbital energy levels of the transition state", "mo-product": "Orbital energy levels of the product" };
+
+function renderFiles() {
+  const files = manifest.files ?? [];
+  const has = (f) => files.includes(f);
+  const link = (f, text) => `<a href="${base}${esc(f)}" download>${text}</a>`;
+  const e = manifest.irc_kcal, lo = Math.min(...e), hi = Math.max(...e);
+  const curve = `<svg viewBox="0 0 120 80" aria-hidden="true"><path d="${e.map((v, i) => `${i ? "L" : "M"}${(10 + (i / (e.length - 1)) * 100).toFixed(1)},${(68 - ((v - lo) / (hi - lo || 1)) * 56).toFixed(1)}`).join("")}"/></svg>`;
+  const card = ({ thumb, title, text, links }) => `<li class="card"><div class="card-thumb">${thumb}</div>
+    <p><b>${esc(title)}</b><span>${esc(text)}</span><span class="card-links">${links.join("")}</span></p></li>`;
+  const picture = (f) => `<img src="${base}${esc(f)}"alt="">`;
+  // ReShiki's MO diagrams are left out while their energy axis is unverified.
+  const stems = files.filter((f) => f.endsWith(".rsk")).map((f) => f.slice(0, -4)).filter((s) => !(manifest.figures?.mo?.status && s.startsWith("mo-")));
+  const data = [[manifest.ibo_path, "Localized orbitals along the path", "Coefficients for the 3D view (JSON)"],
+    [manifest.path_orbitals, "Canonical orbitals along the path", "Coefficients and energies for the 3D view (JSON)"],
+    ["manifest.json", "Energies and text of this page", "Barrier, IRC energies, captions and commands (JSON)"]].filter(([f]) => f);
+  const groups = [
+    ["Structures", [
+      ...GEOMS.filter((g) => has(`${g}.xyz`)).map((g) => card({ thumb: has(`${g}-2d.svg`) ? picture(`${g}-2d.svg`) : "", title: GEOM_TITLES[g],
+        text: "Optimized structure, Cartesian coordinates", links: [link(`${g}.xyz`, "XYZ")] })),
+      ...(has("irc.xyz") ? [card({ thumb: curve, title: "Reaction path", text: `${e.length} structures along the IRC, in order`, links: [link("irc.xyz", "XYZ")] })] : []),
+    ]],
+    ["Drawings", stems.map((s) => card({ thumb: has(`${s}.svg`) ? picture(`${s}.svg`) : "", title: DRAWING_NAMES[s] ?? s, text: "Editable in ReShiki",
+      links: [link(`${s}.rsk`, "ReShiki file"), ...["svg", "png"].filter((x) => has(`${s}.${x}`)).map((x) => link(`${s}.${x}`, x.toUpperCase()))] }))],
+    ["Data", data.map(([f, title, text]) => card({ thumb: `<span class="glyph" aria-hidden="true">{ }</span>`, title, text, links: [link(f, "JSON")] }))],
+  ];
+  $("files").innerHTML = groups.filter(([, cards]) => cards.length).map(([name, cards]) => `<h3>${name}</h3><ul class="cards">${cards.join("")}</ul>`).join("") +
+    `<details class="allfiles"><summary>All ${files.length} files by name</summary><ul class="downloads">${files.map((f) => `<li>${link(f, esc(f))}</li>`).join("")}</ul></details>`;
+
+  $("zipAll").addEventListener("click", async (ev) => {
+    const names = [...new Set([...files, "manifest.json", manifest.ibo_path].filter(Boolean))];
+    const button = ev.currentTarget;
+    button.disabled = true;
+    $("zipNote").textContent = "Collecting the files…";
+    try {
+      const { zip } = await import("./zip.js");
+      const entries = await Promise.all(names.map(async (name) => {
+        const r = await fetch(base + name);
+        if (!r.ok) throw new Error(name);
+        return { name: `${id}/${name}`, bytes: new Uint8Array(await r.arrayBuffer()) };
+      }));
+      saveBlob(zip(entries), `${id}.zip`);
+      $("zipNote").textContent = "";
+    } catch (err) {
+      $("zipNote").textContent = `${err.message} did not download. Try the single files below.`;
+    }
+    button.disabled = false;
+  });
+}
+
+/* ---------- Figures ---------- */
 
 const CHART_SCALE = 4; // ReShiki's chart figures are exported small; its drawings use the default
-const FORMATS = [["svg", "SVG"], ["png", "PNG"], ["mp4", "MP4"], ["gif", "GIF"], ["glb", "GLB"], ["rsk", "ReShiki file"]];
-const downloads = (files) => {
-  const links = FORMATS.filter(([k]) => files[k]).map(([k, name]) => `<a href="${base}${esc(files[k])}" download>${name}</a>`);
-  return links.length ? `<span>Download</span>${links.join("")}` : "";
-};
+const FORMATS = [["svg", "SVG"], ["png", "PNG"], ["mp4", "MP4 video"], ["gif", "GIF"], ["poster", "Still picture (PNG)"], ["rsk", "ReShiki file (.rsk)"]];
+const fileItems = (files) => FORMATS.filter(([k]) => files[k]).map(([k, label]) => ({ label, href: base + files[k], download: files[k] }));
 let figureCount = 0;
 const figureOf = {};
 
-// One numbered figure. `fill(body)` adds the picture; `files` become download links.
-function addFigure(key, { caption, files = {}, fill, half = false, action }) {
+// One numbered figure in `host`. `fill(body)` adds the picture, which brings its own menu.
+function addFigure(key, host, { caption, fill, half = false, action }) {
   const n = (figureOf[key] = ++figureCount);
   const fig = document.createElement("figure");
   fig.className = `fig${half ? " fig-half" : ""}`;
@@ -116,14 +168,15 @@ function addFigure(key, { caption, files = {}, fill, half = false, action }) {
   fill(body);
   const cap = document.createElement("figcaption");
   cap.innerHTML = `<p><b>Figure ${n}.</b> ${caption}</p>`;
-  const tools = document.createElement("p");
-  tools.className = "fig-tools";
-  tools.innerHTML = downloads(files);
-  tools.append(...[action].flat().filter(Boolean));
-  if (tools.childNodes.length) cap.append(tools);
+  if (action) {
+    const tools = document.createElement("p");
+    tools.className = "fig-tools";
+    tools.append(action);
+    cap.append(tools);
+  }
   fig.append(body, cap);
-  $("figures").append(fig);
-  return { fig, body, tools };
+  host.append(fig);
+  return fig;
 }
 
 function button(text, onClick) {
@@ -135,193 +188,252 @@ function button(text, onClick) {
   return b;
 }
 
-// A ReShiki drawing: its exported image, and the live zoomable drawing on request.
+// A ReShiki drawing: its exported image, with the files and the live zoomable drawing in its menu.
 function drawing(files, alt, scale) {
+  const frame = document.createElement("div");
+  frame.className = "drawing-frame";
   const el = document.createElement("div");
   el.className = "drawing";
+  frame.append(el);
   showDrawing(el, base + (files.svg ?? files.png), alt, files.svg ? scale : 0.5);
-  const zoom = files.rsk && button("Zoom drawing", async (b) => {
-    b.disabled = true;
-    b.textContent = "Loading ReShiki…";
-    try {
-      await zoomDrawing(el, base + files.rsk, alt, scale);
-      b.remove();
-    } catch {
-      b.textContent = "The live drawing did not load";
-    }
-  });
-  return { el, zoom };
+  let zoomed = false;
+  figureMenu(frame, () => [
+    ...fileItems(files),
+    files.rsk && !zoomed && { label: "Zoom (live drawing)", run: async () => {
+      zoomed = true;
+      frame.dataset.note = "Loading ReShiki…";
+      try {
+        await zoomDrawing(el, base + files.rsk, alt, scale);
+        delete frame.dataset.note;
+      } catch {
+        zoomed = false;
+        frame.dataset.note = "The live drawing did not load";
+      }
+    } },
+  ].filter(Boolean), alt);
+  return frame;
+}
+
+// ReShiki's own animation: a video with a poster frame, or a GIF. Nothing plays until asked.
+function motion(a, alt) {
+  const el = document.createElement("div");
+  el.className = "plate motion";
+  const poster = a.poster ?? a.png;
+  if (a.mp4)
+    el.innerHTML = `<video controls muted playsinline preload="${poster ? "none" : "metadata"}" ${reducedMotion() ? "" : "loop"}
+      ${poster ? `poster="${base}${esc(poster)}"` : ""} aria-label="${esc(alt)}"><source src="${base}${esc(a.mp4)}" type="video/mp4"></video>`;
+  else if (a.gif && !reducedMotion()) el.innerHTML = `<img src="${base}${esc(a.gif)}" alt="${esc(alt)}" loading="lazy">`;
+  else if (a.gif) el.append(button("Play the animation", () => { el.innerHTML = `<img src="${base}${esc(a.gif)}" alt="${esc(alt)}">`; }));
+  figureMenu(el, () => fileItems(a), alt);
+  return el;
+}
+
+// The computed IRC as a figure in ReShiki's profile style: every IRC step is a point, with level
+// bars at the reactant, transition state and product. Black on white, like ReShiki's exports.
+function ircSvg() {
+  const e = manifest.irc_kcal, n = e.length, ts = e.indexOf(Math.max(...e));
+  const W = 560, H = 370, L = 66, T = 36, B = 52, PAD = 30;
+  const ticks = niceTicks(Math.min(...e), Math.max(...e), 5);
+  const lo = Math.min(...e, ...ticks), hi = Math.max(...e, ...ticks);
+  const x = (i) => L + PAD + (i / (n - 1)) * (W - L - 2 * PAD - 8), y = (v) => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B);
+  const font = `font-family="Helvetica, Arial, sans-serif"`;
+  const level = (i, name, above) => `<line x1="${x(i) - 20}" x2="${x(i) + 20}" y1="${y(e[i])}" y2="${y(e[i])}" stroke="#000" stroke-width="3"/>
+    <text x="${x(i)}" y="${y(e[i]) + (above ? -12 : 22)}" text-anchor="middle" font-size="15" ${font} stroke="#fff" stroke-width="4" paint-order="stroke">${name} ${num(e[i])}</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>
+    <line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" stroke="#000"/>
+    ${ticks.map((t) => `<line x1="${L - 5}" x2="${L}" y1="${y(t)}" y2="${y(t)}" stroke="#000"/><text x="${L - 9}" y="${y(t) + 4.5}" text-anchor="end" font-size="13" ${font}>${num(t, 0)}</text>`).join("")}
+    <text transform="translate(16 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="14" ${font}>ΔE (kcal/mol)</text>
+    <line x1="${L}" x2="${W - 8}" y1="${H - B}" y2="${H - B}" stroke="#000"/>
+    ${[0, ts, n - 1].map((i) => `<line x1="${x(i)}" x2="${x(i)}" y1="${H - B}" y2="${H - B + 5}" stroke="#000"/><text x="${x(i)}" y="${H - B + 19}" text-anchor="middle" font-size="13" ${font}>${i}</text>`).join("")}
+    <text x="${(x(0) + x(n - 1)) / 2}" y="${H - 8}" text-anchor="middle" font-size="14" ${font}>Reaction coordinate (IRC step)</text>
+    <text x="${L + 8}" y="${T + 12}" font-size="12" ${font}>${esc(manifest.level.split(",")[0])} IRC, ${n} points</text>
+    <path d="${e.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("")}" fill="none" stroke="#000" stroke-width="1"/>
+    ${e.map((v, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="1.5"/>`).join("")}
+    ${level(0, "R", e[0] >= e[n - 1])}${level(ts, "TS‡", true)}${level(n - 1, "P", e[0] < e[n - 1])}</svg>`;
+}
+
+async function png(svgText, scale = 3) {
+  const img = new Image();
+  img.src = URL.createObjectURL(new Blob([svgText], { type: "image/svg+xml" }));
+  await img.decode();
+  const canvas = document.createElement("canvas");
+  canvas.width = img.width * scale;
+  canvas.height = img.height * scale;
+  canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+  URL.revokeObjectURL(img.src);
+  return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+}
+
+function ircFigure(schematic) {
+  const svg = ircSvg();
+  const el = document.createElement("div");
+  el.className = "drawing plate irc";
+  el.innerHTML = svg;
+  el.firstElementChild.setAttribute("role", "img");
+  el.firstElementChild.setAttribute("aria-label", `Energy along the computed reaction path: ${manifest.title}`);
+  figureMenu(el, () => [
+    { label: "SVG", run: () => saveBlob(new Blob([svg], { type: "image/svg+xml" }), `${id}-irc.svg`) },
+    { label: "PNG", run: async () => saveBlob(await png(svg), `${id}-irc.png`) },
+    { label: "Path structures (irc.xyz)", href: base + "irc.xyz", download: "irc.xyz" },
+    ...(schematic?.rsk ? [{ label: "ReShiki's schematic profile (.rsk)", href: base + schematic.rsk, download: schematic.rsk }] : []),
+  ], "energy along the reaction path");
+  return el;
 }
 
 const toExplorer = () => $("explore").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
-const show3d = (geometry, orbital) => button("Show in 3D", () => {
-  if (orbital) choose(geometry, levelIndex(geometry, minus(orbital)));
-  goTo(stationFrame[geometry]);
+const show3d = (key) => button("Turn it in 3D", () => {
+  const ti = trackOf(key);
+  setMode("mo");
+  if (ti >= 0) setTrack(ti);
+  goTo(stationFrame[key.geometry]);
   toExplorer();
 });
-
-function renderFigures() {
-  const f = manifest.figures ?? {};
-  const level = esc(manifest.level);
-  const names = manifest.names?.reactant?.length && manifest.names?.product?.length
-    ? ` ${esc(sentence(manifest.names.reactant.join(" + ")))} gives ${esc(manifest.names.product.join(" + "))}.` : "";
-
-  const lead = manifest.mechanism ?? { svg: "scheme.svg", png: "scheme.png", rsk: "scheme.rsk" };
-  const d = drawing(lead, `${manifest.mechanism ? "Mechanism" : "Reaction scheme"}: ${manifest.title}`);
-  addFigure("mechanism", {
-    caption: esc(lead.caption ?? (manifest.mechanism ? "Mechanism, with curved arrows for the movement of electron pairs." : "Reaction scheme.")) + names,
-    files: lead, fill: (body) => body.append(d.el), action: d.zoom,
-  });
-
-  if (f.animation) renderAnimation(f.animation, Boolean(f.profile));
-  // With no animation beside it, the profile shares its row with the reading notes.
-  else if (f.profile) queueMicrotask(() => { $("look").classList.add("fig-half"); $("figure-" + figureOf.profile).after($("look")); $("notes").classList.add("alone"); });
-  if (f.profile) {
-    const p = drawing(f.profile, `Energy profile: ${manifest.title}`, CHART_SCALE);
-    addFigure("profile", {
-      caption: esc(f.profile.caption ?? `Energy along the reaction path (${manifest.level}).`) +
-        ` Forward barrier ${num(manifest.barrier_kcal.forward)} kcal/mol, reaction energy ${num(manifest.energies_kcal.product)} kcal/mol.`,
-      files: f.profile, half: true, fill: (body) => body.append(p.el),
-      action: [p.zoom, button("Follow this path in 3D", toExplorer)],
-    });
-  }
-  // ReShiki's MO diagrams stay out of the page while their energy axis is unverified.
-  const mo = f.mo?.status ? [] : GEOMS.filter((g) => f.mo?.[g]);
-  if (mo.length) {
-    const { tools } = addFigure("mo", {
-      caption: `Orbital energy levels of ${list(mo.map((g, i) => `(${letter(i)}) the ${GEOM_NAMES[g]}`))} (${level}).`,
-      fill: (body) => {
-        body.classList.add("panels");
-        mo.forEach((g, i) => body.append(panel(letter(i), GEOM_TITLES[g], drawing(f.mo[g], `Orbital energy levels of the ${GEOM_NAMES[g]}`, CHART_SCALE), f.mo[g], show3d(g))));
-      },
-    });
-    tools.remove();
-  }
-  if (f.orbitals?.length) {
-    const { tools } = addFigure("orbitals", {
-      caption: `Orbitals drawn by ReShiki (${level}).`,
-      fill: (body) => {
-        body.classList.add("panels");
-        f.orbitals.forEach((o, i) => {
-          const key = manifest.key_orbitals?.find((k) => k.geometry === o.geometry && minus(k.orbital) === minus(o.orbital));
-          const title = `${minus(o.orbital)} of the ${GEOM_NAMES[o.geometry]}`;
-          body.append(panel(letter(i), o.caption ?? key?.caption ?? title, drawing(o, title), o, show3d(o.geometry, o.orbital), o.caption || key ? title : ""));
-        });
-      },
-    });
-    tools.remove();
-  }
-}
-
 const sentence = (s) => s[0].toUpperCase() + s.slice(1);
 const letter = (i) => String.fromCharCode(97 + i);
 const list = (items) => (items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
 
-// One lettered part of a multi-part figure.
-function panel(mark, title, d, files, action, sub = "") {
-  const el = document.createElement("div");
-  el.className = "panel";
-  const cap = document.createElement("p");
-  cap.className = "panel-cap";
-  cap.innerHTML = `<b>(${mark})</b> ${esc(title)}${sub ? `<span>${esc(sub)}</span>` : ""}`;
-  const tools = document.createElement("p");
-  tools.className = "fig-tools";
-  tools.innerHTML = downloads(files);
-  if (d.zoom) tools.append(d.zoom);
-  tools.append(action);
-  el.append(d.el, cap, tools);
-  return el;
-}
-
-// ReShiki's own animation of the path: a video, a GIF, or a 3D model to turn while it plays.
-function renderAnimation(a, half) {
-  const alt = `Animation of the reaction path: ${manifest.title}`;
-  const poster = a.poster ?? a.png;
-  const { body, tools } = addFigure("animation", {
-    caption: esc(a.caption ?? `The reaction path from reactant to product, animated by ReShiki (${manifest.level}).`),
-    files: a, half,
-    fill: (el) => {
-      el.classList.add("plate", "motion");
-      if (a.mp4) {
-        el.innerHTML = `<video controls muted playsinline preload="${poster ? "none" : "metadata"}" ${reducedMotion() ? "" : "loop"}
-          ${poster ? `poster="${base}${esc(poster)}"` : ""} aria-label="${esc(alt)}"><source src="${base}${esc(a.mp4)}" type="video/mp4"></video>`;
-      } else if (a.gif && !reducedMotion()) {
-        el.innerHTML = `<img src="${base}${esc(a.gif)}" alt="${esc(alt)}" loading="lazy">`;
-      } else if (a.gif) {
-        el.append(button("Play the animation", () => { el.innerHTML = `<img src="${base}${esc(a.gif)}" alt="${esc(alt)}">`; }));
-      } else if (a.glb) model(el, a, alt);
-    },
+// Lettered parts of one figure: pictures of the same kind side by side.
+function strip(body, items) {
+  body.classList.add("panels");
+  items.forEach(({ title, sub, files, alt, action, scale }, i) => {
+    const el = document.createElement("div");
+    el.className = "panel";
+    const cap = document.createElement("p");
+    cap.className = "panel-cap";
+    cap.innerHTML = `<b>(${letter(i)})</b> ${esc(title)}${sub ? `<span>${esc(sub)}</span>` : ""}`;
+    el.append(drawing(files, alt, scale), cap);
+    if (action) {
+      const tools = document.createElement("p");
+      tools.className = "fig-tools";
+      tools.append(action);
+      el.append(tools);
+    }
+    body.append(el);
   });
-  if (a.glb && (a.mp4 || a.gif)) tools.append(button("Turn it in 3D", (b) => { model(body, a, alt); b.remove(); }));
 }
 
-function model(el, a, alt) {
-  if (!customElements.get("model-viewer")) {
-    const script = document.createElement("script");
-    script.type = "module";
-    script.src = MODEL_VIEWER;
-    document.head.append(script);
+function renderFigures() {
+  const f = manifest.figures ?? {};
+  const host = $("figures");
+  const names = manifest.names?.reactant?.length && manifest.names?.product?.length
+    ? ` ${esc(sentence(manifest.names.reactant.join(" + ")))} gives ${esc(manifest.names.product.join(" + "))}.` : "";
+
+  // The ReShiki path animation leads the page when there is one; otherwise the mechanism does.
+  if (f.animation?.mp4 || f.animation?.gif)
+    addFigure("animation", $("heroFigure"), {
+      caption: esc(f.animation.caption ?? `The reaction path from reactant to product, animated by ReShiki (${manifest.level}).`),
+      fill: (body) => body.append(motion(f.animation, `Animation of the reaction path: ${manifest.title}`)),
+      action: button("Turn it yourself", toExplorer),
+    });
+  const lead = manifest.mechanism ?? { svg: "scheme.svg", png: "scheme.png", rsk: "scheme.rsk" };
+  addFigure("mechanism", figureOf.animation ? host : $("heroFigure"), {
+    caption: esc(lead.caption ?? (manifest.mechanism ? "Mechanism, with curved arrows for the movement of electron pairs." : "Reaction scheme.")) + names,
+    fill: (body) => body.append(drawing(lead, `${manifest.mechanism ? "Mechanism" : "Reaction scheme"}: ${manifest.title}`)),
+  });
+
+  // The energy along the computed IRC: ReShiki's own IRC profile when the data has one, otherwise
+  // drawn here from the IRC energies. (ReShiki's placed profile is a schematic curve, kept in Files.)
+  const real = f.irc_profile;
+  const fig = addFigure("profile", host, {
+    caption: esc(real?.caption ?? `Energy along the computed reaction path (IRC, ${manifest.level}); each point is one IRC step.`) +
+      ` Forward barrier ${num(manifest.barrier_kcal.forward)} kcal/mol, reaction energy ${num(manifest.energies_kcal.product)} kcal/mol.`,
+    half: true, fill: (body) => body.append(real ? drawing(real, `Energy along the reaction path: ${manifest.title}`, CHART_SCALE) : ircFigure(f.profile)),
+    action: button("Follow this path in 3D", toExplorer),
+  });
+  // The profile shares its row with the reading notes.
+  $("look").classList.add("fig-half");
+  fig.after($("look"));
+  $("notes").classList.add("alone");
+
+  // ReShiki's pictures of the orbitals at the reactant, transition state and product.
+  if (f.orbitals?.length)
+    addFigure("orbitals", host, {
+      caption: `Orbitals at the reactant, transition state and product, drawn by ReShiki (${esc(manifest.level)}).`,
+      fill: (body) => strip(body, f.orbitals.map((o) => {
+        const key = manifest.key_orbitals?.find((k) => k.geometry === o.geometry && minus(k.orbital) === minus(o.orbital));
+        const title = `${minus(o.orbital)} of the ${GEOM_NAMES[o.geometry]}`;
+        return { title: o.caption ?? key?.caption ?? title, sub: o.caption || key ? title : "", files: o, alt: title, action: path && show3d(o) };
+      })),
+    });
+
+  // ReShiki's MO diagrams stay out of the page while their energy axis is unverified.
+  const mo = f.mo?.status ? [] : GEOMS.filter((g) => f.mo?.[g]);
+  if (mo.length)
+    addFigure("mo", host, {
+      caption: `Orbital energy levels of ${list(mo.map((g, i) => `(${letter(i)}) the ${GEOM_NAMES[g]}`))} (${esc(manifest.level)}).`,
+      fill: (body) => strip(body, mo.map((g) => ({ title: GEOM_TITLES[g], files: f.mo[g], alt: `Orbital energy levels of the ${GEOM_NAMES[g]}`, scale: CHART_SCALE }))),
+    });
+
+  // Localized orbitals: their own animation, pictures and the curly arrows ReShiki infers from them.
+  const ibo = f.ibo; // shadows the path data on purpose: these are the figures
+  if (!ibo || !(ibo.animation || ibo.pictures?.length || ibo.arrows)) return;
+  $("ibo").hidden = false;
+  if (ibo.note) $("iboNote").textContent = ibo.note;
+  const iboHost = $("iboFigures");
+  if (ibo.animation)
+    addFigure("iboAnimation", iboHost, {
+      caption: esc(ibo.animation.caption ?? `Localized orbitals along the reaction path, animated by ReShiki (${manifest.level}).`),
+      fill: (body) => body.append(motion(ibo.animation, `Localized orbitals along the reaction path: ${manifest.title}`)),
+    });
+  if (ibo.pictures?.length)
+    addFigure("iboPictures", iboHost, {
+      caption: `Localized orbitals drawn by ReShiki (${esc(manifest.level)}).`,
+      fill: (body) => strip(body, ibo.pictures.map((p) => ({ title: p.caption ?? "", files: p, alt: p.caption ?? "Localized orbital" }))),
+    });
+  if (ibo.arrows) {
+    addFigure("iboArrows", iboHost, {
+      caption: esc(ibo.arrows.caption ?? "Curly arrows placed by ReShiki from the localized orbitals. They are inferences from xTB orbitals, not a verified mechanism."),
+      fill: (body) => body.append(drawing(ibo.arrows, `Curly arrows placed by ReShiki: ${manifest.title}`)),
+    });
   }
-  el.innerHTML = `<model-viewer src="${base}${esc(a.glb)}" alt="${esc(alt)}" camera-controls touch-action="pan-y"
-    ${reducedMotion() ? "" : "autoplay"} shadow-intensity="0" interaction-prompt="none"></model-viewer>`;
 }
 
 /* ---------- Selection ---------- */
 
 const stationAt = (frame) => GEOMS.find((g) => stationFrame[g] === frame) ?? null;
-const sampleOf = (geom) => path.frames.indexOf(stationFrame[geom]);
 
-function levelIndex(geom, label) {
-  const orb = orbs[geom];
-  if (!orb) return -1;
-  try {
-    const i = orbitalIndex(label, orb.homo);
-    return i >= 0 && i < orb.energies_ev.length ? i : -1;
-  } catch { return -1; }
-}
-
-// The followed orbital that is level `index` at a structure, preferring the ones that follow a
-// key orbital by character over the HOMO and LUMO by energy order.
-function trackThrough(geom, index) {
+// The followed orbital for a key orbital ({ geometry, orbital }): tracks are labelled
+// "Reactant LUMO", "TS HOMO−1", …, and a merged track lists the labels it replaces in `also`.
+function trackOf(key) {
   if (!path) return -1;
-  const k = sampleOf(geom);
-  if (k < 0) return -1;
-  const own = `${TRACK_PREFIX[geom]} ${orbitalLabel(index, path.homo)}`;
-  const through = path.tracks.map((t, ti) => ti).filter((ti) => path.tracks[ti].indices?.[k] === index);
-  return through.find((ti) => minus(path.tracks[ti].label) === own) ?? through.find((ti) => path.tracks[ti].anchor != null) ?? through[0] ?? -1;
+  const label = `${TRACK_PREFIX[key.geometry]} ${minus(key.orbital)}`;
+  return path.tracks.findIndex((t) => minus(t.label) === label || t.also?.some((l) => minus(l) === label));
 }
 
-// Select level `index` of a structure: as a followed orbital when the path data has it.
-function choose(geom, index) {
-  if (index < 0) return;
-  state.label = orbitalLabel(index, orbs[geom].homo);
-  setTrack(trackThrough(geom, index));
-}
-
-function setTrack(ti) {
-  const changed = ti !== state.track;
-  state.track = ti;
-  if (changed || ti < 0) prepare();
-  drawChart();
-}
+// IRC frame index of each structure the current kind of orbital was computed at.
+const samples = () => (state.mode === "ibo" ? ibo.frames.map((f) => f.frame) : path?.frames ?? []);
 
 function nearestSample(frame) {
+  const at = samples();
   let best = 0;
-  path.frames.forEach((f, k) => { if (Math.abs(f - frame) < Math.abs(path.frames[best] - frame)) best = k; });
+  at.forEach((f, k) => { if (Math.abs(f - frame) < Math.abs(at[best] - frame)) best = k; });
   return best;
 }
 
-// What the 3D view should draw now: an orbital that follows the path, one at a station, or none.
-function current() {
-  const geom = stationAt(state.frame);
-  if (state.track >= 0) {
-    const k = nearestSample(state.frame);
-    return { kind: "path", geom, track: state.track, sample: k, index: path.tracks[state.track].indices[k],
-      job: { url: base + manifest.path_orbitals, track: state.track, sample: k, iso: state.iso } };
-  }
-  const index = geom ? levelIndex(geom, state.label) : -1;
-  if (index < 0) return { kind: "none", geom };
-  return { kind: "station", geom, index, job: { url: `${base}orbitals-${geom}.json`, orbital: index, iso: state.iso } };
+// The surfaces to draw at one sampled structure: each selected localized orbital, or the followed one.
+function jobsAt(sample) {
+  if (state.mode === "ibo") return [...state.ibos].sort((a, b) => a - b).map((i) => ({ url: base + manifest.ibo_path, ibo: i, sample, iso: state.iso }));
+  return state.track >= 0 ? [{ url: base + manifest.path_orbitals, track: state.track, sample, iso: state.iso }] : [];
+}
+
+function setTrack(ti) {
+  if (ti === state.track) return;
+  stop();
+  state.track = ti;
+  prepare();
+  drawChart();
+}
+
+function setMode(mode) {
+  if (mode === state.mode || (mode === "ibo" ? !ibo : !path)) return;
+  stop();
+  state.mode = mode;
+  $("ibos").hidden = mode !== "ibo";
+  $("tracks").hidden = mode !== "mo" || !path?.tracks.length;
+  document.querySelectorAll("#modes button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+  prepare();
+  drawChart();
+  render();
 }
 
 function goTo(frame) {
@@ -330,16 +442,15 @@ function goTo(frame) {
   render();
 }
 
-// Compute the selected orbital at every sampled frame ahead of playback.
+// Compute the selected orbitals at every sampled structure ahead of playback.
 function prepare() {
   cancelBackground();
-  const t = state.track;
   prep = null;
-  if (t < 0) return;
-  const p = (prep = { done: path.frames.map(() => false), ready: 0 });
-  path.frames.forEach((_, k) =>
-    orbitalMesh({ url: base + manifest.path_orbitals, track: t, sample: k, iso: state.iso }).then((mesh) => {
-      if (prep !== p || !mesh) return;
+  if (!jobsAt(0).length) return;
+  const p = (prep = { done: samples().map(() => false), ready: 0 });
+  p.done.forEach((_, k) =>
+    Promise.all(jobsAt(k).map((job) => orbitalMesh(job))).then((meshes) => {
+      if (prep !== p || meshes.includes(null)) return;
       p.done[k] = true;
       p.ready++;
       $("chartSvg").querySelector(`[data-sample="${k}"]`)?.classList.add("ready");
@@ -352,218 +463,207 @@ function prepare() {
 let wanted = "";
 
 function render() {
-  const now = current();
   stage.setAtoms(frames[state.frame], manifest.changing_bonds ?? []);
-  const key = now.job ? JSON.stringify(now.job) : "";
+  const jobs = samples().length ? jobsAt(nearestSample(state.frame)) : [];
+  const sample = jobs.length ? jobs[0].sample : -1;
+  const key = JSON.stringify(jobs);
   wanted = key;
-  const mesh = now.job && cached(now.job);
-  if (mesh || !now.job) {
-    stage.setSurface(mesh ?? null);
+  // A localized orbital keeps its own colour pair; a canonical orbital uses the two phase colours.
+  const show = (meshes) => stage.setSurfaces(meshes.map((mesh, i) => ({ mesh, pair: jobs[i].ibo })));
+  const ready = jobs.map(cached);
+  if (ready.every(Boolean)) {
+    show(ready);
     $("status").textContent = "";
   } else {
-    if (now.kind !== "path") stage.setSurface(null);
+    // The surfaces of a neighbouring frame stay up until these arrive.
     $("status").textContent = "Drawing the orbital…";
-    orbitalMesh(now.job, { urgent: true }).then((m) => {
-      if (wanted !== key || !m) return;
-      stage.setSurface(m);
+    Promise.all(jobs.map((job) => orbitalMesh(job, { urgent: true }))).then((meshes) => {
+      if (wanted !== key || meshes.includes(null)) return;
+      show(meshes);
       stage.render();
       $("status").textContent = "";
     }).catch((err) => { if (wanted === key) $("status").textContent = `The orbital could not be drawn (${err.message}).`; });
   }
   stage.render();
-  renderReadout(now);
+  renderReadout(sample);
   updateCursor();
   const geom = stationAt(state.frame);
   document.querySelectorAll("#stations button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.geom === geom)));
-  document.querySelectorAll("#views button").forEach((b) => {
-    const k = manifest.key_orbitals[b.dataset.key];
-    b.setAttribute("aria-pressed", String(k.geometry === geom && now.index === levelIndex(geom, minus(k.orbital))));
-  });
-  $("isoControl").hidden = !now.job;
+  document.querySelectorAll("#tracks button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.track) === state.track)));
+  $("isoControl").hidden = !jobs.length;
 }
 
-function renderReadout(now) {
-  const step = `step ${state.frame + 1} of ${energies.length}`;
-  const where = now.geom;
+// "Reactant LUMO" -> "the reactant's LUMO"
+function originOf(label) {
+  const [geom] = Object.entries(TRACK_PREFIX).find(([, p]) => label.startsWith(p + " ")) ?? [];
+  return geom ? `the ${GEOM_NAMES[geom]}'s ${minus(label.slice(TRACK_PREFIX[geom].length + 1))}` : `the ${minus(label)}`;
+}
+const trackOrigin = (track) => originOf(track.label);
+
+function renderReadout(sample) {
+  const where = stationAt(state.frame);
+  const place = where ? `the ${GEOM_NAMES[where]}` : `the path, step ${state.frame + 1} of ${energies.length}`;
   let html;
-  if (now.kind === "none") {
-    const missing = where && orbs[where] ? `${state.label} is outside the levels calculated here.`
-      : `${state.label} is drawn at the reactant, transition state and product. Choose a line in the chart to follow an orbital along the path.`;
-    html = `<p class="ro-name"><b>${where ? GEOM_TITLES[where] : `On the path, ${step}`}</b></p>
-      <p class="ro-meta">${num(energies[state.frame], 1, true)} kcal/mol relative to the reactant</p><p>${missing}</p>`;
+  if (state.mode === "ibo") {
+    const shown = [...state.ibos].sort((a, b) => a - b);
+    html = `<p class="ro-name"><b>${shown.length ? "Localized orbitals" : where ? GEOM_TITLES[where] : "On the path"}</b>${shown.length ? ` at ${place}` : ""}</p>
+      <p class="ro-meta">${num(energies[state.frame], 1, true)} kcal/mol relative to the reactant</p>
+      <p class="ro-caption">${shown.map((i) => `<span class="ro-ibo">${swatch(i)}${esc(ibo.ibos[i].name)}</span>`).join("")}</p>`;
+  } else if (sample < 0) {
+    html = `<p class="ro-name"><b>${where ? GEOM_TITLES[where] : "On the path"}</b>${where ? "" : `, step ${state.frame + 1} of ${energies.length}`}</p>
+      <p class="ro-meta">${num(energies[state.frame], 1, true)} kcal/mol relative to the reactant</p>`;
   } else {
-    const onPath = now.kind === "path";
-    const track = onPath && path.tracks[now.track];
-    const orb = !onPath && orbs[now.geom];
-    const homo = onPath ? path.homo : orb.homo;
-    const energy = onPath ? track.energies_ev[now.sample] : orb.energies_ev[now.index];
-    const share = atomShare(onPath ? path.shells : orb.shells, onPath ? track.coefficients[now.sample] : orb.coefficients[now.index], new Set(manifest.reacting_atoms));
-    const key = where && manifest.key_orbitals?.find((k) => k.geometry === where && levelIndex(where, minus(k.orbital)) === now.index);
+    const track = path.tracks[state.track];
+    const index = track.indices[sample];
+    const share = atomShare(path.shells, track.coefficients[sample], new Set(manifest.reacting_atoms));
     // A followed orbital's caption describes it at the structure it was followed from.
-    const anchored = onPath && track.anchor != null && track.anchor !== now.sample;
-    const caption = key?.caption ?? (!onPath ? "" : anchored ? `Followed along the path from the ${esc(trackOrigin(track))}: ${esc(track.caption)}` : track.caption);
-    html = `<p class="ro-name"><b>${orbitalLabel(now.index, homo)}</b> ${where ? `of the ${GEOM_NAMES[where]}` : `on the path, ${step}`}</p>
-      <p class="ro-meta">${num(energy, 2)} eV, ${now.index <= homo ? "filled" : "empty"}</p>
-      ${caption ? `<p class="ro-caption">${key || !anchored ? esc(caption) : caption}</p>` : ""}
+    const away = track.anchor != null && track.anchor !== sample;
+    html = `<p class="ro-name"><b>${orbitalLabel(index, path.homo)}</b> of ${place}</p>
+      <p class="ro-meta">${num(track.energies_ev[sample], 2)} eV, ${index <= path.homo ? "filled" : "empty"}</p>
+      <p class="ro-caption">${away ? `Followed along the path from ${esc(trackOrigin(track))}: ` : ""}${esc(track.caption)}</p>
       <p>${Math.round(share * 100)}% of its weight sits on the atoms whose bonds change.</p>`;
   }
   if ($("readout").innerHTML !== html) $("readout").innerHTML = html;
 }
 
-// "Reactant LUMO" -> "reactant's LUMO"
-function trackOrigin(track) {
-  const [geom] = Object.entries(TRACK_PREFIX).find(([, p]) => track.label.startsWith(p + " ")) ?? [];
-  return geom ? `${GEOM_NAMES[geom]}'s ${minus(track.label.slice(TRACK_PREFIX[geom].length + 1))}` : minus(track.label);
-}
-
 function renderStations() {
   const e = manifest.energies_kcal;
   $("stations").innerHTML = GEOMS.map((g) => `<button type="button" data-geom="${g}" aria-pressed="false">
-    ${manifest.structures?.[g] ? `<span class="plate"><img src="${base}${esc(manifest.structures[g])}" alt=""></span>` : ""}
     <span class="st-name">${GEOM_TITLES[g]}</span><span class="st-e">${num(e[g], 1, true)} kcal/mol</span></button>`).join("");
   $("stations").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => goTo(stationFrame[b.dataset.geom])));
 }
 
-function renderViews() {
-  const keys = (manifest.key_orbitals ?? []).filter((k) => orbs[k.geometry]);
-  if (!keys.length) return;
-  $("views").hidden = false;
-  $("views").innerHTML = manifest.key_orbitals.map((k, i) => (orbs[k.geometry] ? `<button type="button" data-key="${i}" aria-pressed="false">
-    <b>${esc(k.caption)}</b><span>${esc(minus(k.orbital))} of the ${GEOM_NAMES[k.geometry]}</span></button>` : "")).join("");
-  $("views").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
-    const k = manifest.key_orbitals[b.dataset.key];
-    choose(k.geometry, levelIndex(k.geometry, minus(k.orbital)));
-    goTo(stationFrame[k.geometry]);
+// HOMO and LUMO follow energy order; the others follow one orbital's character.
+const byCharacter = (t) => t.anchor != null;
+// A short chemical name for a line's end: the caption up to its first comma, colon or bracket.
+const shortName = (t) => (byCharacter(t) ? t.caption.split(/[,:]| \(/)[0].trim() : minus(t.label));
+const aliases = (t) => (t.also?.length ? `; it is also ${list(t.also.map(originOf))} at every frame` : "");
+
+function renderTracks() {
+  if (!path?.tracks.length) { $("tracks").hidden = true; return; }
+  $("tracks").innerHTML = path.tracks.map((t, i) => `<button type="button" data-track="${i}" aria-pressed="false">
+    <svg class="swatch${byCharacter(t) ? " character" : ""}" viewBox="0 0 28 10" aria-hidden="true"><line x1="1" x2="27" y1="5" y2="5"/></svg>
+    <span><b><i>${letter(i)}</i> ${esc(byCharacter(t) ? t.caption : minus(t.label))}</b>
+    <span>${byCharacter(t) ? `Followed by character from ${esc(trackOrigin(t))}${esc(aliases(t))}` : esc(t.caption)}</span></span></button>`).join("");
+  $("tracks").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    const ti = Number(b.dataset.track), t = path.tracks[ti];
+    setTrack(ti);
+    // A character track is described at the structure it starts from: go there.
+    if (byCharacter(t)) goTo(path.frames[t.anchor]);
+    else render();
   }));
 }
 
-/* ---------- Chart: energy profile above, orbital energies below, one shared path axis ---------- */
+// Localized orbitals: tick several to watch them change together along the path.
+const swatch = (i) => {
+  const [a, b] = PAIRS[i % PAIRS.length].map((c) => `rgb(${c.join()})`);
+  return `<i class="sw" style="background:linear-gradient(90deg, ${a} 50%, ${b} 50%)"></i>`;
+};
+const atomName = (i) => `${frames[0][i].el}${i + 1}`;
+
+function renderIbos() {
+  $("modes").hidden = !(ibo && path?.tracks.length);
+  $("ibos").hidden = state.mode !== "ibo";
+  $("tracks").hidden = state.mode !== "mo" || !path?.tracks.length;
+  if (!ibo) return;
+  $("ibos").innerHTML = ibo.ibos.map((o, i) => {
+    const s = o.sparkline ?? [], lo = Math.min(...s), hi = Math.max(...s);
+    const points = s.map((v, k) => `${(2 + (k / (s.length - 1 || 1)) * 76).toFixed(1)},${(20 - ((v - lo) / (hi - lo || 1)) * 16).toFixed(1)}`).join(" ");
+    return `<label><input type="checkbox" data-ibo="${i}"${state.ibos.has(i) ? " checked" : ""}>${swatch(i)}
+      <span class="ibo-name"><b>${esc(o.name)}</b><span>${esc((o.atoms ?? []).map(atomName).join("–"))}</span></span>
+      <svg class="spark" viewBox="0 0 80 24" aria-hidden="true"><polyline points="${points}"/><line data-spark="${i}" y1="2" y2="22"/></svg>
+      <span class="ibo-delta">${o.delta_population == null ? "" : `${num(o.delta_population, 2, true)} e`}</span></label>`;
+  }).join("");
+  $("ibos").querySelectorAll("input").forEach((box) => box.addEventListener("change", () => {
+    stop();
+    state.ibos[box.checked ? "add" : "delete"](Number(box.dataset.ibo));
+    prepare();
+    drawChart();
+    render();
+  }));
+}
+
+/* ---------- Chart: ReShiki-style energy profile above, followed orbitals below, one path axis ---------- */
 
 function niceTicks(lo, hi, about) {
   const raw = (hi - lo) / about;
   const mag = 10 ** Math.floor(Math.log10(raw));
-  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw);
+  const step = [1, 2, 5, 10].map((m) => m * mag).find((s) => s >= raw);
+  // Ticks run out to the round values that enclose the data, as on ReShiki's axes.
   const out = [];
-  for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) out.push(Math.round(t / step) * step);
+  for (let t = Math.floor(lo / step + 1e-9); t <= Math.ceil(hi / step - 1e-9); t++) out.push(t * step);
   return out;
-}
-
-function levelWindow(geom) {
-  const orb = orbs[geom];
-  const wanted = (manifest.key_orbitals ?? []).filter((k) => k.geometry === geom).map((k) => levelIndex(geom, minus(k.orbital))).filter((i) => i >= 0);
-  const lo = Math.max(0, Math.min(orb.homo - 4, ...wanted));
-  const hi = Math.min(orb.energies_ev.length - 1, Math.max(orb.homo + 3, ...wanted));
-  return Array.from({ length: hi - lo + 1 }, (_, k) => lo + k);
 }
 
 function drawChart() {
   const W = $("chart").clientWidth;
   if (!W || !energies) return;
-  const svg = $("chartSvg");
-  const focused = document.activeElement?.closest?.("#chartSvg .lvl");
-  const refocus = focused && [focused.dataset.geom, focused.dataset.index];
   const small = W < 460;
-  const stations = GEOMS.filter((g) => orbs[g]);
+  const tracks = state.mode === "mo" ? path?.tracks ?? [] : [];
   const n = energies.length;
-  const ML = 56, MR = 10;
-  const HP = small ? 160 : 190, HA = 64, HL = stations.length ? (small ? 250 : 300) : 0, HB = 26;
+  const ML = 52, MR = tracks.length ? (small ? 26 : 132) : 12, PAD = small ? 20 : 28;
+  const HP = small ? 190 : 220, HA = 46, HL = tracks.length ? (small ? 190 : 220) : 0, HB = 24;
   const H = HP + HA + HL + HB;
-  const axisY = HP + 20;
-
-  // Orbital levels first: their widest row at either end sets how far the path axis is inset.
-  const top = HP + HA + 10, bottom = HP + HA + HL - 8;
-  const shown = stations.map((g) => ({ g, orb: orbs[g], levels: levelWindow(g), rows: [] }));
-  const all = shown.flatMap((s) => s.levels.map((i) => s.orb.energies_ev[i])).concat(path ? path.tracks.flatMap((t) => t.energies_ev) : []);
-  const lo = Math.min(...all), hi = Math.max(...all);
-  const yL = stations.length ? (e) => top + 6 + (1 - (e - lo) / (hi - lo || 1)) * (bottom - top - 12) : null;
-  const gap = 3, barMax = small ? 15 : 22;
-  for (const s of shown)
-    // Levels closer than 7 px share a row, side by side, as degenerate levels are drawn.
-    for (const i of s.levels) {
-      const y = yL(s.orb.energies_ev[i]);
-      const row = s.rows.at(-1);
-      if (row && row.y - y < 7) row.items.push(i);
-      else s.rows.push({ y, items: [i] });
-    }
-  const most = (s) => Math.max(...s.rows.map((r) => r.items.length));
-  const widest = Math.max(1, ...shown.filter((s) => s.g !== "ts").map(most));
-  const PAD = Math.max(20, (widest * (barMax + gap)) / 2 + 6);
   const x0 = ML + PAD, x1 = W - MR - PAD;
   const x = (f) => x0 + (f / (n - 1)) * (x1 - x0);
+  const axisY = HP + 22;
+  const axis = (ticks, y, top, bottom, title) => `<text class="axis-title" transform="translate(11 ${(top + bottom) / 2}) rotate(-90)" text-anchor="middle">${title}</text>
+    <line class="axis" x1="${ML}" y1="${top}" x2="${ML}" y2="${bottom}"/>
+    ${ticks.map((t) => `<line class="axis" x1="${ML - 5}" x2="${ML}" y1="${y(t)}" y2="${y(t)}"/><text class="tick" x="${ML - 8}" y="${y(t) + 4}" text-anchor="end">${num(t, 0)}</text>`).join("")}`;
 
-  // Profile
-  const eMin = Math.min(...energies), eMax = Math.max(...energies);
-  const span = eMax - eMin || 1;
-  const yP = (v) => 30 + (1 - (v - eMin) / span) * (HP - 30 - 16);
+  // Energy profile, drawn as ReShiki draws it: a level bar at R, TS‡ and P and the IRC curve between.
+  const pTicks = niceTicks(Math.min(...energies), Math.max(...energies), 3);
+  const pLo = Math.min(...energies, ...pTicks), pHi = Math.max(...energies, ...pTicks);
+  const yP = (v) => 30 + (1 - (v - pLo) / (pHi - pLo || 1)) * (HP - 30 - 26);
   const curve = energies.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${yP(v).toFixed(1)}`).join("");
-  const pTicks = niceTicks(eMin, eMax, small ? 3 : 4);
-  let out = `<g class="profile">
-    <text class="axis-title" transform="translate(12 ${(HP + 14) / 2}) rotate(-90)" text-anchor="middle">Energy (kcal/mol)</text>
-    <line class="axis" x1="${ML}" y1="14" x2="${ML}" y2="${axisY}"/>
-    ${pTicks.map((t) => `<line class="axis" x1="${ML - 4}" x2="${ML}" y1="${yP(t)}" y2="${yP(t)}"/><text class="tick" x="${ML - 7}" y="${yP(t) + 4}" text-anchor="end">${num(t, 0)}</text>`).join("")}
-    <line class="zero" x1="${ML}" x2="${W - MR}" y1="${yP(0)}" y2="${yP(0)}"/>
+  const bar = small ? 13 : 18;
+  let out = `<g class="profile">${axis(pTicks, yP, yP(pHi), yP(pLo), "ΔE (kcal/mol)")}
+    <text class="method" x="${ML + 6}" y="${yP(pHi) + 12}">${esc(manifest.level.split(",")[0])}</text>
     <path class="curve" d="${curve}"/>
     ${GEOMS.map((g) => {
-      const f = stationFrame[g], above = g !== "product" || energies[f] >= 0;
-      return `<circle class="mark" cx="${x(f)}" cy="${yP(energies[f])}" r="3.5"/>
-        <text class="value" x="${x(f)}" y="${yP(energies[f]) + (above ? -10 : 18)}" text-anchor="middle">${num(energies[f], 1, g !== "reactant")}${g === "ts" ? "‡" : ""}</text>`;
+      const f = stationFrame[g], y = yP(energies[f]), above = g === "ts" || (g === "reactant" && energies[f] >= energies[stationFrame.product]);
+      return `<line class="level" x1="${x(f) - bar}" x2="${x(f) + bar}" y1="${y}" y2="${y}"/>
+        <text class="level-label" x="${x(f)}" y="${y + (above ? -9 : 19)}" text-anchor="middle">${GEOM_SHORT[g]} ${num(energies[f])}</text>`;
     }).join("")}
   </g>
   <g class="pathaxis">
-    <line class="axis" x1="${ML}" x2="${W - MR}" y1="${axisY}" y2="${axisY}"/>
-    ${path ? path.frames.map((f, k) => `<line class="sample${prep?.done[k] ? " ready" : ""}" data-sample="${k}" x1="${x(f)}" x2="${x(f)}" y1="${axisY}" y2="${axisY + 5}"/>`).join("") : ""}
-    ${GEOMS.map((g) => `<line class="axis" x1="${x(stationFrame[g])}" x2="${x(stationFrame[g])}" y1="${axisY}" y2="${axisY + 7}"/>
-      <text class="station" x="${x(stationFrame[g])}" y="${axisY + 30}" text-anchor="middle">${small || g === "ts" ? GEOM_SHORT[g] : GEOM_TITLES[g]}</text>`).join("")}
+    <line class="axis" x1="${x0 - PAD}" x2="${x1 + PAD}" y1="${axisY}" y2="${axisY}"/>
+    ${samples().length ? samples().map((f, k) => `<line class="sample${prep?.done[k] ? " ready" : ""}" data-sample="${k}" x1="${x(f)}" x2="${x(f)}" y1="${axisY}" y2="${axisY + 5}"/>`).join("") : ""}
+    <text class="axis-title" x="${(x0 + x1) / 2}" y="${H - 6}" text-anchor="middle">Reaction path (IRC step)</text>
   </g>`;
 
-  // Orbital energies
-  if (stations.length) {
-    const spacing = Math.min(...stations.slice(1).map((g, k) => x(stationFrame[g]) - x(stationFrame[stations[k]])), 2 * PAD + 40);
-    out += `<g class="levels">
-      <text class="axis-title" transform="translate(12 ${(top + bottom) / 2}) rotate(-90)" text-anchor="middle">Orbital energy (eV)</text>
-      <line class="axis" x1="${ML}" y1="${top}" x2="${ML}" y2="${bottom}"/>
-      ${niceTicks(lo, hi, 5).map((t) => `<line class="axis" x1="${ML - 4}" x2="${ML}" y1="${yL(t)}" y2="${yL(t)}"/><text class="tick" x="${ML - 7}" y="${yL(t) + 4}" text-anchor="end">${num(t, 0)}</text>`).join("")}
-      ${(path?.tracks ?? []).map((t, ti) => {
+  // Followed orbitals: solid in energy order, dashed by character, as in ReShiki's correlation diagram.
+  let yL = null;
+  if (tracks.length) {
+    const top = HP + HA + 8, bottom = HP + HA + HL - 6;
+    const all = tracks.flatMap((t) => t.energies_ev);
+    const ticks = niceTicks(Math.min(...all), Math.max(...all), 4);
+    const lo = Math.min(...all, ...ticks), hi = Math.max(...all, ...ticks);
+    yL = (e) => top + 6 + (1 - (e - lo) / (hi - lo || 1)) * (bottom - top - 12);
+    // End labels, pushed apart where lines finish close together.
+    const ends = tracks.map((t, i) => ({ i, y: yL(t.energies_ev.at(-1)) })).sort((a, b) => a.y - b.y);
+    for (let k = 1; k < ends.length; k++) ends[k].y = Math.max(ends[k].y, ends[k - 1].y + 14);
+    out += `<g class="levels">${axis(ticks, yL, top, bottom, "Orbital energy (eV)")}
+      ${tracks.map((t, i) => {
         const d = t.energies_ev.map((e, k) => `${k ? "L" : "M"}${x(path.frames[k]).toFixed(1)},${yL(e).toFixed(1)}`).join("");
-        const sel = ti === state.track;
-        return `<g class="trk${sel ? " sel" : ""}${t.anchor == null ? " frontier" : ""}" data-track="${ti}"><path class="hit" d="${d}"/><path class="line" d="${d}"/><title>${esc(minus(t.label))} along the path</title></g>`;
-      }).join("")}`;
-    for (const s of shown) {
-      const { g, orb, rows } = s;
-      const bar = Math.max(6, Math.min(barMax, (spacing - 6 - (most(s) - 1) * gap) / most(s)));
-      const cx = x(stationFrame[g]);
-      out += `<g class="col" data-col="${g}" role="radiogroup" aria-label="Orbital levels of the ${GEOM_NAMES[g]}">`;
-      for (const row of rows) {
-        const width = row.items.length * bar + (row.items.length - 1) * gap;
-        row.items.forEach((i, k) => {
-          const xa = cx - width / 2 + k * (bar + gap), y = yL(orb.energies_ev[i]);
-          const label = orbitalLabel(i, orb.homo);
-          const sel = state.track >= 0 ? path.tracks[state.track].indices[sampleOf(g)] === i : label === state.label;
-          const occ = orb.occupations[i] > 0;
-          const next = stations[stations.indexOf(g) + 1];
-          const right = next ? x(stationFrame[next]) - cx > 120 : false;
-          out += `<g class="lvl ${occ ? "occ" : "virt"}${sel ? " sel" : ""}" role="radio" aria-checked="${sel}" tabindex="${sel ? 0 : -1}"
-            data-geom="${g}" data-index="${i}" aria-label="${label} of the ${GEOM_NAMES[g]}, ${num(orb.energies_ev[i], 2)} eV, ${occ ? "filled" : "empty"}">
-            <rect class="hit" x="${xa - gap / 2}" y="${y - 7}" width="${bar + gap}" height="14"/>
-            ${sel ? `<line class="half pos" x1="${xa}" x2="${xa + bar / 2}" y1="${y}" y2="${y}"/><line class="half neg" x1="${xa + bar / 2}" x2="${xa + bar}" y1="${y}" y2="${y}"/>`
-              : `<line class="bar" x1="${xa}" x2="${xa + bar}" y1="${y}" y2="${y}"/>`}
-            <text class="lvl-label" x="${right ? cx + width / 2 + 6 : cx - width / 2 - 6}" y="${y + 4}" text-anchor="${right ? "start" : "end"}">${label} ${num(orb.energies_ev[i], 1)}</text></g>`;
-        });
-      }
-      out += "</g>";
-    }
-    out += `${(path?.tracks ?? []).map((_, ti) => `<circle class="trk-dot" data-dot="${ti}" r="3"/>`).join("")}</g>`;
+        const end = ends.find((e) => e.i === i).y, last = yL(t.energies_ev.at(-1));
+        const name = shortName(t);
+        return `<g class="trk${i === state.track ? " sel" : ""}${byCharacter(t) ? " character" : ""}" data-track="${i}">
+          <path class="hit" d="${d}"/><path class="line" d="${d}"/>
+          <path class="leader" d="M${x1 + 3},${last} L${x1 + PAD - 4},${end}"/>
+          <text class="trk-label" x="${x1 + PAD}" y="${end + 4}"><tspan class="trk-letter">${letter(i)}</tspan>${small ? "" : ` ${esc(name.length > 19 ? name.slice(0, 18) + "…" : name)}`}</text></g>`;
+      }).join("")}
+      ${tracks.map((_, i) => `<circle class="trk-dot" data-dot="${i}" r="3"/>`).join("")}</g>`;
   }
-  out += `<text class="axis-title" x="${(ML + W - MR) / 2}" y="${H - 6}" text-anchor="middle">Reaction path (IRC)</text>
-    <g class="cursor"><line id="cursorLine" y2="${H - HB}"/><circle id="cursorDot" r="4.5"/><text id="cursorValue" class="value"></text></g>`;
+  out += `<g class="cursor"><line id="cursorLine" y2="${H - HB}"/><circle id="cursorDot" r="4.5"/><text id="cursorValue" class="value"></text><text id="cursorOrbital" class="value"></text></g>`;
 
+  const svg = $("chartSvg");
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.setAttribute("height", H);
   svg.innerHTML = out;
   geo = { x, yP, yL, x0, x1, n };
   $("frame").style.cssText = `left:${x0 - 12}px;width:${x1 - x0 + 24}px;top:${axisY - 12}px`;
   $("play").style.top = `${axisY - 17}px`;
-  if (refocus) svg.querySelector(`.lvl[data-geom="${refocus[0]}"][data-index="${refocus[1]}"]`)?.focus();
   updateCursor();
 }
 
@@ -571,6 +671,13 @@ function updateCursor() {
   if (!geo) return;
   const cx = geo.x(state.frame), e = energies[state.frame];
   const geom = stationAt(state.frame);
+  const left = cx > (geo.x0 + geo.x1) / 2;
+  const place = (el, y, text) => {
+    el.textContent = text;
+    el.setAttribute("x", cx + (left ? -9 : 9));
+    el.setAttribute("y", y);
+    el.setAttribute("text-anchor", left ? "end" : "start");
+  };
   $("frame").value = state.frame;
   $("frame").setAttribute("aria-valuetext", `${geom ? GEOM_TITLES[geom] : `Step ${state.frame + 1} of ${geo.n}`}, ${num(e)} kcal/mol`);
   $("cursorLine").setAttribute("x1", cx);
@@ -578,14 +685,11 @@ function updateCursor() {
   $("cursorLine").setAttribute("y1", geo.yP(e));
   $("cursorDot").setAttribute("cx", cx);
   $("cursorDot").setAttribute("cy", geo.yP(e));
-  const value = $("cursorValue");
-  value.textContent = geom ? "" : num(e, 1, true);
-  const left = cx > (geo.x0 + geo.x1) / 2;
-  value.setAttribute("x", cx + (left ? -9 : 9));
-  value.setAttribute("y", geo.yP(e) - 8);
-  value.setAttribute("text-anchor", left ? "end" : "start");
-  $("chartSvg").querySelectorAll(".col").forEach((c) => c.classList.toggle("here", c.dataset.col === geom));
-  if (!path) return;
+  place($("cursorValue"), geo.yP(e) - 9, geom ? "" : num(e, 1, true));
+  place($("cursorOrbital"), 0, "");
+  const at = samples().length ? nearestSample(state.frame) / (samples().length - 1 || 1) : 0;
+  document.querySelectorAll("[data-spark]").forEach((l) => { l.setAttribute("x1", 2 + at * 76); l.setAttribute("x2", 2 + at * 76); });
+  if (state.mode !== "mo" || !path) return;
   // Each followed orbital's energy at the cursor, interpolated between sampled frames.
   let k = path.frames.findIndex((f) => f >= state.frame);
   if (k < 0) k = path.frames.length - 1;
@@ -594,9 +698,11 @@ function updateCursor() {
   path.tracks.forEach((trk, ti) => {
     const dot = $("chartSvg").querySelector(`[data-dot="${ti}"]`);
     if (!dot) return;
+    const ev = trk.energies_ev[a] + (trk.energies_ev[k] - trk.energies_ev[a]) * t;
     dot.setAttribute("cx", cx);
-    dot.setAttribute("cy", geo.yL(trk.energies_ev[a] + (trk.energies_ev[k] - trk.energies_ev[a]) * t));
+    dot.setAttribute("cy", geo.yL(ev));
     dot.classList.toggle("sel", ti === state.track);
+    if (ti === state.track) place($("cursorOrbital"), geo.yL(ev) - 9, `${num(ev, 1)} eV`);
   });
 }
 
@@ -652,9 +758,11 @@ function updatePlay() {
   b.classList.toggle("waiting", state.waiting);
   b.setAttribute("aria-label", state.playing ? "Pause" : state.waiting ? "Preparing the orbital along the path" : "Play the reaction path");
   $("chartNote").textContent = state.waiting
-    ? `Preparing the orbital along the path: ${prep.ready} of ${prep.done.length} structures.`
-    : path ? "Lines follow single orbitals along the path. Choose a line or a level, then play to watch that orbital change."
-    : "Orbitals are calculated at the reactant, transition state and product.";
+    ? `Preparing the orbitals along the path: ${prep.ready} of ${prep.done.length} structures.`
+    : state.mode === "ibo" ? "Tick the orbitals to show. Each small curve is how that orbital’s population shifts along the path; the number is its total change."
+    : !path ? ""
+    : path.tracks.some(byCharacter) && !path.tracks.every(byCharacter) ? "Solid lines are the HOMO and LUMO by energy order. Dashed lines follow one orbital by its character."
+    : "";
 }
 
 /* ---------- Events ---------- */
@@ -681,45 +789,28 @@ function wire() {
     $("viewer").classList.toggle("touch-on", on);
   });
   onThemeChange(() => { stage.retheme(); stage.render(); });
+  document.querySelectorAll("#modes button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
 
+  // Drag anywhere on the chart to move along the path; click a line to follow that orbital.
   const svg = $("chartSvg");
-  const pick = (el) => {
-    const lvl = el.closest(".lvl"), trk = el.closest(".trk");
-    if (lvl) { choose(lvl.dataset.geom, Number(lvl.dataset.index)); goTo(stationFrame[lvl.dataset.geom]); }
-    else if (trk) { setTrack(Number(trk.dataset.track)); goTo(state.frame); }
-    return Boolean(lvl || trk);
-  };
   const frameAt = (clientX) => {
     const px = clientX - svg.getBoundingClientRect().left;
     return Math.round(Math.min(1, Math.max(0, (px - geo.x0) / (geo.x1 - geo.x0))) * (geo.n - 1));
   };
   let dragging = false;
   svg.addEventListener("pointerdown", (e) => {
-    if (e.button || e.target.closest(".lvl, .trk")) return;
+    if (e.button || e.target.closest(".trk")) return;
     dragging = true;
     svg.setPointerCapture(e.pointerId);
     goTo(frameAt(e.clientX));
   });
   svg.addEventListener("pointermove", (e) => { if (dragging) goTo(frameAt(e.clientX)); });
   for (const type of ["pointerup", "pointercancel"]) svg.addEventListener(type, () => { dragging = false; });
-  svg.addEventListener("click", (e) => pick(e.target));
-  svg.addEventListener("keydown", (e) => {
-    const lvl = e.target.closest(".lvl");
-    if (!lvl) return;
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(lvl); return; }
-    const step = { ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    const cols = GEOMS.filter((g) => orbs[g]);
-    const geom = cols[cols.indexOf(lvl.dataset.geom) + step[0]] ?? lvl.dataset.geom;
-    // Up and down move by energy; left and right keep the same label in the next structure.
-    const label = orbitalLabel(Number(lvl.dataset.index) + step[1], orbs[lvl.dataset.geom].homo);
-    const index = levelIndex(geom, label);
-    const target = svg.querySelector(`.lvl[data-geom="${geom}"][data-index="${index}"]`);
-    if (!target) return;
-    choose(geom, index);
-    goTo(stationFrame[geom]);
-    svg.querySelector(`.lvl[data-geom="${geom}"][data-index="${index}"]`)?.focus();
+  svg.addEventListener("click", (e) => {
+    const trk = e.target.closest(".trk");
+    if (!trk) return;
+    setTrack(Number(trk.dataset.track));
+    render();
   });
 }
 

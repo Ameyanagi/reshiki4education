@@ -20,7 +20,7 @@ function worker(i) {
   return workers[i];
 }
 
-const keyOf = (job) => `${job.url}#${job.track ?? ""}:${job.sample ?? job.orbital}@${job.iso}`;
+const keyOf = (job) => `${job.url}#${job.track ?? ""}/${job.ibo ?? ""}:${job.sample ?? job.orbital}@${job.iso}`;
 
 export function cached(job) {
   const hit = meshes.get(keyOf(job));

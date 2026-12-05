@@ -45,19 +45,21 @@ function load(url) {
   return files.get(url);
 }
 
-// job: { url, orbital } for a single-geometry file, or { url, track, sample } for a path file.
+// job: { url, orbital } for a single-geometry file, { url, track, sample } for a path file, or
+// { url, ibo, sample } for a localized-orbital path file.
 async function run(job) {
   const data = await load(job.url);
-  const onPath = job.track !== undefined;
-  const key = onPath ? `${job.url}#${job.track}:${job.sample}` : `${job.url}#${job.orbital}`;
+  const onPath = job.sample !== undefined;
+  const local = job.ibo !== undefined ? data.frames[job.sample] : null;
+  const key = `${job.url}#${job.track ?? ""}/${job.ibo ?? ""}:${job.sample ?? job.orbital}`;
   let field = fields.get(key);
   if (field) fields.delete(key);
   else {
-    const atoms = onPath ? data.atoms[job.sample] : data.atoms;
-    const coefficients = onPath ? data.tracks[job.track].coefficients[job.sample] : data.coefficients[job.orbital];
+    const atoms = local ? local.atoms : onPath ? data.atoms[job.sample] : data.atoms;
+    const coefficients = local ? local.coefficients[job.ibo] : onPath ? data.tracks[job.track].coefficients[job.sample] : data.coefficients[job.orbital];
     const grid = makeGrid(atoms, onPath ? { spacing: 0.36, maxPoints: 64 } : {});
     // On a path, g-xTB's contraction coefficients change from frame to frame.
-    const coefs = onPath ? data.shell_coefficients?.[job.sample] : null;
+    const coefs = local ? local.shell_coefficients : onPath ? data.shell_coefficients?.[job.sample] : null;
     const shells = coefs ? data.shells.map((s, i) => ({ ...s, coef: coefs[i] })) : data.shells;
     field = { grid, values: evaluate(prepareBasis(shells, atoms), coefficients, grid) };
   }
@@ -157,5 +159,26 @@ function surface({ grid, values }, iso, sign) {
         }
       }
     }
-  return { vertices: new Float32Array(vertices), normals: new Float32Array(normals), faces: new Uint32Array(faces) };
+  return { vertices: relax(new Float32Array(vertices), faces), normals: new Float32Array(normals), faces: new Uint32Array(faces) };
+}
+
+// Marching tetrahedra leaves a faint ripple along the grid. Two Taubin passes (a smoothing step,
+// then a slightly larger un-shrinking step) even it out without moving the surface.
+function relax(vertices, faces) {
+  const count = vertices.length / 3;
+  const sum = new Float32Array(vertices.length), degree = new Uint16Array(count);
+  for (const factor of [0.5, -0.53, 0.5, -0.53]) {
+    sum.fill(0);
+    degree.fill(0);
+    for (let f = 0; f < faces.length; f += 3)
+      for (let e = 0; e < 3; e++) {
+        const a = faces[f + e], b = faces[f + ((e + 1) % 3)];
+        for (let d = 0; d < 3; d++) sum[3 * a + d] += vertices[3 * b + d];
+        degree[a]++;
+      }
+    for (let v = 0; v < count; v++)
+      if (degree[v])
+        for (let d = 0; d < 3; d++) vertices[3 * v + d] += factor * (sum[3 * v + d] / degree[v] - vertices[3 * v + d]);
+  }
+  return vertices;
 }

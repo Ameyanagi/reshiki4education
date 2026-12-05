@@ -56,7 +56,7 @@ async function feature(r) {
   const manifest = await (await fetch(base + "manifest.json")).json();
   const key = manifest.key_orbitals.find((k) => k.geometry === "ts");
   const orb = await (await fetch(base + "orbitals-ts.json")).json();
-  if (!key || !window.$3Dmol) return;
+  if (!key) return;
   document.getElementById("heroFigure").hidden = false;
   document.getElementById("heroCaption").innerHTML = `<b>${esc(key.caption)}</b>
     <span>${esc(key.orbital)} of the transition state, <a href="reaction.html?id=${encodeURIComponent(r.id)}">${chemTitle(r.title)}</a></span>`;
@@ -73,5 +73,5 @@ async function feature(r) {
   const mesh = await orbitalMesh({ url: `${base}orbitals-ts.json`, orbital: orbitalIndex(key.orbital, orb.homo), iso: 0.04 }, { urgent: true });
   stage.setSurface(mesh);
   stage.render();
-  if (!reducedMotion()) stage.viewer.spin("y", 0.2);
+  if (!reducedMotion()) stage.spin(0.25);
 }
