@@ -1,0 +1,39 @@
+title = "Diels–Alder: 1,3-butadiene + ethylene"
+order = 2
+chapter = 14
+section = "14.4"
+section_title = "The Diels–Alder Cycloaddition Reaction"
+openstax = "14-4-the-diels-alder-cycloaddition-reaction"
+also = [{ section = "30.5", title = "Cycloaddition Reactions", openstax = "30-5-cycloaddition-reactions" }]
+charge = 0
+form = ["1-5", "4-6"]
+break = []
+summary = """
+The s-cis diene and the alkene approach in parallel planes and form both new C–C σ bonds in one step. \
+The transition state is a boat-like six-membered ring, and the new π bond appears between the former diene's middle carbons.\
+"""
+look_for = [
+  "Diene HOMO (ψ₂) and ethylene LUMO (π*) have matching phases at both ends, so both bonds can form suprafacially at once.",
+  "At the TS both forming C···C distances are 2.20 Å: the reaction is concerted and synchronous for this symmetric pair.",
+  "Play the path: the C2–C3 single bond of butadiene shortens into the new C=C double bond.",
+]
+
+[scheme]
+conditions = "heat"
+reactants = [{ smiles = "C=CC=C", label = "" }, { smiles = "C=C", label = "" }]
+products = [{ smiles = "C1CCC=CC1", label = "" }]
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "HOMO"
+caption = "Diene HOMO, ψ₂"
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "LUMO+1"
+caption = "Ethylene π* (LUMO+1; the diene's own ψ₃ lies lower and is the LUMO)"
+
+[[key_orbitals]]
+geometry = "ts"
+orbital = "HOMO−1"
+caption = "Diene ψ₂ + ethylene π*: both new C–C σ bonds forming in phase"

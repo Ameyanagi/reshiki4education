@@ -1,0 +1,252 @@
+"""Generate site data for each reaction in reactions/ with the ReShiki CLI and MCP server.
+
+Usage: uv run pipeline/build.py [reaction-id ...] [--force]
+
+Heavy outputs (raw ts runs) go to work/<id>/; files the site serves go to site/data/<id>/.
+"""
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RESHIKI = os.environ.get("RESHIKI", "/Applications/ReShiki.app/Contents/MacOS/reshiki")
+HARTREE_KCAL = 627.509474
+HARTREE_EV = 27.211386
+
+
+def run(args: list[str], cwd: Path | None = None) -> str:
+    print("  $ reshiki --cli " + " ".join(args[2:]), flush=True)
+    proc = subprocess.run(args, cwd=cwd, capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise RuntimeError(f"{' '.join(args[1:])} failed ({proc.returncode}):\n{proc.stderr[-2000:]}")
+    return proc.stdout
+
+
+def cli(*args: str) -> list[str]:
+    return [RESHIKI, "--cli", *args]
+
+
+def read_xyz_frames(path: Path) -> list[dict]:
+    lines = path.read_text().splitlines()
+    frames, i = [], 0
+    while i < len(lines) and lines[i].strip():
+        n = int(lines[i])
+        comment = lines[i + 1]
+        atoms = [ln.split()[:4] for ln in lines[i + 2 : i + 2 + n]]
+        energy = next((float(t[2:]) for t in comment.split() if t.startswith("E=")), None)
+        frames.append({"comment": comment, "energy": energy, "atoms": atoms})
+        i += n + 2
+    return frames
+
+
+def transition_state(rid: str, spec: dict, rxn_dir: Path, work: Path, force: bool) -> tuple[Path, list[str]]:
+    """GFN2-xTB search, then g-xTB refinement. Returns the directory of the best verified result."""
+    gfn2, gxtb = work / "gfn2", work / "gxtb"
+    charge = ["--charge", str(spec.get("charge", 0))]
+    bonds = [a for b in spec.get("form", []) for a in ("--form", b)]
+    bonds += [a for b in spec.get("break", []) for a in ("--break", b)]
+    commands = [
+        "reshiki --cli ts --reactant reactant.xyz " + " ".join(bonds + charge) + " --out-dir gfn2",
+        "reshiki --cli ts --refine gxtb --from gfn2 " + " ".join(charge) + " --out-dir gxtb",
+    ]
+    if force:
+        shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True, exist_ok=True)
+    if not (gfn2 / "report.json").exists():
+        shutil.rmtree(gfn2, ignore_errors=True)
+        run(cli("ts", "--reactant", str(rxn_dir / "reactant.xyz"), *bonds, *charge, "--out-dir", str(gfn2)))
+    if not (gxtb / "report.json").exists():
+        shutil.rmtree(gxtb, ignore_errors=True)
+        try:
+            run(cli("ts", "--refine", "gxtb", "--from", str(gfn2), *charge, "--out-dir", str(gxtb)))
+        except RuntimeError as err:
+            print(f"  ! g-xTB refinement failed for {rid}; using GFN2-xTB\n{err}", flush=True)
+            return gfn2, commands[:1]
+    return gxtb, commands
+
+
+def orbitals(xyz: Path, charge: int) -> dict:
+    """g-xTB orbitals in the compact form the site's evaluator reads."""
+    out = json.loads(run(cli("calc", "--task", "orbitals", "--method", "gxtb", "--charge", str(charge), str(xyz))))
+    orb = out["orbitals"]
+    alpha = orb["alpha"]
+    if orb["beta"] != "restricted":
+        raise RuntimeError(f"{xyz}: open-shell orbitals are not supported yet")
+    n_ao = out["coefficients_alpha"]["shape"][1]
+    flat = out["coefficients_alpha"]["values"]
+    rows = {r: flat[k * n_ao : (k + 1) * n_ao] for k, r in enumerate(alpha["rows"])}
+    frame = read_xyz_frames(xyz)[0]
+    return {
+        "atoms": [{"el": a[0], "xyz": [float(v) for v in a[1:4]]} for a in frame["atoms"]],
+        "energy_hartree": out["energy"],
+        "energies_ev": [round(e * HARTREE_EV, 4) for e in alpha["energies_hartree"]],
+        "occupations": alpha["occupations"],
+        "homo": max(i for i, o in enumerate(alpha["occupations"]) if o > 0),
+        "shells": [
+            {
+                "atom": s["atom"],
+                "l": s["l"],
+                "pure": s["pure"],
+                "exp": s["exponents_per_bohr2"],
+                "coef": s["coefficients"],
+            }
+            for s in orb["basis"]["shells"]
+        ],
+        "coefficients": [[float(f"{c:.6g}") for c in rows[i]] for i in range(len(alpha["energies_hartree"]))],
+    }
+
+
+class Mcp:
+    """Minimal MCP stdio client for the ReShiki server (newline-delimited JSON-RPC)."""
+
+    def __init__(self, write_dir: Path):
+        self.proc = subprocess.Popen(
+            [RESHIKI, "--mcp", "--allow-write", str(write_dir)],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            text=True,
+        )
+        self.next_id = 0
+        self.request("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "reshiki4education", "version": "0"}})
+        self.notify("notifications/initialized")
+
+    def notify(self, method: str) -> None:
+        self.proc.stdin.write(json.dumps({"jsonrpc": "2.0", "method": method}) + "\n")
+        self.proc.stdin.flush()
+
+    def request(self, method: str, params: dict) -> dict:
+        self.next_id += 1
+        self.proc.stdin.write(json.dumps({"jsonrpc": "2.0", "id": self.next_id, "method": method, "params": params}) + "\n")
+        self.proc.stdin.flush()
+        while True:
+            msg = json.loads(self.proc.stdout.readline())
+            if msg.get("id") == self.next_id:
+                if "error" in msg:
+                    raise RuntimeError(f"{method}: {msg['error']}")
+                return msg["result"]
+
+    def tool(self, name: str, args: dict) -> dict:
+        result = self.request("tools/call", {"name": name, "arguments": args})
+        if result.get("isError"):
+            raise RuntimeError(f"{name}: {result['content'][0]['text']}")
+        return result.get("structuredContent") or json.loads(result["content"][0]["text"])
+
+    def close(self) -> None:
+        self.proc.stdin.close()
+        self.proc.wait(timeout=30)
+
+
+def scheme(mcp: Mcp, spec: dict, out: Path) -> None:
+    def mol(m: dict) -> dict:
+        return {"smiles": m["smiles"], "label": m.get("label", ""), "coefficient": 1, "rotation": 0, "compact": False}
+
+    s = spec["scheme"]
+    proposal = {
+        "explanation": "",
+        "replace_ids": [],
+        "molecules": [],
+        "sketch": None,
+        "composition": {"arrangement": "rows", "columns": 1, "width_pt": 540, "preserve_details": True},
+        "reactions": [
+            {
+                "reactants": [mol(m) for m in s["reactants"]],
+                "products": [mol(m) for m in s["products"]],
+                "conditions": s.get("conditions", ""),
+                "arrow": "forward",
+                "title": "",
+                "role": "main",
+                "direction": None,
+            }
+        ],
+    }
+    doc = mcp.tool("compose", {"proposal": proposal})
+    handle = doc.get("value", doc).get("document") or doc.get("value", doc).get("handle")
+    for fmt in ("rsk", "svg", "png"):
+        mcp.tool("file_save", {"document": handle, "path": str(out / f"scheme.{fmt}"), "format": fmt, "overwrite": True, "pages": None, "svg_text": None})
+
+
+def build(rid: str, mcp: Mcp, version: str, force: bool) -> dict:
+    rxn_dir = ROOT / "reactions" / rid
+    spec = tomllib.loads((rxn_dir / "reaction.toml").read_text())
+    work, out = ROOT / "work" / rid, ROOT / "site" / "data" / rid
+    print(f"== {rid}", flush=True)
+    result_dir, commands = transition_state(rid, spec, rxn_dir, work, force)
+    report = json.loads((result_dir / "report.json").read_text())
+    if not report.get("verified"):
+        raise RuntimeError(f"{rid}: transition state not verified: {report.get('failure_reason')}")
+
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    for name in ("reactant", "ts", "product", "irc"):
+        shutil.copy(result_dir / f"{name}.xyz", out / f"{name}.xyz")
+    shutil.copy(rxn_dir / "reactant.xyz", out / "input.xyz")
+    for name in ("reactant", "ts", "product"):
+        orb = orbitals(out / f"{name}.xyz", spec.get("charge", 0))
+        (out / f"orbitals-{name}.json").write_text(json.dumps(orb, separators=(",", ":")))
+    scheme(mcp, spec, out)
+
+    e = report["energies"]
+    irc = read_xyz_frames(out / "irc.xyz")
+    method = report["barriers"]["method"]
+    manifest = {
+        "id": rid,
+        **{k: spec[k] for k in ("title", "order", "chapter", "section", "section_title", "openstax", "summary", "look_for") if k in spec},
+        "also": spec.get("also", []),
+        "gas_phase_note": spec.get("gas_phase_note"),
+        "charge": spec.get("charge", 0),
+        "changing_bonds": [[int(a) - 1 for a in b.split("-")] for b in spec.get("form", []) + spec.get("break", [])],
+        "reacting_atoms": sorted({int(a) - 1 for b in spec.get("form", []) + spec.get("break", []) for a in b.split("-")}),
+        "key_orbitals": spec.get("key_orbitals", []),
+        "level": {"gxtb": "g-xTB", "gfn2": "GFN2-xTB"}[method] + ", gas phase",
+        "energies_kcal": {
+            "reactant": 0.0,
+            "ts": round((e["ts"] - e["reactant"]) * HARTREE_KCAL, 2),
+            "product": round((e["product"] - e["reactant"]) * HARTREE_KCAL, 2),
+        },
+        "barrier_kcal": {"forward": round(report["barriers"]["forward"], 2), "reverse": round(report["barriers"]["reverse"], 2)},
+        "imaginary_cm1": round(report["frequencies_cm1"][0], 1),
+        "irc_kcal": [round((f["energy"] - e["reactant"]) * HARTREE_KCAL, 3) for f in irc],
+        "reshiki_version": version,
+        "engine": f"{report['engine']['name']} {report['engine']['version']}",
+        "commands": commands,
+        "files": ["scheme.png", "scheme.svg", "scheme.rsk", "input.xyz", "reactant.xyz", "ts.xyz", "product.xyz", "irc.xyz"],
+    }
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False))
+    print(f"  barrier {manifest['barrier_kcal']['forward']} kcal/mol ({manifest['level']}), {len(irc)} IRC frames", flush=True)
+    return manifest
+
+
+def main() -> None:
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    force = "--force" in sys.argv
+    ids = args or sorted(p.name for p in (ROOT / "reactions").iterdir() if (p / "reaction.toml").exists())
+    version = json.loads(run(cli("info")))["versions"]["app"]
+    (ROOT / "site" / "data").mkdir(parents=True, exist_ok=True)
+    mcp = Mcp(ROOT / "site" / "data")
+    failed = []
+    try:
+        for rid in ids:
+            try:
+                build(rid, mcp, version, force)
+            except RuntimeError as err:
+                print(f"  ! {rid} failed: {err}", flush=True)
+                failed.append(rid)
+    finally:
+        mcp.close()
+    built = sorted(
+        (json.loads(p.read_text()) for p in (ROOT / "site" / "data").glob("*/manifest.json")),
+        key=lambda m: m["order"],
+    )
+    index = [{k: m[k] for k in ("id", "title", "chapter", "section", "section_title", "barrier_kcal", "level")} for m in built]
+    (ROOT / "site" / "data" / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False))
+    if failed:
+        sys.exit(f"failed: {', '.join(failed)}")
+
+
+if __name__ == "__main__":
+    main()

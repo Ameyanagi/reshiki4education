@@ -1,0 +1,35 @@
+title = "SN2: chloride + bromomethane"
+order = 1
+chapter = 11
+section = "11.2"
+section_title = "The SN2 Reaction"
+openstax = "11-2-the-sn2-reaction"
+charge = -1
+form = ["1-6"]
+break = ["1-2"]
+summary = """
+Chloride attacks the carbon from the side opposite the C–Br bond. At the transition state the carbon is trigonal bipyramidal: \
+Cl and Br sit on the axis, partly bonded, and the three hydrogens lie flat. The CH₃ group then inverts like an umbrella \
+(Walden inversion) as bromide leaves.\
+"""
+look_for = [
+  "In the TS, the HOMO sits on Cl and Br with almost nothing on C: the three-centre, four-electron picture of the SN2 transition state.",
+  "In the reactant, the LUMO is σ*(C–Br): its large lobe on carbon points away from Br, toward where Cl approaches.",
+  "Play the path: the three H atoms pass through a plane at the TS (inversion of configuration).",
+]
+gas_phase_note = "In the gas phase, the ions first form an ion–dipole complex, so the reactant and product here are complexes, not separated ions."
+
+[scheme]
+conditions = "SN2"
+reactants = [{ smiles = "[Cl-]", label = "" }, { smiles = "CBr", label = "" }]
+products = [{ smiles = "CCl", label = "" }, { smiles = "[Br-]", label = "" }]
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "LUMO"
+caption = "σ*(C–Br), the acceptor orbital"
+
+[[key_orbitals]]
+geometry = "ts"
+orbital = "HOMO"
+caption = "Cl···C···Br three-centre orbital with a node at carbon (non-bonding combination)"
