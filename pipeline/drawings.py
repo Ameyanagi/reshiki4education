@@ -19,7 +19,11 @@ final .rsk, .svg and .png. The energy profile and the MO diagrams are ReShiki's 
     carbons  = [atom]                              carbons drawn with a "C" label
     hide_charge = [atom]                           atoms whose charge counts but is not printed (a TS drawn with δ marks)
     steps    = [{arrow, reactants, products}]      ReShiki reaction records: `arrow` indexes `arrows`, and reactants
-                                                   and products are lists of species, each a list of atoms
+                                                   and products are lists of species, each a list of atoms. A mechanism
+                                                   has one record on its first arrow; the drawn TS takes no role
+    maps     = [[atom, number]]                    reaction atom-map numbers: the same number on a reactant atom and
+                                                   the product atom it becomes (needed when both are one compound)
+    show_maps = true                               print the map numbers (ReShiki's default; off here unless asked)
     lone_pairs = [[atom, angle, ...]]              degrees, 0 right, 90 down
     partial  = [[atom, "+" or "-", angle]]         δ+ / δ− marks
     charge_at = [[atom, angle]]                    where an atom's charge is printed, to keep it off its lone pairs
@@ -80,7 +84,7 @@ def subset(spec: dict, keep: list[int]) -> dict:
         "captions": [c for c in spec.get("captions", []) if min(xs) < c[1] < max(xs)],
         "carbons": [index[i] for i in spec.get("carbons", []) if i in index],
         "hide_charge": [index[i] for i in spec.get("hide_charge", []) if i in index],
-        **{k: [[index[m[0]], *m[1:]] for m in spec.get(k, []) if m[0] in index] for k in ("lone_pairs", "partial", "charge_at")},
+        **{k: [[index[m[0]], *m[1:]] for m in spec.get(k, []) if m[0] in index] for k in ("lone_pairs", "partial", "charge_at", "maps")},
         "brackets": [b for b in spec.get("brackets", []) if b[0] < min(xs) and max(xs) < b[2]],
     }
 
@@ -118,6 +122,10 @@ def decorate(doc: dict, spec: dict) -> None:
     for bond in doc["bonds"]:
         if bond["order"] == 7:  # the sketch draws a partial double bond as two solid lines
             bond["secondary_display"] = "dashed"
+    for i, number in spec.get("maps", []):
+        atoms[i]["map_num"] = number
+    if spec.get("maps"):
+        doc["atom_labels"]["maps"] = spec.get("show_maps", False)
     for i in spec.get("hide_charge", []):
         atoms[i].setdefault("display", {})["hide_charge"] = True
     for i, *angles in spec.get("lone_pairs", []):
@@ -188,7 +196,7 @@ def draw(mcp, spec: dict, out: Path, stem: str, formats: tuple[str, ...] = ("rsk
         "composition": {"arrangement": "rows", "columns": 1, "width_pt": 540, "preserve_details": True},
     }
     handle = mcp.tool("compose", {"proposal": proposal, "style_document": None})["value"]["document"]
-    decorated = ("carbons", "hide_charge", "steps", "lone_pairs", "partial", "charge_at", "curved", "brackets")
+    decorated = ("carbons", "hide_charge", "steps", "maps", "lone_pairs", "partial", "charge_at", "curved", "brackets")
     if any(spec.get(k) for k in decorated) or any(b[2:3] == [7] for b in spec.get("bonds", [])):
         native = out / f"{stem}.rsk"
         save(handle, native, "rsk")

@@ -41,7 +41,7 @@ Atom and orbital indices are zero-based everywhere. Atom order is that of `react
 
 | File | Format |
 | --- | --- |
-| `scheme.*`, `mechanism.*`, `<geometry>-2d.svg` | ReShiki drawings from `reactions/<id>/drawings.toml`. `.rsk` opens in ReShiki, and `mechanism.rsk` carries reaction records (reactants → TS, TS → products), with TS partial bonds stored as dative bonds drawn dashed; SVG text is outlined; PNG is 1200 dpi |
+| `scheme.*`, `mechanism.*`, `<geometry>-2d.svg` | ReShiki drawings from `reactions/<id>/drawings.toml`. `.rsk` opens in ReShiki, and `mechanism.rsk` carries one reaction record (reactants → products on the first arrow; the bracketed TS has no role), with TS partial bonds stored as dative bonds drawn dashed. Where reactant and product are the same compound (Cope, [1,5]-H shift), scheme and mechanism carry reaction atom-map numbers, not printed (`atom_labels.maps` is off); SVG text is outlined; PNG is 1200 dpi |
 | `profile.*` | ReShiki's energy profile figure: R, TS‡ and P levels in kcal/mol, the IRC curve, and a 3D model at each level with forming (green) and breaking (red) bonds marked at the TS |
 | `mo-<geometry>.*` | ReShiki's MO diagram figure. Read the energies from the level labels: this ReShiki build draws the levels evenly spaced, not at their positions on the eV axis |
 | `input.xyz` | Starting geometry given to the TS search |

@@ -16,7 +16,8 @@
   "atom_labels": {
     "carbons": "skeletal",
     "hydrogens": true,
-    "stereo": false
+    "stereo": false,
+    "maps": false
   },
   "version": 35,
   "atoms": [
@@ -34,7 +35,7 @@
       "no_implicit": true,
       "aromatic": false,
       "stereo": null,
-      "map_num": 0,
+      "map_num": 1,
       "label_h": 2,
       "text_style": {
         "family": "Arial",
@@ -65,7 +66,7 @@
       "no_implicit": true,
       "aromatic": false,
       "stereo": null,
-      "map_num": 0,
+      "map_num": 2,
       "label_h": 1,
       "text_style": {
         "family": "Arial",
@@ -96,7 +97,7 @@
       "no_implicit": true,
       "aromatic": false,
       "stereo": null,
-      "map_num": 0,
+      "map_num": 3,
       "label_h": 2,
       "text_style": {
         "family": "Arial",
@@ -127,7 +128,7 @@
       "no_implicit": true,
       "aromatic": false,
       "stereo": null,
-      "map_num": 0,
+      "map_num": 4,
       "label_h": 2,
       "text_style": {
         "family": "Arial",
@@ -158,7 +159,7 @@
       "no_implicit": true,
       "aromatic": false,
       "stereo": null,
-      "map_num": 0,
+      "map_num": 5,
       "label_h": 1,
       "text_style": {
         "family": "Arial",
@@ -189,7 +190,7 @@
       "no_implicit": true,
       "aromatic": false,
       "stereo": null,
-      "map_num": 0,
+      "map_num": 6,
       "label_h": 2,
       "text_style": {
         "family": "Arial",
@@ -406,7 +407,7 @@
       "no_implicit": true,
       "aromatic": false,
       "stereo": null,
-      "map_num": 0,
+      "map_num": 1,
       "label_h": 2,
       "text_style": {
         "family": "Arial",
@@ -437,7 +438,7 @@
       "no_implicit": true,
       "aromatic": false,
       "stereo": null,
-      "map_num": 0,
+      "map_num": 2,
       "label_h": 1,
       "text_style": {
         "family": "Arial",
@@ -468,7 +469,7 @@
       "no_implicit": true,
       "aromatic": false,
       "stereo": null,
-      "map_num": 0,
+      "map_num": 3,
       "label_h": 2,
       "text_style": {
         "family": "Arial",
@@ -499,7 +500,7 @@
       "no_implicit": true,
       "aromatic": false,
       "stereo": null,
-      "map_num": 0,
+      "map_num": 4,
       "label_h": 2,
       "text_style": {
         "family": "Arial",
@@ -530,7 +531,7 @@
       "no_implicit": true,
       "aromatic": false,
       "stereo": null,
-      "map_num": 0,
+      "map_num": 5,
       "label_h": 1,
       "text_style": {
         "family": "Arial",
@@ -561,7 +562,7 @@
       "no_implicit": true,
       "aromatic": false,
       "stereo": null,
-      "map_num": 0,
+      "map_num": 6,
       "label_h": 2,
       "text_style": {
         "family": "Arial",
@@ -991,37 +992,6 @@
             4,
             5,
             6
-          ],
-          "coefficient": 1
-        }
-      ],
-      "products": [
-        {
-          "atoms": [
-            7,
-            8,
-            9,
-            10,
-            11,
-            12
-          ],
-          "coefficient": 1
-        }
-      ],
-      "agents": [],
-      "annotations": []
-    },
-    {
-      "arrow": 20,
-      "reactants": [
-        {
-          "atoms": [
-            7,
-            8,
-            9,
-            10,
-            11,
-            12
           ],
           "coefficient": 1
         }
