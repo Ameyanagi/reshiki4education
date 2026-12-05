@@ -24,6 +24,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Cloudflare caches assets for hours; versioned URLs make each deploy load its own scripts and styles.
+      - name: Version asset URLs
+        run: |
+          v="${GITHUB_SHA::7}"
+          perl -pi -e "s{([\"'])((?:\./|assets/)[^\"' ?]+\.(?:js|css))\1}{\$1\$2?v=$v\$1}g" \
+            site/*.html site/assets/*.js site/assets/reshiki/embed.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
