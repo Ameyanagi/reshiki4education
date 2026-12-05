@@ -188,14 +188,81 @@
   "reshiki --cli ts --reactant reactant.xyz --form 1-6 --break 1-2 --charge -1 --out-dir gfn2",
   "reshiki --cli ts --refine gxtb --from gfn2 --charge -1 --out-dir gxtb"
  ],
+ "mechanism": {
+  "svg": "mechanism.svg",
+  "png": "mechanism.png",
+  "rsk": "mechanism.rsk"
+ },
+ "structures": {
+  "reactant": "reactant-2d.svg",
+  "ts": "ts-2d.svg",
+  "product": "product-2d.svg"
+ },
+ "names": {
+  "reactant": [
+   "chloride",
+   "bromomethane"
+  ],
+  "product": [
+   "chloromethane",
+   "bromide"
+  ]
+ },
+ "path_orbitals": "path-orbitals.json",
+ "figures": {
+  "profile": {
+   "svg": "profile.svg",
+   "png": "profile.png",
+   "rsk": "profile.rsk"
+  },
+  "mo": {
+   "reactant": {
+    "svg": "mo-reactant.svg",
+    "png": "mo-reactant.png",
+    "rsk": "mo-reactant.rsk"
+   },
+   "ts": {
+    "svg": "mo-ts.svg",
+    "png": "mo-ts.png",
+    "rsk": "mo-ts.rsk"
+   },
+   "product": {
+    "svg": "mo-product.svg",
+    "png": "mo-product.png",
+    "rsk": "mo-product.rsk"
+   },
+   "status": "axis-unverified"
+  },
+  "orbitals": [],
+  "animation": null
+ },
  "files": [
   "scheme.png",
   "scheme.svg",
   "scheme.rsk",
+  "mechanism.png",
+  "mechanism.svg",
+  "mechanism.rsk",
+  "profile.png",
+  "profile.svg",
+  "profile.rsk",
+  "mo-reactant.png",
+  "mo-reactant.svg",
+  "mo-reactant.rsk",
+  "mo-ts.png",
+  "mo-ts.svg",
+  "mo-ts.rsk",
+  "mo-product.png",
+  "mo-product.svg",
+  "mo-product.rsk",
+  "reactant-2d.svg",
+  "ts-2d.svg",
+  "product-2d.svg",
   "input.xyz",
   "reactant.xyz",
   "ts.xyz",
   "product.xyz",
-  "irc.xyz"
+  "irc.xyz",
+  "path-orbitals.json"
  ]
 }

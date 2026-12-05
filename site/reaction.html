@@ -4,69 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reaction Orbitals</title>
-<meta name="description" content="Transition state, reaction path and molecular orbitals for a reaction in OpenStax Organic Chemistry (McMurry), calculated with ReShiki.">
+<meta name="description" content="Mechanism, transition state, reaction path and molecular orbitals for a reaction in OpenStax Organic Chemistry (McMurry), calculated and drawn with ReShiki.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M4 24h10M18 8h10%22 stroke=%22%232f5fd0%22 stroke-width=%224%22/%3E%3Cpath d=%22M18 8h10%22 stroke=%22%23d99a1e%22 stroke-width=%224%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
 </head>
 <body>
-<header class="masthead"><div class="wrap"><a href="./">Reaction Orbitals</a><small>A companion to McMurry, <i>Organic Chemistry</i>, 10th ed.</small></div></header>
-<main class="wrap" id="page">
-  <p class="crumb" id="crumb"></p>
-  <h1 id="title">Loading…</h1>
-  <p class="lead" id="summary"></p>
-  <figure class="scheme"><img id="scheme" alt=""></figure>
+<header class="masthead"><div class="wrap">
+  <a class="brand" href="./">Reaction Orbitals</a>
+  <span class="masthead-note">A companion to McMurry, <i>Organic Chemistry</i>, 10th ed.</span>
+</div></header>
 
-  <section class="stage" aria-label="3D structure and orbitals">
-    <div class="viewer" id="viewer"><p class="status" id="status" role="status"></p></div>
-    <div class="side">
-      <div class="segmented" role="group" aria-label="Structure">
-        <button type="button" data-geom="reactant" aria-pressed="false">Reactant</button>
-        <button type="button" data-geom="ts" aria-pressed="true">Transition state</button>
-        <button type="button" data-geom="product" aria-pressed="false">Product</button>
+<main id="page">
+  <header class="wrap article-head">
+    <p class="crumb" id="crumb"></p>
+    <h1 id="title">Loading…</h1>
+    <p class="lead" id="summary"></p>
+  </header>
+
+  <div class="wrap figures" id="figures"></div>
+
+  <section class="wrap explorer" id="explore" aria-labelledby="exploreTitle" hidden>
+    <header class="explorer-head">
+      <h2 id="exploreTitle">Explore in 3D</h2>
+      <p id="exploreNote">Drag the model to turn it. Move along the reaction path with the slider, and choose an energy level to draw that orbital.</p>
+    </header>
+    <div class="views" id="views" role="group" aria-label="Orbitals to compare" hidden></div>
+
+    <div class="explorer-grid">
+      <div class="specimen">
+        <div class="viewer-frame">
+          <div class="viewer" id="viewer"></div>
+          <button type="button" class="chip touch-toggle" id="touchToggle" aria-pressed="false">Turn with touch</button>
+          <button type="button" class="chip reset-view" id="resetView">Reset view</button>
+          <p class="phases" aria-hidden="true"><i class="pos"></i><i class="neg"></i>opposite phases</p>
+          <p class="status" id="status" role="status"></p>
+        </div>
+        <div class="readout" id="readout"></div>
+        <label class="iso" id="isoControl">
+          <span>Surface at |ψ| = <output id="isoValue">0.040</output></span>
+          <input type="range" id="iso" min="0.01" max="0.1" step="0.005" value="0.04">
+        </label>
       </div>
-      <div>
-        <div class="legend"><span><i></i>filled</span><span><i class="virt"></i>empty</span><span>★ discussed below</span></div>
-        <div class="ladder" id="ladder" role="group" aria-label="Orbital energy levels, in eV"></div>
+
+      <div class="pathpanel">
+        <div class="stations" id="stations" role="group" aria-label="Jump to a structure on the path"></div>
+        <div class="chart" id="chart">
+          <svg id="chartSvg" role="group" aria-label="Energy and orbital energies along the reaction path"></svg>
+          <button type="button" class="play" id="play" aria-label="Play the reaction path">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path class="icon-play" d="M4.5 2.5v11l9-5.5z"/><path class="icon-pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>
+          </button>
+          <input type="range" id="frame" min="0" value="0" step="1" aria-label="Position along the reaction path">
+        </div>
+        <p class="chart-note" id="chartNote"></p>
       </div>
-      <div class="readout" id="readout" aria-live="polite"></div>
-      <label class="iso">Surface value <span id="isoValue"></span>
-        <input type="range" id="iso" min="0.01" max="0.1" step="0.005" value="0.04"></label>
     </div>
   </section>
 
-  <section class="path" aria-label="Reaction path">
-    <div class="controls">
-      <button type="button" class="play" id="play">Play path</button>
-      <input type="range" id="frame" min="0" value="0" aria-label="Position along the reaction path">
-      <span id="frameLabel"></span>
-    </div>
-    <svg class="profile" id="profile" viewBox="0 0 800 210" role="img" aria-label="Energy along the reaction path"></svg>
-  </section>
-
-  <div class="cols">
-    <section>
+  <div class="wrap notes" id="notes">
+    <section class="look" id="look">
       <h2>What to look for</h2>
       <ul id="lookFor"></ul>
-      <p class="note" id="gasNote" hidden></p>
-      <h2>Orbitals to compare</h2>
-      <ul class="keys" id="keys"></ul>
+      <p class="aside" id="gasNote" hidden></p>
     </section>
-    <section>
-      <h2>Numbers</h2>
-      <table class="facts" id="facts"></table>
-      <h2>Files</h2>
+    <section class="calc">
+      <h2>Calculation</h2>
+      <dl class="facts" id="facts"></dl>
+      <h3>Files</h3>
       <ul class="downloads" id="downloads"></ul>
-      <h2>Make it yourself</h2>
-      <pre id="commands"></pre>
+      <h3>Run it yourself</h3>
+      <pre id="commands" tabindex="0"></pre>
     </section>
   </div>
 </main>
+
 <footer><div class="wrap">
-  <p>Section numbers refer to <a href="https://openstax.org/details/books/organic-chemistry">OpenStax <i>Organic Chemistry: A Tenth Edition</i></a> by John McMurry, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Calculated with <a href="https://reshiki.com/">ReShiki</a>; orbital surfaces are drawn in your browser from ReShiki's g-xTB coefficients.</p>
+  <p>Section numbers refer to <a href="https://openstax.org/details/books/organic-chemistry">OpenStax <i>Organic Chemistry: A Tenth Edition</i></a> by John McMurry, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Calculated and drawn with <a href="https://reshiki.com/">ReShiki</a>; the orbital surfaces in the 3D view are computed in your browser from ReShiki's g-xTB coefficients.</p>
   <p>Something looks wrong? <a href="https://github.com/Ameyanagi/ReShiki/issues">Report it to ReShiki</a>. <a href="https://github.com/Ameyanagi/reshiki4education">Source on GitHub</a>.</p>
 </div></footer>
 <script type="module" src="assets/reaction.js"></script>

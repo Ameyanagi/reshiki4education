@@ -1,5 +1,7 @@
 """Generate site data for each reaction in reactions/ with the ReShiki CLI and MCP server.
 
+site/data/README.md describes the output.
+
 Usage: uv run pipeline/build.py [reaction-id ...] [--force]
 
 Heavy outputs (raw ts runs) go to work/<id>/; files the site serves go to site/data/<id>/.
@@ -12,6 +14,9 @@ import subprocess
 import sys
 import tomllib
 from pathlib import Path
+
+import drawings
+import path_orbitals
 
 ROOT = Path(__file__).resolve().parent.parent
 RESHIKI = os.environ.get("RESHIKI", "/Applications/ReShiki.app/Contents/MacOS/reshiki")
@@ -142,6 +147,8 @@ class Mcp:
 
 
 def scheme(mcp: Mcp, spec: dict, out: Path) -> None:
+    """The scheme laid out by ReShiki from SMILES, for reactions without a drawn one in drawings.toml."""
+
     def mol(m: dict) -> dict:
         return {"smiles": m["smiles"], "label": m.get("label", ""), "coefficient": 1, "rotation": 0, "compact": False}
 
@@ -164,10 +171,17 @@ def scheme(mcp: Mcp, spec: dict, out: Path) -> None:
             }
         ],
     }
-    doc = mcp.tool("compose", {"proposal": proposal})
-    handle = doc.get("value", doc).get("document") or doc.get("value", doc).get("handle")
-    for fmt in ("rsk", "svg", "png"):
-        mcp.tool("file_save", {"document": handle, "path": str(out / f"scheme.{fmt}"), "format": fmt, "overwrite": True, "pages": None, "svg_text": None})
+    handle = mcp.tool("compose", {"proposal": proposal, "style_document": None})["value"]["document"]
+    drawings.save(mcp, handle, out, "scheme", ("rsk", "svg", "png"))
+
+
+def names(spec: dict) -> dict:
+    """Systematic names of the scheme's species from ReShiki's naming engine."""
+
+    def name(smiles: str) -> str:
+        return json.loads(run(cli("name", "--smiles", smiles, "--json")))["value"]["name"]
+
+    return {side: [name(m["smiles"]) for m in spec["scheme"][f"{side}s"]] for side in ("reactant", "product")}
 
 
 def build(rid: str, mcp: Mcp, version: str, force: bool) -> dict:
@@ -185,22 +199,38 @@ def build(rid: str, mcp: Mcp, version: str, force: bool) -> dict:
     for name in ("reactant", "ts", "product", "irc"):
         shutil.copy(result_dir / f"{name}.xyz", out / f"{name}.xyz")
     shutil.copy(rxn_dir / "reactant.xyz", out / "input.xyz")
-    for name in ("reactant", "ts", "product"):
-        orb = orbitals(out / f"{name}.xyz", spec.get("charge", 0))
+    charge = spec.get("charge", 0)
+    orbs = {name: orbitals(out / f"{name}.xyz", charge) for name in ("reactant", "ts", "product")}
+    for name, orb in orbs.items():
         (out / f"orbitals-{name}.json").write_text(json.dumps(orb, separators=(",", ":")))
-    scheme(mcp, spec, out)
+
+    def three(stem: str) -> dict:
+        return {fmt: f"{stem}.{fmt}" for fmt in ("svg", "png", "rsk")}
+
+    drawn = tomllib.loads(path.read_text()) if (path := rxn_dir / "drawings.toml").exists() else {}
+    if "scheme" in drawn:
+        drawings.draw(mcp, drawn["scheme"], out, "scheme")
+    else:
+        scheme(mcp, spec, out)
+    structures = None
+    if "mechanism" in drawn:
+        drawings.draw(mcp, drawn["mechanism"], out, "mechanism")
+        structures = {name: f"{name}-2d.svg" for name in drawn.get("structures", {})}
+        for name, atoms in drawn.get("structures", {}).items():
+            drawings.draw(mcp, drawings.subset(drawn["mechanism"], atoms), out, f"{name}-2d", ("svg",))
 
     e = report["energies"]
     irc = read_xyz_frames(out / "irc.xyz")
     method = report["barriers"]["method"]
+    pairs = {k: [[int(a) - 1 for a in b.split("-")] for b in spec.get(k, [])] for k in ("form", "break")}
     manifest = {
         "id": rid,
         **{k: spec[k] for k in ("title", "order", "chapter", "section", "section_title", "openstax", "summary", "look_for") if k in spec},
         "also": spec.get("also", []),
         "gas_phase_note": spec.get("gas_phase_note"),
-        "charge": spec.get("charge", 0),
-        "changing_bonds": [[int(a) - 1 for a in b.split("-")] for b in spec.get("form", []) + spec.get("break", [])],
-        "reacting_atoms": sorted({int(a) - 1 for b in spec.get("form", []) + spec.get("break", []) for a in b.split("-")}),
+        "charge": charge,
+        "changing_bonds": pairs["form"] + pairs["break"],
+        "reacting_atoms": sorted({a for b in pairs["form"] + pairs["break"] for a in b}),
         "key_orbitals": spec.get("key_orbitals", []),
         "level": {"gxtb": "g-xTB", "gfn2": "GFN2-xTB"}[method] + ", gas phase",
         "energies_kcal": {
@@ -214,8 +244,33 @@ def build(rid: str, mcp: Mcp, version: str, force: bool) -> dict:
         "reshiki_version": version,
         "engine": f"{report['engine']['name']} {report['engine']['version']}",
         "commands": commands,
-        "files": ["scheme.png", "scheme.svg", "scheme.rsk", "input.xyz", "reactant.xyz", "ts.xyz", "product.xyz", "irc.xyz"],
     }
+    drawings.energy_profile(mcp, manifest, {name: orb["atoms"] for name, orb in orbs.items()}, pairs["form"], pairs["break"], out)
+    for name, orb in orbs.items():
+        drawings.mo_diagram(mcp, orb, out, f"mo-{name}")
+    ts_frame = manifest["irc_kcal"].index(max(manifest["irc_kcal"]))
+    path = path_orbitals.build(irc, ts_frame, manifest["key_orbitals"], work / "path", lambda xyz: orbitals(xyz, charge))
+    (out / "path-orbitals.json").write_text(json.dumps(path, separators=(",", ":"), ensure_ascii=False))
+    manifest |= {
+        "mechanism": three("mechanism") if "mechanism" in drawn else None,
+        "structures": structures,
+        "names": names(spec),
+        "path_orbitals": "path-orbitals.json",
+        "figures": {
+            "profile": three("profile"),
+            # ReShiki (the app too) draws the levels at equal spacing beside a numeric eV axis: work/evidence/mo-diagram-axis.
+            "mo": {name: three(f"mo-{name}") for name in orbs} | {"status": "axis-unverified"},
+            # ReShiki cannot render orbital surfaces or export path animations without its window yet.
+            "orbitals": [],
+            "animation": None,
+        },
+    }
+    figures = ["scheme", *(["mechanism"] if "mechanism" in drawn else []), "profile", *(f"mo-{name}" for name in orbs)]
+    manifest["files"] = [
+        *(f"{stem}.{fmt}" for stem in figures for fmt in ("png", "svg", "rsk")),
+        *(structures or {}).values(),
+        "input.xyz", "reactant.xyz", "ts.xyz", "product.xyz", "irc.xyz", "path-orbitals.json",
+    ]  # fmt: skip
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False))
     print(f"  barrier {manifest['barrier_kcal']['forward']} kcal/mol ({manifest['level']}), {len(irc)} IRC frames", flush=True)
     return manifest

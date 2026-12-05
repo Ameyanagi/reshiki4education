@@ -4,25 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reaction Orbitals</title>
-<meta name="description" content="Transition states, reaction paths and molecular orbitals for reactions in OpenStax Organic Chemistry (McMurry, 10th edition), calculated with ReShiki.">
+<meta name="description" content="Mechanisms, transition states, reaction paths and molecular orbitals for reactions in OpenStax Organic Chemistry (McMurry, 10th edition), calculated and drawn with ReShiki.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M4 24h10M18 8h10%22 stroke=%22%232f5fd0%22 stroke-width=%224%22/%3E%3Cpath d=%22M18 8h10%22 stroke=%22%23d99a1e%22 stroke-width=%224%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.4.2/3Dmol-min.js"></script>
 </head>
 <body>
-<header class="masthead"><div class="wrap"><a href="./">Reaction Orbitals</a><small>A companion to McMurry, <i>Organic Chemistry</i>, 10th ed.</small></div></header>
-<main class="wrap">
-  <section class="hero">
-    <div class="levels" aria-hidden="true"><span style="margin-bottom:6px"></span><span style="margin-bottom:14px"></span><span style="margin-bottom:22px"></span><span class="empty" style="margin-bottom:48px"></span><span class="empty" style="margin-bottom:54px"></span></div>
-    <h1>See the orbitals behind each reaction in the textbook</h1>
-    <p class="lead">Each page follows one reaction from McMurry's <i>Organic Chemistry</i> through its transition state. Rotate the structures, play the reaction path, and click any orbital level to see its shape at the start, the top of the barrier and the end.</p>
+<header class="masthead"><div class="wrap">
+  <a class="brand" href="./">Reaction Orbitals</a>
+  <span class="masthead-note">A companion to McMurry, <i>Organic Chemistry</i>, 10th ed.</span>
+</div></header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>See the orbitals behind each reaction in the textbook</h1>
+      <p class="lead">Each page follows one reaction from McMurry's <i>Organic Chemistry</i> through its transition state. Read the mechanism, play the reaction path, and choose any orbital level to see its shape at the start, the top of the barrier and the end.</p>
+    </div>
+    <figure class="hero-figure" id="heroFigure" hidden>
+      <div class="viewer-frame">
+        <div class="viewer" id="heroViewer"></div>
+        <button type="button" class="chip touch-toggle" id="touchToggle" aria-pressed="false">Turn with touch</button>
+        <p class="phases" aria-hidden="true"><i class="pos"></i><i class="neg"></i>opposite phases</p>
+      </div>
+      <figcaption id="heroCaption"></figcaption>
+    </figure>
   </section>
-  <div id="list"><p>Loading reactions…</p></div>
-  <h2>How these pages are made</h2>
-  <p class="lead">Every structure, energy and orbital comes from <a href="https://reshiki.com/">ReShiki</a>'s transition-state search with g-xTB, a fast semiempirical method, in the gas phase. Barriers are useful for comparing reactions but are not experimental values. Each page lists the ReShiki version and the commands that produced it, so you can run them yourself.</p>
+
+  <nav class="wrap chapter-nav" id="chapterNav" aria-label="Chapters" hidden></nav>
+  <div class="wrap" id="list"><p>Loading reactions…</p></div>
+
+  <section class="wrap method">
+    <h2>How these pages are made</h2>
+    <p>Every structure, energy, orbital and drawing comes from <a href="https://reshiki.com/">ReShiki</a>: a transition-state search with g-xTB, a fast semiempirical method, in the gas phase. Barriers are useful for comparing reactions but are not experimental values. Each page lists the ReShiki version and the commands that produced it, so you can run them yourself.</p>
+  </section>
 </main>
+
 <footer><div class="wrap">
   <p>Section numbers refer to <a href="https://openstax.org/details/books/organic-chemistry">OpenStax <i>Organic Chemistry: A Tenth Edition</i></a> by John McMurry, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. These pages link to the book and copy none of it. The site's own content is shared under the same license.</p>
   <p>Problems with a calculation or drawing are reported to <a href="https://github.com/Ameyanagi/ReShiki/issues">ReShiki's issue tracker</a>. <a href="https://github.com/Ameyanagi/reshiki4education">Source on GitHub</a>.</p>

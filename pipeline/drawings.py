@@ -1,0 +1,293 @@
+"""ReShiki drawings: the scheme, the mechanism and the 2D structures from reactions/<id>/drawings.toml,
+and the energy profile and MO level diagrams from the calculated data.
+
+Every figure keeps ReShiki's default drawing style; this module only supplies content and positions.
+
+Each drawing is a ReShiki sketch (MCP `compose` with `proposal.sketch`) in bond-length units, x right, y down.
+The sketch schema has no curved arrows, lone pairs, partial charges, dashed single bonds or brackets, so those
+are added to the native .rsk JSON that ReShiki saved, and the result goes back through MCP `import` for the
+final .rsk, .svg and .png. The energy profile and the MO diagrams are ReShiki's own placed figures (the app's
+"Place energy profile" and "Place MO diagram"), written as native graphics and laid out by ReShiki. All coordinates in the TOML are sketch coordinates and all indices are zero-based.
+
+    atoms    = [[element, x, y, charge?, hydrogens?]]
+    bonds    = [[a, b, order?, display?]]         display: plain, bold, wedge, hash, hashed, wavy;
+                                                   order 7 is a partial double bond, drawn solid plus dashed
+    arrows   = [[x1, y1, x2, y2]]                  straight reaction arrows
+    captions = [[text, x, y]]                      top-left corner
+    carbons  = [atom]                              carbons drawn with a "C" label
+    dashed   = [bond]                              single bonds drawn dashed (partial bonds of a TS)
+    lone_pairs = [[atom, angle, ...]]              degrees, 0 right, 90 down
+    partial  = [[atom, "+" or "-", angle]]         δ+ / δ− marks
+    charge_at = [[atom, angle]]                    where an atom's charge is printed, to keep it off its lone pairs
+    curved   = [[x1, y1, x2, y2, bend]]            electron-pair arrows; bend is the bulge as a fraction of the
+                                                   length, positive to the left of the direction of travel;
+                                                   or [x1, y1, cx1, cy1, cx2, cy2, x2, y2] with Bézier controls
+    brackets = [[x1, y1, x2, y2, superscript]]
+"""
+
+import json
+import math
+from pathlib import Path
+
+WORLD = 42.0  # drawing units per bond length in ReShiki's default style
+
+
+def sketch(spec: dict) -> dict:
+    def point(x: float, y: float) -> dict:
+        return {"x": x, "y": y}
+
+    return {
+        "atoms": [
+            {"element": a[0], "x": a[1], "y": a[2], "charge": a[3] if len(a) > 3 else 0, "hydrogens": a[4] if len(a) > 4 else 0, "isotope": 0, "variable": None, "color": None} for a in spec["atoms"]
+        ],
+        "bonds": [{"a": b[0], "b": b[1], "order": b[2] if len(b) > 2 else 1, "display": b[3] if len(b) > 3 else "plain", "ring_arc": False} for b in spec.get("bonds", [])],
+        "arrows": [{"start": point(a[0], a[1]), "end": point(a[2], a[3])} for a in spec.get("arrows", [])],
+        "captions": [{"text": c[0], "position": point(c[1], c[2]), "color": None} for c in spec.get("captions", [])],
+        "abbreviations": [],
+        "centroids": [],
+        "ligands": [],
+        "shapes": [],
+        "tilts": [],
+    }
+
+
+def subset(spec: dict, keep: list[int]) -> dict:
+    """The part of a drawing made of the given atoms: one species or one panel of the mechanism."""
+    index = {old: new for new, old in enumerate(keep)}
+    xs = [spec["atoms"][i][1] for i in keep]
+    bonds = [(k, b) for k, b in enumerate(spec.get("bonds", [])) if b[0] in index and b[1] in index]
+    bond_index = {old: new for new, (old, _) in enumerate(bonds)}
+    return {
+        "atoms": [spec["atoms"][i] for i in keep],
+        "bonds": [[index[b[0]], index[b[1]], *b[2:]] for _, b in bonds],
+        "captions": [c for c in spec.get("captions", []) if min(xs) < c[1] < max(xs)],
+        "carbons": [index[i] for i in spec.get("carbons", []) if i in index],
+        "dashed": [bond_index[i] for i in spec.get("dashed", []) if i in bond_index],
+        **{k: [[index[m[0]], *m[1:]] for m in spec.get(k, []) if m[0] in index] for k in ("lone_pairs", "partial", "charge_at")},
+        "brackets": [b for b in spec.get("brackets", []) if b[0] < min(xs) and max(xs) < b[2]],
+    }
+
+
+def decorate(doc: dict, spec: dict) -> None:
+    """Add what the sketch schema cannot express to a native drawing, in place."""
+    atoms = doc["atoms"]  # in sketch order
+    serial = max(o["id"] for kind in ("atoms", "annotations", "arrows", "graphics", "groups") for o in doc.get(kind, []))
+
+    def world(x: float, y: float) -> dict:
+        return {"x": round(x * WORLD, 3), "y": round(y * WORLD, 3)}
+
+    def mark(atom: dict, kind: str, angle: float) -> None:
+        # Labels are wider than tall, so marks sit on an ellipse around them.
+        t = math.radians(angle)
+        rx = (0.36 if len(atom["element"]) == 1 else 0.5) * WORLD
+        ry = 0.4 * WORLD
+        if kind != "lone_pair":
+            pad = (0.5 if kind == "charge" else 0.1) * WORLD
+            rx, ry = rx + pad, ry + pad
+        marks = atom.setdefault("marks", [])
+        marks.append(
+            {
+                "id": len(marks) + 1,
+                "kind": kind,
+                "offset": {"x": round(rx * math.cos(t), 3), "y": round(ry * math.sin(t), 3)},
+                "angle": (angle + 90) % 180 if kind == "lone_pair" else 0.0,
+                "size_pt": None,
+            }
+        )
+        atom["mark_serial"] = len(marks)
+
+    for i in spec.get("carbons", []):
+        atoms[i].setdefault("display", {})["carbons"] = "all"
+    for bond in doc["bonds"]:
+        if bond["order"] == 7:  # the sketch draws a partial double bond as two solid lines
+            bond["secondary_display"] = "dashed"
+    for i in spec.get("dashed", []):
+        a, b = (atoms[k]["id"] for k in spec["bonds"][i][:2])
+        bond = next(bd for bd in doc["bonds"] if {bd["a"], bd["b"]} == {a, b})
+        bond["order"], bond["display"] = 0, "dotted"
+    for i, *angles in spec.get("lone_pairs", []):
+        for angle in angles:
+            mark(atoms[i], "lone_pair", angle)
+    for i, sign, angle in spec.get("partial", []):
+        mark(atoms[i], "partial_positive" if sign == "+" else "partial_negative", angle)
+    for i, angle in spec.get("charge_at", []):
+        mark(atoms[i], "charge", angle)
+    for curve in spec.get("curved", []):
+        if len(curve) == 5:
+            x1, y1, x2, y2, bend = curve
+            dx, dy = x2 - x1, y2 - y1
+            nx, ny = dy * bend, -dx * bend
+            curve = [x1, y1, x1 + dx / 3 + nx, y1 + dy / 3 + ny, x2 - dx / 3 + nx, y2 - dy / 3 + ny, x2, y2]
+        serial += 1
+        doc["arrows"].append(
+            {
+                "id": serial,
+                "start": world(*curve[:2]),
+                "end": world(*curve[6:]),
+                "kind": "curved",
+                "cubic": [world(*curve[2:4]), world(*curve[4:6])],
+            }
+        )
+    for x1, y1, x2, y2, superscript in spec.get("brackets", []):
+        serial += 1
+        doc.setdefault("graphics", []).append(
+            {
+                "id": serial,
+                "kind": "brackets",
+                "origin": world(x1, y1),
+                "axis_x": world(x2 - x1, 0),
+                "axis_y": world(0, y2 - y1),
+                "style": {"stroke": [0, 0, 0], "fill": None, "width_pt": 0.6, "pattern": "solid"},
+                "sides": "both",
+                "superscript": superscript or None,
+                "layer": -32767,
+            }
+        )
+
+
+def draw(mcp, spec: dict, out: Path, stem: str, formats: tuple[str, ...] = ("rsk", "svg", "png")) -> None:
+    """Compose the sketch, add the decorations and save <stem>.<format> for each format."""
+
+    def save(handle: str, path: Path, fmt: str) -> None:
+        mcp.tool("file_save", {"document": handle, "path": str(path), "format": fmt, "overwrite": True, "pages": None, "svg_text": None})
+
+    proposal = {
+        "explanation": "",
+        "replace_ids": [],
+        "molecules": [],
+        "reactions": [],
+        "sketch": sketch(spec),
+        "composition": {"arrangement": "rows", "columns": 1, "width_pt": 540, "preserve_details": True},
+    }
+    handle = mcp.tool("compose", {"proposal": proposal, "style_document": None})["value"]["document"]
+    decorated = ("carbons", "dashed", "lone_pairs", "partial", "charge_at", "curved", "brackets")
+    if any(spec.get(k) for k in decorated) or any(b[2:3] == [7] for b in spec.get("bonds", [])):
+        native = out / f"{stem}.rsk"
+        save(handle, native, "rsk")
+        mcp.tool("document_close", {"document": handle})
+        doc = json.loads(native.read_text())
+        decorate(doc, spec)
+        handle = mcp.tool("import", {"format": "reshiki", "text": json.dumps(doc)})["value"]["document"]
+        if "rsk" not in formats:
+            native.unlink()
+    for fmt in formats:
+        save(handle, out / f"{stem}.{fmt}", fmt)
+    mcp.tool("document_close", {"document": handle})
+
+
+def save(mcp, handle: str, out: Path, stem: str, formats: tuple[str, ...]) -> None:
+    for fmt in formats:
+        mcp.tool("file_save", {"document": handle, "path": str(out / f"{stem}.{fmt}"), "format": fmt, "overwrite": True, "pages": None, "svg_text": None})
+    mcp.tool("document_close", {"document": handle})
+
+
+def placed_figure(mcp, kind: str, field: str, content: dict, size: tuple[float, float], out: Path, stem: str) -> None:
+    """One of ReShiki's placed figures, alone in a drawing, saved as <stem>.rsk, .svg and .png."""
+    empty = mcp.tool("document_new", {})["value"]["document"]
+    native = out / f"{stem}.rsk"
+    mcp.tool("file_save", {"document": empty, "path": str(native), "format": "rsk", "overwrite": True, "pages": None, "svg_text": None})
+    mcp.tool("document_close", {"document": empty})
+    doc = json.loads(native.read_text())
+    doc["graphics"] = [
+        {
+            field: content,
+            "id": 1,
+            "kind": kind,
+            "origin": {"x": 0.0, "y": 0.0},
+            "axis_x": {"x": size[0], "y": 0.0},
+            "axis_y": {"x": 0.0, "y": size[1]},
+            "layer": -1,
+        }
+    ]
+    handle = mcp.tool("import", {"format": "reshiki", "text": json.dumps(doc)})["value"]["document"]
+    save(mcp, handle, out, stem, ("rsk", "svg", "png"))
+
+
+NUMBERS = {"H": 1, "B": 5, "C": 6, "N": 7, "O": 8, "F": 9, "Si": 14, "P": 15, "S": 16, "Cl": 17, "Br": 35, "I": 53}
+RADII = {"H": 0.31, "B": 0.84, "C": 0.76, "N": 0.71, "O": 0.66, "F": 0.57, "Si": 1.11, "P": 1.07, "S": 1.05, "Cl": 1.02, "Br": 1.20, "I": 1.39}
+
+
+def flat_view(atoms: list[dict]) -> list[float]:
+    """Quaternion (w, x, y, z) that turns the molecule's two widest directions into the picture plane."""
+    n = len(atoms)
+    centre = [sum(a["xyz"][k] for a in atoms) / n for k in range(3)]
+    pts = [[a["xyz"][k] - centre[k] for k in range(3)] for a in atoms]
+    cov = [[sum(p[i] * p[j] for p in pts) for j in range(3)] for i in range(3)]
+
+    def widest(m: list[list[float]]) -> list[float]:
+        v = [1.0, 0.7, 0.4]
+        for _ in range(200):
+            v = [sum(m[i][j] * v[j] for j in range(3)) for i in range(3)]
+            norm = math.sqrt(sum(c * c for c in v)) or 1.0
+            v = [c / norm for c in v]
+        return v
+
+    x = widest(cov)
+    lam = sum(x[i] * cov[i][j] * x[j] for i in range(3) for j in range(3))
+    y = widest([[cov[i][j] - lam * x[i] * x[j] for j in range(3)] for i in range(3)])
+    d = sum(a * b for a, b in zip(x, y))
+    y = [b - d * a for a, b in zip(x, y)]
+    norm = math.sqrt(sum(c * c for c in y))
+    y = [c / norm for c in y]
+    z = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]]
+    r = [x, y, z]  # rows: the rotation that takes x, y, z to the picture axes
+    w = math.sqrt(max(0.0, 1 + r[0][0] + r[1][1] + r[2][2])) / 2
+    if w > 1e-6:
+        return [w, (r[2][1] - r[1][2]) / (4 * w), (r[0][2] - r[2][0]) / (4 * w), (r[1][0] - r[0][1]) / (4 * w)]
+    qx = math.sqrt(max(0.0, 1 + r[0][0] - r[1][1] - r[2][2])) / 2
+    qy = math.sqrt(max(0.0, 1 - r[0][0] + r[1][1] - r[2][2])) / 2
+    qz = math.sqrt(max(0.0, 1 - r[0][0] - r[1][1] + r[2][2])) / 2
+    return [0.0, qx, math.copysign(qy, r[0][1]), math.copysign(qz, r[0][2])]
+
+
+def energy_profile(mcp, manifest: dict, geometries: dict[str, list[dict]], forming: list[list[int]], breaking: list[list[int]], out: Path) -> None:
+    """ReShiki's placed energy profile: R, TS and P levels, the IRC curve and a 3D model at each level."""
+
+    def geometry(atoms: list[dict], is_ts: bool) -> dict:
+        changing = [sorted(b) for b in forming + breaking]
+        bonds = [
+            [i, j]
+            for i in range(len(atoms))
+            for j in range(i + 1, len(atoms))
+            if [i, j] not in changing and math.dist(atoms[i]["xyz"], atoms[j]["xyz"]) < 1.25 * (RADII[atoms[i]["el"]] + RADII[atoms[j]["el"]])
+        ]
+        # Away from the TS a changing bond is either made or absent, by the same distance test.
+        made = [b for b in changing if math.dist(atoms[b[0]]["xyz"], atoms[b[1]]["xyz"]) < 1.25 * (RADII[atoms[b[0]]["el"]] + RADII[atoms[b[1]]["el"]])]
+        return {
+            "frame": {"numbers": [NUMBERS[a["el"]] for a in atoms], "positions_angstrom": [a["xyz"] for a in atoms], "charge": manifest["charge"], "multiplicity": 1},
+            "bonds": bonds if is_ts else bonds + made,
+            **({"forming": [sorted(b) for b in forming], "breaking": [sorted(b) for b in breaking]} if is_ts else {}),
+        }
+
+    irc = manifest["irc_kcal"]
+    ts, last = irc.index(max(irc)), len(irc) - 1
+    e = manifest["energies_kcal"]
+    states = [("reactant", "R"), ("transition_state", "TS‡"), ("product", "P")]
+    names = {"reactant": "reactant", "transition_state": "ts", "product": "product"}
+    profile = {
+        "source": None,
+        "source_key": "0" * 64,
+        "linked": False,
+        "method": manifest["level"].split(",")[0],
+        "energy_kind": "electronic",
+        "unit": "kcal_per_mol",
+        "states": [{"kind": kind, "label": label, "energy_kcal": e[names[kind]], "geometry": geometry(geometries[names[kind]], kind == "transition_state")} for kind, label in states],
+        "steps": [
+            {
+                "from": 0,
+                "to": 2,
+                "transition": 1,
+                "irc": [{"x": 0.5 * i / ts if i <= ts else 0.5 + 0.5 * (i - ts) / (last - ts), "energy_kcal": v} for i, v in enumerate(irc)],
+            }
+        ],
+        "models": "at_levels",
+        "rotation": flat_view(geometries["ts"]),
+    }
+    placed_figure(mcp, "energy_profile", "energy_profile", profile, (370.0, 240.0), out, "profile")
+
+
+def mo_diagram(mcp, orb: dict, out: Path, stem: str) -> None:
+    """ReShiki's placed MO diagram for HOMO−3 … LUMO+2 of one geometry."""
+    column = {"spin": "alpha", "label": "", "energies_ev": orb["energies_ev"], "occupations": orb["occupations"], "occupied": orb["homo"] + 1}
+    content = {"molecule": None, "result": stem, "linked": False, "columns": [column], "below": 3, "above": 2, "pictures": []}
+    placed_figure(mcp, "mo_diagram", "mo", content, (360.0, 260.0), out, stem)
