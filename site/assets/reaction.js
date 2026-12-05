@@ -152,6 +152,7 @@ function show() {
   viewer.clear();
   viewer.addModel(xyzOf(orb), "xyz");
   styleModel();
+  if (!viewer.__fitted) { viewer.zoomTo(); orient(orb); viewer.__fitted = true; }
   if (state.geom === "ts") {
     for (const [a, b] of manifest.changing_bonds ?? []) {
       const [p, q] = [orb.atoms[a].xyz, orb.atoms[b].xyz];
@@ -167,7 +168,6 @@ function show() {
     const vol = cubeFor(state.geom, state.orbital);
     viewer.addIsosurface(vol, { isoval: state.iso, color: css("--phase-pos"), opacity: 0.82, smoothness: 2 });
     viewer.addIsosurface(vol, { isoval: -state.iso, color: css("--phase-neg"), opacity: 0.82, smoothness: 2 });
-    if (!viewer.__fitted) { viewer.zoomTo(); orient(orb); viewer.__fitted = true; }
     viewer.render();
     $("status").textContent = `${label} of the ${GEOM_NAMES[state.geom]}`;
   }, 0));
