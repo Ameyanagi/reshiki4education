@@ -50,7 +50,7 @@ def read_xyz_frames(path: Path) -> list[dict]:
 
 
 def transition_state(rid: str, spec: dict, rxn_dir: Path, work: Path, force: bool) -> tuple[Path, list[str]]:
-    """GFN2-xTB search, then g-xTB refinement. Returns the directory of the best verified result."""
+    """GFN2-xTB search, then g-xTB refinement (or one g-xTB search). Returns the directory of the best verified result."""
     gfn2, gxtb = work / "gfn2", work / "gxtb"
     charge = ["--charge", str(spec.get("charge", 0))]
     bonds = [a for b in spec.get("form", []) for a in ("--form", b)]
@@ -62,6 +62,13 @@ def transition_state(rid: str, spec: dict, rxn_dir: Path, work: Path, force: boo
     if force:
         shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True, exist_ok=True)
+    if spec.get("search") == "gxtb":  # the GFN2-xTB search fails or finds another path: search with g-xTB throughout
+        ends = ["--product", str(rxn_dir / "product.xyz")] if (rxn_dir / "product.xyz").exists() else bonds
+        if not (gxtb / "report.json").exists():
+            shutil.rmtree(gxtb, ignore_errors=True)
+            run(cli("ts", "--method", "gxtb", "--reactant", str(rxn_dir / "reactant.xyz"), *ends, *charge, "--out-dir", str(gxtb)))
+        shown = ["--product product.xyz"] if ends[0] == "--product" else bonds
+        return gxtb, ["reshiki --cli ts --method gxtb --reactant reactant.xyz " + " ".join(shown + charge) + " --out-dir gxtb"]
     if not (gfn2 / "report.json").exists():
         shutil.rmtree(gfn2, ignore_errors=True)
         run(cli("ts", "--reactant", str(rxn_dir / "reactant.xyz"), *bonds, *charge, "--out-dir", str(gfn2)))

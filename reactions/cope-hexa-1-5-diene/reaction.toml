@@ -1,0 +1,40 @@
+title = "Cope rearrangement: 1,5-hexadiene"
+order = 4
+chapter = 30
+section = "30.8"
+section_title = "Some Examples of Sigmatropic Rearrangements"
+openstax = "30-8-some-examples-of-sigmatropic-rearrangements"
+also = [{ section = "30.7", title = "Sigmatropic Rearrangements", openstax = "30-7-sigmatropic-rearrangements" }]
+charge = 0
+search = "gxtb"  # the GFN2-xTB saddle search loses the reaction mode for this path
+form = ["1-6"]
+break = ["3-4"]
+summary = """
+A [3,3] sigmatropic rearrangement: the C3–C4 σ bond breaks while a new σ bond forms between C1 and C6, and both π bonds shift. \
+For 1,5-hexadiene the product is the same molecule, so the reaction shows the mechanism in its simplest form. The transition state is a chair-like six-membered ring.\
+"""
+look_for = [
+  "At the TS the breaking and the forming C···C distances are equal (1.92 Å) and the four other C–C bonds are all 1.40 Å: two allyl units facing each other in a chair.",
+  "The TS HOMO−1 sits on the four end carbons, 22 % each, and is bonding across both partial σ bonds at once.",
+  "The forward and reverse barriers are identical because reactant and product are the same compound.",
+]
+
+[scheme]
+conditions = "heat"
+reactants = [{ smiles = "C=CCCC=C", label = "" }]
+products = [{ smiles = "C=CCCC=C", label = "" }]
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "HOMO"
+caption = "π bonds of the two C=C groups"
+
+[[key_orbitals]]
+geometry = "ts"
+orbital = "HOMO−1"
+caption = "Bonding across both partial σ bonds: C1···C6 forming and C3···C4 breaking"
+
+[[key_orbitals]]
+geometry = "ts"
+orbital = "HOMO"
+caption = "Mostly on the two central carbons, C2 and C5 (35 % each)"

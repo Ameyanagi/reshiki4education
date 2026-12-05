@@ -4,18 +4,22 @@ and the energy profile and MO level diagrams from the calculated data.
 Every figure keeps ReShiki's default drawing style; this module only supplies content and positions.
 
 Each drawing is a ReShiki sketch (MCP `compose` with `proposal.sketch`) in bond-length units, x right, y down.
-The sketch schema has no curved arrows, lone pairs, partial charges, dashed single bonds or brackets, so those
+The sketch schema has no curved arrows, lone pairs, partial charges, brackets or reaction roles, so those
 are added to the native .rsk JSON that ReShiki saved, and the result goes back through MCP `import` for the
 final .rsk, .svg and .png. The energy profile and the MO diagrams are ReShiki's own placed figures (the app's
 "Place energy profile" and "Place MO diagram"), written as native graphics and laid out by ReShiki. All coordinates in the TOML are sketch coordinates and all indices are zero-based.
 
-    atoms    = [[element, x, y, charge?, hydrogens?]]
+    atoms    = [[element, x, y, charge?, hydrogens?]]  hydrogens default to a filled valence on carbon, 0 elsewhere
     bonds    = [[a, b, order?, display?]]         display: plain, bold, wedge, hash, hashed, wavy;
-                                                   order 7 is a partial double bond, drawn solid plus dashed
+                                                   order 7 is a partial double bond, drawn solid plus dashed;
+                                                   order 5 with display dashed is the forming or breaking bond of a
+                                                   TS: one dashed line that still holds the species together
     arrows   = [[x1, y1, x2, y2]]                  straight reaction arrows
     captions = [[text, x, y]]                      top-left corner
     carbons  = [atom]                              carbons drawn with a "C" label
-    dashed   = [bond]                              single bonds drawn dashed (partial bonds of a TS)
+    hide_charge = [atom]                           atoms whose charge counts but is not printed (a TS drawn with δ marks)
+    steps    = [{arrow, reactants, products}]      ReShiki reaction records: `arrow` indexes `arrows`, and reactants
+                                                   and products are lists of species, each a list of atoms
     lone_pairs = [[atom, angle, ...]]              degrees, 0 right, 90 down
     partial  = [[atom, "+" or "-", angle]]         δ+ / δ− marks
     charge_at = [[atom, angle]]                    where an atom's charge is printed, to keep it off its lone pairs
@@ -36,9 +40,23 @@ def sketch(spec: dict) -> dict:
     def point(x: float, y: float) -> dict:
         return {"x": x, "y": y}
 
+    # ReShiki takes a sketch's hydrogen counts as exact, so every carbon gets the count that fills its valence;
+    # a partial double bond (order 7) counts 1.5 and a forming or breaking bond (order 5) counts 0.5.
+    bonded = [0.0] * len(spec["atoms"])
+    for bond in spec.get("bonds", []):
+        order = bond[2] if len(bond) > 2 else 1
+        for end in bond[:2]:
+            bonded[end] += {7: 1.5, 5: 0.5}.get(order, order)
+
+    def hydrogens(i: int, a: list) -> int:
+        if len(a) > 4:
+            return a[4]
+        return max(0, round(4 - bonded[i] - abs(a[3] if len(a) > 3 else 0))) if a[0] == "C" else 0
+
     return {
         "atoms": [
-            {"element": a[0], "x": a[1], "y": a[2], "charge": a[3] if len(a) > 3 else 0, "hydrogens": a[4] if len(a) > 4 else 0, "isotope": 0, "variable": None, "color": None} for a in spec["atoms"]
+            {"element": a[0], "x": a[1], "y": a[2], "charge": a[3] if len(a) > 3 else 0, "hydrogens": hydrogens(i, a), "isotope": 0, "variable": None, "color": None}
+            for i, a in enumerate(spec["atoms"])
         ],
         "bonds": [{"a": b[0], "b": b[1], "order": b[2] if len(b) > 2 else 1, "display": b[3] if len(b) > 3 else "plain", "ring_arc": False} for b in spec.get("bonds", [])],
         "arrows": [{"start": point(a[0], a[1]), "end": point(a[2], a[3])} for a in spec.get("arrows", [])],
@@ -56,13 +74,12 @@ def subset(spec: dict, keep: list[int]) -> dict:
     index = {old: new for new, old in enumerate(keep)}
     xs = [spec["atoms"][i][1] for i in keep]
     bonds = [(k, b) for k, b in enumerate(spec.get("bonds", [])) if b[0] in index and b[1] in index]
-    bond_index = {old: new for new, (old, _) in enumerate(bonds)}
     return {
         "atoms": [spec["atoms"][i] for i in keep],
         "bonds": [[index[b[0]], index[b[1]], *b[2:]] for _, b in bonds],
         "captions": [c for c in spec.get("captions", []) if min(xs) < c[1] < max(xs)],
         "carbons": [index[i] for i in spec.get("carbons", []) if i in index],
-        "dashed": [bond_index[i] for i in spec.get("dashed", []) if i in bond_index],
+        "hide_charge": [index[i] for i in spec.get("hide_charge", []) if i in index],
         **{k: [[index[m[0]], *m[1:]] for m in spec.get(k, []) if m[0] in index] for k in ("lone_pairs", "partial", "charge_at")},
         "brackets": [b for b in spec.get("brackets", []) if b[0] < min(xs) and max(xs) < b[2]],
     }
@@ -101,10 +118,8 @@ def decorate(doc: dict, spec: dict) -> None:
     for bond in doc["bonds"]:
         if bond["order"] == 7:  # the sketch draws a partial double bond as two solid lines
             bond["secondary_display"] = "dashed"
-    for i in spec.get("dashed", []):
-        a, b = (atoms[k]["id"] for k in spec["bonds"][i][:2])
-        bond = next(bd for bd in doc["bonds"] if {bd["a"], bd["b"]} == {a, b})
-        bond["order"], bond["display"] = 0, "dotted"
+    for i in spec.get("hide_charge", []):
+        atoms[i].setdefault("display", {})["hide_charge"] = True
     for i, *angles in spec.get("lone_pairs", []):
         for angle in angles:
             mark(atoms[i], "lone_pair", angle)
@@ -128,6 +143,19 @@ def decorate(doc: dict, spec: dict) -> None:
                 "cubic": [world(*curve[2:4]), world(*curve[4:6])],
             }
         )
+    straight = [arrow["id"] for arrow in doc["arrows"] if arrow["kind"] != "curved"]  # in sketch order
+    for step in spec.get("steps", []):
+
+        def species(groups: list[list[int]]) -> list[dict]:
+            return [{"atoms": [atoms[i]["id"] for i in group], "coefficient": 1} for group in groups]
+
+        doc.setdefault("reactions", []).append({
+            "arrow": straight[step["arrow"]],
+            "reactants": species(step["reactants"]),
+            "products": species(step["products"]),
+            "agents": [],
+            "annotations": [],
+        })
     for x1, y1, x2, y2, superscript in spec.get("brackets", []):
         serial += 1
         doc.setdefault("graphics", []).append(
@@ -160,7 +188,7 @@ def draw(mcp, spec: dict, out: Path, stem: str, formats: tuple[str, ...] = ("rsk
         "composition": {"arrangement": "rows", "columns": 1, "width_pt": 540, "preserve_details": True},
     }
     handle = mcp.tool("compose", {"proposal": proposal, "style_document": None})["value"]["document"]
-    decorated = ("carbons", "dashed", "lone_pairs", "partial", "charge_at", "curved", "brackets")
+    decorated = ("carbons", "hide_charge", "steps", "lone_pairs", "partial", "charge_at", "curved", "brackets")
     if any(spec.get(k) for k in decorated) or any(b[2:3] == [7] for b in spec.get("bonds", [])):
         native = out / f"{stem}.rsk"
         save(handle, native, "rsk")

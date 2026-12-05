@@ -1,0 +1,44 @@
+title = "[1,5] Hydrogen shift: (Z)-1,3-pentadiene"
+order = 6
+chapter = 30
+section = "30.8"
+section_title = "Some Examples of Sigmatropic Rearrangements"
+openstax = "30-8-some-examples-of-sigmatropic-rearrangements"
+also = [{ section = "30.7", title = "Sigmatropic Rearrangements", openstax = "30-7-sigmatropic-rearrangements" }]
+charge = 0
+form = ["1-12"]
+break = ["5-12"]
+summary = """
+A [1,5] sigmatropic rearrangement: a hydrogen of the CH₃ group moves across the diene to the far end carbon while both double bonds shift by one position. \
+The hydrogen stays on one face of the π system the whole way (suprafacial). Without an isotope label the product is the same compound.\
+"""
+look_for = [
+  "At the TS the moving hydrogen is 1.41 Å from both end carbons and the four C–C bonds are nearly equal (1.38–1.41 Å).",
+  "The reactant HOMO−3 is the C–H σ bond that breaks; in the TS HOMO−1 the same hydrogen is bonded equally to both end carbons.",
+  "The forward and reverse barriers are identical because reactant and product are the same compound.",
+]
+
+[scheme]
+conditions = "heat"
+reactants = [{ smiles = 'C=C/C=C\C', label = "" }]
+products = [{ smiles = 'C=C/C=C\C', label = "" }]
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "HOMO"
+caption = "Diene HOMO, ψ₂"
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "HOMO−3"
+caption = "σ orbital of the C5–H bond that breaks"
+
+[[key_orbitals]]
+geometry = "ts"
+orbital = "HOMO−1"
+caption = "The moving hydrogen bonded equally to C1 and C5"
+
+[[key_orbitals]]
+geometry = "ts"
+orbital = "HOMO"
+caption = "On C1, C2, C4 and C5 (21 % each), with a node at C3 and at the moving hydrogen"

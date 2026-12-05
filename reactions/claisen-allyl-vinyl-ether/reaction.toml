@@ -1,0 +1,44 @@
+title = "Claisen rearrangement: allyl vinyl ether"
+order = 5
+chapter = 30
+section = "30.8"
+section_title = "Some Examples of Sigmatropic Rearrangements"
+openstax = "30-8-some-examples-of-sigmatropic-rearrangements"
+also = [{ section = "30.7", title = "Sigmatropic Rearrangements", openstax = "30-7-sigmatropic-rearrangements" }]
+charge = 0
+form = ["1-6"]
+break = ["3-4"]
+summary = """
+A [3,3] sigmatropic rearrangement with an oxygen in the chain: the O–C σ bond breaks while a new C–C σ bond forms between the two end carbons. \
+The enol ether becomes a carbonyl compound, 4-pentenal, and the strong C=O bond makes the reaction run downhill.\
+"""
+look_for = [
+  "The TS is early and uneven: the breaking O···C bond is 1.94 Å while the forming C···C bond is still 2.30 Å.",
+  "The reactant HOMO is the enol ether π orbital, with its largest share (42 %) on the end carbon that makes the new C–C bond.",
+  "In the product the LUMO is the new C=O π* orbital, 60 % on the carbonyl carbon.",
+]
+
+[scheme]
+conditions = "heat"
+reactants = [{ smiles = "C=COCC=C", label = "" }]
+products = [{ smiles = "C=CCCC=O", label = "" }]
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "HOMO"
+caption = "Enol ether π with the oxygen lone pair; largest on the end carbon C1"
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "LUMO"
+caption = "π* of the allyl C=C"
+
+[[key_orbitals]]
+geometry = "ts"
+orbital = "HOMO"
+caption = "Spread over the oxygen, the vinyl carbons and the allyl carbons: one delocalised six-atom system"
+
+[[key_orbitals]]
+geometry = "product"
+orbital = "LUMO"
+caption = "π* of the new C=O bond"

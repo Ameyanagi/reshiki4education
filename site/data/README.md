@@ -33,6 +33,7 @@ Atom and orbital indices are zero-based everywhere. Atom order is that of `react
 | `figures.profile` | `{svg, png, rsk}`: energy profile |
 | `figures.mo` | `{reactant, ts, product}` → `{svg, png, rsk}`: MO level diagram, HOMO−3 to LUMO+2. Also `status`: `"axis-unverified"`: ReShiki spaces the levels evenly beside a numeric eV axis (a ReShiki layout bug, also in the app), so the level labels are right and the axis is not |
 | `figures.orbitals` | `[{geometry, orbital, png}]` orbital surface pictures. Empty: ReShiki cannot render them without its window yet |
+| `figures.ibo` | Reserved for intrinsic bond orbitals along the path, from ReShiki when it provides them. Not written yet: the pipeline does not compute IBOs itself |
 | `figures.animation` | `{mp4, gif, glb}` path animation. `null`: ReShiki cannot export it without its window yet |
 | `files` | Files offered for download |
 
@@ -40,7 +41,7 @@ Atom and orbital indices are zero-based everywhere. Atom order is that of `react
 
 | File | Format |
 | --- | --- |
-| `scheme.*`, `mechanism.*`, `<geometry>-2d.svg` | ReShiki drawings from `reactions/<id>/drawings.toml`. `.rsk` opens in ReShiki; SVG text is outlined; PNG is 1200 dpi |
+| `scheme.*`, `mechanism.*`, `<geometry>-2d.svg` | ReShiki drawings from `reactions/<id>/drawings.toml`. `.rsk` opens in ReShiki, and `mechanism.rsk` carries reaction records (reactants → TS, TS → products), with TS partial bonds stored as dative bonds drawn dashed; SVG text is outlined; PNG is 1200 dpi |
 | `profile.*` | ReShiki's energy profile figure: R, TS‡ and P levels in kcal/mol, the IRC curve, and a 3D model at each level with forming (green) and breaking (red) bonds marked at the TS |
 | `mo-<geometry>.*` | ReShiki's MO diagram figure. Read the energies from the level labels: this ReShiki build draws the levels evenly spaced, not at their positions on the eV axis |
 | `input.xyz` | Starting geometry given to the TS search |

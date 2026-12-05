@@ -1,0 +1,40 @@
+title = "Electrocyclic ring closure: (2E,4Z,6E)-octatriene"
+order = 3
+chapter = 30
+section = "30.3"
+section_title = "Stereochemistry of Thermal Electrocyclic Reactions"
+openstax = "30-3-stereochemistry-of-thermal-electrocyclic-reactions"
+also = [{ section = "30.2", title = "Electrocyclic Reactions", openstax = "30-2-electrocyclic-reactions" }]
+charge = 0
+search = "gxtb"  # with product.xyz: a search from the bond change alone finds the conrotatory path to a strained ring
+form = ["1-6"]
+break = []
+summary = """
+On heating, the six π electrons of the triene reorganise in one step: the two ends of the conjugated chain join in a new σ bond \
+and the three double bonds become two. The ends rotate in opposite directions (disrotatory), so the E,Z,E triene gives only the cis-dimethyl ring.\
+"""
+look_for = [
+  "At the TS the two end carbons are 2.21 Å apart and all five C–C bonds along the chain are 1.39 Å: the π bonds are delocalised around the forming ring.",
+  "Play the path: the two methyl groups turn in opposite senses and stay on the same face (Me–C–C–Me dihedral 5° at the TS), which is the disrotatory closure the textbook predicts from the triene HOMO.",
+  "The TS HOMO−1 has its largest shares on the two end carbons and is bonding between them: the new σ bond forming.",
+]
+
+[scheme]
+conditions = "heat"
+reactants = [{ smiles = 'C/C=C/C=C\C=C\C', label = "" }]
+products = [{ smiles = "C[C@H]1C=CC=C[C@H]1C", label = "" }]
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "HOMO"
+caption = "Triene HOMO, ψ₃: bonding within each C=C, with a node across each C–C single bond"
+
+[[key_orbitals]]
+geometry = "ts"
+orbital = "HOMO−1"
+caption = "Largest on the two end carbons and bonding between them: the new σ bond forming"
+
+[[key_orbitals]]
+geometry = "product"
+orbital = "HOMO"
+caption = "HOMO (ψ₂) of the new ring diene"
