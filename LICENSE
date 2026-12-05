@@ -1,0 +1,18 @@
+reshiki4education licensing
+===========================
+
+The code, text, figures and data in this repository (the site, the pipeline,
+the reaction inputs and the generated files in site/data) are licensed, at
+your option, under either the MIT License (LICENSE-MIT) or the Apache License,
+Version 2.0 (LICENSE-APACHE). The SPDX expression for this choice is:
+
+    MIT OR Apache-2.0
+
+The site copies no text, figures or problems from OpenStax "Organic
+Chemistry: A Tenth Edition" (McMurry); it only links to the book and cites
+its chapter and section numbers.
+
+Third-party material keeps its own license and is excluded from this grant:
+the vendored @ameyanagi/reshiki-headless package (site/assets/reshiki/vendor,
+MIT OR Apache-2.0, with the third-party notices in its dist/licenses folder) and
+libraries loaded from CDNs at run time (three.js, MIT).

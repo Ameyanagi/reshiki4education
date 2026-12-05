@@ -29,4 +29,4 @@ Orbital surfaces are not precomputed. Web workers (`site/assets/orbital-worker.j
 
 ## License
 
-Content is shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), matching the OpenStax book it links to. The site links to the book and copies none of it.
+Licensed under either of [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option (`MIT OR Apache-2.0`); see [LICENSE](LICENSE). This covers the site, the pipeline and the generated data. The site links to the OpenStax book and cites its section numbers but copies none of its content. Vendored and CDN libraries keep their own licenses.
