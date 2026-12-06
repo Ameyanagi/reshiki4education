@@ -106,7 +106,7 @@ figcaption p { margin: 0; }
 /* In one column the path controls come straight after the 3D view, so the molecule stays in sight
    while you move along the path; the description and the orbital list follow. */
 @media (max-width: 1499px) {
-  .explorer-grid { display: flex; flex-direction: column; gap: 0; }
+  .explorer-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .specimen, .pathpanel { display: contents; }
   .stations { order: 1; margin-top: 0.75rem; }
   .chart { order: 2; }
