@@ -437,6 +437,14 @@
   "ts.xyz",
   "product.xyz",
   "irc.xyz",
-  "path-orbitals.json"
- ]
+  "path-orbitals.json",
+  "product-lowest.xyz"
+ ],
+ "product_lowest": {
+  "kcal": -21.77,
+  "xyz": "product-lowest.xyz",
+  "name": "the lowest pent-4-enal rotamer found",
+  "path_end_name": "a higher pent-4-enal rotamer",
+  "source": "conformers/product-rotamer.xyz"
+ }
 }
