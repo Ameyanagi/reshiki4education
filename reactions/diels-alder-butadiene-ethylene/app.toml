@@ -2,9 +2,6 @@
 # Atom numbers in captions are the site's (reactant.xyz order); the app numbers the ethylene carbons
 # the other way round, so its C5/C6 are our C6/C5.
 
-# The app's full results: its own IRC (from the same g-xTB TS) with localized orbitals along it.
-run = "reshiki-run.rsk"
-
 [animation]
 mp4 = "path.mp4"
 poster = "path-poster.png"

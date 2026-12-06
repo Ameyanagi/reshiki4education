@@ -186,7 +186,9 @@
  "engine": "axtb 0.2.0",
  "commands": [
   "reshiki --cli ts --reactant reactant.xyz --form 1-6 --break 1-2 --charge -1 --out-dir gfn2",
-  "reshiki --cli ts --refine gxtb --from gfn2 --charge -1 --out-dir gxtb"
+  "reshiki --cli ts --refine gxtb --from gfn2 --charge -1 --out-dir gxtb",
+  "reshiki --cli ts --refine gxtb --ts ts.xyz --reactant reactant.xyz --product product.xyz --out-dir ibo",
+  "reshiki --cli path-orbitals --from ibo --json path-orbitals-ibo.json --coefficients"
  ],
  "mechanism": {
   "svg": "mechanism.svg",
@@ -264,5 +266,6 @@
   "product.xyz",
   "irc.xyz",
   "path-orbitals.json"
- ]
+ ],
+ "ibo_path": "ibo-path.json"
 }

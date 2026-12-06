@@ -33,7 +33,7 @@ Atom and orbital indices are zero-based everywhere. Atom order is that of `react
 | `names` | `{reactant: [...], product: [...]}`: ReShiki's systematic names of the scheme's species, in scheme order |
 | `product_lowest` | `{kcal, xyz, name, path_end_name, source}` or absent: the lowest product form found by `pipeline/conformers.py` (g-xTB minima, same bonds as the path's product) among `reactions/<id>/product.xyz` and `reactions/<id>/conformers/product-*.xyz`; `kcal` is relative to the reactant. `energies_kcal` and `barrier_kcal` stay those of the path's own ends; the page's reaction energy and reverse barrier use `product_lowest` when present. `name` and `path_end_name` come from `reaction.toml`'s `[product_forms]`. No conformer search is run, so it is the lowest of those candidates only |
 | `path_orbitals` | File name of the orbitals along the path |
-| `ibo_path` | File name of the localized orbitals along the path (`ibo-path.json`), if the app's run was exported |
+| `ibo_path` | File name of the localized orbitals along the path (`ibo-path.json`) |
 | `figures.profile` | `{svg, png, rsk}`: energy profile |
 | `figures.mo` | `{reactant, ts, product}` → `{svg, png, rsk}`: MO level diagram, HOMO−3 to LUMO+2. Also `status`: `"axis-unverified"`: ReShiki spaces the levels evenly beside a numeric eV axis (a ReShiki layout bug, also in the app), so the level labels are right and the axis is not |
 | `figures.orbitals` | `[{geometry, orbital, caption, png, svg, rsk}]`: orbital pictures exported from the app. Empty without app exports |
@@ -68,7 +68,7 @@ Shells follow ReShiki's AO contract (`site/src/scripts/orbitals.js` evaluates th
 
 ### ibo-path.json
 
-Intrinsic bond orbitals (IBOs) along the IRC, decoded by `pipeline/ibo_path.py` from the app's full-results `.rsk`.
+Intrinsic bond orbitals (IBOs) along the IRC from `reshiki --cli path-orbitals --coefficients`, converted by `pipeline/ibo_path.py`.
 
 ```
 { "source": "...",
@@ -80,12 +80,12 @@ Intrinsic bond orbitals (IBOs) along the IRC, decoded by `pipeline/ibo_path.py` 
   "ibos": [{ "name": "π C3=C4 → σ C4–C6",      site atom numbers (1-based)
              "atoms": [...],                   every atom the orbital is assigned to along the path
              "delta_population": electrons the orbital moves (ReShiki's transferred charge),
-             "sparkline": [per frame] }] }     ½Σ|q − q₀| over atoms: 0 at the reactant, ≈1 for a π → σ shift
+             "sparkline": [per frame] }] }     ReShiki's population change: 0 at the reactant, ≈1 for a π → σ shift
 ```
 
-- The app's run is its own IRC from the same g-xTB TS, with its own atom order and orientation. The converter maps its atoms onto `ts.xyz` (all heavy-atom permutations, hydrogens by distance, Kabsch fit with reflection allowed) and rotates the p coefficients with the structure. The fit is checked to about 0.01 Å.
-- Each frame's `frame` is the nearest step of the site IRC. On a flat end the two runs drift apart (the separated reactants turn differently), so there a frame is placed at the same share of that side of the path. Draw a frame's own `atoms` with its orbitals, not `irc.xyz`.
-- Coefficients are sign-aligned to the previous frame.
+- `path-orbitals` needs the `irc-path.json` of a `ts --out-dir`, so the converter reruns the g-xTB refinement from `ts.xyz`, `reactant.xyz` and `product.xyz` (into `work/<id>/ibo/`). The rerun keeps the atom order and orientation (its TS is checked to 0.01 Å), but its IRC steps differ.
+- Each frame's `frame` is the nearest step of the site IRC. On a flat end the two runs can drift apart, so there a frame is placed at the same share of that side of the path. Draw a frame's own `atoms` with its orbitals, not `irc.xyz`.
+- `atoms` are 0-based. Coefficients are phase-aligned along the path by ReShiki. `ibos` are in ReShiki's rank order (electrons moved).
 
 ### path-orbitals.json
 

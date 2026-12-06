@@ -586,8 +586,9 @@ function explorer(root, mode) {
   const stage = createStage(el("viewer"), view);
   renderStations();
   if (mode === "ibo") {
-    // Start with the three localized orbitals that change most.
-    ibo.ibos.map((o, i) => [Math.abs(o.delta_population ?? 0), i]).sort((a, b) => b[0] - a[0]).slice(0, 3).forEach(([, i]) => state.ibos.add(i));
+    // Start with the localized orbitals that move electrons (at least 0.1 e; up to three).
+    const moving = ibo.ibos.map((o, i) => [Math.abs(o.delta_population ?? 0), i]).sort((a, b) => b[0] - a[0]);
+    moving.filter(([d], k) => k === 0 || d >= 0.1).slice(0, 3).forEach(([, i]) => state.ibos.add(i));
     renderIbos();
     state.frame = stationFrame.ts;
   } else {

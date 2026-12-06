@@ -231,7 +231,7 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
 
     {m.ibo_path && (
       <Explorer id="explore-ibo" mode="ibo" title="Localized orbitals along the path">
-        Tick the orbitals to show; each gets its own panel, and all panels turn and zoom together. Move along the path with the slider to see which bond becomes which.
+        {!ibo && "A localized orbital is one electron pair kept in one place: a bond or a lone pair, so it shows which bond becomes which. The orbitals that move the most electrons are shown first. "}Tick the orbitals to show; each gets its own panel, and all panels turn and zoom together. Move along the path with the slider to see which bond becomes which.
       </Explorer>
     )}
 

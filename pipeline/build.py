@@ -18,6 +18,7 @@ from pathlib import Path
 import app_exports
 import conformers
 import drawings
+import ibo_path
 import path_orbitals
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -260,11 +261,14 @@ def build(rid: str, mcp: Mcp, version: str, force: bool) -> dict:
     ts_frame = manifest["irc_kcal"].index(max(manifest["irc_kcal"]))
     path = path_orbitals.build(irc, ts_frame, manifest["key_orbitals"], work / "path", lambda xyz: orbitals(xyz, charge))
     (out / "path-orbitals.json").write_text(json.dumps(path, separators=(",", ":"), ensure_ascii=False))
+    ibo_path.write(out, work / "ibo", charge, lambda *args: run(cli(*args)))
+    manifest["commands"] += ibo_path.COMMANDS
     manifest |= {
         "mechanism": three("mechanism") if "mechanism" in drawn else None,
         "structures": structures,
         "names": names(spec),
         "path_orbitals": "path-orbitals.json",
+        "ibo_path": "ibo-path.json",
         "figures": {
             "profile": three("profile"),
             # ReShiki (the app too) draws the levels at equal spacing beside a numeric eV axis: work/evidence/mo-diagram-axis.

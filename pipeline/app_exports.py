@@ -1,4 +1,4 @@
-"""Exports from the ReShiki app that its CLI cannot make yet: animations, orbital pictures, localized orbitals.
+"""Exports from the ReShiki app that its CLI cannot make yet: animations, orbital pictures, localized-orbital pictures.
 
 reactions/<id>/app.toml names them and reactions/<id>/app/ holds them. build.py applies them after each
 build; to apply them to an existing build:
@@ -11,8 +11,6 @@ import shutil
 import sys
 import tomllib
 from pathlib import Path
-
-import ibo_path
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -35,9 +33,6 @@ def apply(rxn_dir: Path, out: Path, manifest: dict) -> None:
         figures["orbitals"] = spec["orbitals"]
     if "ibo" in spec:
         figures["ibo"] = spec["ibo"]
-    if "run" in spec:
-        ibo_path.write(src / spec["run"], out)
-        manifest["ibo_path"] = "ibo-path.json"
     manifest["files"] = [f for f in manifest["files"] if f not in copied] + copied
 
 
