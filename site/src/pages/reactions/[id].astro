@@ -51,6 +51,9 @@ const mo = moGeoms.length ? { n: ++count } : null;
 const ibo = f.ibo && (f.ibo.animation || f.ibo.pictures?.length || f.ibo.arrows) ? f.ibo : null;
 const iboAnimation = ibo?.animation ? { n: ++count, files: ibo.animation } : null;
 const iboPictures = ibo?.pictures?.length ? { n: ++count, items: ibo.pictures } : null;
+// ReShiki's pictures come as "<orbital>, reactant", "<orbital>, transition state", "<orbital>, product":
+// one row per orbital.
+const iboRows = Object.entries(Object.groupBy(iboPictures?.items ?? [], (p) => (p.caption ?? "").replace(/, [^,]*$/, "")));
 const iboArrows = ibo?.arrows ? { n: ++count, files: ibo.arrows } : null;
 
 const facts = [
@@ -185,12 +188,13 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
           )}
           {iboPictures && (
             <figure class="fig" id={`figure-${iboPictures.n}`}>
-              <div class="fig-body panels">
-                {iboPictures.items.map((p, i) => (
-                  <div class="panel">
-                    <Drawing id={id} files={p} alt={p.caption ?? "Localized orbital"} raster />
-                    <p class="panel-cap"><b>({letter(i)})</b> {p.caption}</p>
-                  </div>
+              <div class="fig-body panels ibo-rows">
+                {GEOMS.map((g) => <p class="col-head" aria-hidden="true">{GEOM_TITLES[g]}</p>)}
+                {iboRows.map(([name, pictures]) => (
+                  <>
+                    <p class="row-head">{name}</p>
+                    {pictures!.map((p) => <div class="panel"><Drawing id={id} files={p} alt={p.caption ?? "Localized orbital"} raster /></div>)}
+                  </>
                 ))}
               </div>
               <figcaption><p><b>Figure {iboPictures.n}.</b> Localized orbitals drawn by ReShiki ({m.level}).</p></figcaption>
@@ -209,14 +213,13 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
     <section class="band" id="explore" aria-labelledby="exploreTitle" data-pagefind-ignore hidden>
       <header class="band-head">
         <h2 id="exploreTitle">Turn it yourself</h2>
-        <p>Drag the model to turn it. Move along the reaction path with the slider, and choose the orbitals to show.</p>
+        <p>Drag the model to turn it, and pinch or Ctrl-scroll to zoom. Move along the reaction path with the slider, and choose the orbitals to show.</p>
       </header>
       <div class="explorer-grid">
         <div class="specimen">
           <div class="viewer-frame">
             <div class="viewer" id="viewer"></div>
             <div class="viewer ibo-grid" id="iboGrid" hidden></div>
-            <button type="button" class="chip touch-toggle" id="touchToggle" aria-pressed="false">Turn with touch</button>
             <button type="button" class="chip reset-view" id="resetView">Reset view</button>
             <p class="status" id="status" role="status"></p>
           </div>

@@ -277,8 +277,8 @@ function syncPanels() {
     }
     if (grid.children[k] !== panel.el) grid.insertBefore(panel.el, grid.children[k] ?? null); // list order
   });
-  // One column on a phone: three side by side would each be too small to read.
-  const n = want.length, cols = Math.min(n, NARROW.matches ? 1 : 3), rows = Math.ceil(n / cols);
+  // Two columns on a phone, so the panels stay square and the path slider stays in view below them.
+  const n = want.length, cols = Math.min(n, NARROW.matches ? 2 : 3), rows = Math.ceil(n / cols);
   grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
   // Square panels: the frame takes the grid's shape (within its maximum height).
   $("viewer").closest(".viewer-frame").style.aspectRatio = n > 1 ? `${cols} / ${rows}` : "";
@@ -402,7 +402,7 @@ function drawChart() {
   const tracks = state.mode === "mo" ? path?.tracks ?? [] : [];
   const n = energies.length;
   const ML = 52, MR = tracks.length ? (small ? 26 : 132) : 12, PAD = small ? 20 : 28;
-  const HP = small ? 190 : 220, HA = 46, HL = tracks.length ? (small ? 190 : 220) : 0, HB = 24;
+  const HP = small ? 150 : 220, HA = 46, HL = tracks.length ? (small ? 190 : 220) : 0, HB = 24;
   const H = HP + HA + HL + HB;
   const x0 = ML + PAD, x1 = W - MR - PAD;
   const x = (f) => x0 + (f / (n - 1)) * (x1 - x0);
@@ -583,12 +583,6 @@ function wire() {
   });
   $("iso").addEventListener("change", () => { stop(); prepare(); drawChart(); });
   $("resetView").addEventListener("click", () => { stage.fit(frames[stationFrame.ts], manifest.reacting_atoms); stage.render(); });
-  $("touchToggle").addEventListener("click", (e) => {
-    const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
-    e.currentTarget.setAttribute("aria-pressed", String(on));
-    $("viewer").classList.toggle("touch-on", on);
-    $("iboGrid").classList.toggle("touch-on", on);
-  });
   onThemeChange(() => view.stages.forEach((s) => { s.retheme(); s.render(); }));
   document.querySelectorAll("#modes button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
   // "Turn it in 3D" under a ReShiki orbital picture: follow that orbital here.

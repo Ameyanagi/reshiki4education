@@ -21,11 +21,6 @@ async function feature(id) {
   stage.fit(orb.atoms, manifest.reacting_atoms);
   stage.render();
   onThemeChange(() => { stage.retheme(); stage.render(); });
-  document.getElementById("touchToggle").addEventListener("click", (e) => {
-    const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
-    e.currentTarget.setAttribute("aria-pressed", String(on));
-    viewer.classList.toggle("touch-on", on);
-  });
   stage.setSurface(await orbitalMesh({ url: dataUrl(id, "orbitals-ts.json"), orbital: orbitalIndex(key.orbital, orb.homo), iso: 0.04 }, { urgent: true }));
   stage.render();
   if (!reducedMotion()) stage.spin(0.25);

@@ -71,13 +71,24 @@ figcaption p { margin: 0; }
 .linklike:disabled { color: var(--muted); text-decoration: none; cursor: default; }
 .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem 2.5rem; align-items: start; }
 /* Four pictures: two by two, never three and an orphan. */
-.panels:has(> .panel:nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, calc(50% - 1.25rem))), 1fr)); }
+@media (min-width: 560px) { .panels:has(> .panel:nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, calc(50% - 1.25rem))), 1fr)); } }
 /* 3D pictures share one square frame, so a row of them lines up. */
 .drawing.raster { aspect-ratio: 1; }
 .drawing.raster img { height: 100%; object-fit: contain; }
 .panel { min-width: 0; }
 .panel-cap { font-size: 0.875rem; line-height: 1.45; margin: 0.75rem 0 0; }
 .panel-cap span { display: block; color: var(--muted); }
+/* Localized-orbital pictures: one row per orbital, reactant to product across. */
+.panels.ibo-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem 1rem; }
+.ibo-rows .col-head { font-size: 0.8125rem; font-weight: 700; color: var(--muted); }
+.ibo-rows .row-head { grid-column: 1 / -1; margin: 0.9rem 0 0; font-size: 0.9375rem; font-weight: 600; }
+/* Phones: orbital pictures two across, so a figure is a screen or two, not five. */
+@media (max-width: 559px) {
+  .panels:has(.raster) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 0.75rem; }
+  .panels.ibo-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem 0.5rem; }
+  .drawing.raster { padding: 4px; }
+  .panel-cap { font-size: 0.8125rem; margin-top: 0.5rem; }
+}
 
 /* Sections after the figures: localized orbitals, and the 3D view to turn yourself */
 .hero-figure-slot { margin-top: clamp(1.75rem, 4vw, 2.75rem); }
@@ -90,26 +101,36 @@ figcaption p { margin: 0; }
 .band > .figures { margin-top: 1.75rem; }
 
 .explorer-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 1.25rem; align-items: start; }
-@media (max-width: 1499px) { .explorer-grid { grid-template-columns: 1fr; } }
+/* In one column the path controls come straight after the 3D view, so the molecule stays in sight
+   while you move along the path; the description and the orbital list follow. */
+@media (max-width: 1499px) {
+  .explorer-grid { display: flex; flex-direction: column; gap: 0; }
+  .specimen, .pathpanel { display: contents; }
+  .stations { order: 1; margin-top: 0.75rem; }
+  .chart { order: 2; }
+  .readout { order: 3; min-height: 0; }
+  .iso { order: 4; }
+  .modes { order: 5; align-self: flex-start; }
+  .ibos, .tracks { order: 6; }
+  .chart-note { order: 7; }
+}
 @media (min-width: 1500px) { .specimen { position: sticky; top: calc(var(--sl-nav-height) + 1rem); } }
 
 .viewer-frame { position: relative; aspect-ratio: 1 / 0.86; max-height: 78vh; width: 100%; background: var(--stage); border: 1px solid var(--rule); border-radius: var(--r-card); overflow: hidden; }
 .viewer canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .viewer canvas:active { cursor: grabbing; }
 @media (max-width: 1499px) { .viewer-frame { max-height: 60vh; } }
+@media (max-width: 559px) { .ibo-label { font-size: 0.72rem; left: 0.4rem; bottom: 0.3rem; } }
 @media (min-width: 700px) and (max-width: 1499px) { .viewer-frame { aspect-ratio: 16 / 10; } }
 .viewer { position: absolute; inset: 0; }
 .ibo-grid:not([hidden]) { display: grid; grid-auto-rows: minmax(0, 1fr); }
 .ibo-panel { position: relative; min-width: 0; min-height: 0; box-shadow: -1px -1px 0 var(--rule); }
 .ibo-panel canvas { position: absolute; inset: 0; }
 .ibo-label { position: absolute; left: 0.6rem; bottom: 0.5rem; margin: 0; display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; line-height: 1.3; pointer-events: none; z-index: 1; }
-@media (pointer: coarse) { .viewer:not(.touch-on) { pointer-events: none; } }
 .chip { position: absolute; top: 10px; font-size: 0.75rem; line-height: 1; padding: 0.45rem 0.6rem; border: 1px solid var(--rule); border-radius: var(--r-control); background: var(--surface); z-index: 2; }
 .chip:hover { border-color: var(--muted); }
 .chip[aria-pressed="true"] { background: var(--select); color: var(--surface); border-color: var(--select); }
 .reset-view { right: 10px; }
-.touch-toggle { left: 10px; display: none; }
-@media (pointer: coarse) { .touch-toggle { display: block; } }
 .status { position: absolute; bottom: 10px; right: 12px; margin: 0; font-size: 0.75rem; line-height: 1.2; color: var(--muted); pointer-events: none; z-index: 2; }
 
 .readout { font-size: 0.875rem; line-height: 1.5; margin-top: 1rem; min-height: 6.6rem; }

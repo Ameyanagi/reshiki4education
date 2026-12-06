@@ -142,3 +142,8 @@
   background: var(--reshiki-surface);
   border-color: var(--sl-color-gray-3);
 }
+
+/* The live orbital follows the headline and tagline on every screen, so a phone opens on what the site is. */
+[data-has-hero] .hero > .hero-html {
+  order: 2;
+}
