@@ -15,6 +15,16 @@ const book = "https://openstax.org/books/organic-chemistry/pages/";
 const CHART_SCALE = 4; // ReShiki's chart figures are exported small; its drawings use the default
 
 const sentence = (s: string) => s[0].toUpperCase() + s.slice(1);
+// A shell command broken before its options, with `\` continuations, to fit the column.
+const wrapCommand = (command: string) => {
+  const [head, ...options] = command.split(/ (?=--(?!cli))/);
+  const lines = [head];
+  for (const o of options) {
+    if (lines.at(-1)!.length + o.length < 44) lines[lines.length - 1] += ` ${o}`;
+    else lines.push(`    ${o}`);
+  }
+  return lines.join(" \\\n");
+};
 const list = (items: string[]) => (items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
 const names = m.names?.reactant?.length && m.names.product?.length
   ? ` ${sentence(m.names.reactant.join(" + "))} gives ${m.names.product.join(" + ")}.` : "";
@@ -242,7 +252,7 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
         <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <div>
           <h3>Run it yourself</h3>
-          <pre tabindex="0">{(m.commands ?? []).join("\n")}</pre>
+          <pre tabindex="0">{(m.commands ?? []).map(wrapCommand).join("\n")}</pre>
         </div>
       </div>
     </section>

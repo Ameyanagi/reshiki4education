@@ -21,6 +21,7 @@ let manifest, frames, energies, stationFrame, path, ibo, stage, prep, geo;
 // Localized orbitals get one panel each (ibo index -> { el, stage }), all turned and zoomed by one view.
 const view = createView(), panels = new Map();
 const MAX_PANELS = 6;
+const NARROW = matchMedia("(max-width: 559px)");
 
 const json = async (name) => {
   const r = await fetch(file(name));
@@ -56,6 +57,7 @@ async function main() {
   state.track = first ? trackOf(first) : path?.tracks.length ? 0 : -1;
   stage.fit(frames[stationFrame.ts], manifest.reacting_atoms);
   new ResizeObserver(drawChart).observe($("chart"));
+  NARROW.addEventListener("change", syncPanels);
   prepare();
   render();
 }
@@ -275,7 +277,8 @@ function syncPanels() {
     }
     if (grid.children[k] !== panel.el) grid.insertBefore(panel.el, grid.children[k] ?? null); // list order
   });
-  const n = want.length, cols = Math.min(n, 3), rows = Math.ceil(n / cols);
+  // One column on a phone: three side by side would each be too small to read.
+  const n = want.length, cols = Math.min(n, NARROW.matches ? 1 : 3), rows = Math.ceil(n / cols);
   grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
   // Square panels: the frame takes the grid's shape (within its maximum height).
   $("viewer").closest(".viewer-frame").style.aspectRatio = n > 1 ? `${cols} / ${rows}` : "";
@@ -364,6 +367,18 @@ function renderIbos() {
       <svg class="spark" viewBox="0 0 80 24" aria-hidden="true"><polyline points="${points}"/><line data-spark="${i}" y1="2" y2="22"/></svg>
       <span class="ibo-delta">${o.delta_population == null ? "" : `${num(o.delta_population, 2, true)} e`}</span></label>`;
   }).join("");
+  // Orbitals that gain or lose less than 0.1 e are bystanders: hide them behind a button.
+  const quiet = ibo.ibos.flatMap((o, i) => Math.abs(o.delta_population ?? 0) < 0.1 ? [i] : []);
+  if (quiet.length && quiet.length < ibo.ibos.length) {
+    quiet.forEach((i) => $("ibos").querySelector(`[data-ibo="${i}"]`).closest("label").classList.add("quiet"));
+    $("ibos").insertAdjacentHTML("beforeend", `<button type="button" class="linklike ibo-more" aria-expanded="false">Show ${quiet.length} orbitals that barely change</button>`);
+    const more = $("ibos").querySelector(".ibo-more");
+    more.addEventListener("click", () => {
+      const all = $("ibos").classList.toggle("all");
+      more.setAttribute("aria-expanded", String(all));
+      more.textContent = all ? "Show only the orbitals that change" : `Show ${quiet.length} orbitals that barely change`;
+    });
+  }
   $("ibos").querySelectorAll("input").forEach((box) => box.addEventListener("change", () => {
     if (box.checked && state.ibos.size >= MAX_PANELS) {
       box.checked = false;
