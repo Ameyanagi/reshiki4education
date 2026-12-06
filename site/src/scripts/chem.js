@@ -77,3 +77,42 @@ export function ircSvg(manifest) {
     ${e.map((v, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="1.5"/>`).join("")}
     ${level(0, "R", e[0] >= e[n - 1])}${level(ts, "TS‡", true)}${level(n - 1, "P", e[0] < e[n - 1])}</svg>`;
 }
+
+// Canonical orbitals followed along the path: HOMO and LUMO follow energy order; the others
+// follow one orbital's character from the structure it was picked at (`anchor`).
+export const byCharacter = (t) => t.anchor != null;
+// A short chemical name for a line's end: the caption up to its first comma, colon or bracket.
+export const shortName = (t) => (byCharacter(t) ? t.caption.split(/[,:]| \(/)[0].trim() : minus(t.label));
+
+// The followed orbitals' energies along the computed path, in the style of ircSvg: one line per
+// orbital, solid in energy order, dashed by character, lettered at its end.
+export function orbitalEnergySvg(manifest, path) {
+  const n = manifest.irc_kcal.length, ts = manifest.irc_kcal.indexOf(Math.max(...manifest.irc_kcal));
+  const W = 560, H = 370, L = 66, T = 36, B = 52, R = 34, PAD = 30;
+  const all = path.tracks.flatMap((t) => t.energies_ev);
+  const ticks = niceTicks(Math.min(...all), Math.max(...all), 5);
+  const lo = Math.min(...all, ...ticks), hi = Math.max(...all, ...ticks);
+  const x = (i) => L + PAD + (i / (n - 1)) * (W - L - R - 2 * PAD), y = (v) => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B);
+  const font = `font-family="Helvetica, Arial, sans-serif"`;
+  // End letters, pushed apart where lines finish close together.
+  const ends = path.tracks.map((t, i) => ({ i, y: y(t.energies_ev.at(-1)) })).sort((a, b) => a.y - b.y);
+  for (let k = 1; k < ends.length; k++) ends[k].y = Math.max(ends[k].y, ends[k - 1].y + 15);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>
+    <line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" stroke="#000"/>
+    ${ticks.map((t) => `<line x1="${L - 5}" x2="${L}" y1="${y(t)}" y2="${y(t)}" stroke="#000"/><text x="${L - 9}" y="${y(t) + 4.5}" text-anchor="end" font-size="13" ${font}>${num(t, 0)}</text>`).join("")}
+    <text transform="translate(16 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="14" ${font}>Orbital energy (eV)</text>
+    <line x1="${L}" x2="${W - 8}" y1="${H - B}" y2="${H - B}" stroke="#000"/>
+    ${[0, ts, n - 1].map((i) => `<line x1="${x(i)}" x2="${x(i)}" y1="${H - B}" y2="${H - B + 5}" stroke="#000"/><text x="${x(i)}" y="${H - B + 19}" text-anchor="middle" font-size="13" ${font}>${i}</text>`).join("")}
+    <text x="${(x(0) + x(n - 1)) / 2}" y="${H - 8}" text-anchor="middle" font-size="14" ${font}>Reaction coordinate (IRC step)</text>
+    <line x1="${x(ts)}" x2="${x(ts)}" y1="${T}" y2="${H - B}" stroke="#000" stroke-width="0.75" stroke-dasharray="2 3"/>
+    <text x="${x(ts)}" y="${T - 10}" text-anchor="middle" font-size="13" ${font}>TS‡</text>
+    <text x="${L + 8}" y="${T + 12}" font-size="12" ${font}>${esc(manifest.level.split(",")[0])}, ${path.frames.length} structures</text>
+    ${path.tracks.map((t, i) => {
+      const pts = t.energies_ev.map((e, k) => [x(path.frames[k]), y(e)]);
+      const end = ends.find((e) => e.i === i).y, [lx, ly] = pts.at(-1);
+      return `<path d="${pts.map(([px, py], k) => `${k ? "L" : "M"}${px.toFixed(1)},${py.toFixed(1)}`).join("")}" fill="none" stroke="#000" stroke-width="1.5"${byCharacter(t) ? ` stroke-dasharray="6 4"` : ""}/>
+        ${pts.map(([px, py]) => `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="1.8"/>`).join("")}
+        <path d="M${lx + 3},${ly} L${lx + 12},${end}" fill="none" stroke="#999" stroke-width="0.75"/>
+        <text x="${lx + 15}" y="${end + 4.5}" font-size="15" font-style="italic" font-weight="700" ${font}>${letter(i)}</text>`;
+    }).join("")}</svg>`;
+}

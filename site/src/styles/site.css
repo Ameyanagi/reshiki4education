@@ -87,6 +87,8 @@ figcaption p { margin: 0; }
   .panels:has(.raster) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 0.75rem; }
   .panels.ibo-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem 0.5rem; }
   .drawing.raster { padding: 4px; }
+  /* Thumbnails three across have no room for a menu button; their files are under Files. */
+  .ibo-rows .fig-menu-button { display: none; }
   .panel-cap { font-size: 0.8125rem; margin-top: 0.5rem; }
 }
 
@@ -110,9 +112,8 @@ figcaption p { margin: 0; }
   .chart { order: 2; }
   .readout { order: 3; min-height: 0; }
   .iso { order: 4; }
-  .modes { order: 5; align-self: flex-start; }
-  .ibos, .tracks { order: 6; }
-  .chart-note { order: 7; }
+  .ibos, .tracks { order: 5; }
+  .chart-note { order: 6; }
 }
 @media (min-width: 1500px) { .specimen { position: sticky; top: calc(var(--sl-nav-height) + 1rem); } }
 
@@ -293,11 +294,7 @@ pre { margin: 0; padding: 0.8rem 0.9rem; background: var(--wash); border-radius:
 .irc svg { display: block; width: 100%; height: auto; }
 .drawing.irc { max-width: 620px; }
 
-/* Localized orbitals: kind switch and the tick list */
-.modes { display: inline-flex; margin-top: 1rem; border: 1px solid var(--rule); border-radius: var(--r-control); overflow: hidden; max-width: 100%; }
-.modes button { font-size: 0.8125rem; line-height: 1.2; padding: 0.5rem 0.75rem; border: 0; background: var(--surface); color: var(--muted); }
-.modes button + button { border-left: 1px solid var(--rule); }
-.modes button[aria-pressed="true"] { background: var(--select); color: var(--surface); font-weight: 600; }
+/* Localized orbitals: the tick list */
 .ibos { display: grid; margin-top: 0.75rem; border-top: 1px solid var(--rule); }
 .ibos label { display: grid; grid-template-columns: auto auto minmax(0, 1fr) 80px 4.2rem; align-items: center; gap: 0.6rem; padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--rule); font-size: 0.875rem; line-height: 1.3; cursor: pointer; }
 .ibos label:hover { background: var(--wash); }

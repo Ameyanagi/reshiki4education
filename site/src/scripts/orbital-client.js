@@ -51,8 +51,8 @@ export function orbitalMesh(job, { urgent = false } = {}) {
   return promise;
 }
 
-// Drop background work that has not started (the selection changed).
-export function cancelBackground() {
-  workers.forEach((w) => w.postMessage({ cancel: true }));
+// Drop one owner's background work that has not started (its selection changed).
+export function cancelBackground(owner) {
+  workers.forEach((w) => w.postMessage({ cancel: true, owner }));
   for (const [key, hit] of meshes) if (hit instanceof Promise) meshes.delete(key);
 }

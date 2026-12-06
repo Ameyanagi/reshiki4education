@@ -55,3 +55,12 @@ export const reactions: Manifest[] = readdirSync(root, { withFileTypes: true })
 // Reaction energy and reverse barrier, to the lowest form of the product found.
 export const reactionKcal = (m: Manifest) => m.product_lowest?.kcal ?? m.energies_kcal.product;
 export const reverseKcal = (m: Manifest) => m.energies_kcal.ts - reactionKcal(m);
+
+// Canonical orbitals followed along the path (the pipeline's path-orbitals JSON), for the figure of
+// their energies. Only what the figure reads is typed.
+export interface PathOrbitals {
+  frames: number[];
+  tracks: { label: string; caption: string; anchor?: number | null; energies_ev: number[] }[];
+}
+export const pathOrbitals = (m: Manifest): PathOrbitals | null =>
+  m.path_orbitals ? JSON.parse(readFileSync(join(root, m.id, m.path_orbitals), "utf8")) : null;

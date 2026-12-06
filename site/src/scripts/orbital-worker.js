@@ -11,7 +11,7 @@ let busy = false;
 self.onmessage = ({ data }) => {
   if (data.cancel) {
     for (let i = queue.length - 1; i >= 0; i--)
-      if (!queue[i].urgent) self.postMessage({ id: queue.splice(i, 1)[0].id });
+      if (!queue[i].urgent && queue[i].owner === data.owner) self.postMessage({ id: queue.splice(i, 1)[0].id });
     return;
   }
   queue.push(data);

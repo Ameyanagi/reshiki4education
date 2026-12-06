@@ -2,8 +2,9 @@
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import Drawing from "../../components/Drawing.astro";
 import Motion from "../../components/Motion.astro";
-import { reactionKcal, reactions, reverseKcal, type Drawing as Files, type Manifest } from "../../lib/data";
-import { GEOMS, GEOM_NAMES, GEOM_TITLES, dataUrl, ircSvg, letter, minus, num } from "../../scripts/chem.js";
+import Explorer from "../../components/Explorer.astro";
+import { pathOrbitals, reactionKcal, reactions, reverseKcal, type Drawing as Files, type Manifest } from "../../lib/data";
+import { GEOMS, GEOM_NAMES, GEOM_TITLES, byCharacter, dataUrl, ircSvg, letter, minus, num, orbitalEnergySvg, shortName } from "../../scripts/chem.js";
 
 export const getStaticPaths = () => reactions.map((manifest) => ({ params: { id: manifest.id }, props: { manifest } }));
 interface Props { manifest: Manifest }
@@ -40,6 +41,11 @@ const lead: Files = m.mechanism ?? { svg: "scheme.svg", png: "scheme.png", rsk: 
 const mechanism = { n: ++count, alt: `${m.mechanism ? "Mechanism" : "Reaction scheme"}: ${m.title}`,
   caption: (lead.caption ?? (m.mechanism ? "Mechanism, with curved arrows for the movement of electron pairs." : "Reaction scheme.")) + names };
 const profile = { n: ++count };
+// The canonical orbitals' energies along the path, drawn from the same data as the 3D explorer.
+const path = pathOrbitals(m);
+const levels = path?.tracks.length ? { n: ++count, svg: orbitalEnergySvg(m, path),
+  key: path.tracks.map((t, i) => `(${letter(i)}) ${shortName(t)}`).join("; "),
+  mixed: path.tracks.some(byCharacter) && !path.tracks.every(byCharacter) } : null;
 const orbitals = f.orbitals?.length ? { n: ++count, items: f.orbitals.map((o) => {
   const key = m.key_orbitals?.find((k) => k.geometry === o.geometry && minus(k.orbital) === minus(o.orbital));
   const title = `${minus(o.orbital)} of the ${GEOM_NAMES[o.geometry]}`;
@@ -132,12 +138,21 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
         <div class="fig-body">
           {f.irc_profile
             ? <Drawing id={id} files={f.irc_profile} alt={`Energy along the reaction path: ${m.title}`} scale={CHART_SCALE} />
-            : <div class="drawing plate irc" data-irc data-schematic={f.profile?.rsk} role="img" aria-label={`Energy along the computed reaction path: ${m.title}`} set:html={ircSvg(m)} />}
+            : <div class="drawing plate irc" data-chart="irc" data-schematic={f.profile?.rsk} role="img" aria-label={`Energy along the computed reaction path: ${m.title}`} set:html={ircSvg(m)} />}
         </div>
         <figcaption><p><b>Figure {profile.n}.</b> {f.irc_profile?.caption ?? `Energy along the computed reaction path (IRC, ${m.level}); each point is one IRC step.`}{energy}</p>
           <p class="fig-tools"><a href="#explore">Follow this path in 3D</a></p></figcaption>
       </figure>
-      <section class="look fig-half">
+      {levels && (
+        <figure class="fig fig-half" id={`figure-${levels.n}`}>
+          <div class="fig-body">
+            <div class="drawing plate irc" data-chart="orbital-energies" role="img" aria-label={`Orbital energies along the computed reaction path: ${m.title}`} set:html={levels.svg} />
+          </div>
+          <figcaption><p><b>Figure {levels.n}.</b> Energies of the canonical orbitals along the same path ({m.level}): {levels.key}.{levels.mixed ? " Solid lines are the HOMO and LUMO in energy order; dashed lines follow one orbital by its character." : ""}</p>
+            <p class="fig-tools"><a href="#explore">Follow them in 3D</a></p></figcaption>
+        </figure>
+      )}
+      <section class:list={["look", { "fig-half": !levels }]}>
         <h2>What to look for</h2>
         <ul>{(m.look_for ?? []).map((text) => <li>{text}</li>)}</ul>
         {m.gas_phase_note && <p class="aside">{m.gas_phase_note}</p>}
@@ -172,6 +187,10 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
         </figure>
       )}
     </div>
+
+    <Explorer id="explore" mode="mo" title="Canonical orbitals along the path">
+      The orbitals of the whole molecule, with their energies in the lower graph. Drag the model to turn it; pinch or Ctrl-scroll to zoom. Move along the path with the slider, and pick an orbital to follow.
+    </Explorer>
 
     {ibo && (
       <section class="band" aria-labelledby="iboTitle">
@@ -210,44 +229,11 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
       </section>
     )}
 
-    <section class="band" id="explore" aria-labelledby="exploreTitle" data-pagefind-ignore hidden>
-      <header class="band-head">
-        <h2 id="exploreTitle">Turn it yourself</h2>
-        <p>Drag the model to turn it, and pinch or Ctrl-scroll to zoom. Move along the reaction path with the slider, and choose the orbitals to show.</p>
-      </header>
-      <div class="explorer-grid">
-        <div class="specimen">
-          <div class="viewer-frame">
-            <div class="viewer" id="viewer"></div>
-            <div class="viewer ibo-grid" id="iboGrid" hidden></div>
-            <button type="button" class="chip reset-view" id="resetView">Reset view</button>
-            <p class="status" id="status" role="status"></p>
-          </div>
-          <div class="readout" id="readout"></div>
-          <label class="iso" id="isoControl">
-            <span>Surface at |ψ| = <output id="isoValue">0.040</output></span>
-            <input type="range" id="iso" min="0.01" max="0.1" step="0.005" value="0.04" />
-          </label>
-        </div>
-        <div class="pathpanel">
-          <div class="stations" id="stations" role="group" aria-label="Jump to a structure on the path"></div>
-          <div class="chart" id="chart">
-            <svg id="chartSvg" role="img" aria-label="Energy and orbital energies along the reaction path"></svg>
-            <button type="button" class="play" id="play" aria-label="Play the reaction path">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path class="icon-play" d="M4.5 2.5v11l9-5.5z"/><path class="icon-pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>
-            </button>
-            <input type="range" id="frame" min="0" value="0" step="1" aria-label="Position along the reaction path" />
-          </div>
-          <div class="modes" id="modes" role="group" aria-label="Kind of orbital" hidden>
-            <button type="button" data-mode="ibo" aria-pressed="true">Localized orbitals</button>
-            <button type="button" data-mode="mo" aria-pressed="false">Canonical orbitals (advanced)</button>
-          </div>
-          <div class="ibos" id="ibos" role="group" aria-label="Localized orbitals to show" hidden></div>
-          <div class="tracks" id="tracks" role="group" aria-label="Orbital to follow"></div>
-          <p class="chart-note" id="chartNote"></p>
-        </div>
-      </div>
-    </section>
+    {m.ibo_path && (
+      <Explorer id="explore-ibo" mode="ibo" title="Localized orbitals along the path">
+        Tick the orbitals to show; each gets its own panel, and all panels turn and zoom together. Move along the path with the slider to see which bond becomes which.
+      </Explorer>
+    )}
 
     <section class="band calc">
       <header class="band-head"><h2>Calculation</h2></header>

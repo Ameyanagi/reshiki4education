@@ -1,0 +1,43 @@
+---
+// A 3D explorer of the computed path, filled in by src/scripts/reaction.js: canonical orbitals
+// (`mo`: one view, their energies charted under the profile) or localized orbitals (`ibo`: one
+// panel per ticked orbital). Parts are found by data-el within the section.
+interface Props { id: string; mode: "mo" | "ibo"; title: string }
+const { id, mode, title } = Astro.props;
+---
+
+<section class="band explorer" id={id} data-explorer={mode} aria-labelledby={`${id}-title`} data-pagefind-ignore hidden>
+  <header class="band-head">
+    <h2 id={`${id}-title`}>{title}</h2>
+    <p><slot /></p>
+  </header>
+  <div class="explorer-grid">
+    <div class="specimen">
+      <div class="viewer-frame">
+        <div class="viewer" data-el="viewer"></div>
+        {mode === "ibo" && <div class="viewer ibo-grid" data-el="iboGrid" hidden></div>}
+        <button type="button" class="chip reset-view" data-el="resetView">Reset view</button>
+        <p class="status" data-el="status" role="status"></p>
+      </div>
+      <div class="readout" data-el="readout"></div>
+      <label class="iso" data-el="isoControl">
+        <span>Surface at |ψ| = <output data-el="isoValue">0.040</output></span>
+        <input type="range" data-el="iso" min="0.01" max="0.1" step="0.005" value="0.04" />
+      </label>
+    </div>
+    <div class="pathpanel">
+      <div class="stations" data-el="stations" role="group" aria-label="Jump to a structure on the path"></div>
+      <div class="chart" data-el="chart">
+        <svg data-el="chartSvg" role="img" aria-label={mode === "mo" ? "Energy and orbital energies along the reaction path" : "Energy along the reaction path"}></svg>
+        <button type="button" class="play" data-el="play" aria-label="Play the reaction path">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path class="icon-play" d="M4.5 2.5v11l9-5.5z"/><path class="icon-pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>
+        </button>
+        <input type="range" data-el="frame" min="0" value="0" step="1" aria-label="Position along the reaction path" />
+      </div>
+      {mode === "ibo"
+        ? <div class="ibos" data-el="ibos" role="group" aria-label="Localized orbitals to show" hidden></div>
+        : <div class="tracks" data-el="tracks" role="group" aria-label="Orbital to follow" hidden></div>}
+      <p class="chart-note" data-el="chartNote"></p>
+    </div>
+  </div>
+</section>
