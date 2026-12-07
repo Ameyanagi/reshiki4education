@@ -366,21 +366,24 @@
     "orbital": "HOMO",
     "caption": "π bonds of the two C=C groups",
     "svg": "orbital-reactant-homo.svg",
-    "png": "orbital-reactant-homo.png"
+    "png": "orbital-reactant-homo.png",
+    "aspect": 1.176
    },
    {
     "geometry": "ts",
     "orbital": "HOMO−1",
     "caption": "Bonding across both partial σ bonds: C1···C6 forming and C3···C4 breaking",
     "svg": "orbital-ts-homo1.svg",
-    "png": "orbital-ts-homo1.png"
+    "png": "orbital-ts-homo1.png",
+    "aspect": 1.176
    },
    {
     "geometry": "ts",
     "orbital": "HOMO",
     "caption": "Mostly on the two central carbons, C2 and C5 (35 % each)",
     "svg": "orbital-ts-homo.svg",
-    "png": "orbital-ts-homo.png"
+    "png": "orbital-ts-homo.png",
+    "aspect": 1.176
    }
   ],
   "animation": null,
@@ -389,47 +392,56 @@
     {
      "caption": "σ C3–C4 → π C4=C5, reactant",
      "svg": "ibo-0-reactant.svg",
-     "png": "ibo-0-reactant.png"
+     "png": "ibo-0-reactant.png",
+     "aspect": 1.155
     },
     {
      "caption": "σ C3–C4 → π C4=C5, transition state",
      "svg": "ibo-0-ts.svg",
-     "png": "ibo-0-ts.png"
+     "png": "ibo-0-ts.png",
+     "aspect": 1.155
     },
     {
      "caption": "σ C3–C4 → π C4=C5, product",
      "svg": "ibo-0-product.svg",
-     "png": "ibo-0-product.png"
+     "png": "ibo-0-product.png",
+     "aspect": 1.155
     },
     {
      "caption": "π C5=C6 → σ C1–C6, reactant",
      "svg": "ibo-1-reactant.svg",
-     "png": "ibo-1-reactant.png"
+     "png": "ibo-1-reactant.png",
+     "aspect": 1.155
     },
     {
      "caption": "π C5=C6 → σ C1–C6, transition state",
      "svg": "ibo-1-ts.svg",
-     "png": "ibo-1-ts.png"
+     "png": "ibo-1-ts.png",
+     "aspect": 1.155
     },
     {
      "caption": "π C5=C6 → σ C1–C6, product",
      "svg": "ibo-1-product.svg",
-     "png": "ibo-1-product.png"
+     "png": "ibo-1-product.png",
+     "aspect": 1.155
     },
     {
      "caption": "π C1=C2 → π C2=C3, reactant",
      "svg": "ibo-2-reactant.svg",
-     "png": "ibo-2-reactant.png"
+     "png": "ibo-2-reactant.png",
+     "aspect": 1.155
     },
     {
      "caption": "π C1=C2 → π C2=C3, transition state",
      "svg": "ibo-2-ts.svg",
-     "png": "ibo-2-ts.png"
+     "png": "ibo-2-ts.png",
+     "aspect": 1.155
     },
     {
      "caption": "π C1=C2 → π C2=C3, product",
      "svg": "ibo-2-product.svg",
-     "png": "ibo-2-product.png"
+     "png": "ibo-2-product.png",
+     "aspect": 1.155
     }
    ]
   }

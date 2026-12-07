@@ -17,7 +17,7 @@ interface Orbitals { atoms: Atom[]; shells: Shell[]; energies_ev: number[]; occu
 interface IboFrame { frame: number; atoms: Atom[]; shell_coefficients: number[][]; coefficients: number[][] }
 interface IboPath { shells: Shell[]; frames: IboFrame[]; ibos: { name: string; delta_population: number }[] }
 interface KeyOrbital { geometry: "reactant" | "ts" | "product"; orbital: string; caption: string }
-interface Picture { geometry?: string; orbital?: string; caption: string; png: string; svg: string }
+interface Picture { geometry?: string; orbital?: string; caption: string; png: string; svg: string; aspect: number }
 interface Scene {
   showOrbitals(list: ({ orbital: number | string; iso?: number; colors?: string[] })[]): Promise<void>;
   render(options: { rotation: number[]; background: string }): Promise<string>;
@@ -137,7 +137,7 @@ function extent(svg: string): number[] {
 }
 
 // Write one figure's pictures cropped to the same box (their union, with a margin), so they keep one
-// scale, and rasterize each at 1200 px wide.
+// scale, and rasterize each at 1200 px wide. `aspect` (width / height) lets the page size the panels.
 function save(out: string, drawn: { stem: string; svg: string }[]) {
   const boxes = drawn.map((d) => extent(d.svg));
   const lo = [Math.min(...boxes.map((b) => b[0])), Math.min(...boxes.map((b) => b[1]))];
@@ -152,7 +152,7 @@ function save(out: string, drawn: { stem: string; svg: string }[]) {
     writeFileSync(join(out, `${stem}.svg`), cropped);
     const png = spawnSync("rsvg-convert", ["-w", "1200", "-h", String(Math.round((1200 * h) / w)), "-o", join(out, `${stem}.png`), join(out, `${stem}.svg`)]);
     if (png.status !== 0) throw new Error(`rsvg-convert ${stem}: ${png.stderr}`);
-    return { svg: `${stem}.svg`, png: `${stem}.png` };
+    return { svg: `${stem}.svg`, png: `${stem}.png`, aspect: +(w / h).toFixed(3) };
   });
 }
 

@@ -241,14 +241,16 @@
     "orbital": "LUMO",
     "caption": "σ*(C–Br), the acceptor orbital",
     "svg": "orbital-reactant-lumo.svg",
-    "png": "orbital-reactant-lumo.png"
+    "png": "orbital-reactant-lumo.png",
+    "aspect": 2.474
    },
    {
     "geometry": "ts",
     "orbital": "HOMO",
     "caption": "Cl···C···Br three-centre orbital with a node at carbon (non-bonding combination)",
     "svg": "orbital-ts-homo.svg",
-    "png": "orbital-ts-homo.png"
+    "png": "orbital-ts-homo.png",
+    "aspect": 2.474
    }
   ],
   "animation": null,
@@ -257,32 +259,38 @@
     {
      "caption": "σ C1–Br2 → n Br2, reactant",
      "svg": "ibo-0-reactant.svg",
-     "png": "ibo-0-reactant.png"
+     "png": "ibo-0-reactant.png",
+     "aspect": 2.492
     },
     {
      "caption": "σ C1–Br2 → n Br2, transition state",
      "svg": "ibo-0-ts.svg",
-     "png": "ibo-0-ts.png"
+     "png": "ibo-0-ts.png",
+     "aspect": 2.492
     },
     {
      "caption": "σ C1–Br2 → n Br2, product",
      "svg": "ibo-0-product.svg",
-     "png": "ibo-0-product.png"
+     "png": "ibo-0-product.png",
+     "aspect": 2.492
     },
     {
      "caption": "n Cl6 → σ C1–Cl6, reactant",
      "svg": "ibo-1-reactant.svg",
-     "png": "ibo-1-reactant.png"
+     "png": "ibo-1-reactant.png",
+     "aspect": 2.492
     },
     {
      "caption": "n Cl6 → σ C1–Cl6, transition state",
      "svg": "ibo-1-ts.svg",
-     "png": "ibo-1-ts.png"
+     "png": "ibo-1-ts.png",
+     "aspect": 2.492
     },
     {
      "caption": "n Cl6 → σ C1–Cl6, product",
      "svg": "ibo-1-product.svg",
-     "png": "ibo-1-product.png"
+     "png": "ibo-1-product.png",
+     "aspect": 2.492
     }
    ]
   }

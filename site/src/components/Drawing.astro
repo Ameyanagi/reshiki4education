@@ -9,5 +9,5 @@ const shown = raster ? files.png ?? files.svg : files.svg ?? files.png;
 ---
 
 <div class="drawing-frame" data-drawing={JSON.stringify(files)} data-alt={alt} data-scale={files.svg ? scale : 0.5}>
-  <div class:list={["drawing plate", { raster }]}><img src={dataUrl(id, shown ?? "")} alt={alt} decoding="async" loading={raster ? "lazy" : undefined} /></div>
+  <div class:list={["drawing plate", { raster }]} style={raster && files.aspect ? `aspect-ratio: ${files.aspect}` : undefined}><img src={dataUrl(id, shown ?? "")} alt={alt} decoding="async" loading={raster ? "lazy" : undefined} /></div>
 </div>

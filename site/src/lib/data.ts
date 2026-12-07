@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 export type Geometry = "reactant" | "ts" | "product";
-export interface Drawing { svg?: string; png?: string; rsk?: string; caption?: string }
+export interface Drawing { svg?: string; png?: string; rsk?: string; caption?: string; aspect?: number }
 export interface KeyOrbital { geometry: Geometry; orbital: string; caption: string }
 export interface Manifest {
   id: string;

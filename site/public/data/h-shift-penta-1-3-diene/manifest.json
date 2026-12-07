@@ -301,28 +301,32 @@
     "orbital": "HOMO",
     "caption": "Diene HOMO, ψ₂",
     "svg": "orbital-reactant-homo.svg",
-    "png": "orbital-reactant-homo.png"
+    "png": "orbital-reactant-homo.png",
+    "aspect": 1.068
    },
    {
     "geometry": "reactant",
     "orbital": "HOMO−3",
     "caption": "σ orbital of the C5–H bond that breaks",
     "svg": "orbital-reactant-homo3.svg",
-    "png": "orbital-reactant-homo3.png"
+    "png": "orbital-reactant-homo3.png",
+    "aspect": 1.068
    },
    {
     "geometry": "ts",
     "orbital": "HOMO−1",
     "caption": "The moving hydrogen bonded equally to C1 and C5",
     "svg": "orbital-ts-homo1.svg",
-    "png": "orbital-ts-homo1.png"
+    "png": "orbital-ts-homo1.png",
+    "aspect": 1.068
    },
    {
     "geometry": "ts",
     "orbital": "HOMO",
     "caption": "On C1, C2, C4 and C5 (21 % each), with a node at C3 and at the moving hydrogen",
     "svg": "orbital-ts-homo.svg",
-    "png": "orbital-ts-homo.png"
+    "png": "orbital-ts-homo.png",
+    "aspect": 1.068
    }
   ],
   "animation": null,
@@ -331,47 +335,56 @@
     {
      "caption": "σ C5–H12 → π C4=C5, reactant",
      "svg": "ibo-0-reactant.svg",
-     "png": "ibo-0-reactant.png"
+     "png": "ibo-0-reactant.png",
+     "aspect": 1.111
     },
     {
      "caption": "σ C5–H12 → π C4=C5, transition state",
      "svg": "ibo-0-ts.svg",
-     "png": "ibo-0-ts.png"
+     "png": "ibo-0-ts.png",
+     "aspect": 1.111
     },
     {
      "caption": "σ C5–H12 → π C4=C5, product",
      "svg": "ibo-0-product.svg",
-     "png": "ibo-0-product.png"
+     "png": "ibo-0-product.png",
+     "aspect": 1.111
     },
     {
      "caption": "π C1=C2 → σ C1–H12, reactant",
      "svg": "ibo-1-reactant.svg",
-     "png": "ibo-1-reactant.png"
+     "png": "ibo-1-reactant.png",
+     "aspect": 1.111
     },
     {
      "caption": "π C1=C2 → σ C1–H12, transition state",
      "svg": "ibo-1-ts.svg",
-     "png": "ibo-1-ts.png"
+     "png": "ibo-1-ts.png",
+     "aspect": 1.111
     },
     {
      "caption": "π C1=C2 → σ C1–H12, product",
      "svg": "ibo-1-product.svg",
-     "png": "ibo-1-product.png"
+     "png": "ibo-1-product.png",
+     "aspect": 1.111
     },
     {
      "caption": "π C3=C4 → π C2=C3, reactant",
      "svg": "ibo-2-reactant.svg",
-     "png": "ibo-2-reactant.png"
+     "png": "ibo-2-reactant.png",
+     "aspect": 1.111
     },
     {
      "caption": "π C3=C4 → π C2=C3, transition state",
      "svg": "ibo-2-ts.svg",
-     "png": "ibo-2-ts.png"
+     "png": "ibo-2-ts.png",
+     "aspect": 1.111
     },
     {
      "caption": "π C3=C4 → π C2=C3, product",
      "svg": "ibo-2-product.svg",
-     "png": "ibo-2-product.png"
+     "png": "ibo-2-product.png",
+     "aspect": 1.111
     }
    ]
   }
