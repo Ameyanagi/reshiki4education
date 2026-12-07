@@ -82,7 +82,7 @@ const summary = "Chloride replaces bromide on a methyl carbon and on a tertiary 
 <StarlightPage frontmatter={{ title, description: summary, tableOfContents: false }}>
   <div class="not-content ro reaction" id="compare" data-id={id}>
     <p class="crumb">Chapter 11 <span aria-hidden="true">/</span>
-      <a href={book + "11-4-the-sn1-reaction"}>11.4 The SN1 Reaction</a>, see also <a href={book + "11-2-the-sn2-reaction"}>11.2 The SN2 Reaction</a>,
+      <a href={book + "11-4-the-sn1-reaction"}>11.4 The SN1 Reaction</a>, see also <a href={book + "11-2-the-sn2-reaction"}>11.2 The SN2 Reaction</a>,{" "}
       <a href={book + "11-3-characteristics-of-the-sn2-reaction"}>11.3</a> and <a href={book + "11-5-characteristics-of-the-sn1-reaction"}>11.5</a></p>
     <p class="lead">{summary}</p>
 
@@ -107,7 +107,7 @@ const summary = "Chloride replaces bromide on a methyl carbon and on a tertiary 
           <li><b>The carbocation decides.</b> Breaking C–Br into ions costs {kcal(ions.methyl)} for CH₃⁺ but only {kcal(ions.tbu)} for (CH₃)₃C⁺, {kcal(ions.methyl - ions.tbu)} less: the three methyl groups stabilize the positive carbon (hyperconjugation, §7.9 and §11.5).</li>
           <li><b>No room at the back.</b> Started with chloride behind the C–Br bond of tert-butyl bromide, the transition-state search finds no SN2 saddle. It ends where the carbocation has already formed (C–Br {num(g["tert-butyl-backside-saddle.xyz"].c_br, 2)} Å, C–Cl {num(g["tert-butyl-backside-saddle.xyz"].c_cl, 2)} Å), and its path leads to the ion pair.</li>
           <li><b>Tight versus loose.</b> At the methyl SN2 transition state both halogens are within {num(Math.max(g["methyl-sn2-ts.xyz"].c_br, g["methyl-sn2-ts.xyz"].c_cl), 2)} Å of carbon. At the tert-butyl TS1, chloride is {num(g["tert-butyl-sn1-ts1.xyz"].c_cl, 2)} Å away and not bonded: the slow step is the substrate's own ionization, which is why SN1 follows rate = k[RX] (§11.4).</li>
-          <li><b>Ion pair.</b> In the intermediate, bromide still shields the face it left (C–Br {num(g["tert-butyl-sn1-ion-pair.xyz"].c_br, 2)} Å), so chloride bonds from the other face. This is the ion-pair picture §11.4 uses to explain why SN1 gives some excess inversion rather than a clean racemate.</li>
+          <li><b>Ion pair.</b> In the intermediate, bromide still sits on the face it left (C–Br {num(g["tert-butyl-sn1-ion-pair.xyz"].c_br, 2)} Å) and chloride bonds to the opposite face. That is the ion-pair picture §11.4 uses to explain why SN1 gives some excess inversion rather than a clean racemate (here chloride started on that side, so the model shows the picture rather than proving it).</li>
         </ul>
       </section>
     </div>
