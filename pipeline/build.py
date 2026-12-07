@@ -54,7 +54,8 @@ def read_xyz_frames(path: Path) -> list[dict]:
 def transition_state(rid: str, spec: dict, rxn_dir: Path, work: Path, force: bool) -> tuple[Path, list[str]]:
     """GFN2-xTB search, then g-xTB refinement (or one g-xTB search). Returns the directory of the best verified result."""
     gfn2, gxtb = work / "gfn2", work / "gxtb"
-    charge = ["--charge", str(spec.get("charge", 0))]
+    # The level options: the charge, and the implicit solvent (ALPB) when reaction.toml names one.
+    charge = ["--charge", str(spec.get("charge", 0)), *(["--alpb", spec["solvent"]] if "solvent" in spec else [])]
     bonds = [a for b in spec.get("form", []) for a in ("--form", b)]
     bonds += [a for b in spec.get("break", []) for a in ("--break", b)]
     commands = [
@@ -84,9 +85,10 @@ def transition_state(rid: str, spec: dict, rxn_dir: Path, work: Path, force: boo
     return gxtb, commands
 
 
-def orbitals(xyz: Path, charge: int) -> dict:
+def orbitals(xyz: Path, charge: int, solvent: str | None = None) -> dict:
     """g-xTB orbitals in the compact form the site's evaluator reads."""
-    out = json.loads(run(cli("calc", "--task", "orbitals", "--method", "gxtb", "--charge", str(charge), str(xyz))))
+    water = ["--alpb", solvent, "--solvent-correction", "gfn2"] if solvent else []  # g-xTB takes GFN2-xTB solvation
+    out = json.loads(run(cli("calc", "--task", "orbitals", "--method", "gxtb", "--charge", str(charge), *water, str(xyz))))
     orb = out["orbitals"]
     alpha = orb["alpha"]
     if orb["beta"] != "restricted":
@@ -208,8 +210,8 @@ def build(rid: str, mcp: Mcp, version: str, force: bool) -> dict:
     for name in ("reactant", "ts", "product", "irc"):
         shutil.copy(result_dir / f"{name}.xyz", out / f"{name}.xyz")
     shutil.copy(rxn_dir / "reactant.xyz", out / "input.xyz")
-    charge = spec.get("charge", 0)
-    orbs = {name: orbitals(out / f"{name}.xyz", charge) for name in ("reactant", "ts", "product")}
+    charge, solvent = spec.get("charge", 0), spec.get("solvent")
+    orbs = {name: orbitals(out / f"{name}.xyz", charge, solvent) for name in ("reactant", "ts", "product")}
     for name, orb in orbs.items():
         (out / f"orbitals-{name}.json").write_text(json.dumps(orb, separators=(",", ":")))
 
@@ -241,7 +243,8 @@ def build(rid: str, mcp: Mcp, version: str, force: bool) -> dict:
         "changing_bonds": pairs["form"] + pairs["break"],
         "reacting_atoms": sorted({a for b in pairs["form"] + pairs["break"] for a in b}),
         "key_orbitals": spec.get("key_orbitals", []),
-        "level": {"gxtb": "g-xTB", "gfn2": "GFN2-xTB"}[method] + ", gas phase",
+        "level": {"gxtb": "g-xTB", "gfn2": "GFN2-xTB"}[method] + (f", {solvent} (ALPB)" if solvent else ", gas phase"),
+        "solvent": solvent,
         "energies_kcal": {
             "reactant": 0.0,
             "ts": round((e["ts"] - e["reactant"]) * HARTREE_KCAL, 2),
@@ -258,9 +261,9 @@ def build(rid: str, mcp: Mcp, version: str, force: bool) -> dict:
     for name, orb in orbs.items():
         drawings.mo_diagram(mcp, orb, out, f"mo-{name}")
     ts_frame = manifest["irc_kcal"].index(max(manifest["irc_kcal"]))
-    path = path_orbitals.build(irc, ts_frame, manifest["key_orbitals"], work / "path", lambda xyz: orbitals(xyz, charge))
+    path = path_orbitals.build(irc, ts_frame, manifest["key_orbitals"], work / "path", lambda xyz: orbitals(xyz, charge, solvent))
     (out / "path-orbitals.json").write_text(json.dumps(path, separators=(",", ":"), ensure_ascii=False))
-    ibo_path.write(out, work / "ibo", charge, lambda *args: run(cli(*args)))
+    ibo_path.write(out, work / "ibo", charge, lambda *args: run(cli(*args)), solvent)
     manifest["commands"] += ibo_path.COMMANDS
     manifest |= {
         "mechanism": three("mechanism") if "mechanism" in drawn else None,

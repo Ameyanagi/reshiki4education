@@ -36,7 +36,7 @@ def read_xyz(path: Path) -> list[tuple[list[str], np.ndarray]]:
     return frames
 
 
-def write(out: Path, work: Path, charge: int, run: Callable[..., str]) -> None:
+def write(out: Path, work: Path, charge: int, run: Callable[..., str], solvent: str | None = None) -> None:
     """Write out/ibo-path.json for the path in out/ (ts.xyz, reactant.xyz, product.xyz, irc.xyz).
 
     `run(*args)` runs `reshiki --cli args`; work/ keeps the rerun path and the command's report.
@@ -44,7 +44,7 @@ def write(out: Path, work: Path, charge: int, run: Callable[..., str]) -> None:
     if not (work / "irc-path.json").exists():
         shutil.rmtree(work, ignore_errors=True)
         ends = [a for name in ("ts", "reactant", "product") for a in (f"--{name}", str(out / f"{name}.xyz"))]
-        run("ts", "--refine", "gxtb", *ends, "--charge", str(charge), "--out-dir", str(work))
+        run("ts", "--refine", "gxtb", *ends, "--charge", str(charge), *(["--alpb", solvent] if solvent else []), "--out-dir", str(work))
     report = work / "path-orbitals.json"
     if not report.exists():
         run("path-orbitals", "--from", str(work), "--json", str(report), "--coefficients")
@@ -116,8 +116,8 @@ if __name__ == "__main__":
     for rid in ids:
         print(f"== {rid}", flush=True)
         out = ROOT / "site" / "public" / "data" / rid
-        charge = tomllib.loads((ROOT / "reactions" / rid / "reaction.toml").read_text()).get("charge", 0)
-        write(out, ROOT / "work" / rid / "ibo", charge, lambda *a: build.run(build.cli(*a)))
+        spec = tomllib.loads((ROOT / "reactions" / rid / "reaction.toml").read_text())
+        write(out, ROOT / "work" / rid / "ibo", spec.get("charge", 0), lambda *a: build.run(build.cli(*a)), spec.get("solvent"))
         manifest = json.loads((out / "manifest.json").read_text())
         manifest["ibo_path"] = "ibo-path.json"
         manifest["commands"] = [c for c in manifest["commands"] if c not in COMMANDS] + COMMANDS
