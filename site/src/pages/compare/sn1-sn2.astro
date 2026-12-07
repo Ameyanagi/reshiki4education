@@ -35,7 +35,8 @@ const three = (stem: string) => ({ svg: `${stem}.svg`, png: `${stem}.png`, rsk: 
 const kcal = (v: number) => `${num(v)} kcal/mol`;
 
 // Figure 3: the highest point each route must pass, per substrate, from R–Br + Cl⁻ apart. Black on white
-// in the style of the other charts; a dashed bar is the ions' level (no saddle: ionization is uphill all the way).
+// in the style of the other charts; a dashed bar is the level of the separated ions (no saddle: ionization is
+// uphill all the way).
 function routesSvg(): string {
   const W = 560, H = 370, L = 66, T = 36, B = 64;
   const bars = [
@@ -50,9 +51,10 @@ function routesSvg(): string {
   const slot = (W - L - 16) / 4, cx = (i: number) => L + 8 + slot * (i + 0.5);
   const font = `font-family="Helvetica, Arial, sans-serif"`;
   const text = (x: number, yy: number, s: string, size = 13, extra = "") => `<text x="${x}" y="${yy}" text-anchor="middle" font-size="${size}" ${font} ${extra}>${s}</text>`;
+  const tickMarks = ticks.map((t) => `<line x1="${L - 5}" x2="${L}" y1="${y(t)}" y2="${y(t)}" stroke="#000"/><text x="${L - 9}" y="${y(t) + 4.5}" text-anchor="end" font-size="13" ${font}>${num(t, 0)}</text>`).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>
     <line x1="${L}" x2="${L}" y1="${T}" y2="${y(0)}" stroke="#000"/>
-    ${ticks.map((t) => `<line x1="${L - 5}" x2="${L}" y1="${y(t)}" y2="${y(t)}" stroke="#000"/><text x="${L - 9}" y="${y(t) + 4.5}" text-anchor="end" font-size="13" ${font}>${num(t, 0)}</text>`).join("")}
+    ${tickMarks}
     <text transform="translate(16 ${(T + y(0)) / 2}) rotate(-90)" text-anchor="middle" font-size="14" ${font}>ΔE from R–Br + Cl⁻ (kcal/mol)</text>
     <line x1="${L}" x2="${W - 8}" y1="${y(0)}" y2="${y(0)}" stroke="#000" stroke-width="0.75" stroke-dasharray="2 3"/>
     <line x1="${(cx(1) + cx(2)) / 2}" x2="${(cx(1) + cx(2)) / 2}" y1="${T}" y2="${H - 8}" stroke="#bbb"/>
