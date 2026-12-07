@@ -1,0 +1,215 @@
+{
+ "id": "butane",
+ "kind": "conformation",
+ "title": "Butane: anti, gauche and eclipsed",
+ "order": 112,
+ "chapter": 3,
+ "section": "3.7",
+ "section_title": "Conformations of Other Alkanes",
+ "openstax": "3-7-conformations-of-other-alkanes",
+ "summary": "Rotation about butane's central C2–C3 bond passes through two kinds of staggered conformation, anti and gauche, and two kinds of eclipsed one. Each point of the graph is one g-xTB optimization with the four carbons held in place at that dihedral angle.",
+ "look_for": [],
+ "also": [],
+ "level": "g-xTB, gas phase",
+ "reshiki_version": "0.17.1-nightly.20261207.47723050465.1",
+ "engine": "axtb 0.2.0",
+ "coordinate": {
+  "label": "C1–C2–C3–C4 dihedral angle",
+  "unit": "°",
+  "atoms": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "x": [
+  0,
+  15,
+  30,
+  45,
+  60,
+  75,
+  90,
+  105,
+  120,
+  135,
+  150,
+  165,
+  180,
+  195,
+  210,
+  225,
+  240,
+  255,
+  270,
+  285,
+  300,
+  315,
+  330,
+  345,
+  360
+ ],
+ "kcal": [
+  8.145,
+  6.852,
+  4.208,
+  1.896,
+  0.735,
+  0.711,
+  1.66,
+  2.981,
+  3.643,
+  3.107,
+  1.769,
+  0.502,
+  -0.0,
+  0.502,
+  1.769,
+  3.107,
+  3.643,
+  2.981,
+  1.66,
+  0.711,
+  0.735,
+  1.896,
+  4.208,
+  6.852,
+  8.145
+ ],
+ "frames": "scan.xyz",
+ "minima": {
+  "anti": {
+   "name": "anti",
+   "kcal": 0.0,
+   "xyz": "anti.xyz",
+   "lowest_frequency_cm1": 128.7,
+   "dihedral": 180.0
+  },
+  "gauche": {
+   "name": "gauche",
+   "kcal": 0.489,
+   "xyz": "gauche.xyz",
+   "lowest_frequency_cm1": 120.6,
+   "dihedral": 65.9
+  }
+ },
+ "transition_states": [
+  {
+   "name": "eclipsed, CH₃ ↔ H",
+   "kcal": 3.529,
+   "xyz": "ts-eclipsed-ch3-h.xyz",
+   "imaginary_cm1": -135.9,
+   "ends_kcal": [
+    0.0,
+    0.489
+   ],
+   "dihedral": 120.9,
+   "scan": {
+    "frame": 8,
+    "kcal": 3.643,
+    "angles": [
+     112.6,
+     112.6
+    ]
+   },
+   "angles": [
+    112.7,
+    112.7
+   ]
+  },
+  {
+   "name": "eclipsed, CH₃ ↔ CH₃",
+   "kcal": 5.804,
+   "xyz": "ts-eclipsed-ch3-ch3.xyz",
+   "imaginary_cm1": -193.6,
+   "ends_kcal": [
+    0.489,
+    0.489
+   ],
+   "dihedral": 0.0,
+   "scan": {
+    "frame": 0,
+    "kcal": 8.145,
+    "angles": [
+     112.6,
+     112.6
+    ]
+   },
+   "angles": [
+    116.5,
+    116.5
+   ]
+  }
+ ],
+ "points": [
+  {
+   "name": "eclipsed, CH₃ ↔ CH₃",
+   "frame": 0,
+   "kcal": 8.145
+  },
+  {
+   "name": "gauche",
+   "frame": 4,
+   "kcal": 0.735
+  },
+  {
+   "name": "eclipsed, CH₃ ↔ H",
+   "frame": 8,
+   "kcal": 3.643
+  },
+  {
+   "name": "anti",
+   "frame": 12,
+   "kcal": -0.0
+  }
+ ],
+ "book": [
+  {
+   "label": "Gauche above anti",
+   "kj": 3.8,
+   "kcal": 0.9,
+   "compare": "gauche"
+  },
+  {
+   "label": "Eclipsed (CH₃ ↔ H) above anti",
+   "kj": 16,
+   "kcal": 3.8,
+   "compare": "eclipsed, CH₃ ↔ H"
+  },
+  {
+   "label": "Eclipsed (CH₃ ↔ CH₃) above anti, estimate",
+   "kj": 19,
+   "kcal": 4.5,
+   "compare": "eclipsed, CH₃ ↔ CH₃"
+  }
+ ],
+ "views": {
+  "side": [
+   0.456422,
+   0.039972,
+   -0.888241,
+   0.033294
+  ],
+  "newman": [
+   0.549236,
+   0.279837,
+   -0.1327,
+   0.776158
+  ]
+ },
+ "commands": [
+  "reshiki --cli calculate --task opt+freq --method gxtb --convergence tight input.xyz",
+  "reshiki --cli calculate --task optimize --method gxtb --convergence tight --fix 1,2,3,4 scan-<angle>.xyz",
+  "reshiki --cli ts --method gxtb --reactant anti.xyz --product frame-060.xyz --out-dir ts-eclipsed-ch3-h",
+  "reshiki --cli ts --method gxtb --reactant gauche.xyz --product frame-300.xyz --out-dir ts-eclipsed-ch3-ch3"
+ ],
+ "files": [
+  "input.xyz",
+  "scan.xyz",
+  "anti.xyz",
+  "gauche.xyz",
+  "ts-eclipsed-ch3-h.xyz",
+  "ts-eclipsed-ch3-ch3.xyz"
+ ]
+}

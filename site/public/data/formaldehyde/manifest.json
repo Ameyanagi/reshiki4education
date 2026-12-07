@@ -1,0 +1,189 @@
+{
+ "id": "formaldehyde",
+ "kind": "molecule",
+ "title": "Formaldehyde: the polar C=O bond",
+ "order": 104,
+ "chapter": 2,
+ "section": "2.2",
+ "section_title": "Polar Covalent Bonds and Dipole Moments",
+ "openstax": "2-2-polar-covalent-bonds-and-dipole-moments",
+ "summary": "Oxygen is more electronegative than carbon, so the C=O bond of formaldehyde is polar: oxygen carries a partial negative charge, carbon a partial positive one, and the molecule has a large dipole moment. The orbitals show the same imbalance: the filled π orbital leans toward oxygen, and the empty π* orbital, where a nucleophile's electrons go (Chapter 19), leans toward carbon.",
+ "look_for": [
+  "The filled C=O π orbital (a) has most of its weight on oxygen.",
+  "The HOMO (b) is not the π bond but an oxygen lone pair, lying in the plane of the molecule.",
+  "The LUMO (c) is π*, larger on carbon: this is why nucleophiles add to the carbonyl carbon."
+ ],
+ "also": [
+  {
+   "section": "19.4",
+   "title": "Nucleophilic Addition Reactions of Aldehydes and Ketones",
+   "openstax": "19-4-nucleophilic-addition-reactions-of-aldehydes-and-ketones"
+  }
+ ],
+ "level": "g-xTB, gas phase",
+ "reshiki_version": "0.17.1-nightly.20261207.47723050465.1",
+ "engine": "axtb 0.2.0",
+ "energy_hartree": -114.5143475188727,
+ "dipole_debye": 2.74,
+ "dipole_book": 2.33,
+ "show_charges": [
+  1,
+  2
+ ],
+ "charges": [
+  0.2239,
+  -0.3958,
+  0.086,
+  0.086
+ ],
+ "lowest_frequency_cm1": 1202.4,
+ "homo_lumo_gap_ev": 9.66,
+ "geometry": [
+  {
+   "name": "C=O bond",
+   "atoms": [
+    0,
+    1
+   ],
+   "value": 119.8,
+   "unit": "pm"
+  },
+  {
+   "name": "C–H bond",
+   "atoms": [
+    0,
+    2
+   ],
+   "value": 109.9,
+   "unit": "pm"
+  },
+  {
+   "name": "H–C–H angle",
+   "atoms": [
+    2,
+    0,
+    3
+   ],
+   "value": 114.3,
+   "unit": "°"
+  }
+ ],
+ "key_orbitals": [
+  {
+   "orbital": "HOMO−1",
+   "index": 4,
+   "caption": "C=O π bond, larger on oxygen",
+   "energy_ev": -13.8848,
+   "p_coefficients": [
+    -0.665,
+    -1
+   ],
+   "nodes": 0,
+   "pi": true,
+   "atom_shares": [
+    0.306,
+    0.694,
+    0,
+    0
+   ],
+   "degenerate": 1
+  },
+  {
+   "orbital": "HOMO",
+   "index": 5,
+   "caption": "Oxygen lone pair, in the molecular plane",
+   "energy_ev": -9.9129,
+   "p_coefficients": [
+    0.214,
+    -1
+   ],
+   "nodes": 1,
+   "pi": false,
+   "atom_shares": [
+    0.072,
+    0.612,
+    0.158,
+    0.158
+   ],
+   "degenerate": 1
+  },
+  {
+   "orbital": "LUMO",
+   "index": 6,
+   "caption": "C=O π*, larger on carbon",
+   "energy_ev": -0.2485,
+   "p_coefficients": [
+    1,
+    -0.796
+   ],
+   "nodes": 1,
+   "pi": true,
+   "atom_shares": [
+    0.612,
+    0.388,
+    0,
+    0
+   ],
+   "degenerate": 1
+  }
+ ],
+ "pi_character": [
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  1,
+  0,
+  0,
+  0
+ ],
+ "view": [
+  0.839614,
+  -0.535652,
+  0.046995,
+  0.076922
+ ],
+ "orbitals": "orbitals.json",
+ "commands": [
+  "reshiki --cli calculate --task opt+freq --method gxtb --convergence tight input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "figures": {
+  "orbitals": [
+   {
+    "orbital": "HOMO−1",
+    "caption": "C=O π bond, larger on oxygen",
+    "svg": "orbital-homo1.svg",
+    "png": "orbital-homo1.png",
+    "aspect": 1.155
+   },
+   {
+    "orbital": "HOMO",
+    "caption": "Oxygen lone pair, in the molecular plane",
+    "svg": "orbital-homo.svg",
+    "png": "orbital-homo.png",
+    "aspect": 1.155
+   },
+   {
+    "orbital": "LUMO",
+    "caption": "C=O π*, larger on carbon",
+    "svg": "orbital-lumo.svg",
+    "png": "orbital-lumo.png",
+    "aspect": 1.155
+   }
+  ]
+ },
+ "files": [
+  "input.xyz",
+  "structure.xyz",
+  "orbitals.json",
+  "orbital-homo1.svg",
+  "orbital-homo1.png",
+  "orbital-homo.svg",
+  "orbital-homo.png",
+  "orbital-lumo.svg",
+  "orbital-lumo.png"
+ ]
+}

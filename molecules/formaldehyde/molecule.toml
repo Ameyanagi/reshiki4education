@@ -1,0 +1,47 @@
+title = "Formaldehyde: the polar C=O bond"
+order = 104
+chapter = 2
+section = "2.2"
+section_title = "Polar Covalent Bonds and Dipole Moments"
+openstax = "2-2-polar-covalent-bonds-and-dipole-moments"
+also = [{ section = "19.4", title = "Nucleophilic Addition Reactions of Aldehydes and Ketones", openstax = "19-4-nucleophilic-addition-reactions-of-aldehydes-and-ketones" }]
+shape = "planar"
+pi_atoms = [1, 2]
+dipole_book = 2.33
+show_charges = [1, 2]
+summary = """
+Oxygen is more electronegative than carbon, so the C=O bond of formaldehyde is polar: oxygen carries a partial negative charge, carbon a partial positive one, \
+and the molecule has a large dipole moment. The orbitals show the same imbalance: the filled π orbital leans toward oxygen, \
+and the empty π* orbital, where a nucleophile's electrons go (Chapter 19), leans toward carbon.\
+"""
+look_for = [
+  "The filled C=O π orbital (a) has most of its weight on oxygen.",
+  "The HOMO (b) is not the π bond but an oxygen lone pair, lying in the plane of the molecule.",
+  "The LUMO (c) is π*, larger on carbon: this is why nucleophiles add to the carbonyl carbon.",
+]
+
+[[geometry]]
+name = "C=O bond"
+atoms = [1, 2]
+[[geometry]]
+name = "C–H bond"
+atoms = [1, 3]
+[[geometry]]
+name = "H–C–H angle"
+atoms = [3, 1, 4]
+
+[[key_orbitals]]
+orbital = "HOMO-1"
+caption = "C=O π bond, larger on oxygen"
+pi = true
+larger_on = 2
+[[key_orbitals]]
+orbital = "HOMO"
+caption = "Oxygen lone pair, in the molecular plane"
+pi = false
+larger_on = 2
+[[key_orbitals]]
+orbital = "LUMO"
+caption = "C=O π*, larger on carbon"
+pi = true
+larger_on = 1

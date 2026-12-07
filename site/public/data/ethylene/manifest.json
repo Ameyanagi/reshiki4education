@@ -1,0 +1,178 @@
+{
+ "id": "ethylene",
+ "kind": "molecule",
+ "title": "Ethylene: the π bond",
+ "order": 102,
+ "chapter": 1,
+ "section": "1.8",
+ "section_title": "sp² Hybrid Orbitals and the Structure of Ethylene",
+ "openstax": "1-8-sp2-hybrid-orbitals-and-the-structure-of-ethylene",
+ "summary": "Each carbon of ethylene is sp²-hybridized: three σ bonds in the plane of the molecule and one 2p orbital standing perpendicular to it. The two 2p orbitals combine into a filled bonding π orbital, the HOMO, and an empty antibonding π* orbital, the LUMO.",
+ "look_for": [
+  "The π orbital (a) has one lobe above and one below the plane of the six atoms, the same sign on both carbons: no node between them.",
+  "The π* orbital (b) changes sign between the carbons: a node cuts the C=C bond.",
+  "All six atoms lie in one plane, and the C=C bond is shorter than the C–C bond of ethane (the book gives 153 pm)."
+ ],
+ "also": [
+  {
+   "section": "1.11",
+   "title": "Describing Chemical Bonds: Molecular Orbital Theory",
+   "openstax": "1-11-describing-chemical-bonds-molecular-orbital-theory"
+  }
+ ],
+ "level": "g-xTB, gas phase",
+ "reshiki_version": "0.17.1-nightly.20261207.47723050465.1",
+ "engine": "axtb 0.2.0",
+ "energy_hartree": -78.570587256934,
+ "dipole_debye": 0,
+ "charges": [
+  -0.211,
+  -0.211,
+  0.1055,
+  0.1055,
+  0.1055,
+  0.1055
+ ],
+ "lowest_frequency_cm1": 841.5,
+ "homo_lumo_gap_ev": 12.39,
+ "geometry": [
+  {
+   "name": "C=C bond",
+   "atoms": [
+    0,
+    1
+   ],
+   "value": 131.5,
+   "unit": "pm",
+   "book": 134
+  },
+  {
+   "name": "C–H bond",
+   "atoms": [
+    0,
+    2
+   ],
+   "value": 108,
+   "unit": "pm",
+   "book": 108.7
+  },
+  {
+   "name": "H–C–H angle",
+   "atoms": [
+    2,
+    0,
+    3
+   ],
+   "value": 115.8,
+   "unit": "°",
+   "book": 117.4
+  },
+  {
+   "name": "H–C–C angle",
+   "atoms": [
+    2,
+    0,
+    1
+   ],
+   "value": 122.1,
+   "unit": "°",
+   "book": 121.3
+  }
+ ],
+ "key_orbitals": [
+  {
+   "orbital": "HOMO",
+   "index": 5,
+   "caption": "π bond: the two 2p orbitals in phase",
+   "energy_ev": -10.5373,
+   "p_coefficients": [
+    -1,
+    -1
+   ],
+   "nodes": 0,
+   "pi": true,
+   "atom_shares": [
+    0.5,
+    0.5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 1
+  },
+  {
+   "orbital": "LUMO",
+   "index": 6,
+   "caption": "π*: the two 2p orbitals out of phase",
+   "energy_ev": 1.85,
+   "p_coefficients": [
+    1,
+    -1
+   ],
+   "nodes": 1,
+   "pi": true,
+   "atom_shares": [
+    0.5,
+    0.5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 1
+  }
+ ],
+ "pi_character": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "view": [
+  0.798253,
+  -0.601582,
+  -0.015023,
+  -0.025798
+ ],
+ "orbitals": "orbitals.json",
+ "commands": [
+  "reshiki --cli calculate --task opt+freq --method gxtb --convergence tight input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "figures": {
+  "orbitals": [
+   {
+    "orbital": "HOMO",
+    "caption": "π bond: the two 2p orbitals in phase",
+    "svg": "orbital-homo.svg",
+    "png": "orbital-homo.png",
+    "aspect": 1.107
+   },
+   {
+    "orbital": "LUMO",
+    "caption": "π*: the two 2p orbitals out of phase",
+    "svg": "orbital-lumo.svg",
+    "png": "orbital-lumo.png",
+    "aspect": 1.107
+   }
+  ]
+ },
+ "files": [
+  "input.xyz",
+  "structure.xyz",
+  "orbitals.json",
+  "orbital-homo.svg",
+  "orbital-homo.png",
+  "orbital-lumo.svg",
+  "orbital-lumo.png"
+ ]
+}

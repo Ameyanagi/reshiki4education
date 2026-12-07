@@ -1,0 +1,160 @@
+{
+ "id": "ethane",
+ "kind": "conformation",
+ "title": "Ethane: rotation about the C–C bond",
+ "order": 111,
+ "chapter": 3,
+ "section": "3.6",
+ "section_title": "Conformations of Ethane",
+ "openstax": "3-6-conformations-of-ethane",
+ "summary": "Turning one CH₃ group of ethane about the C–C bond takes the molecule from staggered, the lowest-energy conformation, through eclipsed, the highest, and back. Each point of the graph is one g-xTB optimization with the H–C–C–H dihedral angle held at that value.",
+ "look_for": [],
+ "also": [],
+ "level": "g-xTB, gas phase",
+ "reshiki_version": "0.17.1-nightly.20261207.47723050465.1",
+ "engine": "axtb 0.2.0",
+ "coordinate": {
+  "label": "H–C–C–H dihedral angle",
+  "unit": "°",
+  "atoms": [
+   2,
+   0,
+   1,
+   5
+  ]
+ },
+ "x": [
+  0,
+  15,
+  30,
+  45,
+  60,
+  75,
+  90,
+  105,
+  120,
+  135,
+  150,
+  165,
+  180,
+  195,
+  210,
+  225,
+  240,
+  255,
+  270,
+  285,
+  300,
+  315,
+  330,
+  345,
+  360
+ ],
+ "kcal": [
+  3.629,
+  3.02,
+  1.679,
+  0.471,
+  0.0,
+  0.473,
+  1.686,
+  3.026,
+  3.631,
+  3.028,
+  1.683,
+  0.471,
+  0.0,
+  0.471,
+  1.683,
+  3.028,
+  3.631,
+  3.026,
+  1.686,
+  0.473,
+  -0.0,
+  0.471,
+  1.679,
+  3.02,
+  3.629
+ ],
+ "frames": "scan.xyz",
+ "minima": {
+  "staggered": {
+   "name": "staggered",
+   "kcal": 0.0,
+   "xyz": "staggered.xyz",
+   "lowest_frequency_cm1": 352.9,
+   "dihedral": 300.0
+  }
+ },
+ "transition_states": [
+  {
+   "name": "eclipsed",
+   "kcal": 3.498,
+   "xyz": "ts-eclipsed.xyz",
+   "imaginary_cm1": -337.4,
+   "ends_kcal": [
+    0.0,
+    0.0
+   ],
+   "dihedral": 0.0,
+   "scan": {
+    "frame": 0,
+    "kcal": 3.629,
+    "angles": [
+     111.0,
+     111.0
+    ]
+   },
+   "angles": [
+    111.5,
+    111.5
+   ]
+  }
+ ],
+ "points": [
+  {
+   "name": "eclipsed",
+   "frame": 0,
+   "kcal": 3.629
+  },
+  {
+   "name": "staggered",
+   "frame": 4,
+   "kcal": 0.0
+  }
+ ],
+ "book": [
+  {
+   "label": "Rotation barrier, experiment",
+   "kj": 12,
+   "kcal": 2.9,
+   "compare": "barrier"
+  }
+ ],
+ "views": {
+  "side": [
+   0.840194,
+   0.537793,
+   -0.029812,
+   0.062958
+  ],
+  "newman": [
+   0.311348,
+   0.676647,
+   0.225744,
+   -0.627895
+  ]
+ },
+ "commands": [
+  "reshiki --cli calculate --task opt+freq --method gxtb --convergence tight input.xyz",
+  "reshiki --cli calculate --task optimize --method gxtb --convergence tight --fix 3,1,2,6 scan-<angle>.xyz",
+  "reshiki --cli ts --method gxtb --reactant staggered.xyz --product frame-060.xyz --out-dir ts-eclipsed"
+ ],
+ "files": [
+  "input.xyz",
+  "scan.xyz",
+  "staggered.xyz",
+  "ts-eclipsed.xyz"
+ ]
+}

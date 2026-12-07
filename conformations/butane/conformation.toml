@@ -1,0 +1,61 @@
+title = "Butane: anti, gauche and eclipsed"
+order = 112
+chapter = 3
+section = "3.7"
+section_title = "Conformations of Other Alkanes"
+openstax = "3-7-conformations-of-other-alkanes"
+dihedral = [1, 2, 3, 4]
+step = 15
+coordinate = "C1–C2–C3–C4 dihedral angle"
+summary = """
+Rotation about butane's central C2–C3 bond passes through two kinds of staggered conformation, anti and gauche, \
+and two kinds of eclipsed one. Each point of the graph is one g-xTB optimization with the four carbons held in place at that dihedral angle.\
+"""
+look_for = []
+
+[minima.anti]
+name = "anti"
+start = "input"
+[minima.gauche]
+name = "gauche"
+start = 60
+
+[[points]]
+name = "eclipsed, CH₃ ↔ CH₃"
+at = 0
+[[points]]
+name = "gauche"
+at = 60
+[[points]]
+name = "eclipsed, CH₃ ↔ H"
+at = 120
+[[points]]
+name = "anti"
+at = 180
+
+[[book]]
+label = "Gauche above anti"
+kj = 3.8
+kcal = 0.9
+compare = "gauche"
+[[book]]
+label = "Eclipsed (CH₃ ↔ H) above anti"
+kj = 16
+kcal = 3.8
+compare = "eclipsed, CH₃ ↔ H"
+[[book]]
+label = "Eclipsed (CH₃ ↔ CH₃) above anti, estimate"
+kj = 19
+kcal = 4.5
+compare = "eclipsed, CH₃ ↔ CH₃"
+
+[[transition_states]]
+id = "eclipsed-ch3-h"
+name = "eclipsed, CH₃ ↔ H"
+reactant = "anti"
+product = 60
+[[transition_states]]
+id = "eclipsed-ch3-ch3"
+name = "eclipsed, CH₃ ↔ CH₃"
+reactant = "gauche"
+product = 300

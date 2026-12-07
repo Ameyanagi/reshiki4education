@@ -1,0 +1,166 @@
+{
+ "id": "acetylene",
+ "kind": "molecule",
+ "title": "Acetylene: two π bonds",
+ "order": 103,
+ "chapter": 1,
+ "section": "1.9",
+ "section_title": "sp Hybrid Orbitals and the Structure of Acetylene",
+ "openstax": "1-9-sp-hybrid-orbitals-and-the-structure-of-acetylene",
+ "summary": "Each carbon of acetylene is sp-hybridized: two σ bonds along the molecular axis and two 2p orbitals at right angles to it and to each other. They make two π bonds, so the C≡C triple bond is one σ and two π bonds, and the molecule is a straight line.",
+ "look_for": [
+  "The two highest filled orbitals, (a) and (b), are the two π bonds: they have exactly the same energy and lie at right angles to each other.",
+  "Together the two π bonds wrap the C≡C axis in a cylinder of electron density.",
+  "The C≡C bond is shorter than the C=C bond of ethylene."
+ ],
+ "also": [],
+ "level": "g-xTB, gas phase",
+ "reshiki_version": "0.17.1-nightly.20261207.47723050465.1",
+ "engine": "axtb 0.2.0",
+ "energy_hartree": -77.32930148470295,
+ "dipole_debye": 0,
+ "charges": [
+  -0.1539,
+  -0.1539,
+  0.1539,
+  0.1539
+ ],
+ "lowest_frequency_cm1": 733.5,
+ "homo_lumo_gap_ev": 14.33,
+ "geometry": [
+  {
+   "name": "C≡C bond",
+   "atoms": [
+    0,
+    1
+   ],
+   "value": 119.1,
+   "unit": "pm",
+   "book": 120
+  },
+  {
+   "name": "C–H bond",
+   "atoms": [
+    0,
+    2
+   ],
+   "value": 106.3,
+   "unit": "pm",
+   "book": 106
+  },
+  {
+   "name": "H–C–C angle",
+   "atoms": [
+    2,
+    0,
+    1
+   ],
+   "value": 180,
+   "unit": "°",
+   "book": 180
+  }
+ ],
+ "key_orbitals": [
+  {
+   "orbital": "HOMO−1",
+   "index": 3,
+   "caption": "First π bond",
+   "energy_ev": -10.7602,
+   "pi": true,
+   "atom_shares": [
+    0.5,
+    0.5,
+    0,
+    0
+   ],
+   "degenerate": 2
+  },
+  {
+   "orbital": "HOMO",
+   "index": 4,
+   "caption": "Second π bond, at right angles to the first",
+   "energy_ev": -10.7602,
+   "pi": true,
+   "atom_shares": [
+    0.5,
+    0.5,
+    0,
+    0
+   ],
+   "degenerate": 2
+  },
+  {
+   "orbital": "LUMO",
+   "index": 5,
+   "caption": "π*, empty: out of phase between the carbons",
+   "energy_ev": 3.5712,
+   "pi": true,
+   "atom_shares": [
+    0.5,
+    0.5,
+    0,
+    0
+   ],
+   "degenerate": 2
+  }
+ ],
+ "pi_character": [
+  0,
+  0,
+  0,
+  1,
+  1,
+  1,
+  1,
+  0,
+  0,
+  0
+ ],
+ "view": [
+  0.066118,
+  -0.981455,
+  0.07902,
+  -0.161651
+ ],
+ "orbitals": "orbitals.json",
+ "commands": [
+  "reshiki --cli calculate --task opt+freq --method gxtb --convergence tight input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "figures": {
+  "orbitals": [
+   {
+    "orbital": "HOMO−1",
+    "caption": "First π bond",
+    "svg": "orbital-homo1.svg",
+    "png": "orbital-homo1.png",
+    "aspect": 1.116
+   },
+   {
+    "orbital": "HOMO",
+    "caption": "Second π bond, at right angles to the first",
+    "svg": "orbital-homo.svg",
+    "png": "orbital-homo.png",
+    "aspect": 1.116
+   },
+   {
+    "orbital": "LUMO",
+    "caption": "π*, empty: out of phase between the carbons",
+    "svg": "orbital-lumo.svg",
+    "png": "orbital-lumo.png",
+    "aspect": 1.116
+   }
+  ]
+ },
+ "files": [
+  "input.xyz",
+  "structure.xyz",
+  "orbitals.json",
+  "orbital-homo1.svg",
+  "orbital-homo1.png",
+  "orbital-homo.svg",
+  "orbital-homo.png",
+  "orbital-lumo.svg",
+  "orbital-lumo.png"
+ ]
+}
