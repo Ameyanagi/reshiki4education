@@ -1,0 +1,923 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120.239136pt" height="84.51237pt" viewBox="0 0 160.31885 112.68316">
+    <defs>
+        <linearGradient id="reshiki-3d-2" x1="106.60579" y1="206.64252" x2="106.501625" y2="208.00479" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c0c2c3"/>
+            <stop offset="0.4" stop-color="#f5f6f7"/>
+            <stop offset="1" stop-color="#bcbdbe"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-3" x1="106.60579" y1="206.64252" x2="106.501625" y2="208.00479" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#606060"/>
+            <stop offset="0.4" stop-color="#a0a0a0"/>
+            <stop offset="1" stop-color="#5d5d5d"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-6" x1="101.01376" y1="202.37949" x2="102.29475" y2="201.9044" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5f5f5f"/>
+            <stop offset="0.4" stop-color="#9f9f9f"/>
+            <stop offset="1" stop-color="#5c5c5c"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-7" x1="100.834915" y1="193.28632" x2="102.08006" y2="193.84866" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c0c1c3"/>
+            <stop offset="0.4" stop-color="#f5f6f7"/>
+            <stop offset="1" stop-color="#bbbdbe"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-8" x1="100.6465" y1="211.44087" x2="101.87859" y2="212.03127" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5f5f5f"/>
+            <stop offset="0.4" stop-color="#9f9f9f"/>
+            <stop offset="1" stop-color="#5c5c5c"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-10" x1="99.72265" y1="220.46689" x2="101.01416" y2="220.02121" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c0c1c3"/>
+            <stop offset="0.4" stop-color="#f5f6f7"/>
+            <stop offset="1" stop-color="#bbbdbe"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-11" x1="101.01376" y1="202.37949" x2="102.29475" y2="201.9044" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5e5e5e"/>
+            <stop offset="0.4" stop-color="#9f9f9f"/>
+            <stop offset="1" stop-color="#5c5c5c"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-12" x1="100.834915" y1="193.28632" x2="102.08006" y2="193.84866" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5e5e5e"/>
+            <stop offset="0.4" stop-color="#9f9f9f"/>
+            <stop offset="1" stop-color="#5c5c5c"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-13" x1="100.6465" y1="211.44087" x2="101.87859" y2="212.03127" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5e5e5e"/>
+            <stop offset="0.4" stop-color="#9f9f9f"/>
+            <stop offset="1" stop-color="#5b5b5b"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-14" x1="99.72265" y1="220.46689" x2="101.01416" y2="220.02121" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5e5e5e"/>
+            <stop offset="0.4" stop-color="#9e9e9e"/>
+            <stop offset="1" stop-color="#5b5b5b"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-17" x1="95.82636" y1="196.21307" x2="95.72519" y2="197.57558" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5d5d5d"/>
+            <stop offset="0.4" stop-color="#9e9e9e"/>
+            <stop offset="1" stop-color="#5b5b5b"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-18" x1="95.04342" y1="215.40118" x2="94.942184" y2="216.76367" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5d5d5d"/>
+            <stop offset="0.4" stop-color="#9d9d9d"/>
+            <stop offset="1" stop-color="#5a5a5a"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-19" x1="95.82636" y1="196.21307" x2="95.72519" y2="197.57558" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5b5b5b"/>
+            <stop offset="0.4" stop-color="#9c9c9c"/>
+            <stop offset="1" stop-color="#595959"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-20" x1="95.04342" y1="215.40118" x2="94.942184" y2="216.76367" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5b5b5b"/>
+            <stop offset="0.4" stop-color="#9c9c9c"/>
+            <stop offset="1" stop-color="#595959"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-22" x1="89.57526" y1="192.98285" x2="90.84641" y2="192.48207" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5a5a5a"/>
+            <stop offset="0.4" stop-color="#9b9b9b"/>
+            <stop offset="1" stop-color="#585858"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-23" x1="88.90485" y1="200.94731" x2="90.1386" y2="201.53421" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5a5a5a"/>
+            <stop offset="0.4" stop-color="#9b9b9b"/>
+            <stop offset="1" stop-color="#585858"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-25" x1="88.51262" y1="219.10109" x2="89.732765" y2="219.71579" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5a5a5a"/>
+            <stop offset="0.4" stop-color="#9b9b9b"/>
+            <stop offset="1" stop-color="#585858"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-26" x1="88.4893" y1="211.0705" x2="89.77161" y2="210.59897" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5a5a5a"/>
+            <stop offset="0.4" stop-color="#9b9b9b"/>
+            <stop offset="1" stop-color="#585858"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-27" x1="89.57526" y1="192.98285" x2="90.84641" y2="192.48207" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c0c1c2"/>
+            <stop offset="0.4" stop-color="#f4f5f7"/>
+            <stop offset="1" stop-color="#bbbcbe"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-29" x1="88.51262" y1="219.10109" x2="89.732765" y2="219.71579" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#bfc1c2"/>
+            <stop offset="0.4" stop-color="#f4f5f7"/>
+            <stop offset="1" stop-color="#bbbcbe"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-30" x1="88.90485" y1="200.94731" x2="90.1386" y2="201.53421" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#595959"/>
+            <stop offset="0.4" stop-color="#9a9a9a"/>
+            <stop offset="1" stop-color="#575757"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-31" x1="88.4893" y1="211.0705" x2="89.77161" y2="210.59897" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#595959"/>
+            <stop offset="0.4" stop-color="#9a9a9a"/>
+            <stop offset="1" stop-color="#575757"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-34" x1="84.10331" y1="204.97122" x2="84.00504" y2="206.33394" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#585858"/>
+            <stop offset="0.4" stop-color="#9a9a9a"/>
+            <stop offset="1" stop-color="#565656"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-35" x1="84.10331" y1="204.97122" x2="84.00504" y2="206.33394" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#bfc1c2"/>
+            <stop offset="0.4" stop-color="#f4f5f6"/>
+            <stop offset="1" stop-color="#babcbd"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-37" x1="111.69809" y1="202.14505" x2="113.06355" y2="202.19142" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#99080b"/>
+            <stop offset="0.4" stop-color="#d25456"/>
+            <stop offset="1" stop-color="#95080a"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-38" x1="111.69809" y1="202.14505" x2="113.06355" y2="202.19142" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#2634cc"/>
+            <stop offset="0.4" stop-color="#6e7aff"/>
+            <stop offset="1" stop-color="#2533c7"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-39" x1="111.392395" y1="210.91412" x2="112.75777" y2="210.96295" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#2634cc"/>
+            <stop offset="0.4" stop-color="#6e7aff"/>
+            <stop offset="1" stop-color="#2533c7"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-41" x1="111.392395" y1="210.91412" x2="112.75777" y2="210.96295" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#99080a"/>
+            <stop offset="0.4" stop-color="#d25456"/>
+            <stop offset="1" stop-color="#95080a"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-45" x1="213.16507" y1="24.468794" x2="213.38905" y2="25.680548" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c0c1c3"/>
+            <stop offset="0.4" stop-color="#f4f6f7"/>
+            <stop offset="1" stop-color="#bbbdbe"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-46" x1="213.16507" y1="24.468794" x2="213.38905" y2="25.680548" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5d5d5d"/>
+            <stop offset="0.4" stop-color="#9e9e9e"/>
+            <stop offset="1" stop-color="#5b5b5b"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-48" x1="208.21405" y1="38.63262" x2="209.1904" y2="37.880783" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c0c1c3"/>
+            <stop offset="0.4" stop-color="#f4f6f7"/>
+            <stop offset="1" stop-color="#bbbcbe"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-49" x1="207.545" y1="30.284426" x2="208.70474" y2="30.700974" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5c5c5c"/>
+            <stop offset="0.4" stop-color="#9d9d9d"/>
+            <stop offset="1" stop-color="#5a5a5a"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-51" x1="208.21405" y1="38.63262" x2="209.1904" y2="37.880783" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5c5c5c"/>
+            <stop offset="0.4" stop-color="#9d9d9d"/>
+            <stop offset="1" stop-color="#5a5a5a"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-52" x1="206.26274" y1="22.155499" x2="207.2312" y2="21.393536" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5c5c5c"/>
+            <stop offset="0.4" stop-color="#9d9d9d"/>
+            <stop offset="1" stop-color="#5a5a5a"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-53" x1="207.545" y1="30.284426" x2="208.70474" y2="30.700974" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5c5c5c"/>
+            <stop offset="0.4" stop-color="#9d9d9d"/>
+            <stop offset="1" stop-color="#5a5a5a"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-54" x1="204.2948" y1="14.008799" x2="205.46227" y2="14.403185" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c0c1c3"/>
+            <stop offset="0.4" stop-color="#f4f6f7"/>
+            <stop offset="1" stop-color="#bbbcbe"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-57" x1="206.26274" y1="22.155499" x2="207.2312" y2="21.393536" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5c5c5c"/>
+            <stop offset="0.4" stop-color="#9d9d9d"/>
+            <stop offset="1" stop-color="#5a5a5a"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-58" x1="204.2948" y1="14.008799" x2="205.46227" y2="14.403185" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5c5c5c"/>
+            <stop offset="0.4" stop-color="#9d9d9d"/>
+            <stop offset="1" stop-color="#5a5a5a"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-59" x1="201.72244" y1="35.47965" x2="201.93729" y2="36.693058" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5c5c5c"/>
+            <stop offset="0.4" stop-color="#9d9d9d"/>
+            <stop offset="1" stop-color="#595959"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-61" x1="199.00754" y1="18.084915" x2="199.23505" y2="19.296015" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5b5b5b"/>
+            <stop offset="0.4" stop-color="#9c9c9c"/>
+            <stop offset="1" stop-color="#595959"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-62" x1="201.72244" y1="35.47965" x2="201.93729" y2="36.693058" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5b5b5b"/>
+            <stop offset="0.4" stop-color="#9c9c9c"/>
+            <stop offset="1" stop-color="#595959"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-63" x1="199.00754" y1="18.084915" x2="199.23505" y2="19.296015" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5b5b5b"/>
+            <stop offset="0.4" stop-color="#9c9c9c"/>
+            <stop offset="1" stop-color="#585858"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-64" x1="195.3316" y1="40.31837" x2="196.48749" y2="40.74551" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5b5b5b"/>
+            <stop offset="0.4" stop-color="#9c9c9c"/>
+            <stop offset="1" stop-color="#585858"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-66" x1="193.87062" y1="33.33876" x2="194.86325" y2="32.60856" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5a5a5a"/>
+            <stop offset="0.4" stop-color="#9c9c9c"/>
+            <stop offset="1" stop-color="#585858"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-67" x1="195.3316" y1="40.31837" x2="196.48749" y2="40.74551" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c0c1c3"/>
+            <stop offset="0.4" stop-color="#f4f5f7"/>
+            <stop offset="1" stop-color="#bbbcbe"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-70" x1="192.45067" y1="24.104399" x2="193.62189" y2="24.487509" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5a5a5a"/>
+            <stop offset="0.4" stop-color="#9b9b9b"/>
+            <stop offset="1" stop-color="#585858"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-71" x1="191.72298" y1="16.957302" x2="192.68329" y2="16.185087" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5a5a5a"/>
+            <stop offset="0.4" stop-color="#9b9b9b"/>
+            <stop offset="1" stop-color="#585858"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-72" x1="193.87062" y1="33.33876" x2="194.86325" y2="32.60856" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5a5a5a"/>
+            <stop offset="0.4" stop-color="#9b9b9b"/>
+            <stop offset="1" stop-color="#585858"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-73" x1="192.45067" y1="24.104399" x2="193.62189" y2="24.48751" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5a5a5a"/>
+            <stop offset="0.4" stop-color="#9b9b9b"/>
+            <stop offset="1" stop-color="#575757"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-74" x1="191.72298" y1="16.957302" x2="192.68329" y2="16.185087" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c0c1c2"/>
+            <stop offset="0.4" stop-color="#f4f5f7"/>
+            <stop offset="1" stop-color="#bbbcbe"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-77" x1="187.81914" y1="29.072767" x2="188.03384" y2="30.2862" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#595959"/>
+            <stop offset="0.4" stop-color="#9b9b9b"/>
+            <stop offset="1" stop-color="#575757"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-78" x1="187.81914" y1="29.072767" x2="188.03384" y2="30.2862" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#bfc1c2"/>
+            <stop offset="0.4" stop-color="#f4f5f7"/>
+            <stop offset="1" stop-color="#bbbcbe"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-80" x1="219.5546" y1="26.652107" x2="219.49469" y2="27.88293" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#9a0c0f"/>
+            <stop offset="0.4" stop-color="#d35759"/>
+            <stop offset="1" stop-color="#960c0e"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-82" x1="219.5546" y1="26.652107" x2="219.49469" y2="27.88293" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#2937cc"/>
+            <stop offset="0.4" stop-color="#717cff"/>
+            <stop offset="1" stop-color="#2835c7"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-84" x1="212.36523" y1="26.33472" x2="212.31824" y2="27.566105" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#2836cc"/>
+            <stop offset="0.4" stop-color="#707cff"/>
+            <stop offset="1" stop-color="#2735c7"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-85" x1="212.36523" y1="26.33472" x2="212.31824" y2="27.566105" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#99090b"/>
+            <stop offset="0.4" stop-color="#d25456"/>
+            <stop offset="1" stop-color="#95090b"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-88" x1="298.14655" y1="215.72946" x2="298.1104" y2="216.80006" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c0c1c3"/>
+            <stop offset="0.4" stop-color="#f4f6f7"/>
+            <stop offset="1" stop-color="#bbbcbe"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-89" x1="298.14655" y1="215.72946" x2="298.1104" y2="216.80006" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5c5c5c"/>
+            <stop offset="0.4" stop-color="#9d9d9d"/>
+            <stop offset="1" stop-color="#5a5a5a"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-91" x1="303.68155" y1="206.06946" x2="304.63058" y2="205.57266" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c0c1c3"/>
+            <stop offset="0.4" stop-color="#f4f6f7"/>
+            <stop offset="1" stop-color="#bbbcbe"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-93" x1="303.05536" y1="212.30615" x2="303.98444" y2="212.83937" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5c5c5c"/>
+            <stop offset="0.4" stop-color="#9d9d9d"/>
+            <stop offset="1" stop-color="#5a5a5a"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-95" x1="302.64395" y1="220.52386" x2="303.61853" y2="220.07921" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5c5c5c"/>
+            <stop offset="0.4" stop-color="#9d9d9d"/>
+            <stop offset="1" stop-color="#5a5a5a"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-96" x1="319.73758" y1="216.65543" x2="319.5951" y2="217.71712" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c0c1c3"/>
+            <stop offset="0.4" stop-color="#f4f6f7"/>
+            <stop offset="1" stop-color="#bbbcbe"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-97" x1="303.68155" y1="206.06946" x2="304.63058" y2="205.57266" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5c5c5c"/>
+            <stop offset="0.4" stop-color="#9d9d9d"/>
+            <stop offset="1" stop-color="#595959"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-98" x1="303.05536" y1="212.30615" x2="303.98444" y2="212.83937" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5c5c5c"/>
+            <stop offset="0.4" stop-color="#9d9d9d"/>
+            <stop offset="1" stop-color="#595959"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-99" x1="302.63867" y1="226.7669" x2="303.53723" y2="227.35007" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c0c1c3"/>
+            <stop offset="0.4" stop-color="#f4f6f7"/>
+            <stop offset="1" stop-color="#bbbcbe"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-100" x1="302.64395" y1="220.52386" x2="303.61853" y2="220.07921" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5b5b5b"/>
+            <stop offset="0.4" stop-color="#9d9d9d"/>
+            <stop offset="1" stop-color="#595959"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-103" x1="302.63867" y1="226.7669" x2="303.53723" y2="227.35007" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5b5b5b"/>
+            <stop offset="0.4" stop-color="#9c9c9c"/>
+            <stop offset="1" stop-color="#595959"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-104" x1="309.71832" y1="208.30998" x2="309.6988" y2="209.38101" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5b5b5b"/>
+            <stop offset="0.4" stop-color="#9c9c9c"/>
+            <stop offset="1" stop-color="#595959"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-106" x1="308.94977" y1="223.87923" x2="308.90048" y2="224.94931" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5b5b5b"/>
+            <stop offset="0.4" stop-color="#9c9c9c"/>
+            <stop offset="1" stop-color="#595959"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-107" x1="309.71832" y1="208.30998" x2="309.6988" y2="209.38101" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5b5b5b"/>
+            <stop offset="0.4" stop-color="#9c9c9c"/>
+            <stop offset="1" stop-color="#585858"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-108" x1="319.73758" y1="216.65543" x2="319.5951" y2="217.71712" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5a5a5a"/>
+            <stop offset="0.4" stop-color="#9c9c9c"/>
+            <stop offset="1" stop-color="#585858"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-109" x1="308.94977" y1="223.87923" x2="308.90048" y2="224.94931" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5a5a5a"/>
+            <stop offset="0.4" stop-color="#9b9b9b"/>
+            <stop offset="1" stop-color="#585858"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-110" x1="315.34482" y1="213.18385" x2="316.29382" y2="212.68697" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5a5a5a"/>
+            <stop offset="0.4" stop-color="#9b9b9b"/>
+            <stop offset="1" stop-color="#585858"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-112" x1="315.0638" y1="205.83391" x2="315.96466" y2="206.4135" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5a5a5a"/>
+            <stop offset="0.4" stop-color="#9b9b9b"/>
+            <stop offset="1" stop-color="#585858"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-113" x1="314.9762" y1="220.48245" x2="315.87296" y2="221.06839" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5a5a5a"/>
+            <stop offset="0.4" stop-color="#9b9b9b"/>
+            <stop offset="1" stop-color="#585858"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-114" x1="315.34482" y1="213.18385" x2="316.29382" y2="212.68697" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5a5a5a"/>
+            <stop offset="0.4" stop-color="#9b9b9b"/>
+            <stop offset="1" stop-color="#585858"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-115" x1="315.0638" y1="205.83391" x2="315.96466" y2="206.4135" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c0c1c2"/>
+            <stop offset="0.4" stop-color="#f4f5f7"/>
+            <stop offset="1" stop-color="#bbbcbe"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-116" x1="314.9762" y1="220.48245" x2="315.87296" y2="221.06839" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5a5a5a"/>
+            <stop offset="0.4" stop-color="#9b9b9b"/>
+            <stop offset="1" stop-color="#585858"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-118" x1="313.96188" y1="227.73343" x2="314.91107" y2="227.23692" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5a5a5a"/>
+            <stop offset="0.4" stop-color="#9b9b9b"/>
+            <stop offset="1" stop-color="#585858"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-121" x1="313.96188" y1="227.73343" x2="314.91107" y2="227.23692" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c0c1c2"/>
+            <stop offset="0.4" stop-color="#f4f5f7"/>
+            <stop offset="1" stop-color="#bbbcbe"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-122" x1="321.3227" y1="216.42514" x2="321.32004" y2="217.49635" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#595959"/>
+            <stop offset="0.4" stop-color="#9a9a9a"/>
+            <stop offset="1" stop-color="#575757"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-124" x1="321.3227" y1="216.42514" x2="321.32004" y2="217.49635" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#2b38cc"/>
+            <stop offset="0.4" stop-color="#727eff"/>
+            <stop offset="1" stop-color="#2a37c7"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-126" x1="325.74274" y1="213.40404" x2="326.719" y2="213.84497" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#2a37cc"/>
+            <stop offset="0.4" stop-color="#717dff"/>
+            <stop offset="1" stop-color="#2936c7"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-127" x1="325.28012" y1="220.48753" x2="326.3007" y2="220.16203" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#2a37cc"/>
+            <stop offset="0.4" stop-color="#717dff"/>
+            <stop offset="1" stop-color="#2936c7"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-128" x1="325.74274" y1="213.40404" x2="326.719" y2="213.84497" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#990c0e"/>
+            <stop offset="0.4" stop-color="#d35759"/>
+            <stop offset="1" stop-color="#960c0e"/>
+        </linearGradient>
+        <linearGradient id="reshiki-3d-129" x1="325.28012" y1="220.48753" x2="326.3007" y2="220.16203" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#990b0e"/>
+            <stop offset="0.4" stop-color="#d35658"/>
+            <stop offset="1" stop-color="#960b0d"/>
+        </linearGradient>
+        <radialGradient id="reshiki-3d-1" cx="109.618286" cy="207.558" r="1.8484471" fx="108.91587" fy="206.78165" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f7f8f9"/>
+            <stop offset="0.6" stop-color="#f1f2f4"/>
+            <stop offset="1" stop-color="#c5c7c8"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-4" cx="103.489136" cy="207.08931" r="2.6521196" fx="102.48132" fy="205.97542" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b4b4b4"/>
+            <stop offset="0.6" stop-color="#777777"/>
+            <stop offset="1" stop-color="#616161"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-5" cx="103.0956" cy="189.94038" r="1.8484471" fx="102.39319" fy="189.16405" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f7f8f9"/>
+            <stop offset="0.6" stop-color="#f0f2f4"/>
+            <stop offset="1" stop-color="#c5c6c8"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-9" cx="101.70085" cy="224.10529" r="1.8484471" fx="100.998436" fy="223.32893" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f7f8f9"/>
+            <stop offset="0.6" stop-color="#f0f2f4"/>
+            <stop offset="1" stop-color="#c5c6c8"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-15" cx="99.81938" cy="197.19458" r="2.6521196" fx="98.81158" fy="196.0807" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b3b3b3"/>
+            <stop offset="0.6" stop-color="#757575"/>
+            <stop offset="1" stop-color="#606060"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-16" cx="99.035965" cy="216.38283" r="2.6521196" fx="98.02815" fy="215.26894" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b3b3b3"/>
+            <stop offset="0.6" stop-color="#747474"/>
+            <stop offset="1" stop-color="#606060"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-21" cx="91.73218" cy="196.59407" r="2.6521196" fx="90.72437" fy="195.48018" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b1b1b1"/>
+            <stop offset="0.6" stop-color="#717171"/>
+            <stop offset="1" stop-color="#5d5d5d"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-24" cx="90.94964" cy="215.78201" r="2.6521196" fx="89.94183" fy="214.66812" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b1b1b1"/>
+            <stop offset="0.6" stop-color="#707070"/>
+            <stop offset="1" stop-color="#5c5c5c"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-28" cx="88.68949" cy="188.87085" r="1.8484471" fx="87.98708" fy="188.09451" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f6f7f8"/>
+            <stop offset="0.6" stop-color="#eff1f3"/>
+            <stop offset="1" stop-color="#c4c6c7"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-32" cx="87.295746" cy="223.03485" r="1.8484471" fx="86.59334" fy="222.25851" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f6f7f8"/>
+            <stop offset="0.6" stop-color="#eff1f3"/>
+            <stop offset="1" stop-color="#c4c6c7"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-33" cx="87.31127" cy="205.88745" r="2.6521196" fx="86.30347" fy="204.77356" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b0b0b0"/>
+            <stop offset="0.6" stop-color="#6f6f6f"/>
+            <stop offset="1" stop-color="#5b5b5b"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-36" cx="80.79708" cy="205.41771" r="1.8484471" fx="80.09467" fy="204.64136" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f6f7f8"/>
+            <stop offset="0.6" stop-color="#eff1f3"/>
+            <stop offset="1" stop-color="#c4c5c7"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-40" cx="112.529755" cy="197.7831" r="2.491385" fx="111.58302" fy="196.73671" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#dc787a"/>
+            <stop offset="0.6" stop-color="#bf0a0d"/>
+            <stop offset="1" stop-color="#9c080b"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-42" cx="112.23189" cy="206.55338" r="2.5717523" fx="111.25462" fy="205.47325" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#8d96ff"/>
+            <stop offset="0.6" stop-color="#2f41ff"/>
+            <stop offset="1" stop-color="#2735d1"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-43" cx="111.91827" cy="215.3237" r="2.491385" fx="110.97154" fy="214.27733" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#dc787a"/>
+            <stop offset="0.6" stop-color="#bf0a0d"/>
+            <stop offset="1" stop-color="#9c080a"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-44" cx="216.71123" cy="24.439877" r="1.6672041" fx="216.0777" fy="23.73965" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f7f8f9"/>
+            <stop offset="0.6" stop-color="#f0f2f4"/>
+            <stop offset="1" stop-color="#c5c6c8"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-47" cx="210.99759" cy="41.237473" r="1.6672041" fx="210.36404" fy="40.537243" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f7f8f9"/>
+            <stop offset="0.6" stop-color="#f0f2f3"/>
+            <stop offset="1" stop-color="#c5c6c8"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-50" cx="209.84288" cy="25.709465" r="2.3920755" fx="208.9339" fy="24.704792" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b2b2b2"/>
+            <stop offset="0.6" stop-color="#737373"/>
+            <stop offset="1" stop-color="#5f5f5f"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-55" cx="206.106" cy="10.572416" r="1.6672041" fx="205.47246" fy="9.87219" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f7f8f9"/>
+            <stop offset="0.6" stop-color="#f0f2f3"/>
+            <stop offset="1" stop-color="#c5c6c8"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-56" cx="206.40686" cy="35.275932" r="2.3920755" fx="205.49788" fy="34.271263" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b2b2b2"/>
+            <stop offset="0.6" stop-color="#737373"/>
+            <stop offset="1" stop-color="#5e5e5e"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-60" cx="203.65106" cy="17.83957" r="2.3920755" fx="202.74207" fy="16.8349" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b2b2b2"/>
+            <stop offset="0.6" stop-color="#737373"/>
+            <stop offset="1" stop-color="#5e5e5e"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-65" cx="197.25285" cy="36.896774" r="2.3920755" fx="196.34387" fy="35.892105" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b1b1b1"/>
+            <stop offset="0.6" stop-color="#717171"/>
+            <stop offset="1" stop-color="#5d5d5d"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-68" cx="194.56622" cy="44.167107" r="1.6672041" fx="193.9327" fy="43.46688" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f6f7f8"/>
+            <stop offset="0.6" stop-color="#eff1f3"/>
+            <stop offset="1" stop-color="#c4c6c7"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-69" cx="194.59154" cy="19.541363" r="2.3920755" fx="193.68254" fy="18.53669" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b1b1b1"/>
+            <stop offset="0.6" stop-color="#717171"/>
+            <stop offset="1" stop-color="#5c5c5c"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-75" cx="191.48102" cy="29.050547" r="2.3920755" fx="190.57204" fy="28.045874" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b0b0b0"/>
+            <stop offset="0.6" stop-color="#707070"/>
+            <stop offset="1" stop-color="#5c5c5c"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-76" cx="189.81473" cy="13.601027" r="1.6672041" fx="189.1812" fy="12.900801" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f6f7f8"/>
+            <stop offset="0.6" stop-color="#eff1f3"/>
+            <stop offset="1" stop-color="#c4c6c7"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-79" cx="184.37195" cy="30.30842" r="1.6672041" fx="183.7384" fy="29.608194" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f6f7f8"/>
+            <stop offset="0.6" stop-color="#eff1f3"/>
+            <stop offset="1" stop-color="#c4c6c7"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-81" cx="223.61496" cy="27.466621" r="2.2471013" fx="222.76106" fy="26.522839" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#dc7b7d"/>
+            <stop offset="0.6" stop-color="#c00f12"/>
+            <stop offset="1" stop-color="#9d0d0f"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-83" cx="215.43433" cy="27.068415" r="2.3195882" fx="214.55289" fy="26.094189" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#8f98ff"/>
+            <stop offset="0.6" stop-color="#3344ff"/>
+            <stop offset="1" stop-color="#2a38d1"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-86" cx="209.24915" cy="26.832409" r="2.2471013" fx="208.39525" fy="25.888628" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#dc787a"/>
+            <stop offset="0.6" stop-color="#be090c"/>
+            <stop offset="1" stop-color="#9c080a"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-87" cx="294.91818" cy="216.1564" r="1.4492869" fx="294.36743" fy="215.5477" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f7f8f9"/>
+            <stop offset="0.6" stop-color="#f0f2f3"/>
+            <stop offset="1" stop-color="#c5c6c8"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-90" cx="321.41013" cy="217.4203" r="1.4492869" fx="320.8594" fy="216.8116" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f7f8f9"/>
+            <stop offset="0.6" stop-color="#f0f2f3"/>
+            <stop offset="1" stop-color="#c5c6c8"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-92" cx="302.6111" cy="202.8697" r="1.4492869" fx="302.0604" fy="202.261" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f7f8f9"/>
+            <stop offset="0.6" stop-color="#f0f2f3"/>
+            <stop offset="1" stop-color="#c5c6c8"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-94" cx="301.3388" cy="216.37312" r="2.0794117" fx="300.5486" fy="215.49977" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b2b2b2"/>
+            <stop offset="0.6" stop-color="#737373"/>
+            <stop offset="1" stop-color="#5e5e5e"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-101" cx="305.70102" cy="208.77242" r="2.0794117" fx="304.91083" fy="207.89906" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b2b2b2"/>
+            <stop offset="0.6" stop-color="#727272"/>
+            <stop offset="1" stop-color="#5e5e5e"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-102" cx="301.25223" cy="229.88701" r="1.4492869" fx="300.7015" fy="229.27832" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f7f8f9"/>
+            <stop offset="0.6" stop-color="#f0f1f3"/>
+            <stop offset="1" stop-color="#c5c6c7"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-105" cx="304.92368" cy="224.22995" r="2.0794117" fx="304.13348" fy="223.3566" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b1b1b1"/>
+            <stop offset="0.6" stop-color="#727272"/>
+            <stop offset="1" stop-color="#5d5d5d"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-111" cx="313.7161" cy="208.91858" r="2.0794117" fx="312.92593" fy="208.04523" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b1b1b1"/>
+            <stop offset="0.6" stop-color="#717171"/>
+            <stop offset="1" stop-color="#5c5c5c"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-117" cx="312.9266" cy="224.59859" r="2.0794117" fx="312.1364" fy="223.72523" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b0b0b0"/>
+            <stop offset="0.6" stop-color="#707070"/>
+            <stop offset="1" stop-color="#5c5c5c"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-119" cx="317.92255" cy="216.95226" r="2.0794117" fx="317.1324" fy="216.0789" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b0b0b0"/>
+            <stop offset="0.6" stop-color="#707070"/>
+            <stop offset="1" stop-color="#5c5c5c"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-120" cx="317.31238" cy="203.32884" r="1.4492869" fx="316.76163" fy="202.72014" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f6f7f8"/>
+            <stop offset="0.6" stop-color="#eff1f3"/>
+            <stop offset="1" stop-color="#c4c6c7"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-123" cx="315.94638" cy="230.37175" r="1.4492869" fx="315.39566" fy="229.76305" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#f6f7f8"/>
+            <stop offset="0.6" stop-color="#eff1f3"/>
+            <stop offset="1" stop-color="#c4c6c7"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-125" cx="324.72018" cy="216.96925" r="2.0163991" fx="323.95395" fy="216.12236" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#9099ff"/>
+            <stop offset="0.6" stop-color="#3445ff"/>
+            <stop offset="1" stop-color="#2b39d1"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-130" cx="327.74155" cy="210.27975" r="1.9533867" fx="326.99927" fy="209.45934" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#dc7a7c"/>
+            <stop offset="0.6" stop-color="#c00e11"/>
+            <stop offset="1" stop-color="#9d0c0e"/>
+        </radialGradient>
+        <radialGradient id="reshiki-3d-131" cx="326.86063" cy="223.6803" r="1.9533867" fx="326.11835" fy="222.85988" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#dc7a7c"/>
+            <stop offset="0.6" stop-color="#bf0d10"/>
+            <stop offset="1" stop-color="#9d0b0d"/>
+        </radialGradient>
+    </defs>
+    <g transform="matrix(0.45714283 0 0 0.45714283 3.6547089 1.3184412)">
+        <path fill="#ffffff" stroke="none" d="M -7.9946756 -2.8840818 L 342.70282 -2.8840818 L 342.70282 243.61034 L -7.9946756 243.61034 Z"/>
+        <path fill="none" stroke="#000000" stroke-width="1.7500001" stroke-linecap="round" stroke-linejoin="round" d="M 39.759014 59.257637 L 39.759014 190.42857"/>
+        <path fill="none" stroke="#000000" stroke-width="1.7500001" stroke-linecap="round" stroke-linejoin="round" d="M 36.7785 190.42857 L 39.759014 190.42857"/>
+        <path fill="none" stroke="#000000" stroke-width="1.7500001" stroke-linecap="round" stroke-linejoin="round" d="M 36.7785 157.63583 L 39.759014 157.63583"/>
+        <path fill="none" stroke="#000000" stroke-width="1.7500001" stroke-linecap="round" stroke-linejoin="round" d="M 36.7785 124.84309 L 39.759014 124.84309"/>
+        <path fill="none" stroke="#000000" stroke-width="1.7500001" stroke-linecap="round" stroke-linejoin="round" d="M 36.7785 92.05037 L 39.759014 92.05037"/>
+        <path fill="none" stroke="#000000" stroke-width="1.7500001" stroke-linecap="round" stroke-linejoin="round" d="M 36.7785 59.257637 L 39.759014 59.257637"/>
+        <path fill="none" stroke="#000000" stroke-width="1.7500001" stroke-linecap="round" stroke-linejoin="round" d="M 114.68914 157.63583 C 118.283646 157.63583 125.33951 157.09148 125.47265 157.08623 L 126.00516 157.06523 L 126.67081 157.03899 L 127.33647 157.02588 L 128.0021 157.01932 L 128.66774 157.00621 L 129.33339 156.97343 L 129.99905 156.90126 L 130.6647 156.82913 L 131.33034 156.77008 L 131.99599 156.73729 L 132.66164 156.70451 L 133.32729 156.6914 L 133.99292 156.67828 L 134.65858 156.66516 L 135.32423 156.6455 L 135.98988 156.56677 L 136.65553 156.50775 L 137.32117 156.46185 L 137.98682 156.42906 L 138.65248 156.40936 L 139.31813 156.39626 L 139.98376 156.3897 L 140.64941 156.36348 L 141.31506 156.2323 L 141.98071 156.08145 L 142.64636 155.9765 L 143.31203 155.90436 L 143.97766 155.85191 L 144.64331 155.81912 L 145.30896 155.79288 L 145.9746 155.73384 L 146.64024 155.58301 L 147.3059 155.41904 L 147.97156 155.22229 L 148.6372 154.99931 L 149.30284 154.7435 L 149.96849 154.46803 L 150.63414 154.17947 L 151.29979 153.88434 L 151.96542 153.5761 L 152.63109 153.26784 L 153.29674 152.95302 L 153.96237 152.6579 L 154.62804 152.37589 L 155.29369 152.0873 L 155.95932 151.79216 L 156.62497 151.49701 L 157.29063 151.21501 L 157.95627 150.91988 L 158.62192 150.59196 L 159.28757 150.22466 L 159.95322 149.82458 L 160.61887 149.39174 L 161.2845 148.91295 L 161.95016 148.38828 L 162.6158 147.81769 L 163.28145 147.18806 L 163.9471 146.54533 L 164.61275 145.90913 L 165.2784 145.18771 L 165.94405 144.34822 L 166.6097 143.41034 L 167.27534 142.38722 L 167.94098 141.27225 L 168.60664 140.07205 L 169.2723 138.78001 L 169.93793 137.38303 L 170.60358 135.8877 L 171.26923 134.28085 L 171.93489 132.56252 L 172.60052 130.71956 L 173.26619 128.75198 L 173.93185 126.63358 L 174.59747 124.33153 L 175.26312 121.793365 L 175.79562 119.52149 C 175.92877 118.95352 182.98465 74.998146 186.57913 74.998146"/>
+        <path fill="none" stroke="#000000" stroke-width="1.7500001" stroke-linecap="round" stroke-linejoin="round" d="M 221.98766 74.998146 C 225.58217 74.998146 232.5786 127.25664 232.77115 127.36682 L 232.89954 127.440285 L 233.22046 127.6108 L 233.54141 127.86003 L 233.86235 128.22073 L 234.18327 128.76512 L 234.50423 129.39473 L 234.82515 130.01779 L 235.1461 130.62117 L 235.46704 131.21802 L 235.78798 131.79515 L 236.10892 132.38542 L 236.42984 132.96915 L 236.7508 133.53973 L 237.0717 134.09064 L 237.39267 134.6547 L 237.7136 135.23837 L 238.03456 135.81555 L 238.35548 136.38614 L 238.67639 136.93706 L 238.99734 137.48798 L 239.31828 138.03888 L 239.6392 138.59636 L 239.96016 139.15385 L 240.28111 139.7113 L 240.60204 140.25569 L 240.92299 140.78693 L 241.24391 141.30504 L 241.56485 141.84285 L 241.88577 142.40689 L 242.20673 142.96434 L 242.52765 143.52185 L 242.8486 144.07932 L 243.16953 144.63023 L 243.4905 145.1418 L 243.81142 145.64026 L 244.13235 146.20428 L 244.4533 146.79456 L 244.77422 147.36514 L 245.09518 147.91606 L 245.4161 148.44075 L 245.73705 148.96544 L 246.05797 149.50322 L 246.37892 150.05414 L 246.69984 150.59851 L 247.02078 151.13629 L 247.3417 151.64131 L 247.66266 152.10696 L 247.9836 152.56609 L 248.30453 153.09732 L 248.62546 153.60889 L 248.9464 154.08765 L 249.26736 154.52054 L 249.58829 154.95338 L 249.90923 155.41904 L 250.23016 155.92404 L 250.55112 156.3897 L 250.87204 156.83568 L 251.19298 157.26854 L 251.5139 157.69485 L 251.83485 158.10805 L 252.15578 158.50156 L 252.47673 158.8754 L 252.79764 159.24924 L 253.1186 159.61652 L 253.43953 159.96411 L 253.76047 160.27893 L 254.0814 160.58719 L 254.40233 160.902 L 254.7233 161.22336 L 255.04422 161.52502 L 255.36519 161.80705 L 255.6861 162.06287 L 256.00705 162.31863 L 256.32797 162.57442 L 256.64893 162.82364 L 256.96985 163.05975 L 257.2908 163.27618 L 257.61172 163.49261 L 257.93265 163.72217 L 258.2536 163.94514 L 258.57452 164.13536 L 258.89548 164.20094 L 259.2164 164.22061 L 259.53735 164.24684 L 259.85828 164.27962 L 260.17923 164.33209 L 260.50015 164.40425 L 260.8211 164.50262 L 261.14203 164.65347 L 261.46298 164.85023 L 261.7839 165.05354 L 262.10486 165.11913 L 262.42578 165.13881 L 262.74673 165.16504 L 263.06766 165.19785 L 263.3886 165.25029 L 263.70953 165.32245 L 264.03046 165.42737 L 264.3514 165.57823 L 264.67233 165.7881 L 264.9933 165.99142 L 265.3142 166.2013 L 265.63516 166.45052 L 265.9561 166.7194 L 266.27704 166.9752 L 266.59796 167.21785 L 266.9189 167.44086 L 267.23984 167.66385 L 267.5608 167.89339 L 267.88174 168.12952 L 268.20267 168.35904 L 268.52362 168.57547 L 268.84454 168.79848 L 269.16547 169.01491 L 269.48642 169.24448 L 269.80734 169.46089 L 270.12827 169.6642 L 270.44922 169.85439 L 270.77014 170.0118 L 271.0911 170.07083 L 271.41202 170.08395 L 271.73297 170.10364 L 272.0539 170.13643 L 272.37485 170.17577 L 272.6958 170.24135 L 273.01672 170.33316 L 273.33768 170.46434 L 273.6586 170.65454 L 273.97955 170.83818 L 274.30048 171.0087 L 274.62143 171.17923 L 274.94235 171.33008 L 275.26328 171.48091 L 275.58423 171.61209 L 275.90515 171.73671 L 276.22607 171.85475 L 276.54703 171.9728 L 276.86795 172.0843 L 277.1889 172.18924 L 277.50986 172.28105 L 277.83078 172.35976 L 278.15173 172.44502 L 278.47266 172.51717 L 278.7936 172.58932 L 279.11453 172.64833 L 279.4355 172.70082 L 279.7564 172.75327 L 280.07736 172.79918 L 280.3983 172.8451 L 280.71924 172.88445 L 281.04016 172.91722 L 281.36108 172.95004 L 281.68204 172.98282 L 282.00296 173.01564 L 282.3239 173.04187 L 282.64484 173.06152 L 282.9658 173.0812 L 283.09418 173.08383 C 283.2867 173.08777 290.28314 172.98282 293.87766 172.98282"/>
+        <path fill="none" stroke="#000000" stroke-width="3.5000002" stroke-linejoin="round" d="M 79.28063 157.63583 L 114.68914 157.63583"/>
+        <path fill="none" stroke="#000000" stroke-width="3.5000002" stroke-linejoin="round" d="M 186.57913 74.998146 L 221.98766 74.998146"/>
+        <path fill="none" stroke="#000000" stroke-width="3.5000002" stroke-linejoin="round" d="M 293.87766 172.98282 L 329.28616 172.98282"/>
+        <g transform="matrix(-0 -1 1 -0 -115.30545 134.38074)">
+            <g>
+                <path fill="#000000" stroke="none" d="M -19.537615 127.82747 L -16.850147 120.829544 L -15.8524885 120.829544 L -12.988402 127.82747 L -19.537615 127.82747 Z M -18.25355 127.00165 L -14.363163 127.00165 L -15.876356 123.0158 Q -16.215273 122.11839 -16.372799 121.56466 Q -16.501682 122.21386 -16.749903 122.90124 L -18.25355 127.00165 Z M -12.224644 127.82747 L -12.224644 120.829544 L -7.1647553 120.829544 L -7.1647553 121.65536 L -11.298588 121.65536 L -11.298588 123.79865 L -7.4272966 123.79865 L -7.4272966 124.6197 L -11.298588 124.6197 L -11.298588 127.00165 L -7.002457 127.00165 L -7.002457 127.82747 L -12.224644 127.82747 Z M -1.474768 129.88484 Q -2.1860166 128.98743 -2.6776848 127.78451 Q -3.1693532 126.58159 -3.1693532 125.29275 Q -3.1693532 124.15666 -2.8017955 123.11604 Q -2.3721821 121.908356 -1.474768 120.71021 L -0.85898906 120.71021 Q -1.4365802 121.703094 -1.6227458 122.12793 Q -1.913928 122.786674 -2.0809999 123.50269 Q -2.2862597 124.39533 -2.2862597 125.29752 Q -2.2862597 127.59357 -0.85898906 129.88484 L -1.474768 129.88484 Z M 0.14344072 127.82747 L 0.14344072 120.829544 L 1.0026671 120.829544 L 1.0026671 124.820175 L 3.0361695 122.75803 L 4.1483903 122.75803 L 2.2103574 124.63878 L 4.344103 127.82747 L 3.2843904 127.82747 L 1.608899 125.235466 L 1.0026671 125.81783 L 1.0026671 127.82747 L 0.14344072 127.82747 Z M 8.334731 125.97059 L 9.179637 126.080376 Q 9.041206 126.953926 8.470776 127.447975 Q 7.900345 127.94203 7.0697594 127.94203 Q 6.0291405 127.94203 5.396654 127.26181 Q 4.7641683 126.58159 4.7641683 125.311844 Q 4.7641683 124.49081 5.036257 123.87503 Q 5.308345 123.25925 5.864455 122.95136 Q 6.4205656 122.64346 7.0745325 122.64346 Q 7.900345 122.64346 8.425427 123.06114 Q 8.95051 123.47883 9.098488 124.24736 L 8.263129 124.37625 Q 8.143792 123.86548 7.8406763 123.60772 Q 7.5375595 123.349945 7.107947 123.349945 Q 6.458753 123.349945 6.053008 123.81536 Q 5.647262 124.280785 5.647262 125.28798 Q 5.647262 126.3095 6.038687 126.77253 Q 6.430113 127.23555 7.0602117 127.23555 Q 7.5662007 127.23555 7.905118 126.92528 Q 8.244035 126.615005 8.334731 125.97059 Z M 13.222774 127.20214 Q 12.745426 127.60789 12.303879 127.77496 Q 11.86233 127.94203 11.356343 127.94203 Q 10.520984 127.94203 10.072277 127.5339 Q 9.6235695 127.12577 9.6235695 126.4909 Q 9.6235695 126.11856 9.793028 125.81068 Q 9.962487 125.502785 10.236962 125.31662 Q 10.511437 125.130455 10.855127 125.03498 Q 11.108122 124.96815 11.618884 124.9061 Q 12.659503 124.78199 13.151172 124.61015 Q 13.155945 124.43352 13.155945 124.385796 Q 13.155945 123.8607 12.9124975 123.645905 Q 12.583127 123.35471 11.933934 123.35471 Q 11.327703 123.35471 11.038907 123.56713 Q 10.750111 123.77956 10.61168 124.31896 L 9.771547 124.2044 Q 9.886111 123.665 10.148653 123.33323 Q 10.411194 123.00148 10.907635 122.82248 Q 11.4040785 122.64346 12.058044 122.64346 Q 12.707238 122.64346 13.112985 122.79622 Q 13.518729 122.948975 13.709669 123.1805 Q 13.900608 123.411995 13.976984 123.765236 Q 14.019945 123.98482 14.019945 124.55763 L 14.019945 125.70327 Q 14.019945 126.90141 14.074841 127.21885 Q 14.129734 127.536285 14.292033 127.82747 L 13.394619 127.82747 Q 13.260962 127.56016 13.222774 127.20214 Z M 13.151172 125.2832 Q 12.683371 125.47414 11.747768 125.6078 Q 11.217913 125.68417 10.998332 125.77965 Q 10.778752 125.875114 10.659415 126.0589 Q 10.540078 126.242676 10.540078 126.46702 Q 10.540078 126.810715 10.800233 127.03985 Q 11.060388 127.268974 11.561603 127.268974 Q 12.058044 127.268974 12.444696 127.05177 Q 12.831348 126.83459 13.012741 126.45747 Q 13.151172 126.166306 13.151172 125.59825 L 13.151172 125.2832 Z M 15.332651 127.82747 L 15.332651 120.829544 L 16.191877 120.829544 L 16.191877 127.82747 L 15.332651 127.82747 Z M 16.879257 127.9468 L 18.907986 120.71021 L 19.595367 120.71021 L 17.571411 127.9468 L 16.879257 127.9468 Z M 20.239788 127.82747 L 20.239788 122.75803 L 21.008318 122.75803 L 21.008318 123.469284 Q 21.246992 123.096954 21.64319 122.87021 Q 22.039389 122.64346 22.545378 122.64346 Q 23.108648 122.64346 23.469046 122.877365 Q 23.829445 123.11127 23.97742 123.531334 Q 24.57888 122.64346 25.543125 122.64346 Q 26.297335 122.64346 26.70308 123.06114 Q 27.108826 123.47883 27.108826 124.34761 L 27.108826 127.82747 L 26.254372 127.82747 L 26.254372 124.63401 Q 26.254372 124.11848 26.170837 123.89173 Q 26.0873 123.665 25.86772 123.526566 Q 25.64814 123.38813 25.352184 123.38813 Q 24.817554 123.38813 24.464317 123.74375 Q 24.11108 124.09938 24.11108 124.88224 L 24.11108 127.82747 L 23.251852 127.82747 L 23.251852 124.53377 Q 23.251852 123.96095 23.04182 123.674545 Q 22.831787 123.38813 22.354439 123.38813 Q 21.991655 123.38813 21.683765 123.57907 Q 21.375875 123.77001 21.237444 124.137566 Q 21.099014 124.50513 21.099014 125.19728 L 21.099014 127.82747 L 20.239788 127.82747 Z M 28.063519 125.29275 Q 28.063519 123.884575 28.846369 123.20674 Q 29.500336 122.64346 30.440712 122.64346 Q 31.486103 122.64346 32.149616 123.32846 Q 32.813133 124.01346 32.813133 125.22115 Q 32.813133 126.199715 32.51956 126.760605 Q 32.225994 127.32148 31.665108 127.63176 Q 31.104225 127.94203 30.440712 127.94203 Q 29.376225 127.94203 28.719872 127.25942 Q 28.063519 126.57683 28.063519 125.29275 Z M 28.946613 125.29275 Q 28.946613 126.26654 29.371454 126.75106 Q 29.796291 127.23555 30.440712 127.23555 Q 31.080359 127.23555 31.505198 126.748665 Q 31.930038 126.26176 31.930038 125.26411 Q 31.930038 124.32374 31.502811 123.83922 Q 31.075584 123.35471 30.440712 123.35471 Q 29.796291 123.35471 29.371454 123.83684 Q 28.946613 124.31896 28.946613 125.29275 Z M 33.80124 127.82747 L 33.80124 120.829544 L 34.660465 120.829544 L 34.660465 127.82747 L 33.80124 127.82747 Z M 36.55554 129.88484 L 35.93976 129.88484 Q 37.367027 127.59357 37.367027 125.29752 Q 37.367027 124.40011 37.16177 123.51701 Q 36.99947 122.800995 36.70829 122.14226 Q 36.52212 121.71264 35.93976 120.71021 L 36.55554 120.71021 Q 37.452953 121.908356 37.882565 123.11604 Q 38.250122 124.15666 38.250122 125.29275 Q 38.250122 126.58159 37.75607 127.78451 Q 37.262012 128.98743 36.55554 129.88484 Z"/>
+            </g>
+        </g>
+        <g>
+            <path fill="#000000" stroke="none" d="M 27.81682 190.36273 L 23.196089 190.36273 L 23.196089 189.56078 L 27.81682 189.56078 L 27.81682 190.36273 Z M 28.76674 191.57994 L 29.668928 191.50357 Q 29.76917 192.16231 30.13434 192.49406 Q 30.499516 192.82582 31.01505 192.82582 Q 31.635601 192.82582 32.065216 192.35803 Q 32.494827 191.89023 32.494827 191.11693 Q 32.494827 190.38182 32.08192 189.95697 Q 31.669016 189.53212 31.00073 189.53212 Q 30.585436 189.53212 30.251291 189.72067 Q 29.917149 189.90921 29.72621 190.20996 L 28.91949 190.10495 L 29.597328 186.51051 L 33.077194 186.51051 L 33.077194 187.33154 L 30.284706 187.33154 L 29.907602 189.21231 Q 30.5377 188.77315 31.229856 188.77315 Q 32.146362 188.77315 32.776463 189.408 Q 33.406563 190.0429 33.406563 191.04053 Q 33.406563 191.99046 32.85284 192.68262 Q 32.17978 193.53229 31.01505 193.53229 Q 30.060352 193.53229 29.456509 192.99767 Q 28.852665 192.46306 28.76674 191.57994 Z"/>
+        </g>
+        <g>
+            <path fill="#000000" stroke="none" d="M 28.766737 157.16899 Q 28.766737 155.92789 29.022118 155.1713 Q 29.277498 154.4147 29.781101 154.00418 Q 30.284702 153.59366 31.04846 153.59366 Q 31.61173 153.59366 32.03657 153.8204 Q 32.46141 154.04715 32.738274 154.47437 Q 33.015133 154.9016 33.172657 155.51498 Q 33.330185 156.12837 33.330185 157.16899 Q 33.330185 158.40056 33.077187 159.15715 Q 32.824196 159.91374 32.32059 160.32666 Q 31.81699 160.73956 31.04846 160.73956 Q 30.036482 160.73956 29.45889 160.01399 Q 28.766737 159.14044 28.766737 157.16899 Z M 29.64983 157.16899 Q 29.64983 158.89223 30.053188 159.46266 Q 30.456549 160.03308 31.04846 160.03308 Q 31.640371 160.03308 32.04373 159.46027 Q 32.44709 158.88745 32.44709 157.16899 Q 32.44709 155.441 32.04373 154.87296 Q 31.640371 154.30492 31.038914 154.30492 Q 30.447002 154.30492 30.093763 154.80612 Q 29.64983 155.44577 29.64983 157.16899 Z"/>
+        </g>
+        <g>
+            <path fill="#000000" stroke="none" d="M 28.766737 125.99445 L 29.668926 125.918076 Q 29.769167 126.57683 30.134338 126.90858 Q 30.49951 127.24033 31.015045 127.24033 Q 31.635597 127.24033 32.065212 126.77253 Q 32.494823 126.304726 32.494823 125.531425 Q 32.494823 124.79631 32.081917 124.37147 Q 31.669012 123.94663 31.000725 123.94663 Q 30.58543 123.94663 30.25129 124.135185 Q 29.917145 124.32374 29.726206 124.624466 L 28.919489 124.51945 L 29.597322 120.92502 L 33.077187 120.92502 L 33.077187 121.746056 L 30.284702 121.746056 L 29.907598 123.6268 Q 30.537697 123.18764 31.229853 123.18764 Q 32.14636 123.18764 32.77646 123.82252 Q 33.40656 124.45739 33.40656 125.45504 Q 33.40656 126.40497 32.852837 127.09713 Q 32.179775 127.9468 31.015045 127.9468 Q 30.060349 127.9468 29.456505 127.412186 Q 28.85266 126.877556 28.766737 125.99445 Z"/>
+        </g>
+        <g>
+            <path fill="#000000" stroke="none" d="M 26.566168 95.034744 L 25.70694 95.034744 L 25.70694 89.55956 Q 25.396662 89.85552 24.89306 90.151474 Q 24.389458 90.44743 23.988485 90.59541 L 23.988485 89.764824 Q 24.709282 89.4259 25.248684 88.94379 Q 25.788088 88.46166 26.012442 88.00818 L 26.566168 88.00818 L 26.566168 95.034744 Z M 28.766737 91.58352 Q 28.766737 90.34241 29.022118 89.585815 Q 29.277498 88.82922 29.781101 88.4187 Q 30.284706 88.00818 31.04846 88.00818 Q 31.611732 88.00818 32.03657 88.234924 Q 32.46141 88.46166 32.738274 88.888885 Q 33.015137 89.31612 33.17266 89.929504 Q 33.330185 90.5429 33.330185 91.58352 Q 33.330185 92.81509 33.07719 93.57166 Q 32.824196 94.32827 32.320595 94.74117 Q 31.81699 95.15408 31.04846 95.15408 Q 30.036482 95.15408 29.458893 94.428505 Q 28.766737 93.55496 28.766737 91.58352 Z M 29.649834 91.58352 Q 29.649834 93.30675 30.053188 93.877174 Q 30.45655 94.44761 31.04846 94.44761 Q 31.640373 94.44761 32.04373 93.874794 Q 32.44709 93.30197 32.44709 91.58352 Q 32.44709 89.85552 32.04373 89.287476 Q 31.640373 88.71943 31.038914 88.71943 Q 30.447002 88.71943 30.093765 89.22064 Q 29.649834 89.86029 29.649834 91.58352 Z"/>
+        </g>
+        <g>
+            <path fill="#000000" stroke="none" d="M 26.566168 62.242016 L 25.70694 62.242016 L 25.70694 56.766834 Q 25.396662 57.06279 24.89306 57.358746 Q 24.389458 57.6547 23.988485 57.80268 L 23.988485 56.97209 Q 24.709282 56.63318 25.248684 56.151054 Q 25.788088 55.668934 26.012442 55.21545 L 26.566168 55.21545 L 26.566168 62.242016 Z M 28.766737 60.409 L 29.668926 60.332623 Q 29.76917 60.991364 30.13434 61.32312 Q 30.499512 61.654877 31.015047 61.654877 Q 31.6356 61.654877 32.065212 61.187077 Q 32.494827 60.719276 32.494827 59.945972 Q 32.494827 59.21086 32.08192 58.78602 Q 31.669016 58.361176 31.000727 58.361176 Q 30.585434 58.361176 30.251291 58.54973 Q 29.917145 58.738285 29.726208 59.039005 L 28.919489 58.933994 L 29.597324 55.339565 L 33.07719 55.339565 L 33.07719 56.160603 L 30.284706 56.160603 L 29.907598 58.041355 Q 30.5377 57.602192 31.229855 57.602192 Q 32.146362 57.602192 32.776463 58.237064 Q 33.406563 58.87194 33.406563 59.869595 Q 33.406563 60.81952 32.852837 61.511673 Q 32.179775 62.36135 31.015047 62.36135 Q 30.060349 62.36135 29.456507 61.826717 Q 28.852661 61.292095 28.766737 60.409 Z"/>
+        </g>
+        <g>
+            <path fill="#000000" stroke="none" d="M 85.005486 174.02847 L 85.005486 166.34782 L 88.410965 166.34782 Q 89.437836 166.34782 89.97224 166.55478 Q 90.50663 166.76172 90.82623 167.28564 Q 91.14581 167.80956 91.14581 168.4435 Q 91.14581 169.26082 90.61666 169.82141 Q 90.087494 170.382 88.98203 170.53394 Q 89.385445 170.72778 89.59502 170.9164 Q 90.040344 171.32506 90.43852 171.93803 L 91.77451 174.02847 L 90.496155 174.02847 L 89.47975 172.43053 Q 89.034424 171.73895 88.74627 171.37221 Q 88.458115 171.00546 88.2302 170.85876 Q 88.002304 170.71207 87.76654 170.65443 Q 87.59364 170.61777 87.20071 170.61777 L 86.02189 170.61777 L 86.02189 174.02847 L 85.005486 174.02847 Z M 86.02189 169.73758 L 88.20662 169.73758 Q 88.90344 169.73758 89.29639 169.5935 Q 89.689316 169.44943 89.89364 169.13246 Q 90.097984 168.81549 90.097984 168.4435 Q 90.097984 167.89862 89.70242 167.5476 Q 89.30686 167.19658 88.45287 167.19658 L 86.02189 167.19658 L 86.02189 169.73758 Z M 95.33716 170.24054 Q 95.33716 168.87836 95.617455 168.04794 Q 95.89775 167.21753 96.450485 166.76697 Q 97.00322 166.31639 97.84149 166.31639 Q 98.45972 166.31639 98.925995 166.56526 Q 99.39229 166.81412 99.69616 167.28302 Q 100.00004 167.75192 100.17292 168.42517 Q 100.345825 169.0984 100.345825 170.24054 Q 100.345825 171.59225 100.068146 172.42268 Q 99.79047 173.25305 99.23773 173.70625 Q 98.685 174.15947 97.84149 174.15947 Q 96.730774 174.15947 96.09684 173.3631 Q 95.33716 172.40433 95.33716 170.24054 Z M 96.30641 170.24054 Q 96.30641 172.13188 96.74913 172.75798 Q 97.19183 173.38405 97.84149 173.38405 Q 98.49115 173.38405 98.93386 172.75536 Q 99.37657 172.12663 99.37657 170.24054 Q 99.37657 168.34396 98.93386 167.72049 Q 98.49115 167.09703 97.83102 167.09703 Q 97.18135 167.09703 96.79365 167.64714 Q 96.30641 168.3492 96.30641 170.24054 Z M 101.83375 174.02847 L 101.83375 172.95444 L 102.90778 172.95444 L 102.90778 174.02847 L 101.83375 174.02847 Z M 104.28568 170.24054 Q 104.28568 168.87836 104.56597 168.04794 Q 104.846275 167.21753 105.39901 166.76697 Q 105.951744 166.31639 106.79002 166.31639 Q 107.40824 166.31639 107.87453 166.56526 Q 108.340805 166.81412 108.64468 167.28302 Q 108.94856 167.75192 109.12145 168.42517 Q 109.29435 169.0984 109.29435 170.24054 Q 109.29435 171.59225 109.01667 172.42268 Q 108.73899 173.25305 108.18626 173.70625 Q 107.63352 174.15947 106.79002 174.15947 Q 105.679306 174.15947 105.045364 173.3631 Q 104.28568 172.40433 104.28568 170.24054 Z M 105.25494 170.24054 Q 105.25494 172.13188 105.69765 172.75798 Q 106.14036 173.38405 106.79002 173.38405 Q 107.439674 173.38405 107.882385 172.75536 Q 108.325096 172.12663 108.325096 170.24054 Q 108.325096 168.34396 107.882385 167.72049 Q 107.439674 167.09703 106.77955 167.09703 Q 106.12988 167.09703 105.74218 167.64714 Q 105.25494 168.3492 105.25494 170.24054 Z"/>
+        </g>
+        <g>
+            <path fill="#000000" stroke="none" d="M 185.29399 65.156586 L 185.29399 58.38232 L 182.76346 58.38232 L 182.76346 57.47594 L 188.85141 57.47594 L 188.85141 58.38232 L 186.3104 58.38232 L 186.3104 65.156586 L 185.29399 65.156586 Z M 189.5482 62.68893 L 190.50697 62.605103 Q 190.57506 63.181408 190.82393 63.550777 Q 191.07281 63.92014 191.59673 64.14804 Q 192.12062 64.375946 192.77554 64.375946 Q 193.35709 64.375946 193.8024 64.20306 Q 194.24774 64.03016 194.46518 63.728905 Q 194.68259 63.427654 194.68259 63.071392 Q 194.68259 62.709885 194.47304 62.440067 Q 194.26344 62.17025 193.78148 61.986877 Q 193.47235 61.86638 192.41402 61.612278 Q 191.35571 61.358177 190.93134 61.132893 Q 190.38123 60.844738 190.11139 60.417747 Q 189.8416 59.99075 189.8416 59.461597 Q 189.8416 58.88004 190.17166 58.374462 Q 190.50172 57.86888 191.13567 57.606922 Q 191.7696 57.344963 192.54501 57.344963 Q 193.399 57.344963 194.05127 57.620018 Q 194.70354 57.895077 195.05457 58.429478 Q 195.40562 58.96387 195.43181 59.639725 L 194.4573 59.713074 Q 194.37874 58.984825 193.92554 58.61285 Q 193.47235 58.240864 192.58693 58.240864 Q 191.66483 58.240864 191.24307 58.57879 Q 190.82132 58.916714 190.82132 59.39348 Q 190.82132 59.807377 191.11995 60.074577 Q 191.41335 60.341774 192.6524 60.62207 Q 193.89146 60.902363 194.35252 61.111935 Q 195.02315 61.421047 195.34274 61.895195 Q 195.66232 62.369343 195.66232 62.987568 Q 195.66232 63.600548 195.3113 64.14281 Q 194.96028 64.68506 194.30276 64.98631 Q 193.64523 65.28757 192.82271 65.28757 Q 191.78009 65.28757 191.07542 64.983696 Q 190.37073 64.67982 189.96996 64.06946 Q 189.56915 63.45909 189.5482 62.68893 Z M 198.71155 66.969345 L 198.71155 65.030846 L 196.6054 65.030846 L 196.6054 64.18734 L 198.71155 64.18734 L 198.71155 60.388924 L 196.6054 60.388924 L 196.6054 59.545414 L 198.71155 59.545414 L 198.71155 57.580727 L 199.6546 57.580727 L 199.6546 59.545414 L 201.76599 59.545414 L 201.76599 60.388924 L 199.6546 60.388924 L 199.6546 64.18734 L 201.76599 64.18734 L 201.76599 65.030846 L 199.6546 65.030846 L 199.6546 66.969345 L 198.71155 66.969345 Z M 209.16893 65.156586 L 208.22589 65.156586 L 208.22589 59.14724 Q 207.88535 59.472065 207.33261 59.7969 Q 206.77988 60.121735 206.33978 60.284145 L 206.33978 59.372528 Q 207.1309 59.000546 207.72293 58.47139 Q 208.31496 57.94223 208.56119 57.444504 L 209.16893 57.444504 L 209.16893 65.156586 Z M 216.54048 64.250206 L 216.54048 65.156586 L 211.46371 65.156586 Q 211.45323 64.81604 211.57375 64.501686 Q 211.76761 63.983013 212.19456 63.480045 Q 212.62158 62.977085 213.4284 62.316948 Q 214.68057 61.290066 215.12067 60.69018 Q 215.56076 60.090298 215.56076 59.555897 Q 215.56076 58.995304 215.15996 58.610226 Q 214.75916 58.225143 214.11476 58.225143 Q 213.43365 58.225143 213.025 58.6338 Q 212.61633 59.042458 212.6111 59.765465 L 211.64183 59.66592 Q 211.7414 58.581413 212.39105 58.01296 Q 213.0407 57.444504 214.13571 57.444504 Q 215.24118 57.444504 215.8856 58.05749 Q 216.53 58.670475 216.53 59.57685 Q 216.53 60.037903 216.3414 60.483234 Q 216.15279 60.928562 215.7153 61.421047 Q 215.27785 61.913532 214.26146 62.772755 Q 213.41267 63.485287 213.17169 63.739388 Q 212.93068 63.99349 212.77351 64.250206 L 216.54048 64.250206 Z M 218.0808 65.156586 L 218.0808 64.08255 L 219.15482 64.08255 L 219.15482 65.156586 L 218.0808 65.156586 Z M 225.42613 59.35681 L 224.48831 59.430153 Q 224.36258 58.8748 224.13205 58.623318 Q 223.74959 58.219906 223.189 58.219906 Q 222.73843 58.219906 222.39789 58.47139 Q 221.95256 58.796215 221.69583 59.419678 Q 221.43912 60.04314 221.42863 61.19576 Q 221.76918 60.677086 222.26166 60.4256 Q 222.75414 60.17412 223.29376 60.17412 Q 224.23683 60.17412 224.8996 60.868313 Q 225.56233 61.562508 225.56233 62.66273 Q 225.56233 63.385742 225.25063 64.006584 Q 224.93889 64.627426 224.39401 64.9575 Q 223.84915 65.28757 223.15756 65.28757 Q 221.97874 65.28757 221.23479 64.42048 Q 220.49081 63.553394 220.49081 61.562508 Q 220.49081 59.335854 221.31337 58.32469 Q 222.03113 57.444504 223.24663 57.444504 Q 224.153 57.444504 224.73193 57.952705 Q 225.31087 58.460907 225.42613 59.35681 Z M 221.57533 62.66797 Q 221.57533 63.155216 221.78229 63.600548 Q 221.98923 64.045876 222.3612 64.27902 Q 222.73318 64.51217 223.14185 64.51217 Q 223.73912 64.51217 224.16873 64.03016 Q 224.59834 63.548157 224.59834 62.720364 Q 224.59834 61.924007 224.17395 61.46558 Q 223.74959 61.00715 223.1052 61.00715 Q 222.46599 61.00715 222.02068 61.46558 Q 221.57533 61.924007 221.57533 62.66797 Z"/>
+        </g>
+        <g>
+            <path fill="#000000" stroke="none" d="M 296.7498 189.37543 L 296.7498 181.69478 L 299.64706 181.69478 Q 300.412 181.69478 300.8154 181.76813 Q 301.38123 181.86244 301.7637 182.12703 Q 302.14615 182.3916 302.3793 182.86836 Q 302.61243 183.34514 302.61243 183.9162 Q 302.61243 184.89592 301.98898 185.5744 Q 301.3655 186.25287 299.7361 186.25287 L 297.7662 186.25287 L 297.7662 189.37543 L 296.7498 189.37543 Z M 297.7662 185.3465 L 299.75183 185.3465 Q 300.73682 185.3465 301.1507 184.97974 Q 301.5646 184.613 301.5646 183.94763 Q 301.5646 183.46562 301.32098 183.12247 Q 301.07736 182.7793 300.67917 182.66927 Q 300.42245 182.60118 299.7309 182.60118 L 297.7662 182.60118 L 297.7662 185.3465 Z M 311.53476 186.02759 L 306.46323 186.02759 L 306.46323 185.14738 L 311.53476 185.14738 L 311.53476 186.02759 Z M 317.53363 188.46907 L 317.53363 189.37543 L 312.45685 189.37543 Q 312.44638 189.03488 312.56686 188.72054 Q 312.7607 188.20184 313.1877 187.6989 Q 313.61472 187.19592 314.42154 186.53577 Q 315.6737 185.50891 316.1138 184.90903 Q 316.5539 184.30914 316.5539 183.77473 Q 316.5539 183.21414 316.1531 182.82907 Q 315.7523 182.44398 315.10788 182.44398 Q 314.4268 182.44398 314.01813 182.85265 Q 313.60947 183.26129 313.60422 183.98431 L 312.63498 183.88477 Q 312.73453 182.80025 313.3842 182.2318 Q 314.03384 181.66336 315.12885 181.66336 Q 316.2343 181.66336 316.87872 182.27634 Q 317.52313 182.88931 317.52313 183.79568 Q 317.52313 184.25674 317.33453 184.70207 Q 317.1459 185.14738 316.70844 185.6399 Q 316.27097 186.13237 315.25458 186.9916 Q 314.40582 187.70413 314.16483 187.95824 Q 313.92383 188.21233 313.76663 188.46907 L 317.53363 188.46907 Z M 319.07394 189.37543 L 319.07394 188.30139 L 320.14798 188.30139 L 320.14798 189.37543 L 319.07394 189.37543 Z M 321.53113 187.34787 L 322.47418 187.22212 Q 322.6366 188.02371 323.02692 188.37738 Q 323.41724 188.731 323.97784 188.731 Q 324.64322 188.731 325.10165 188.26996 Q 325.56006 187.80891 325.56006 187.12782 Q 325.56006 186.47816 325.13568 186.0564 Q 324.71133 185.63466 324.05643 185.63466 Q 323.7892 185.63466 323.39105 185.73944 L 323.49582 184.91162 Q 323.59015 184.92212 323.64777 184.92212 Q 324.25027 184.92212 324.73227 184.60776 Q 325.2143 184.29341 325.2143 183.63853 Q 325.2143 183.11986 324.86325 182.7793 Q 324.51224 182.43875 323.95688 182.43875 Q 323.40677 182.43875 323.04 182.78453 Q 322.67328 183.13031 322.56848 183.8219 L 321.62543 183.65424 Q 321.79834 182.70595 322.41132 182.18465 Q 323.0243 181.66336 323.9359 181.66336 Q 324.56464 181.66336 325.09378 181.93315 Q 325.62292 182.20299 325.90323 182.66927 Q 326.18353 183.13556 326.18353 183.65948 Q 326.18353 184.15721 325.91632 184.56586 Q 325.64914 184.97452 325.1252 185.21552 Q 325.8063 185.3727 326.18353 185.8678 Q 326.56076 186.3629 326.56076 187.10686 Q 326.56076 188.11278 325.82727 188.81221 Q 325.09378 189.51164 323.9726 189.51164 Q 322.96143 189.51164 322.29343 188.90913 Q 321.62543 188.30664 321.53113 187.34787 Z"/>
+        </g>
+        <g>
+            <path fill="#000000" stroke="none" d="M 43.922825 72.915474 L 44.65631 73.02445 Q 44.70242 73.36395 44.911983 73.51903 Q 45.192802 73.7286 45.679 73.7286 Q 46.202923 73.7286 46.48793 73.51903 Q 46.77294 73.30946 46.873535 72.93224 Q 46.932213 72.70172 46.92802 71.96404 Q 46.433437 72.54664 45.695763 72.54664 Q 44.777863 72.54664 44.2749 71.88441 Q 43.77194 71.222176 43.77194 70.29588 Q 43.77194 69.6588 44.002464 69.12021 Q 44.232986 68.58163 44.670982 68.28823 Q 45.10898 67.994835 45.69996 67.994835 Q 46.48793 67.994835 46.999275 68.63192 L 46.999275 68.09543 L 47.695038 68.09543 L 47.695038 71.943085 Q 47.695038 72.98254 47.483376 73.41634 Q 47.27171 73.85015 46.81276 74.10163 Q 46.353806 74.35311 45.683193 74.35311 Q 44.886837 74.35311 44.396446 73.99475 Q 43.90606 73.63639 43.922825 72.915474 Z M 44.547337 70.241394 Q 44.547337 71.117386 44.895218 71.51976 Q 45.2431 71.92213 45.76702 71.92213 Q 46.286747 71.92213 46.638817 71.52185 Q 46.99089 71.12158 46.99089 70.26655 Q 46.99089 69.449234 46.62834 69.03429 Q 46.26579 68.61935 45.754444 68.61935 Q 45.25148 68.61935 44.89941 69.028 Q 44.547337 69.43666 44.547337 70.241394 Z M 48.54169 70.702446 L 48.54169 69.94381 L 50.859505 69.94381 L 50.859505 70.702446 L 48.54169 70.702446 Z M 51.190624 72.54664 L 52.816864 70.23302 L 51.312176 68.09543 L 52.255226 68.09543 L 52.938416 69.13908 Q 53.131218 69.43666 53.248577 69.63784 Q 53.432995 69.36121 53.588074 69.14745 L 54.338326 68.09543 L 55.23947 68.09543 L 53.701244 70.1911 L 55.35682 72.54664 L 54.430534 72.54664 L 53.51682 71.16349 L 53.273724 70.79047 L 52.10434 72.54664 L 51.190624 72.54664 Z M 57.645298 72.54664 L 57.645298 67.12723 L 55.620872 67.12723 L 55.620872 66.40212 L 60.491222 66.40212 L 60.491222 67.12723 L 58.45842 67.12723 L 58.45842 72.54664 L 57.645298 72.54664 Z M 61.29177 72.54664 L 61.29177 66.40212 L 63.597015 66.40212 Q 64.30116 66.40212 64.726585 66.58864 Q 65.15201 66.775154 65.393005 67.16285 Q 65.63401 67.55055 65.63401 67.97388 Q 65.63401 68.36787 65.42025 68.715744 Q 65.20649 69.06363 64.77478 69.27739 Q 65.33223 69.44085 65.63191 69.83484 Q 65.931595 70.22882 65.931595 70.76531 Q 65.931595 71.19702 65.74927 71.567955 Q 65.56695 71.938896 65.2987 72.140076 Q 65.03046 72.34126 64.62599 72.44395 Q 64.22153 72.54664 63.634735 72.54664 L 61.29177 72.54664 Z M 62.104893 68.98399 L 63.433556 68.98399 Q 63.974236 68.98399 64.208954 68.91274 Q 64.51911 68.82053 64.676285 68.60677 Q 64.833466 68.39301 64.833466 68.07028 Q 64.833466 67.76431 64.68677 67.53169 Q 64.54007 67.29907 64.26763 67.21315 Q 63.995193 67.12723 63.332954 67.12723 L 62.104893 67.12723 L 62.104893 68.98399 Z M 62.104893 71.82153 L 63.634735 71.82153 Q 64.028725 71.82153 64.187996 71.7922 Q 64.46881 71.7419 64.657425 71.62454 Q 64.84604 71.50719 64.96758 71.28294 Q 65.089134 71.05871 65.089134 70.76531 Q 65.089134 70.42162 64.9131 70.168045 Q 64.73706 69.914474 64.424805 69.81178 Q 64.11255 69.7091 63.52576 69.7091 L 62.104893 69.7091 L 62.104893 71.82153 Z"/>
+        </g>
+        <path fill="url(#reshiki-3d-1)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 111.46673 207.558 C 111.46673 208.04823 111.27199 208.51842 110.92535 208.86505 C 110.57869 209.2117 110.10853 209.40645 109.618286 209.40645 C 109.12805 209.40645 108.65788 209.2117 108.31123 208.86505 C 107.96458 208.51842 107.76984 208.04823 107.76984 207.558 C 107.76984 207.06776 107.96458 206.5976 108.31123 206.25095 C 108.65788 205.9043 109.12805 205.70956 109.618286 205.70956 C 110.10853 205.70956 110.57869 205.9043 110.92535 206.25095 C 111.27199 206.5976 111.46673 207.06776 111.46673 207.558 Z"/>
+        <path fill="url(#reshiki-3d-2)" stroke="none" d="M 108.45599 206.784 L 105.92466 206.59044 L 105.82049 207.9527 L 108.35183 208.14627 L 108.44652 208.14035 L 108.53957 208.10849 L 108.627426 208.05188 L 108.70668 207.97275 L 108.77431 207.87408 L 108.82769 207.75974 L 108.86479 207.63405 L 108.884186 207.50186 L 108.88512 207.36827 L 108.86755 207.2384 L 108.83218 207.11725 L 108.78034 207.00949 L 108.71404 206.91919 L 108.63582 206.8499 L 108.54869 206.80426 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 105.82049 207.9527 L 108.35183 208.14627 L 108.44652 208.14035 L 108.53957 208.10849 L 108.627426 208.05188 L 108.70668 207.97275 L 108.77431 207.87408 L 108.82769 207.75974 L 108.86479 207.63405 L 108.884186 207.50186 L 108.88512 207.36827 L 108.86755 207.2384 L 108.83218 207.11725 L 108.78034 207.00949 L 108.71404 206.91919 L 108.63582 206.8499 L 108.54869 206.80426 L 108.45599 206.784 L 105.92466 206.59044"/>
+        <path fill="url(#reshiki-3d-3)" stroke="none" d="M 103.541214 206.40817 L 106.6058 206.64252 L 106.501625 208.00479 L 103.43704 207.77045 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 103.541214 206.40817 L 106.6058 206.64252 M 103.43704 207.77045 L 106.501625 208.00479"/>
+        <path fill="url(#reshiki-3d-4)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 106.14126 207.08931 C 106.14126 208.55403 104.95386 209.74141 103.489136 209.74141 C 102.024414 209.74141 100.83702 208.55403 100.83702 207.08931 C 100.83702 205.62459 102.024414 204.4372 103.489136 204.4372 C 104.95386 204.4372 106.14126 205.62459 106.14126 207.08931 Z"/>
+        <path fill="url(#reshiki-3d-5)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 104.944046 189.94038 C 104.944046 190.43062 104.7493 190.9008 104.40265 191.24744 C 104.056 191.59409 103.585846 191.78883 103.0956 191.78883 C 102.605354 191.78883 102.13519 191.59409 101.788536 191.24744 C 101.441895 190.9008 101.24715 190.43062 101.24715 189.94038 C 101.24715 189.45016 101.441895 188.97998 101.788536 188.63333 C 102.13519 188.28668 102.605354 188.09192 103.0956 188.09192 C 103.585846 188.09192 104.056 188.28668 104.40265 188.63333 C 104.7493 188.97998 104.944046 189.45016 104.944046 189.94038 Z"/>
+        <path fill="url(#reshiki-3d-6)" stroke="none" d="M 102.00106 205.04153 L 100.77622 201.739 L 102.057205 201.26392 L 103.28204 204.56645 L 103.28404 204.6096 L 103.261345 204.6602 L 103.21485 204.71634 L 103.14631 204.77585 L 103.05837 204.83644 L 102.954414 204.89578 L 102.83843 204.9516 L 102.71489 205.00175 L 102.58853 205.04428 L 102.4642 205.07759 L 102.34669 205.10039 L 102.24051 205.11179 L 102.14974 205.11136 L 102.07788 205.09914 L 102.02769 205.07553 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 102.057205 201.26392 L 103.28204 204.56645 L 103.28404 204.6096 L 103.261345 204.6602 L 103.21485 204.71634 L 103.14631 204.77585 L 103.05837 204.83644 L 102.954414 204.89578 L 102.83843 204.9516 L 102.71489 205.00175 L 102.58853 205.04428 L 102.4642 205.07759 L 102.34669 205.10039 L 102.24051 205.11179 L 102.14974 205.11136 L 102.07788 205.09914 L 102.02769 205.07553 L 102.00106 205.04153 L 100.77622 201.739"/>
+        <path fill="url(#reshiki-3d-7)" stroke="none" d="M 101.82363 191.09709 L 100.55374 193.9089 L 101.79889 194.47124 L 103.06877 191.65945 L 103.0785 191.60605 L 103.06392 191.54388 L 103.02559 191.47536 L 102.96501 191.40309 L 102.8845 191.3299 L 102.78713 191.25851 L 102.67667 191.1918 L 102.557335 191.1322 L 102.433754 191.08209 L 102.31064 191.04333 L 102.19272 191.01747 L 102.084564 191.00548 L 101.990295 191.00778 L 101.91355 191.02434 L 101.85728 191.0545 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 101.79889 194.47124 L 103.06877 191.65945 L 103.0785 191.60605 L 103.06392 191.54388 L 103.02559 191.47536 L 102.96501 191.40309 L 102.8845 191.3299 L 102.78713 191.25851 L 102.67667 191.1918 L 102.557335 191.1322 L 102.433754 191.08209 L 102.31064 191.04333 L 102.19272 191.01747 L 102.084564 191.00548 L 101.990295 191.00778 L 101.91355 191.02434 L 101.85728 191.0545 L 101.82363 191.09709 L 100.55374 193.9089"/>
+        <path fill="url(#reshiki-3d-8)" stroke="none" d="M 101.84455 208.94061 L 100.3513 212.05693 L 101.583405 212.64731 L 103.07665 209.53098 L 103.08616 209.48076 L 103.071625 209.42114 L 103.03361 209.3544 L 102.97357 209.2831 L 102.89382 209.20998 L 102.797424 209.13783 L 102.68808 209.06946 L 102.56999 209.00749 L 102.44771 208.9543 L 102.32591 208.91191 L 102.2093 208.88197 L 102.10234 208.86563 L 102.00916 208.86353 L 101.93331 208.8757 L 101.87773 208.90173 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 101.583405 212.64731 L 103.07665 209.53098 L 103.08616 209.48076 L 103.071625 209.42114 L 103.03361 209.3544 L 102.97357 209.2831 L 102.89382 209.20998 L 102.797424 209.13783 L 102.68808 209.06946 L 102.56999 209.00749 L 102.44771 208.9543 L 102.32591 208.91191 L 102.2093 208.88197 L 102.10234 208.86563 L 102.00916 208.86353 L 101.93331 208.8757 L 101.87773 208.90173 L 101.84455 208.94061 L 100.3513 212.05693"/>
+        <path fill="url(#reshiki-3d-9)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 103.54929 224.10529 C 103.54929 224.59552 103.35455 225.0657 103.007904 225.41234 C 102.661255 225.75899 102.19109 225.95374 101.70085 225.95374 C 101.21062 225.95374 100.74044 225.75899 100.3938 225.41234 C 100.04714 225.0657 99.8524 224.59552 99.8524 224.10529 C 99.8524 223.61505 100.04714 223.14488 100.3938 222.79823 C 100.74044 222.45158 101.21062 222.25685 101.70085 222.25685 C 102.19109 222.25685 102.661255 222.45158 103.007904 222.79823 C 103.35455 223.14488 103.54929 223.61505 103.54929 224.10529 Z"/>
+        <path fill="url(#reshiki-3d-10)" stroke="none" d="M 100.52687 222.79741 L 99.49981 219.82114 L 100.79131 219.37546 L 101.818375 222.35173 L 101.820465 222.39801 L 101.79765 222.45108 L 101.75083 222.50891 L 101.68178 222.56924 L 101.59316 222.62979 L 101.48838 222.68822 L 101.371475 222.74228 L 101.246925 222.78987 L 101.11952 222.82922 L 100.99415 222.85878 L 100.87564 222.8774 L 100.76854 222.8844 L 100.67698 222.87947 L 100.604454 222.86285 L 100.55377 222.83514 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 100.79131 219.37546 L 101.818375 222.35173 L 101.820465 222.39801 L 101.79765 222.45108 L 101.75083 222.50891 L 101.68178 222.56924 L 101.59316 222.62979 L 101.48838 222.68822 L 101.371475 222.74228 L 101.246925 222.78987 L 101.11952 222.82922 L 100.99415 222.85878 L 100.87564 222.8774 L 100.76854 222.8844 L 100.67698 222.87947 L 100.604454 222.86285 L 100.55377 222.83514 L 100.52687 222.79741 L 99.49981 219.82114"/>
+        <path fill="url(#reshiki-3d-11)" stroke="none" d="M 99.178894 197.43213 L 101.01376 202.37949 L 102.29475 201.90439 L 100.45987 196.95705 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 99.178894 197.43213 L 101.01376 202.37949 M 100.45987 196.95705 L 102.29475 201.90439"/>
+        <path fill="url(#reshiki-3d-12)" stroke="none" d="M 99.19681 196.91342 L 100.834915 193.2863 L 102.08006 193.84866 L 100.441956 197.47575 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 99.19681 196.91342 L 100.834915 193.2863 M 100.441956 197.47575 L 102.08006 193.84866"/>
+        <path fill="url(#reshiki-3d-13)" stroke="none" d="M 98.419914 216.08766 L 100.6465 211.44087 L 101.878586 212.03127 L 99.652 216.67802 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 98.419914 216.08766 L 100.6465 211.44087 M 99.652 216.67802 L 101.878586 212.03127"/>
+        <path fill="url(#reshiki-3d-14)" stroke="none" d="M 98.3902 216.60568 L 99.72265 220.46689 L 101.01416 220.02121 L 99.68172 216.15999 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 98.3902 216.60568 L 99.72265 220.46689 M 99.68172 216.15999 L 101.01416 220.02121"/>
+        <path fill="url(#reshiki-3d-15)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 102.471504 197.1946 C 102.471504 198.6593 101.2841 199.84668 99.819374 199.84668 C 98.35466 199.84668 97.16726 198.6593 97.16726 197.1946 C 97.16726 195.72986 98.35466 194.54247 99.819374 194.54247 C 101.2841 194.54247 102.471504 195.72986 102.471504 197.1946 Z"/>
+        <path fill="url(#reshiki-3d-16)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 101.68809 216.38283 C 101.68809 217.84753 100.50069 219.03496 99.035965 219.03496 C 97.57124 219.03496 96.38385 217.84753 96.38385 216.38283 C 96.38385 214.9181 97.57124 213.73071 99.035965 213.73071 C 100.50069 213.73071 101.68809 214.9181 101.68809 216.38283 Z"/>
+        <path fill="url(#reshiki-3d-17)" stroke="none" d="M 98.001205 196.37457 L 95.14511 196.1625 L 95.043945 197.52498 L 97.90003 197.73706 L 97.99166 197.73071 L 98.08171 197.69841 L 98.166725 197.64143 L 98.24343 197.56194 L 98.30889 197.463 L 98.36057 197.34842 L 98.39651 197.22256 L 98.415306 197.09033 L 98.41624 196.95676 L 98.39929 196.827 L 98.365105 196.70602 L 98.314964 196.59851 L 98.25085 196.50858 L 98.17519 196.43964 L 98.09088 196.3944 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 95.043945 197.52498 L 97.90003 197.73706 L 97.99166 197.73071 L 98.08171 197.69841 L 98.166725 197.64143 L 98.24343 197.56194 L 98.30889 197.463 L 98.36057 197.34842 L 98.39651 197.22256 L 98.415306 197.09033 L 98.41624 196.95676 L 98.39929 196.827 L 98.365105 196.70602 L 98.314964 196.59851 L 98.25085 196.50858 L 98.17519 196.43964 L 98.09088 196.3944 L 98.001205 196.37457 L 95.14511 196.1625"/>
+        <path fill="url(#reshiki-3d-18)" stroke="none" d="M 97.21802 215.56276 L 94.362175 215.35056 L 94.26094 216.71306 L 97.11678 216.92525 L 97.20842 216.91887 L 97.298485 216.8866 L 97.383514 216.82962 L 97.460236 216.75012 L 97.525696 216.65118 L 97.5774 216.53659 L 97.61334 216.41077 L 97.63214 216.27853 L 97.63309 216.14496 L 97.616135 216.0152 L 97.58194 215.89423 L 97.531815 215.7867 L 97.46768 215.69675 L 97.39201 215.62782 L 97.30771 215.58258 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 94.26094 216.71306 L 97.11678 216.92525 L 97.20842 216.91887 L 97.298485 216.8866 L 97.383514 216.82962 L 97.460236 216.75012 L 97.525696 216.65118 L 97.5774 216.53659 L 97.61334 216.41077 L 97.63214 216.27853 L 97.63309 216.14496 L 97.616135 216.0152 L 97.58194 215.89423 L 97.531815 215.7867 L 97.46768 215.69675 L 97.39201 215.62782 L 97.30771 215.58258 L 97.21802 215.56276 L 94.362175 215.35056"/>
+        <path fill="url(#reshiki-3d-19)" stroke="none" d="M 91.78276 195.91283 L 95.82636 196.21306 L 95.72519 197.57558 L 91.68159 197.27531 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 91.78276 195.91283 L 95.82636 196.21306 M 91.68159 197.27531 L 95.72519 197.57558"/>
+        <path fill="url(#reshiki-3d-20)" stroke="none" d="M 91.00025 215.10077 L 95.04342 215.40118 L 94.942184 216.76367 L 90.89902 216.46326 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 91.00025 215.10077 L 95.04342 215.40118 M 90.89902 216.46326 L 94.942184 216.76367"/>
+        <path fill="url(#reshiki-3d-21)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 94.3843 196.59407 C 94.3843 198.05878 93.1969 199.24619 91.73217 199.24619 C 90.267456 199.24619 89.080055 198.05878 89.080055 196.59407 C 89.080055 195.12935 90.267456 193.94196 91.73217 193.94196 C 93.1969 193.94196 94.3843 195.12935 94.3843 196.59407 Z"/>
+        <path fill="url(#reshiki-3d-22)" stroke="none" d="M 90.19677 194.56042 L 89.32486 192.34727 L 90.596016 191.84648 L 91.46792 194.05965 L 91.46972 194.10002 L 91.44704 194.14847 L 91.40071 194.20316 L 91.332565 194.26192 L 91.245186 194.32254 L 91.14195 194.38269 L 91.0268 194.44003 L 90.90419 194.4924 L 90.77881 194.53773 L 90.655495 194.57431 L 90.53896 194.60077 L 90.43372 194.61603 L 90.343796 194.61954 L 90.272644 194.61116 L 90.223 194.59122 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 90.596016 191.84648 L 91.46792 194.05965 L 91.46972 194.10002 L 91.44704 194.14847 L 91.40071 194.20316 L 91.332565 194.26192 L 91.245186 194.32254 L 91.14195 194.38269 L 91.0268 194.44003 L 90.90419 194.4924 L 90.77881 194.53773 L 90.655495 194.57431 L 90.53896 194.60077 L 90.43372 194.61603 L 90.343796 194.61954 L 90.272644 194.61116 L 90.223 194.59122 L 90.19677 194.56042 L 89.32486 192.34727"/>
+        <path fill="url(#reshiki-3d-23)" stroke="none" d="M 90.0942 198.4471 L 88.61139 201.5642 L 89.845146 202.1511 L 91.32797 199.034 L 91.33751 198.9834 L 91.322975 198.92345 L 91.28493 198.85648 L 91.22483 198.78502 L 91.14499 198.71188 L 91.04847 198.63986 L 90.938995 198.5717 L 90.820755 198.51003 L 90.69829 198.4572 L 90.57633 198.41528 L 90.45955 198.38583 L 90.35243 198.37004 L 90.259094 198.36845 L 90.18313 198.38123 L 90.12745 198.40776 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 89.845146 202.1511 L 91.32797 199.034 L 91.33751 198.9834 L 91.322975 198.92345 L 91.28493 198.85648 L 91.22483 198.78502 L 91.14499 198.71188 L 91.04847 198.63986 L 90.938995 198.5717 L 90.820755 198.51003 L 90.69829 198.4572 L 90.57633 198.41528 L 90.45955 198.38583 L 90.35243 198.37004 L 90.259094 198.36845 L 90.18313 198.38123 L 90.12745 198.40776 L 90.0942 198.4471 L 88.61139 201.5642"/>
+        <path fill="url(#reshiki-3d-24)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 93.60176 215.78201 C 93.60176 217.24673 92.41436 218.43413 90.949646 218.43413 C 89.48491 218.43413 88.297516 217.24673 88.297516 215.78201 C 88.297516 214.31728 89.48491 213.1299 90.949646 213.1299 C 92.41436 213.1299 93.60176 214.31728 93.60176 215.78201 Z"/>
+        <path fill="url(#reshiki-3d-25)" stroke="none" d="M 89.25898 217.61958 L 88.20527 219.71117 L 89.425415 220.32587 L 90.479126 218.23428 L 90.48832 218.18687 L 90.47371 218.12947 L 90.43586 218.06429 L 90.376236 217.99384 L 90.29712 217.92078 L 90.201546 217.84799 L 90.0932 217.77824 L 89.976234 217.71417 L 89.85516 217.65828 L 89.73461 217.61273 L 89.61923 217.5793 L 89.51346 217.55916 L 89.42134 217.55318 L 89.346436 217.56155 L 89.29161 217.58398 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 89.425415 220.32587 L 90.479126 218.23428 L 90.48832 218.18687 L 90.47371 218.12947 L 90.43586 218.06429 L 90.376236 217.99384 L 90.29712 217.92078 L 90.201546 217.84799 L 90.0932 217.77824 L 89.976234 217.71417 L 89.85516 217.65828 L 89.73461 217.61273 L 89.61923 217.5793 L 89.51346 217.55916 L 89.42134 217.55318 L 89.346436 217.56155 L 89.29161 217.58398 L 89.25898 217.61958 L 88.20527 219.71117"/>
+        <path fill="url(#reshiki-3d-26)" stroke="none" d="M 89.46816 213.73247 L 88.25354 210.42934 L 89.53584 209.95782 L 90.75045 213.26097 L 90.75247 213.30449 L 90.72978 213.35542 L 90.683235 213.41174 L 90.61464 213.47136 L 90.52662 213.53195 L 90.42257 213.59119 L 90.306465 213.64676 L 90.18281 213.69664 L 90.05631 213.73877 L 89.931854 213.7716 L 89.814224 213.79391 L 89.70792 213.80476 L 89.61704 213.8038 L 89.54509 213.79103 L 89.49481 213.76694 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 89.53584 209.95782 L 90.75045 213.26097 L 90.75247 213.30449 L 90.72978 213.35542 L 90.683235 213.41174 L 90.61464 213.47136 L 90.52662 213.53195 L 90.42257 213.59119 L 90.306465 213.64676 L 90.18281 213.69664 L 90.05631 213.73877 L 89.931854 213.7716 L 89.814224 213.79391 L 89.70792 213.80476 L 89.61704 213.8038 L 89.54509 213.79103 L 89.49481 213.76694 L 89.46816 213.73247 L 88.25354 210.42934"/>
+        <path fill="url(#reshiki-3d-27)" stroke="none" d="M 88.05392 189.12125 L 89.57526 192.98285 L 90.84641 192.48209 L 89.325066 188.62045 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 88.05392 189.12125 L 89.57526 192.98285 M 89.325066 188.62045 L 90.84641 192.48209"/>
+        <path fill="url(#reshiki-3d-28)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 90.53794 188.87083 C 90.53794 189.36108 90.343185 189.83125 89.996544 190.17789 C 89.6499 190.52457 89.17973 190.7193 88.68949 190.7193 C 88.19925 190.7193 87.72909 190.52457 87.38244 190.17789 C 87.03579 189.83125 86.841034 189.36108 86.841034 188.87083 C 86.841034 188.38062 87.03579 187.91045 87.38244 187.56381 C 87.72909 187.21715 88.19925 187.0224 88.68949 187.0224 C 89.17973 187.0224 89.6499 187.21715 89.996544 187.56381 C 90.343185 187.91045 90.53794 188.38062 90.53794 188.87083 Z"/>
+        <path fill="url(#reshiki-3d-29)" stroke="none" d="M 86.68567 222.72751 L 88.51261 219.10107 L 89.732765 219.71579 L 87.90582 223.34221 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 86.68567 222.72751 L 88.51261 219.10107 M 87.90582 223.34221 L 89.732765 219.71579"/>
+        <path fill="url(#reshiki-3d-30)" stroke="none" d="M 86.69439 205.594 L 88.90485 200.9473 L 90.1386 201.53423 L 87.92815 206.18091 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 86.69439 205.594 L 88.90485 200.9473 M 87.92815 206.18091 L 90.1386 201.53423"/>
+        <path fill="url(#reshiki-3d-31)" stroke="none" d="M 86.67012 206.12321 L 88.48931 211.07051 L 89.7716 210.59897 L 87.952415 205.65169 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 86.67012 206.12321 L 88.48931 211.07051 M 87.952415 205.65169 L 89.7716 210.59897"/>
+        <path fill="url(#reshiki-3d-32)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 89.144196 223.03487 C 89.144196 223.52509 88.94944 223.99525 88.6028 224.34192 C 88.25616 224.68855 87.78598 224.8833 87.295746 224.8833 C 86.805504 224.8833 86.33534 224.68855 85.98869 224.34192 C 85.642044 223.99525 85.447296 223.52509 85.447296 223.03487 C 85.447296 222.54462 85.642044 222.07445 85.98869 221.7278 C 86.33534 221.38113 86.805504 221.1864 87.295746 221.1864 C 87.78598 221.1864 88.25616 221.38113 88.6028 221.7278 C 88.94944 222.07445 89.144196 222.54462 89.144196 223.03487 Z"/>
+        <path fill="url(#reshiki-3d-33)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 89.963394 205.88745 C 89.963394 207.35217 88.776 208.53957 87.311264 208.53957 C 85.84655 208.53957 84.65915 207.35217 84.65915 205.88745 C 84.65915 204.42274 85.84655 203.23532 87.311264 203.23532 C 88.776 203.23532 89.963394 204.42274 89.963394 205.88745 Z"/>
+        <path fill="url(#reshiki-3d-34)" stroke="none" d="M 85.434746 205.06725 L 83.42195 204.9221 L 83.323685 206.2848 L 85.33648 206.42995 L 85.42483 206.42316 L 85.51167 206.39044 L 85.59367 206.33307 L 85.66768 206.25322 L 85.73085 206.15399 L 85.78075 206.03918 L 85.81546 205.91321 L 85.83365 205.78088 L 85.834625 205.64735 L 85.81835 205.5177 L 85.78544 205.39691 L 85.73717 205.28964 L 85.675385 205.20001 L 85.60246 205.13147 L 85.52121 205.08664 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 83.323685 206.2848 L 85.33648 206.42995 L 85.42483 206.42316 L 85.51167 206.39044 L 85.59367 206.33307 L 85.66768 206.25322 L 85.73085 206.15399 L 85.78075 206.03918 L 85.81546 205.91321 L 85.83365 205.78088 L 85.834625 205.64735 L 85.81835 205.5177 L 85.78544 205.39691 L 85.73717 205.28964 L 85.675385 205.20001 L 85.60246 205.13147 L 85.52121 205.08664 L 85.434746 205.06725 L 83.42195 204.9221"/>
+        <path fill="url(#reshiki-3d-35)" stroke="none" d="M 80.846214 204.73637 L 84.10331 204.9712 L 84.00504 206.33394 L 80.74795 206.09906 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 80.846214 204.73637 L 84.10331 204.9712 M 80.74795 206.09906 L 84.00504 206.33394"/>
+        <path fill="url(#reshiki-3d-36)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 82.64553 205.41772 C 82.64553 205.90794 82.45078 206.37811 82.10413 206.72478 C 81.757484 207.07141 81.28732 207.26616 80.79708 207.26616 C 80.30684 207.26616 79.83668 207.07141 79.49003 206.72478 C 79.14338 206.37811 78.94863 205.90794 78.94863 205.41772 C 78.94863 204.92747 79.14338 204.4573 79.49003 204.11066 C 79.83668 203.76399 80.30684 203.56926 80.79708 203.56926 C 81.28732 203.56926 81.757484 203.76399 82.10413 204.11066 C 82.45078 204.4573 82.64553 204.92747 82.64553 205.41772 Z"/>
+        <path fill="url(#reshiki-3d-37)" stroke="none" d="M 111.84702 197.7599 L 111.674904 202.82777 L 113.04037 202.87415 L 113.21248 197.80626 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 111.84702 197.7599 L 111.674904 202.82777 M 113.21248 197.80626 L 113.04037 202.87415"/>
+        <path fill="url(#reshiki-3d-38)" stroke="none" d="M 111.54916 206.5302 L 111.6981 202.14505 L 113.06356 202.19142 L 112.91462 206.57658 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 111.54916 206.5302 L 111.6981 202.14505 M 112.91462 206.57658 L 113.06356 202.19142"/>
+        <path fill="url(#reshiki-3d-39)" stroke="none" d="M 111.5492 206.52898 L 111.36797 211.59682 L 112.733345 211.64565 L 112.91457 206.57779 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 111.5492 206.52898 L 111.36797 211.59682 M 112.91457 206.57779 L 112.733345 211.64565"/>
+        <path fill="url(#reshiki-3d-40)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 115.02114 197.7831 C 115.02114 199.15906 113.90571 200.27448 112.529755 200.27448 C 111.15379 200.27448 110.03836 199.15906 110.03836 197.7831 C 110.03836 196.40715 111.15379 195.2917 112.529755 195.2917 C 113.90571 195.2917 115.02114 196.40715 115.02114 197.7831 Z"/>
+        <path fill="url(#reshiki-3d-41)" stroke="none" d="M 111.23558 215.29927 L 111.3924 210.91412 L 112.75777 210.96294 L 112.60095 215.34811 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 111.23558 215.29927 L 111.3924 210.91412 M 112.60095 215.34811 L 112.75777 210.96294"/>
+        <path fill="url(#reshiki-3d-42)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 114.80364 206.55338 C 114.80364 207.97371 113.65224 209.12514 112.23189 209.12514 C 110.81155 209.12514 109.660126 207.97371 109.660126 206.55338 C 109.660126 205.13304 110.81155 203.98161 112.23189 203.98161 C 113.65224 203.98161 114.80364 205.13304 114.80364 206.55338 Z"/>
+        <path fill="url(#reshiki-3d-43)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 114.40965 215.32372 C 114.40965 216.69963 113.29422 217.81508 111.91827 217.81508 C 110.54231 217.81508 109.42688 216.69963 109.42688 215.32372 C 109.42688 213.94775 110.54231 212.83232 111.91827 212.83232 C 113.29422 212.83232 114.40965 213.94775 114.40965 215.32372 Z"/>
+        <path fill="none" stroke="#27762f" stroke-width="0.60802495" stroke-linejoin="round" stroke-dasharray="7.8750005 7.8750005" d="M 209.84286 25.709465 L 215.43433 27.068413"/>
+        <path fill="url(#reshiki-3d-44)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 218.37842 24.439877 C 218.37842 24.882048 218.20277 25.306107 217.89012 25.61877 C 217.57745 25.931427 217.1534 26.10708 216.71123 26.10708 C 216.26907 26.10708 215.845 25.931427 215.53233 25.61877 C 215.21967 25.306107 215.04402 24.882048 215.04402 24.439877 C 215.04402 23.997705 215.21967 23.573647 215.53233 23.260984 C 215.845 22.948324 216.26907 22.772673 216.71123 22.772673 C 217.1534 22.772673 217.57745 22.948324 217.89012 23.260984 C 218.20277 23.573647 218.37842 23.997705 218.37842 24.439877 Z"/>
+        <path fill="url(#reshiki-3d-45)" stroke="none" d="M 215.23016 24.087069 L 212.55919 24.580788 L 212.78317 25.792543 L 215.45415 25.298824 L 215.50383 25.2776 L 215.54732 25.233908 L 215.58289 25.169428 L 215.60922 25.086637 L 215.6253 24.988716 L 215.63048 24.87943 L 215.62459 24.762978 L 215.60785 24.643833 L 215.5809 24.526573 L 215.54477 24.415712 L 215.50085 24.315502 L 215.45084 24.2298 L 215.39665 24.161892 L 215.34036 24.114393 L 215.28415 24.089128 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 212.78317 25.792543 L 215.45415 25.298824 L 215.50383 25.2776 L 215.54732 25.233908 L 215.58289 25.169428 L 215.60922 25.086637 L 215.6253 24.988716 L 215.63048 24.87943 L 215.62459 24.762978 L 215.60785 24.643833 L 215.5809 24.526573 L 215.54477 24.415712 L 215.50085 24.315502 L 215.45084 24.2298 L 215.39665 24.161892 L 215.34036 24.114393 L 215.28415 24.089128 L 215.23016 24.087069 L 212.55919 24.580788"/>
+        <path fill="url(#reshiki-3d-46)" stroke="none" d="M 209.73088 25.103588 L 213.16507 24.468796 L 213.38905 25.680548 L 209.95488 26.31534 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 209.73088 25.103588 L 213.16507 24.468796 M 209.95488 26.31534 L 213.38905 25.680548"/>
+        <path fill="url(#reshiki-3d-47)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 212.6648 41.237473 C 212.6648 41.67964 212.48915 42.103703 212.17648 42.416367 C 211.86382 42.729027 211.43976 42.90468 210.99759 42.90468 C 210.55542 42.90468 210.13135 42.729027 209.81868 42.416367 C 209.50601 42.103703 209.33038 41.67964 209.33038 41.237473 C 209.33038 40.795303 209.50601 40.371243 209.81868 40.05858 C 210.13135 39.74592 210.55542 39.570267 210.99759 39.570267 C 211.43976 39.570267 211.86382 39.74592 212.17648 40.05858 C 212.48915 40.371243 212.6648 40.795303 212.6648 41.237473 Z"/>
+        <path fill="url(#reshiki-3d-48)" stroke="none" d="M 209.59709 40.42865 L 207.83812 38.14445 L 208.81448 37.39261 L 210.57344 39.676807 L 210.58325 39.708927 L 210.57388 39.754257 L 210.54576 39.811058 L 210.49994 39.877148 L 210.43819 39.94998 L 210.36285 40.026768 L 210.27689 40.10455 L 210.18353 40.18034 L 210.08643 40.25123 L 209.98924 40.314484 L 209.89577 40.367683 L 209.80957 40.408783 L 209.73396 40.436195 L 209.67186 40.448868 L 209.62564 40.446323 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 208.81448 37.39261 L 210.57344 39.676807 L 210.58325 39.708927 L 210.57388 39.754257 L 210.54576 39.811058 L 210.49994 39.877148 L 210.43819 39.94998 L 210.36285 40.026768 L 210.27689 40.10455 L 210.18353 40.18034 L 210.08643 40.25123 L 209.98924 40.314484 L 209.89577 40.367683 L 209.80957 40.408783 L 209.73396 40.436195 L 209.67186 40.448868 L 209.62564 40.446323 L 209.59709 40.42865 L 207.83812 38.14445"/>
+        <path fill="url(#reshiki-3d-49)" stroke="none" d="M 209.26302 25.501188 L 207.33673 30.864298 L 208.49648 31.280846 L 210.42276 25.91774 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 209.26302 25.501188 L 207.33673 30.864298 M 210.42276 25.91774 L 208.49648 31.280846"/>
+        <path fill="url(#reshiki-3d-50)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 212.23495 25.709465 C 212.23495 27.030571 211.164 28.10154 209.84286 28.10154 C 208.52177 28.10154 207.4508 27.030571 207.4508 25.709465 C 207.4508 24.38836 208.52177 23.31739 209.84286 23.31739 C 211.164 23.31739 212.23495 24.38836 212.23495 25.709465 Z"/>
+        <path fill="url(#reshiki-3d-51)" stroke="none" d="M 205.91869 35.651855 L 208.21405 38.63262 L 209.1904 37.880783 L 206.89505 34.900013 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 205.91869 35.651855 L 208.21405 38.63262 M 206.89505 34.900013 L 209.1904 37.880783"/>
+        <path fill="url(#reshiki-3d-52)" stroke="none" d="M 207.95088 24.301151 L 205.88176 21.671265 L 206.8502 20.909302 L 208.91934 23.539186 L 208.92287 23.562805 L 208.90764 23.600153 L 208.87425 23.649803 L 208.82399 23.709843 L 208.75879 23.777964 L 208.68114 23.851551 L 208.59404 23.927774 L 208.50084 24.003706 L 208.40512 24.076426 L 208.31052 24.143143 L 208.22073 24.20129 L 208.13918 24.248632 L 208.069 24.283354 L 208.01291 24.304117 L 207.973 24.310125 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 206.8502 20.909302 L 208.91934 23.539186 L 208.92287 23.562805 L 208.90764 23.600153 L 208.87425 23.649803 L 208.82399 23.709843 L 208.75879 23.777964 L 208.68114 23.851551 L 208.59404 23.927774 L 208.50084 24.003706 L 208.40512 24.076426 L 208.31052 24.143143 L 208.22073 24.20129 L 208.13918 24.248632 L 208.069 24.283354 L 208.01291 24.304117 L 207.973 24.310125 L 207.95088 24.301151 L 205.88176 21.671265"/>
+        <path fill="url(#reshiki-3d-53)" stroke="none" d="M 205.827 35.06766 L 207.545 30.284426 L 208.70474 30.700974 L 206.98672 35.484207 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 205.827 35.06766 L 207.545 30.284426 M 206.98672 35.484207 L 208.70474 30.700974"/>
+        <path fill="url(#reshiki-3d-54)" stroke="none" d="M 205.52226 10.375223 L 204.0976 14.592532 L 205.26506 14.986918 L 206.68973 10.7696085 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 205.52226 10.375223 L 204.0976 14.592532 M 206.68973 10.7696085 L 205.26506 14.986918"/>
+        <path fill="url(#reshiki-3d-55)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 207.77321 10.572416 C 207.77321 11.014586 207.59755 11.438645 207.2849 11.751308 C 206.97223 12.06397 206.54817 12.23962 206.106 12.23962 C 205.66382 12.23962 205.23976 12.06397 204.9271 11.751308 C 204.61446 11.438645 204.4388 11.014586 204.4388 10.572416 C 204.4388 10.130246 204.61446 9.706186 204.9271 9.393524 C 205.23976 9.080863 205.66382 8.905212 206.106 8.905212 C 206.54817 8.905212 206.97223 9.080863 207.2849 9.393524 C 207.59755 9.706186 207.77321 10.130246 207.77321 10.572416 Z"/>
+        <path fill="url(#reshiki-3d-56)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 208.79892 35.275932 C 208.79892 36.59704 207.72797 37.668007 206.40686 37.668007 C 205.08575 37.668007 204.01477 36.59704 204.01477 35.275932 C 204.01477 33.954826 205.08575 32.883858 206.40686 32.883858 C 207.72797 32.883858 208.79892 33.954826 208.79892 35.275932 Z"/>
+        <path fill="url(#reshiki-3d-57)" stroke="none" d="M 203.16682 18.220552 L 206.26274 22.1555 L 207.2312 21.393536 L 204.13528 17.458588 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 203.16682 18.220552 L 206.26274 22.1555 M 204.13528 17.458588 L 207.2312 21.393536"/>
+        <path fill="url(#reshiki-3d-58)" stroke="none" d="M 203.06734 17.642376 L 204.2948 14.008799 L 205.46227 14.403185 L 204.23479 18.036762 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 203.06734 17.642376 L 204.2948 14.008799 M 204.23479 18.036762 L 205.46227 14.403185"/>
+        <path fill="url(#reshiki-3d-59)" stroke="none" d="M 204.17703 35.045033 L 201.11572 35.587074 L 201.33058 36.800484 L 204.39188 36.25844 L 204.43254 36.239216 L 204.46754 36.19741 L 204.49548 36.134644 L 204.51534 36.05331 L 204.52629 35.95655 L 204.52797 35.848076 L 204.52028 35.732056 L 204.50352 35.612946 L 204.47836 35.49533 L 204.44574 35.383724 L 204.40692 35.282417 L 204.3634 35.195305 L 204.31685 35.125732 L 204.26904 35.07637 L 204.22183 35.04912 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 201.33058 36.800484 L 204.39188 36.25844 L 204.43254 36.239216 L 204.46754 36.19741 L 204.49548 36.134644 L 204.51534 36.05331 L 204.52629 35.95655 L 204.52797 35.848076 L 204.52028 35.732056 L 204.50352 35.612946 L 204.47836 35.49533 L 204.44574 35.383724 L 204.40692 35.282417 L 204.3634 35.195305 L 204.31685 35.125732 L 204.26904 35.07637 L 204.22183 35.04912 L 204.17703 35.045033 L 201.11572 35.587074"/>
+        <path fill="url(#reshiki-3d-60)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 206.04314 17.83957 C 206.04314 19.160675 204.97217 20.231644 203.65108 20.231644 C 202.32994 20.231644 201.25899 19.160675 201.25899 17.83957 C 201.25899 16.518463 202.32994 15.4474945 203.65108 15.447494 C 204.97217 15.4474945 206.04314 16.518463 206.04314 17.83957 Z"/>
+        <path fill="url(#reshiki-3d-61)" stroke="none" d="M 201.42949 17.62997 L 198.402 18.198666 L 198.6295 19.409763 L 201.65698 18.841068 L 201.69882 18.82116 L 201.73471 18.778744 L 201.76323 18.715454 L 201.7833 18.633718 L 201.79413 18.536682 L 201.79533 18.42807 L 201.78687 18.31206 L 201.76898 18.193108 L 201.74246 18.075787 L 201.70825 17.964603 L 201.66776 17.86383 L 201.62245 17.777342 L 201.57407 17.708462 L 201.5245 17.659834 L 201.4757 17.633331 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 198.6295 19.409763 L 201.65698 18.841068 L 201.69882 18.82116 L 201.73471 18.778744 L 201.76323 18.715454 L 201.7833 18.633718 L 201.79413 18.536682 L 201.79533 18.42807 L 201.78687 18.31206 L 201.76898 18.193108 L 201.74246 18.075787 L 201.70825 17.964603 L 201.66776 17.86383 L 201.62245 17.777342 L 201.57407 17.708462 L 201.5245 17.659834 L 201.4757 17.633331 L 201.42949 17.62997 L 198.402 18.198666"/>
+        <path fill="url(#reshiki-3d-62)" stroke="none" d="M 197.14543 36.29007 L 201.72244 35.47965 L 201.93729 36.693058 L 197.36029 37.50348 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 197.14543 36.29007 L 201.72244 35.47965 M 197.36029 37.50348 L 201.93729 36.693058"/>
+        <path fill="url(#reshiki-3d-63)" stroke="none" d="M 194.4778 18.935814 L 199.00754 18.084915 L 199.23505 19.296015 L 194.70529 20.146912 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 194.4778 18.935814 L 199.00754 18.084915 M 194.70529 20.146912 L 199.23505 19.296015"/>
+        <path fill="url(#reshiki-3d-64)" stroke="none" d="M 196.67491 36.683205 L 195.11801 40.896317 L 196.27391 41.323452 L 197.8308 37.110344 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 196.67491 36.683205 L 195.11801 40.896317 M 197.8308 37.110344 L 196.27391 41.323452"/>
+        <path fill="url(#reshiki-3d-65)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 199.64491 36.896774 C 199.64491 38.21788 198.57396 39.28885 197.25285 39.28885 C 195.93175 39.28885 194.86076 38.21788 194.86076 36.896774 C 194.86076 35.57567 195.93175 34.5047 197.25285 34.5047 C 198.57396 34.5047 199.64491 35.57567 199.64491 36.896774 Z"/>
+        <path fill="url(#reshiki-3d-66)" stroke="none" d="M 195.42935 35.457687 L 193.50552 32.842445 L 194.49815 32.112244 L 196.42198 34.727486 L 196.43002 34.75841 L 196.4187 34.80218 L 196.38843 34.857113 L 196.34036 34.921093 L 196.27637 34.99166 L 196.1989 35.06611 L 196.11093 35.141575 L 196.01582 35.21516 L 195.91727 35.28403 L 195.81903 35.345547 L 195.7249 35.39734 L 195.63847 35.437424 L 195.5631 35.464252 L 195.50163 35.4768 L 195.45647 35.474583 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 194.49815 32.112244 L 196.42198 34.727486 L 196.43002 34.75841 L 196.4187 34.80218 L 196.38843 34.857113 L 196.34036 34.921093 L 196.27637 34.99166 L 196.1989 35.06611 L 196.11093 35.141575 L 196.01582 35.21516 L 195.91727 35.28403 L 195.81903 35.345547 L 195.7249 35.39734 L 195.63847 35.437424 L 195.5631 35.464252 L 195.50163 35.4768 L 195.45647 35.474583 L 195.42935 35.457687 L 193.50552 32.842445"/>
+        <path fill="url(#reshiki-3d-67)" stroke="none" d="M 193.98828 43.953537 L 195.3316 40.31837 L 196.4875 40.74551 L 195.14417 44.380676 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 193.98828 43.953537 L 195.3316 40.31837 M 195.14417 44.380676 L 196.4875 40.74551"/>
+        <path fill="url(#reshiki-3d-68)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 196.23341 44.167107 C 196.23341 44.609276 196.05779 45.03334 195.74512 45.346 C 195.43245 45.65866 195.00839 45.834312 194.56622 45.834312 C 194.12407 45.834312 193.7 45.65866 193.38733 45.346 C 193.07466 45.03334 192.89902 44.609276 192.89902 44.167107 C 192.89902 43.724937 193.07466 43.300873 193.38733 42.988213 C 193.7 42.675552 194.12407 42.4999 194.56622 42.4999 C 195.00839 42.4999 195.43245 42.675552 195.74512 42.988213 C 196.05779 43.300873 196.23341 43.724937 196.23341 44.167107 Z"/>
+        <path fill="url(#reshiki-3d-69)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 196.9836 19.541363 C 196.9836 20.862469 195.91264 21.933437 194.59154 21.933437 C 193.27043 21.933437 192.19945 20.862469 192.19945 19.541363 C 192.19945 18.220257 193.27043 17.149288 194.59154 17.149288 C 195.91264 17.149288 196.9836 18.220257 196.9836 19.541363 Z"/>
+        <path fill="url(#reshiki-3d-70)" stroke="none" d="M 193.29532 21.522238 L 192.25911 24.690006 L 193.43033 25.073116 L 194.46652 21.90535 L 194.46083 21.884693 L 194.43285 21.857468 L 194.38365 21.824718 L 194.31514 21.787712 L 194.22995 21.747864 L 194.13132 21.706703 L 194.0231 21.665817 L 193.90938 21.626776 L 193.79459 21.591076 L 193.68312 21.560093 L 193.57924 21.535017 L 193.48695 21.51681 L 193.40982 21.506176 L 193.35078 21.503515 L 193.31212 21.508942 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 193.43033 25.073116 L 194.46652 21.90535 L 194.46083 21.884693 L 194.43285 21.857468 L 194.38365 21.824718 L 194.31514 21.787712 L 194.22995 21.747864 L 194.13132 21.706703 L 194.0231 21.665817 L 193.90938 21.626776 L 193.79459 21.591076 L 193.68312 21.560093 L 193.57924 21.535017 L 193.48695 21.51681 L 193.40982 21.506176 L 193.35078 21.503515 L 193.31212 21.508942 L 193.29532 21.522238 L 192.25911 24.690006"/>
+        <path fill="url(#reshiki-3d-71)" stroke="none" d="M 192.69601 18.167345 L 191.33688 16.477146 L 192.29718 15.704932 L 193.65633 17.39513 L 193.6631 17.422447 L 193.65115 17.463554 L 193.62097 17.516869 L 193.57368 17.580343 L 193.51112 17.651537 L 193.43568 17.727716 L 193.35028 17.80595 L 193.2582 17.883236 L 193.16293 17.956604 L 193.06819 18.023232 L 192.97758 18.080557 L 192.89462 18.12638 L 192.8225 18.158943 L 192.76395 18.176989 L 192.72124 18.179825 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 192.29718 15.704932 L 193.65633 17.39513 L 193.6631 17.422447 L 193.65115 17.463554 L 193.62097 17.516869 L 193.57368 17.580343 L 193.51112 17.651537 L 193.43568 17.727716 L 193.35028 17.80595 L 193.2582 17.883236 L 193.16293 17.956604 L 193.06819 18.023232 L 192.97758 18.080557 L 192.89462 18.12638 L 192.8225 18.158943 L 192.76395 18.176989 L 192.72124 18.179825 L 192.69601 18.167345 L 191.33688 16.477146"/>
+        <path fill="url(#reshiki-3d-72)" stroke="none" d="M 190.98471 29.415648 L 193.87062 33.33876 L 194.86325 32.60856 L 191.97736 28.685446 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 190.98471 29.415648 L 193.87062 33.33876 M 191.97736 28.685446 L 194.86325 32.60856"/>
+        <path fill="url(#reshiki-3d-73)" stroke="none" d="M 190.89542 28.85899 L 192.45067 24.104399 L 193.62189 24.48751 L 192.06664 29.242102 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 190.89542 28.85899 L 192.45067 24.104399 M 192.06664 29.242102 L 193.62189 24.48751"/>
+        <path fill="url(#reshiki-3d-74)" stroke="none" d="M 189.3346 13.987133 L 191.72296 16.957302 L 192.68329 16.185087 L 190.29489 13.21492 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 189.3346 13.987133 L 191.72296 16.957302 M 190.29489 13.21492 L 192.68329 16.185087"/>
+        <path fill="url(#reshiki-3d-75)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 193.87311 29.050547 C 193.87311 30.371653 192.80212 31.442623 191.48102 31.442623 C 190.15991 31.442623 189.08896 30.371653 189.08896 29.050547 C 189.08896 27.72944 190.15991 26.65847 191.48102 26.65847 C 192.80212 26.65847 193.87311 27.72944 193.87311 29.050547 Z"/>
+        <path fill="url(#reshiki-3d-76)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 191.48193 13.601027 C 191.48193 14.043196 191.30627 14.467257 190.9936 14.779918 C 190.68094 15.09258 190.25691 15.26823 189.81473 15.26823 C 189.37256 15.26823 188.9485 15.09258 188.63583 14.779918 C 188.32318 14.467257 188.14752 14.043196 188.14752 13.601027 C 188.14752 13.158857 188.32318 12.734797 188.63583 12.422133 C 188.9485 12.109473 189.37256 11.933823 189.81473 11.933823 C 190.25691 11.933823 190.68094 12.109473 190.9936 12.422133 C 191.30627 12.734797 191.48193 13.158857 191.48193 13.601027 Z"/>
+        <path fill="url(#reshiki-3d-77)" stroke="none" d="M 189.2683 28.816357 L 187.21242 29.180119 L 187.42712 30.39355 L 189.48299 30.029789 L 189.5259 30.010174 L 189.56302 29.967997 L 189.59297 29.90488 L 189.61453 29.823244 L 189.62692 29.726234 L 189.62967 29.617573 L 189.62263 29.501438 L 189.60614 29.382288 L 189.58076 29.264706 L 189.5475 29.153214 L 189.50764 29.052088 L 189.4627 28.96522 L 189.41441 28.895947 L 189.36467 28.846933 L 189.31532 28.820055 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 187.42712 30.39355 L 189.48299 30.029789 L 189.5259 30.010174 L 189.56302 29.967997 L 189.59297 29.90488 L 189.61453 29.823244 L 189.62692 29.726234 L 189.62967 29.617573 L 189.62263 29.501438 L 189.60614 29.382288 L 189.58076 29.264706 L 189.5475 29.153214 L 189.50764 29.052088 L 189.4627 28.96522 L 189.41441 28.895947 L 189.36467 28.846933 L 189.31532 28.820055 L 189.2683 28.816357 L 187.21242 29.180119"/>
+        <path fill="url(#reshiki-3d-78)" stroke="none" d="M 184.26459 29.701704 L 187.81914 29.072767 L 188.03384 30.2862 L 184.4793 30.915136 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 184.26459 29.701704 L 187.81914 29.072767 M 184.4793 30.915136 L 188.03384 30.2862"/>
+        <path fill="url(#reshiki-3d-79)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 186.03915 30.30842 C 186.03915 30.750591 185.8635 31.17465 185.55084 31.48731 C 185.23817 31.799973 184.81412 31.975624 184.37196 31.975624 C 183.92978 31.975624 183.50572 31.799973 183.19305 31.48731 C 182.8804 31.17465 182.70474 30.750591 182.70474 30.30842 C 182.70474 29.866251 182.8804 29.442192 183.19305 29.129528 C 183.50572 28.816868 183.92978 28.641216 184.37196 28.641216 C 184.81412 28.641216 185.23817 28.816868 185.55084 29.129528 C 185.8635 29.442192 186.03915 29.866251 186.03915 30.30842 Z"/>
+        <path fill="url(#reshiki-3d-80)" stroke="none" d="M 223.64491 26.85121 L 218.9392 26.622152 L 218.87926 27.852974 L 223.585 28.082033 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 223.64491 26.85121 L 218.9392 26.622152 M 223.585 28.082033 L 218.87926 27.852974"/>
+        <path fill="url(#reshiki-3d-81)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 225.86206 27.466621 C 225.86206 28.70766 224.856 29.713722 223.61496 29.713722 C 222.3739 29.713722 221.36784 28.70766 221.36784 27.466621 C 221.36784 26.225582 222.3739 25.21952 223.61496 25.21952 C 224.856 25.21952 225.86206 26.225582 225.86206 27.466621 Z"/>
+        <path fill="url(#reshiki-3d-82)" stroke="none" d="M 215.46428 26.453003 L 219.5546 26.652105 L 219.49469 27.88293 L 215.40437 27.683826 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 215.46428 26.453003 L 219.5546 26.652105 M 215.40437 27.683826 L 219.49469 27.88293"/>
+        <path fill="url(#reshiki-3d-83)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 217.75392 27.068413 C 217.75392 27.683609 217.50954 28.273605 217.07452 28.708612 C 216.63951 29.143621 216.04951 29.388004 215.43433 29.388 C 214.81914 29.388004 214.22914 29.143621 213.79411 28.708612 C 213.35913 28.273605 213.11473 27.683609 213.11473 27.068413 C 213.11473 26.45322 213.35913 25.863224 213.79411 25.428213 C 214.22914 24.993208 214.81914 24.748825 215.43433 24.748829 C 216.04951 24.748825 216.63951 24.993208 217.07452 25.428213 C 217.50954 25.863224 217.75392 26.45322 217.75392 27.068413 Z"/>
+        <path fill="url(#reshiki-3d-84)" stroke="none" d="M 213.78746 26.388988 L 211.74954 26.311228 L 211.70255 27.542612 L 213.74048 27.620373 L 213.82072 27.611586 L 213.89879 27.57948 L 213.97166 27.525278 L 214.03656 27.451077 L 214.091 27.359716 L 214.13284 27.254713 L 214.16052 27.1401 L 214.17297 27.020285 L 214.16971 26.89987 L 214.15082 26.783484 L 214.1171 26.675596 L 214.0698 26.580355 L 214.01074 26.501423 L 213.94218 26.441826 L 213.8668 26.403864 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 211.70255 27.542612 L 213.74048 27.620373 L 213.82072 27.611586 L 213.89879 27.57948 L 213.97166 27.525278 L 214.03656 27.451077 L 214.091 27.359716 L 214.13284 27.254713 L 214.16052 27.1401 L 214.17297 27.020285 L 214.16971 26.89987 L 214.15082 26.783484 L 214.1171 26.675596 L 214.0698 26.580355 L 214.01074 26.501423 L 213.94218 26.441826 L 213.8668 26.403864 L 213.78746 26.388988 L 211.74954 26.311228"/>
+        <path fill="url(#reshiki-3d-85)" stroke="none" d="M 209.27263 26.216717 L 212.36523 26.33472 L 212.31822 27.566105 L 209.22565 27.448103 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 209.27263 26.216717 L 212.36523 26.33472 M 209.22565 27.448103 L 212.31822 27.566105"/>
+        <path fill="url(#reshiki-3d-86)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 211.49625 26.832409 C 211.49625 28.073448 210.49019 29.079508 209.24913 29.079508 C 208.00812 29.079508 207.00204 28.073448 207.00204 26.832409 C 207.00204 25.59137 208.00812 24.585308 209.24913 24.585308 C 210.49019 24.585308 211.49625 25.59137 211.49625 26.832409 Z"/>
+        <path fill="url(#reshiki-3d-87)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 296.36746 216.1564 C 296.36746 216.95683 295.7186 217.60567 294.91818 217.60567 C 294.11777 217.60567 293.4689 216.95683 293.4689 216.1564 C 293.4689 215.35599 294.11777 214.70712 294.91818 214.70712 C 295.7186 214.70712 296.36746 215.35599 296.36746 216.1564 Z"/>
+        <path fill="url(#reshiki-3d-88)" stroke="none" d="M 296.20996 215.6641 L 298.68185 215.74753 L 298.64572 216.81813 L 296.1738 216.7347 L 296.1404 216.72327 L 296.10898 216.69171 L 296.08075 216.64124 L 296.0568 216.57376 L 296.03802 216.49193 L 296.02515 216.39885 L 296.0187 216.29808 L 296.0189 216.19356 L 296.02576 216.08923 L 296.03897 215.98915 L 296.05807 215.89716 L 296.08234 215.81674 L 296.1108 215.75104 L 296.14236 215.7026 L 296.17584 215.67325 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 298.64572 216.81813 L 296.1738 216.7347 L 296.1404 216.72327 L 296.10898 216.69171 L 296.08075 216.64124 L 296.0568 216.57376 L 296.03802 216.49193 L 296.02515 216.39885 L 296.0187 216.29808 L 296.0189 216.19356 L 296.02576 216.08923 L 296.03897 215.98915 L 296.05807 215.89716 L 296.08234 215.81674 L 296.1108 215.75104 L 296.14236 215.7026 L 296.17584 215.67325 L 296.20996 215.6641 L 298.68185 215.74753"/>
+        <path fill="url(#reshiki-3d-89)" stroke="none" d="M 301.35687 215.83781 L 298.14655 215.72946 L 298.1104 216.80006 L 301.32074 216.90842 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 301.35687 215.83781 L 298.14655 215.72946 M 301.32074 216.90842 L 298.1104 216.80006"/>
+        <path fill="url(#reshiki-3d-90)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 322.8594 217.4203 C 322.8594 218.22073 322.21054 218.86958 321.41013 218.86958 C 320.6097 218.86958 319.96085 218.22073 319.96085 217.4203 C 319.96085 216.61989 320.6097 215.97102 321.41013 215.97102 C 322.21054 215.97102 322.8594 216.61989 322.8594 217.4203 Z"/>
+        <path fill="url(#reshiki-3d-91)" stroke="none" d="M 302.1366 203.1181 L 303.92993 206.54398 L 304.879 206.04716 L 303.08566 202.62132 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 302.1366 203.1181 L 303.92993 206.54398 M 303.08566 202.62132 L 304.879 206.04716"/>
+        <path fill="url(#reshiki-3d-92)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 304.0604 202.8697 C 304.0604 203.67012 303.41153 204.31898 302.6111 204.31898 C 301.8107 204.31898 301.16183 203.67012 301.16183 202.8697 C 301.16183 202.0693 301.8107 201.42043 302.6111 201.42043 C 303.41153 201.42043 304.0604 202.0693 304.0604 202.8697 Z"/>
+        <path fill="url(#reshiki-3d-93)" stroke="none" d="M 300.87427 216.10652 L 303.322 211.84161 L 304.25107 212.37483 L 301.80334 216.63974 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 300.87427 216.10652 L 303.322 211.84161 M 301.80334 216.63974 L 304.25107 212.37483"/>
+        <path fill="url(#reshiki-3d-94)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 303.4182 216.37312 C 303.4182 217.52155 302.48724 218.45251 301.3388 218.45251 C 300.19037 218.45251 299.2594 217.52155 299.2594 216.37312 C 299.2594 215.22472 300.19037 214.2937 301.3388 214.2937 C 302.48724 214.2937 303.4182 215.22472 303.4182 216.37312 Z"/>
+        <path fill="url(#reshiki-3d-95)" stroke="none" d="M 301.66678 218.38223 L 302.86627 221.01115 L 303.84085 220.56648 L 302.64136 217.93758 L 302.62283 217.92178 L 302.5863 217.91513 L 302.53314 217.91791 L 302.46545 217.92995 L 302.38577 217.95087 L 302.29718 217.9798 L 302.2031 218.01566 L 302.10715 218.05705 L 302.01297 218.1024 L 301.92422 218.14996 L 301.84433 218.1979 L 301.77634 218.24438 L 301.72284 218.28764 L 301.6859 218.32596 L 301.667 218.35791 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 303.84085 220.56648 L 302.64136 217.93758 L 302.62283 217.92178 L 302.5863 217.91513 L 302.53314 217.91791 L 302.46545 217.92995 L 302.38577 217.95087 L 302.29718 217.9798 L 302.2031 218.01566 L 302.10715 218.05705 L 302.01297 218.1024 L 301.92422 218.14996 L 301.84433 218.1979 L 301.77634 218.24438 L 301.72284 218.28764 L 301.6859 218.32596 L 301.667 218.35791 L 301.66678 218.38223 L 302.86627 221.01115"/>
+        <path fill="url(#reshiki-3d-96)" stroke="none" d="M 320.81073 216.79945 L 319.20673 216.5842 L 319.06424 217.64587 L 320.66824 217.86115 L 320.75916 217.86296 L 320.8493 217.8443 L 320.93524 217.80591 L 321.01364 217.74922 L 321.0815 217.67644 L 321.13626 217.59035 L 321.17575 217.49428 L 321.19846 217.39188 L 321.20352 217.28714 L 321.1908 217.18407 L 321.16068 217.0866 L 321.1144 216.99849 L 321.0537 216.92314 L 320.98096 216.86343 L 320.8989 216.82167 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 319.06424 217.64587 L 320.66824 217.86115 L 320.75916 217.86296 L 320.8493 217.8443 L 320.93524 217.80591 L 321.01364 217.74922 L 321.0815 217.67644 L 321.13626 217.59035 L 321.17575 217.49428 L 321.19846 217.39188 L 321.20352 217.28714 L 321.1908 217.18407 L 321.16068 217.0866 L 321.1144 216.99849 L 321.0537 216.92314 L 320.98096 216.86343 L 320.8989 216.82167 L 320.81073 216.79945 L 319.20673 216.5842"/>
+        <path fill="url(#reshiki-3d-97)" stroke="none" d="M 305.2265 209.0208 L 303.68155 206.06946 L 304.63058 205.57266 L 306.17554 208.52402 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 305.2265 209.0208 L 303.68155 206.06946 M 306.17554 208.52402 L 304.63058 205.57266"/>
+        <path fill="url(#reshiki-3d-98)" stroke="none" d="M 305.23648 208.5058 L 303.05536 212.30615 L 303.98444 212.83936 L 306.16556 209.03902 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 305.23648 208.5058 L 303.05536 212.30615 M 306.16556 209.03902 L 303.98444 212.83936"/>
+        <path fill="url(#reshiki-3d-99)" stroke="none" d="M 300.80295 229.59543 L 302.93024 226.31761 L 303.8288 226.90079 L 301.7015 230.1786 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 300.80295 229.59543 L 302.93024 226.31761 M 301.7015 230.1786 L 303.8288 226.90079"/>
+        <path fill="url(#reshiki-3d-100)" stroke="none" d="M 304.43637 224.45229 L 302.64395 220.52386 L 303.61853 220.07921 L 305.41095 224.00761 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 304.43637 224.45229 L 302.64395 220.52386 M 305.41095 224.00761 L 303.61853 220.07921"/>
+        <path fill="url(#reshiki-3d-101)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 307.78043 208.77243 C 307.78043 209.92084 306.84946 210.85182 305.70102 210.85182 C 304.55258 210.85182 303.6216 209.92084 303.6216 208.77243 C 303.6216 207.624 304.55258 206.69301 305.70102 206.69301 C 306.84946 206.69301 307.78043 207.624 307.78043 208.77243 Z"/>
+        <path fill="url(#reshiki-3d-102)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 302.7015 229.88702 C 302.7015 230.68742 302.05264 231.33629 301.25223 231.33629 C 300.4518 231.33629 299.80295 230.68742 299.80295 229.88702 C 299.80295 229.0866 300.4518 228.43773 301.25223 228.43773 C 302.05264 228.43773 302.7015 229.0866 302.7015 229.88702 Z"/>
+        <path fill="url(#reshiki-3d-103)" stroke="none" d="M 304.4744 223.93837 L 302.63867 226.7669 L 303.53723 227.35005 L 305.37296 224.52153 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 304.4744 223.93837 L 302.63867 226.7669 M 305.37296 224.52153 L 303.53723 227.35005"/>
+        <path fill="url(#reshiki-3d-104)" stroke="none" d="M 307.59122 208.27118 L 310.25385 208.31975 L 310.2343 209.39078 L 307.5717 209.34222 L 307.53513 209.33127 L 307.50034 209.30013 L 307.46866 209.25006 L 307.4413 209.18295 L 307.41937 209.10138 L 307.40366 209.00847 L 307.39474 208.90779 L 307.39304 208.80327 L 307.39856 208.69885 L 307.41113 208.5986 L 307.43024 208.50633 L 307.45514 208.4256 L 307.4849 208.35953 L 307.51837 208.31064 L 307.5543 208.2808 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 310.2343 209.39078 L 307.5717 209.34222 L 307.53513 209.33127 L 307.50034 209.30013 L 307.46866 209.25006 L 307.4413 209.18295 L 307.41937 209.10138 L 307.40366 209.00847 L 307.39474 208.90779 L 307.39304 208.80327 L 307.39856 208.69885 L 307.41113 208.5986 L 307.43024 208.50633 L 307.45514 208.4256 L 307.4849 208.35953 L 307.51837 208.31064 L 307.5543 208.2808 L 307.59122 208.27118 L 310.25385 208.31975"/>
+        <path fill="url(#reshiki-3d-105)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 307.00308 224.22995 C 307.00308 225.37837 306.0721 226.30937 304.92368 226.30937 C 303.77524 226.30937 302.84427 225.37837 302.84427 224.22995 C 302.84427 223.08153 303.77524 222.15053 304.92368 222.15053 C 306.0721 222.15053 307.00308 223.08153 307.00308 224.22995 Z"/>
+        <path fill="url(#reshiki-3d-106)" stroke="none" d="M 306.82596 223.7814 L 309.4848 223.90388 L 309.43552 224.97395 L 306.77667 224.85147 L 306.74026 224.83952 L 306.7062 224.80742 L 306.67578 224.75647 L 306.6502 224.68861 L 306.63043 224.60646 L 306.61722 224.51315 L 306.61108 224.41228 L 306.61227 224.30774 L 306.6207 224.20354 L 306.63608 224.10365 L 306.6578 224.01193 L 306.68506 223.93196 L 306.71677 223.86673 L 306.75174 223.81879 L 306.7886 223.79 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 309.43552 224.97395 L 306.77667 224.85147 L 306.74026 224.83952 L 306.7062 224.80742 L 306.67578 224.75647 L 306.6502 224.68861 L 306.63043 224.60646 L 306.61722 224.51315 L 306.61108 224.41228 L 306.61227 224.30774 L 306.6207 224.20354 L 306.63608 224.10365 L 306.6578 224.01193 L 306.68506 223.93196 L 306.71677 223.86673 L 306.75174 223.81879 L 306.7886 223.79 L 306.82596 223.7814 L 309.4848 223.90388"/>
+        <path fill="url(#reshiki-3d-107)" stroke="none" d="M 313.72586 208.38306 L 309.71832 208.30998 L 309.6988 209.38101 L 313.70633 209.45409 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 313.72586 208.38306 L 309.71832 208.30998 M 313.70633 209.45409 L 309.6988 209.38101"/>
+        <path fill="url(#reshiki-3d-108)" stroke="none" d="M 317.9938 216.4214 L 319.73758 216.65543 L 319.5951 217.71713 L 317.85132 217.4831 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 317.9938 216.4214 L 319.73758 216.65543 M 317.85132 217.4831 L 319.5951 217.71713"/>
+        <path fill="url(#reshiki-3d-109)" stroke="none" d="M 312.95123 224.06355 L 308.94977 223.87923 L 308.90048 224.94931 L 312.90195 225.13364 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 312.95123 224.06355 L 308.94977 223.87923 M 312.90195 225.13364 L 308.90048 224.94931"/>
+        <path fill="url(#reshiki-3d-110)" stroke="none" d="M 313.2416 209.16704 L 315.5933 213.65836 L 316.54227 213.16147 L 314.1906 208.67012 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 313.2416 209.16704 L 315.5933 213.65836 M 314.1906 208.67012 L 316.54227 213.16147"/>
+        <path fill="url(#reshiki-3d-111)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 315.7955 208.91856 C 315.7955 210.067 314.86453 210.99799 313.7161 210.99799 C 312.56766 210.99799 311.6367 210.067 311.6367 208.91856 C 311.6367 207.77016 312.56766 206.83917 313.7161 206.83917 C 314.86453 206.83917 315.7955 207.77016 315.7955 208.91856 Z"/>
+        <path fill="url(#reshiki-3d-112)" stroke="none" d="M 314.33295 206.9699 L 315.3536 205.38347 L 316.25446 205.96306 L 315.23383 207.54948 L 315.21442 207.56062 L 315.17844 207.56021 L 315.1273 207.54825 L 315.0629 207.52519 L 314.9878 207.49193 L 314.90482 207.44974 L 314.8172 207.40027 L 314.72824 207.34538 L 314.64145 207.2872 L 314.5601 207.22795 L 314.4873 207.16992 L 314.4259 207.11537 L 314.37823 207.06633 L 314.34613 207.02475 L 314.33084 206.99217 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 316.25446 205.96306 L 315.23383 207.54948 L 315.21442 207.56062 L 315.17844 207.56021 L 315.1273 207.54825 L 315.0629 207.52519 L 314.9878 207.49193 L 314.90482 207.44974 L 314.8172 207.40027 L 314.72824 207.34538 L 314.64145 207.2872 L 314.5601 207.22795 L 314.4873 207.16992 L 314.4259 207.11537 L 314.37823 207.06633 L 314.34613 207.02475 L 314.33084 206.99217 L 314.33295 206.9699 L 315.3536 205.38347"/>
+        <path fill="url(#reshiki-3d-113)" stroke="none" d="M 312.4782 224.30565 L 315.26917 220.03407 L 316.16592 220.62 L 313.37497 224.89156 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 312.4782 224.30565 L 315.26917 220.03407 M 313.37497 224.89156 L 316.16592 220.62"/>
+        <path fill="url(#reshiki-3d-114)" stroke="none" d="M 317.44806 217.2007 L 315.34482 213.18385 L 316.29382 212.68697 L 318.39703 216.7038 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 317.44806 217.2007 L 315.34482 213.18385 M 318.39703 216.7038 L 316.29382 212.68697"/>
+        <path fill="url(#reshiki-3d-115)" stroke="none" d="M 316.86194 203.03903 L 315.0638 205.83391 L 315.96466 206.4135 L 317.7628 203.61864 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 316.86194 203.03903 L 315.0638 205.83391 M 317.7628 203.61864 L 315.96466 206.4135"/>
+        <path fill="url(#reshiki-3d-116)" stroke="none" d="M 317.47418 216.65929 L 314.9762 220.48245 L 315.87296 221.06839 L 318.37094 217.24521 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 317.47418 216.65929 L 314.9762 220.48245 M 318.37094 217.24521 L 315.87296 221.06839"/>
+        <path fill="url(#reshiki-3d-117)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 315.006 224.59859 C 315.006 225.74701 314.07504 226.67798 312.9266 226.67798 C 311.77817 226.67798 310.8472 225.74701 310.8472 224.59859 C 310.8472 223.45018 311.77817 222.51918 312.9266 222.51918 C 314.07504 222.51918 315.006 223.45018 315.006 224.59859 Z"/>
+        <path fill="url(#reshiki-3d-118)" stroke="none" d="M 313.3482 226.56023 L 314.21014 228.20802 L 315.15933 227.7115 L 314.29742 226.06374 L 314.27515 226.0433 L 314.23547 226.03325 L 314.17993 226.03389 L 314.1107 226.04524 L 314.0304 226.0668 L 313.9421 226.0978 L 313.84924 226.13702 L 313.75534 226.18298 L 313.66406 226.23387 L 313.57886 226.28783 L 313.50305 226.34265 L 313.4395 226.3963 L 313.39072 226.44673 L 313.35852 226.49196 L 313.34418 226.53029 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 315.15933 227.7115 L 314.29742 226.06374 L 314.27515 226.0433 L 314.23547 226.03325 L 314.17993 226.03389 L 314.1107 226.04524 L 314.0304 226.0668 L 313.9421 226.0978 L 313.84924 226.13702 L 313.75534 226.18298 L 313.66406 226.23387 L 313.57886 226.28783 L 313.50305 226.34265 L 313.4395 226.3963 L 313.39072 226.44673 L 313.35852 226.49196 L 313.34418 226.53029 L 313.3482 226.56023 L 314.21014 228.20802"/>
+        <path fill="url(#reshiki-3d-119)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 320.00195 216.95226 C 320.00195 218.10068 319.07098 219.03166 317.92255 219.03166 C 316.7741 219.03166 315.84314 218.10068 315.84314 216.95226 C 315.84314 215.80385 316.7741 214.87285 317.92255 214.87285 C 319.07098 214.87285 320.00195 215.80385 320.00195 216.95226 Z"/>
+        <path fill="url(#reshiki-3d-120)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 318.76166 203.32884 C 318.76166 204.12926 318.1128 204.77812 317.31238 204.77812 C 316.51196 204.77812 315.8631 204.12926 315.8631 203.32884 C 315.8631 202.52843 316.51196 201.87958 317.31238 201.87958 C 318.1128 201.87958 318.76166 202.52843 318.76166 203.32884 Z"/>
+        <path fill="url(#reshiki-3d-121)" stroke="none" d="M 315.47177 230.62 L 313.96188 227.73343 L 314.91107 227.23692 L 316.421 230.1235 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 315.47177 230.62 L 313.96188 227.73343 M 316.421 230.1235 L 314.91107 227.23692"/>
+        <path fill="url(#reshiki-3d-122)" stroke="none" d="M 319.38193 216.42029 L 321.8583 216.42647 L 321.85562 217.4977 L 319.37924 217.4915 L 319.30737 217.48103 L 319.2383 217.45038 L 319.17474 217.40073 L 319.11905 217.33397 L 319.07343 217.2527 L 319.0396 217.16003 L 319.0189 217.05948 L 319.01205 216.95496 L 319.0194 216.8505 L 319.04062 216.75008 L 319.07492 216.65758 L 319.12094 216.5765 L 319.17697 216.51004 L 319.24078 216.46072 L 319.31 216.4304 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 321.85562 217.4977 L 319.37924 217.4915 L 319.30737 217.48103 L 319.2383 217.45038 L 319.17474 217.40073 L 319.11905 217.33397 L 319.07343 217.2527 L 319.0396 217.16003 L 319.0189 217.05948 L 319.01205 216.95496 L 319.0194 216.8505 L 319.04062 216.75008 L 319.07492 216.65758 L 319.12094 216.5765 L 319.17697 216.51004 L 319.24078 216.46072 L 319.31 216.4304 L 319.38193 216.42029 L 321.8583 216.42647"/>
+        <path fill="url(#reshiki-3d-123)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 317.39566 230.37177 C 317.39566 231.17216 316.7468 231.82103 315.94638 231.82103 C 315.14597 231.82103 314.4971 231.17216 314.4971 230.37177 C 314.4971 229.57133 315.14597 228.92247 315.94638 228.92247 C 316.7468 228.92247 317.39566 229.57133 317.39566 230.37177 Z"/>
+        <path fill="url(#reshiki-3d-124)" stroke="none" d="M 324.72153 216.43367 L 321.3227 216.42514 L 321.32004 217.49635 L 324.71884 217.50485 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 324.72153 216.43367 L 321.3227 216.42514 M 324.71884 217.50485 L 321.32004 217.49635"/>
+        <path fill="url(#reshiki-3d-125)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 326.73657 216.96925 C 326.73657 218.08287 325.8338 218.98566 324.72018 218.98566 C 323.60657 218.98566 322.7038 218.08287 322.7038 216.96925 C 322.7038 215.85564 323.60657 214.95285 324.72018 214.95285 C 325.8338 214.95285 326.73657 215.85564 326.73657 216.96925 Z"/>
+        <path fill="url(#reshiki-3d-126)" stroke="none" d="M 325.00735 215.03221 L 325.9632 212.91592 L 326.93945 213.35686 L 325.9836 215.47314 L 325.9636 215.49246 L 325.92557 215.50258 L 325.87103 215.50307 L 325.80206 215.49396 L 325.7213 215.47557 L 325.6319 215.44862 L 325.53723 215.41412 L 325.44095 215.37343 L 325.34677 215.32811 L 325.2583 215.27988 L 325.17896 215.2306 L 325.11176 215.18217 L 325.05933 215.13646 L 325.02365 215.09521 L 325.0061 215.06001 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 326.93945 213.35686 L 325.9836 215.47314 L 325.9636 215.49246 L 325.92557 215.50258 L 325.87103 215.50307 L 325.80206 215.49396 L 325.7213 215.47557 L 325.6319 215.44862 L 325.53723 215.41412 L 325.44095 215.37343 L 325.34677 215.32811 L 325.2583 215.27988 L 325.17896 215.2306 L 325.11176 215.18217 L 325.05933 215.13646 L 325.02365 215.09521 L 325.0061 215.06001 L 325.00735 215.03221 L 325.9632 212.91592"/>
+        <path fill="url(#reshiki-3d-127)" stroke="none" d="M 324.75922 218.85434 L 325.44287 220.9978 L 326.46344 220.6723 L 325.7798 218.52882 L 325.7583 218.49539 L 325.71805 218.46944 L 325.66055 218.45206 L 325.588 218.44386 L 325.50327 218.44519 L 325.40952 218.45601 L 325.3104 218.47585 L 325.2097 218.50401 L 325.11127 218.53935 L 325.01895 218.58057 L 324.93628 218.62602 L 324.8664 218.67403 L 324.81198 218.72269 L 324.77518 218.77017 L 324.75735 218.81462 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" stroke-linejoin="round" d="M 326.46344 220.6723 L 325.7798 218.52882 L 325.7583 218.49539 L 325.71805 218.46944 L 325.66055 218.45206 L 325.588 218.44386 L 325.50327 218.44519 L 325.40952 218.45601 L 325.3104 218.47585 L 325.2097 218.50401 L 325.11127 218.53935 L 325.01895 218.58057 L 324.93628 218.62602 L 324.8664 218.67403 L 324.81198 218.72269 L 324.77518 218.77017 L 324.75735 218.81462 L 324.75922 218.85434 L 325.44287 220.9978"/>
+        <path fill="url(#reshiki-3d-128)" stroke="none" d="M 327.25342 210.05928 L 325.74274 213.40404 L 326.719 213.84497 L 328.22968 210.50021 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 327.25342 210.05928 L 325.74274 213.40404 M 328.22968 210.50021 L 326.719 213.84497"/>
+        <path fill="url(#reshiki-3d-129)" stroke="none" d="M 326.35034 223.84305 L 325.28012 220.48753 L 326.3007 220.16203 L 327.3709 223.51755 Z"/>
+        <path fill="none" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.196203" d="M 326.35034 223.84305 L 325.28012 220.48753 M 327.3709 223.51755 L 326.3007 220.16203"/>
+        <path fill="url(#reshiki-3d-130)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 329.69495 210.27975 C 329.69495 210.79782 329.48914 211.29468 329.1228 211.66101 C 328.75647 212.02734 328.2596 212.23314 327.74155 212.23314 C 327.22348 212.23314 326.72662 212.02734 326.3603 211.66101 C 325.99396 211.29468 325.78815 210.79782 325.78815 210.27975 C 325.78815 209.76169 325.99396 209.26483 326.3603 208.8985 C 326.72662 208.53217 327.22348 208.32637 327.74155 208.32637 C 328.2596 208.32637 328.75647 208.53217 329.1228 208.8985 C 329.48914 209.26483 329.69495 209.76169 329.69495 210.27975 Z"/>
+        <path fill="url(#reshiki-3d-131)" stroke="#1e2226" stroke-opacity="0.85" stroke-width="0.24525374" d="M 328.81403 223.68031 C 328.81403 224.19836 328.60822 224.69522 328.24188 225.06155 C 327.87555 225.42789 327.3787 225.63368 326.86063 225.63368 C 326.34256 225.63368 325.8457 225.42789 325.47937 225.06155 C 325.11304 224.69522 324.90723 224.19836 324.90723 223.68031 C 324.90723 223.16223 325.11304 222.66537 325.47937 222.29903 C 325.8457 221.93271 326.34256 221.7269 326.86063 221.7269 C 327.3787 221.7269 327.87555 221.93271 328.24188 222.29903 C 328.60822 222.66537 328.81403 223.16223 328.81403 223.68031 Z"/>
+    </g>
+</svg>

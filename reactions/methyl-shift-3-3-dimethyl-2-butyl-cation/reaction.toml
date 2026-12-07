@@ -1,0 +1,49 @@
+title = "1,2-Methyl shift: 3,3-dimethyl-2-butyl cation"
+order = 32
+chapter = 7
+section = "7.11"
+section_title = "Evidence for the Mechanism of Electrophilic Additions: Carbocation Rearrangements"
+openstax = "7-11-evidence-for-the-mechanism-of-electrophilic-additions-carbocation-rearrangements"
+charge = 1
+# GFN2-xTB has no secondary cation here: it relaxes straight to the tertiary one. g-xTB keeps it as a minimum.
+search = "gxtb"
+form = ["5-2"]
+break = ["5-3"]
+summary = """
+Protonating 3,3-dimethyl-1-butene with HCl gives a secondary carbocation next to a carbon that has no hydrogen to shift, \
+only methyl groups. One methyl moves instead, taking its C–C bonding electron pair with it to the positive carbon, \
+and the positive charge ends up on the carbon it left: the secondary cation becomes the tertiary 2,3-dimethyl-2-butyl cation. \
+It is the same kind of step as a hydride shift, with a barrier of only 2.1 kcal/mol, and the tertiary cation lies 9.8 kcal/mol lower.\
+"""
+look_for = [
+  "In the secondary cation one C–CH₃ bond is already lined up with the empty p orbital of C2 (CH₃–C3–C2–CH₃ dihedral 99°): it is stretched to 1.58 Å, and the methyl leans toward C2 (C2–C3–CH₃ 93°, C2···CH₃ 2.20 Å). This is hyperconjugation by a C–C bond.",
+  "At the TS the methyl carbon bridges C2 and C3 (1.84 and 1.74 Å), keeping its three hydrogens: one electron pair holds three carbons together.",
+  "The localized orbitals show the methyl's bonding pair travelling with it: the C3–CH₃ σ bond becomes the C2–CH₃ σ bond.",
+  "The cationic carbon is planar at both ends: C2 in the reactant and C3 in the product (bond angles adding to 360°).",
+  "Compare the hydride shift in the 3-methyl-2-butyl cation: the two steps look alike, and both have a barrier of about 2 kcal/mol at this level.",
+]
+gas_phase_note = """
+Gas phase. In implicit water (ALPB) g-xTB gives nearly the same numbers (barrier 2.6 kcal/mol, the tertiary cation 9.5 kcal/mol lower). \
+GFN2-xTB, the method the other pages search with first, has no secondary cation here at all: it slides straight to the tertiary one, \
+so this page is searched with g-xTB throughout.\
+"""
+
+[scheme]
+conditions = "1,2-CH₃ shift"
+reactants = [{ smiles = "C[CH+]C(C)(C)C", label = "" }]
+products = [{ smiles = "CC(C)[C+](C)C", label = "" }]
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "LUMO"
+caption = "The empty p orbital of the secondary cation, 65 % on C2, with 11 % on the methyl carbon that will move"
+
+[[key_orbitals]]
+geometry = "ts"
+orbital = "LUMO"
+caption = "The empty orbital shared by C2 (50 %) and C3 (21 %): the positive charge is moving"
+
+[[key_orbitals]]
+geometry = "product"
+orbital = "LUMO"
+caption = "The empty p orbital of the tertiary cation, 63 % on C3"
