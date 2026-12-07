@@ -33,6 +33,8 @@ export interface Manifest {
   product_lowest?: { kcal: number; xyz: string; name?: string; path_end_name?: string; source: string };
   path_orbitals?: string;
   ibo_path?: string;
+  /** A desktop save of the path with full results, drawn by ReShiki's <reshiki-viewer>; `result` is its index in the file. */
+  viewer?: { rsk: string; result?: number };
   figures?: {
     profile?: Drawing;
     irc_profile?: Drawing;

@@ -6,3 +6,6 @@ site/dist/
 site/.astro/
 .DS_Store
 __pycache__/
+# A local build of @ameyanagi/reshiki-headless for the <reshiki-viewer> pilot, until a release ships the viewer
+# (public/vendor/VENDOR.md).
+site/public/vendor/reshiki-headless-next/

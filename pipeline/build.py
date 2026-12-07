@@ -288,6 +288,11 @@ def build(rid: str, mcp: Mcp, version: str, force: bool) -> dict:
         *(structures or {}).values(),
         "input.xyz", "reactant.xyz", "ts.xyz", "product.xyz", "irc.xyz", "path-orbitals.json",
     ]  # fmt: skip
+    # A desktop save of the path with full results: the explorers draw it with ReShiki's own viewer.
+    if viewer := spec.get("viewer"):
+        shutil.copy(rxn_dir / viewer["rsk"], out / viewer["rsk"])
+        manifest["viewer"] = viewer
+        manifest["files"].append(viewer["rsk"])
     conformers.apply(rxn_dir, out, manifest, spec)
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False))
     # The orbital pictures, drawn by ReShiki's headless scene; the script adds them to manifest.json.
