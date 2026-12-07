@@ -156,7 +156,7 @@ export function levelsSvg(manifest, orb) {
     if (key >= 0) labels.push({ key, x: x + BAR / 2, y: yy, ly: yy });
     const ink = pi && !pi[level.i] ? "#9a9a9a" : "#000";
     return `<line x1="${x - BAR / 2}" x2="${x + BAR / 2}" y1="${yy}" y2="${yy}" stroke="${ink}" stroke-width="${key >= 0 ? 3 : 2}"/>
-      ${orb.occupations[level.i] > 0 ? `<text x="${x}" y="${yy - 3}" text-anchor="middle" font-size="11" ${font} fill="${ink}">↑↓</text>` : ""}`;
+      ${orb.occupations[level.i] > 0 ? `<text x="${x}" y="${yy - 3}" text-anchor="middle" font-size="11" ${font} fill="${ink}">${orb.occupations[level.i] > 1 ? "↑↓" : "↑"}</text>` : ""}`;
   }));
   // Letters right of the levels, bottom up, pushed apart where levels are close.
   labels.sort((a, b) => b.y - a.y);

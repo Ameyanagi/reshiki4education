@@ -1,0 +1,328 @@
+{
+ "id": "pyridine",
+ "kind": "molecule",
+ "title": "Pyridine: a lone pair outside the sextet",
+ "order": 63,
+ "chapter": 15,
+ "section": "15.5",
+ "section_title": "Aromatic Heterocycles: Pyridine and Pyrrole",
+ "openstax": "15-5-aromatic-heterocycles-pyridine-and-pyrrole",
+ "summary": "Pyridine is benzene with one CH replaced by N. Like each carbon, the sp²-hybridized nitrogen gives one electron to the π system, so the three bonding π orbitals hold six π electrons and the ring is aromatic. Nitrogen's lone pair is left over: it sits in an sp² orbital in the plane of the ring, outside the aromatic sextet, and it is what makes pyridine a base.",
+ "look_for": [
+  "Three filled π orbitals (a–c) hold the six π electrons, as in benzene (Section 15.2).",
+  "The HOMO (d) is not a π orbital: it is the nitrogen lone pair, in the plane of the ring and pointing out from it. Protonating it leaves the aromatic sextet untouched, so pyridine is a base (pKa of the pyridinium ion 5.25, Section 24.9).",
+  "In benzene, ψ2 and ψ3 have the same energy. Here they do not: (b) has weight on nitrogen, while (c) has its nodal plane through nitrogen.",
+  "The ring is flat with C–C bonds close to the book's 139 pm, as in benzene. Nitrogen carries a negative partial charge, the reason for pyridine's dipole moment."
+ ],
+ "also": [
+  {
+   "section": "24.9",
+   "title": "Heterocyclic Amines",
+   "openstax": "24-9-heterocyclic-amines"
+  }
+ ],
+ "level": "g-xTB, gas phase",
+ "reshiki_version": "0.17.1-nightly.20261207.47723050465.1",
+ "engine": "axtb 0.2.0",
+ "energy_hartree": -248.27632484560675,
+ "dipole_debye": 2.39,
+ "dipole_book": 2.26,
+ "show_charges": [
+  1
+ ],
+ "charges": [
+  -0.2829,
+  0.0284,
+  -0.1339,
+  -0.0782,
+  -0.1339,
+  0.0284,
+  0.1115,
+  0.1168,
+  0.1156,
+  0.1168,
+  0.1115
+ ],
+ "lowest_frequency_cm1": 357.8,
+ "homo_lumo_gap_ev": 10.22,
+ "geometry": [
+  {
+   "name": "C3–C4 bond",
+   "atoms": [
+    2,
+    3
+   ],
+   "value": 138.4,
+   "unit": "pm",
+   "book": 139
+  },
+  {
+   "name": "C–N bond",
+   "atoms": [
+    0,
+    1
+   ],
+   "value": 133,
+   "unit": "pm"
+  },
+  {
+   "name": "C–N–C angle",
+   "atoms": [
+    1,
+    0,
+    5
+   ],
+   "value": 117.6,
+   "unit": "°",
+   "book": 120
+  }
+ ],
+ "key_orbitals": [
+  {
+   "orbital": "HOMO−7",
+   "index": 7,
+   "caption": "π: no nodal plane, larger on nitrogen",
+   "energy_ev": -13.6663,
+   "p_coefficients": [
+    -1,
+    -0.772,
+    -0.568,
+    -0.514,
+    -0.568,
+    -0.772
+   ],
+   "nodes": 0,
+   "pi": true,
+   "atom_shares": [
+    0.322,
+    0.192,
+    0.104,
+    0.085,
+    0.104,
+    0.192,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 1
+  },
+  {
+   "orbital": "HOMO−2",
+   "index": 12,
+   "caption": "π: one nodal plane, weight on nitrogen",
+   "energy_ev": -11.113,
+   "p_coefficients": [
+    -0.93,
+    -0.304,
+    0.599,
+    1,
+    0.599,
+    -0.304
+   ],
+   "nodes": 1,
+   "pi": true,
+   "atom_shares": [
+    0.312,
+    0.033,
+    0.13,
+    0.361,
+    0.13,
+    0.033,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 1
+  },
+  {
+   "orbital": "HOMO−1",
+   "index": 13,
+   "caption": "π: one nodal plane, through nitrogen",
+   "energy_ev": -10.3264,
+   "p_coefficients": [
+    0,
+    0.957,
+    1,
+    0,
+    -1,
+    -0.957
+   ],
+   "nodes": 1,
+   "pi": true,
+   "atom_shares": [
+    0,
+    0.239,
+    0.261,
+    0,
+    0.261,
+    0.239,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 1
+  },
+  {
+   "orbital": "HOMO",
+   "index": 14,
+   "caption": "Nitrogen lone pair, in the plane of the ring",
+   "energy_ev": -10.0074,
+   "p_coefficients": [
+    -1,
+    -0.426,
+    0.547,
+    0.917,
+    0.502,
+    -0.462
+   ],
+   "nodes": 1,
+   "pi": false,
+   "atom_shares": [
+    0.583,
+    0.074,
+    0.065,
+    0.012,
+    0.065,
+    0.074,
+    0.046,
+    0.009,
+    0.016,
+    0.009,
+    0.046
+   ],
+   "degenerate": 1
+  },
+  {
+   "orbital": "LUMO",
+   "index": 15,
+   "caption": "π*: two nodal planes",
+   "energy_ev": 0.215,
+   "p_coefficients": [
+    -0.923,
+    0.536,
+    0.454,
+    -1,
+    0.454,
+    0.536
+   ],
+   "nodes": 2,
+   "pi": true,
+   "atom_shares": [
+    0.3,
+    0.101,
+    0.073,
+    0.352,
+    0.073,
+    0.101,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 1
+  }
+ ],
+ "pi_character": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  0,
+  1,
+  1,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "view": [
+  0.531194,
+  0.843063,
+  0.070143,
+  -0.046461
+ ],
+ "orbitals": "orbitals.json",
+ "commands": [
+  "reshiki --cli calculate --task opt+freq --method gxtb --convergence tight input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "figures": {
+  "orbitals": [
+   {
+    "orbital": "HOMO−7",
+    "caption": "π: no nodal plane, larger on nitrogen",
+    "svg": "orbital-homo7.svg",
+    "png": "orbital-homo7.png",
+    "aspect": 1.374
+   },
+   {
+    "orbital": "HOMO−2",
+    "caption": "π: one nodal plane, weight on nitrogen",
+    "svg": "orbital-homo2.svg",
+    "png": "orbital-homo2.png",
+    "aspect": 1.374
+   },
+   {
+    "orbital": "HOMO−1",
+    "caption": "π: one nodal plane, through nitrogen",
+    "svg": "orbital-homo1.svg",
+    "png": "orbital-homo1.png",
+    "aspect": 1.374
+   },
+   {
+    "orbital": "HOMO",
+    "caption": "Nitrogen lone pair, in the plane of the ring",
+    "svg": "orbital-homo.svg",
+    "png": "orbital-homo.png",
+    "aspect": 1.374
+   },
+   {
+    "orbital": "LUMO",
+    "caption": "π*: two nodal planes",
+    "svg": "orbital-lumo.svg",
+    "png": "orbital-lumo.png",
+    "aspect": 1.374
+   }
+  ]
+ },
+ "files": [
+  "input.xyz",
+  "structure.xyz",
+  "orbitals.json",
+  "orbital-homo7.svg",
+  "orbital-homo7.png",
+  "orbital-homo2.svg",
+  "orbital-homo2.png",
+  "orbital-homo1.svg",
+  "orbital-homo1.png",
+  "orbital-homo.svg",
+  "orbital-homo.png",
+  "orbital-lumo.svg",
+  "orbital-lumo.png"
+ ]
+}

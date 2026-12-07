@@ -1,0 +1,291 @@
+{
+ "id": "n-methylacetamide",
+ "kind": "molecule",
+ "title": "N-Methylacetamide: a planar amide nitrogen",
+ "order": 65,
+ "chapter": 24,
+ "section": "24.3",
+ "section_title": "Basicity of Amines",
+ "openstax": "24-3-basicity-of-amines",
+ "summary": "N-Methylacetamide, CH₃CONHCH₃, is the simplest model of the peptide bond. Unlike an amine's nitrogen, the amide nitrogen is planar: its lone pair sits in a p orbital that overlaps with the C=O π bond, and the three atoms O, C and N share one π system. Spread onto oxygen this way, the lone pair is not available to a proton, so amides are not basic, and the C–N bond gains partial double-bond character.",
+ "look_for": [
+  "Nitrogen is planar, not pyramidal like an amine's nitrogen (Section 24.2): its three bonds lie in the plane of the C=O group.",
+  "Orbital (b) is nitrogen's lone pair, but a good part of it has moved onto oxygen (and a little onto the N-methyl group), with a node at the carbon between them: the same pattern as ψ2 of the allyl cation and radical. The pair is delocalized, so amides are not basic (Section 24.3).",
+  "The C–N bond is much shorter than the 147 pm the book gives for trimethylamine (Section 24.2): partial double-bond character, which restricts rotation about the amide bond (Section 26.4).",
+  "The N–H bond points away from the C=O oxygen, at 180°, as in the peptide bond of Section 26.4.",
+  "The HOMO (c) is an oxygen lone pair in the plane, as in formaldehyde; the LUMO (d), the C=O π*, is larger on carbon."
+ ],
+ "also": [
+  {
+   "section": "26.4",
+   "title": "Peptides and Proteins",
+   "openstax": "26-4-peptides-and-proteins"
+  }
+ ],
+ "level": "g-xTB, gas phase",
+ "reshiki_version": "0.17.1-nightly.20261207.47723050465.1",
+ "engine": "axtb 0.2.0",
+ "energy_hartree": -248.52080411489405,
+ "dipole_debye": 4.66,
+ "show_charges": [
+  4,
+  3
+ ],
+ "charges": [
+  -0.2786,
+  0.4058,
+  -0.539,
+  -0.353,
+  -0.1466,
+  0.1156,
+  0.1227,
+  0.1026,
+  0.2508,
+  0.1322,
+  0.0942,
+  0.0935
+ ],
+ "lowest_frequency_cm1": 35.2,
+ "homo_lumo_gap_ev": 11.1,
+ "geometry": [
+  {
+   "name": "C–N bond",
+   "atoms": [
+    1,
+    3
+   ],
+   "value": 135.6,
+   "unit": "pm"
+  },
+  {
+   "name": "C=O bond",
+   "atoms": [
+    1,
+    2
+   ],
+   "value": 121.6,
+   "unit": "pm"
+  },
+  {
+   "name": "O=C–N–H dihedral",
+   "atoms": [
+    2,
+    1,
+    3,
+    8
+   ],
+   "value": 178.6,
+   "unit": "°",
+   "book": 180
+  },
+  {
+   "name": "C–N–C angle",
+   "atoms": [
+    1,
+    3,
+    4
+   ],
+   "value": 122.4,
+   "unit": "°"
+  }
+ ],
+ "key_orbitals": [
+  {
+   "orbital": "HOMO−7",
+   "index": 7,
+   "caption": "π over O, C and N: no node",
+   "energy_ev": -14.5839,
+   "p_coefficients": [
+    0.659,
+    0.873,
+    1
+   ],
+   "nodes": 0,
+   "pi": true,
+   "atom_shares": [
+    0.053,
+    0.277,
+    0.163,
+    0.356,
+    0.085,
+    0.024,
+    0.001,
+    0.006,
+    0,
+    0,
+    0.02,
+    0.016
+   ],
+   "degenerate": 1
+  },
+  {
+   "orbital": "HOMO−1",
+   "index": 13,
+   "caption": "Nitrogen lone pair, spread onto oxygen",
+   "energy_ev": -9.9966,
+   "p_coefficients": [
+    -0.678,
+    0.042,
+    1
+   ],
+   "nodes": 1,
+   "pi": true,
+   "atom_shares": [
+    0.003,
+    0.001,
+    0.243,
+    0.517,
+    0.074,
+    0.002,
+    0,
+    0,
+    0,
+    0,
+    0.075,
+    0.083
+   ],
+   "degenerate": 1
+  },
+  {
+   "orbital": "HOMO",
+   "index": 14,
+   "caption": "Oxygen lone pair, in the plane",
+   "energy_ev": -9.8177,
+   "p_coefficients": [
+    0.753,
+    -0.085,
+    -1
+   ],
+   "nodes": 1,
+   "pi": false,
+   "atom_shares": [
+    0.123,
+    0.022,
+    0.72,
+    0.103,
+    0.009,
+    0.005,
+    0,
+    0.013,
+    0.003,
+    0,
+    0.001,
+    0
+   ],
+   "degenerate": 1
+  },
+  {
+   "orbital": "LUMO",
+   "index": 15,
+   "caption": "C=O π*, larger on carbon",
+   "energy_ev": 1.2776,
+   "p_coefficients": [
+    0.68,
+    -1,
+    0.49
+   ],
+   "nodes": 2,
+   "pi": true,
+   "atom_shares": [
+    0.006,
+    0.523,
+    0.242,
+    0.126,
+    0.002,
+    0.052,
+    0.004,
+    0.027,
+    0,
+    0,
+    0.009,
+    0.011
+   ],
+   "degenerate": 1
+  }
+ ],
+ "pi_character": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0.01,
+  0.916,
+  0.005,
+  0.674,
+  0.01,
+  0.606,
+  0.078,
+  0.83,
+  0.007,
+  0.898,
+  0.001,
+  0,
+  0.001,
+  0.017,
+  0.442,
+  0.001,
+  0.087,
+  0.404,
+  0.001,
+  0.001,
+  0
+ ],
+ "view": [
+  0.03574,
+  0.076529,
+  -0.925778,
+  -0.368511
+ ],
+ "orbitals": "orbitals.json",
+ "commands": [
+  "reshiki --cli calculate --task opt+freq --method gxtb --convergence tight input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "figures": {
+  "orbitals": [
+   {
+    "orbital": "HOMO−7",
+    "caption": "π over O, C and N: no node",
+    "svg": "orbital-homo7.svg",
+    "png": "orbital-homo7.png",
+    "aspect": 1.345
+   },
+   {
+    "orbital": "HOMO−1",
+    "caption": "Nitrogen lone pair, spread onto oxygen",
+    "svg": "orbital-homo1.svg",
+    "png": "orbital-homo1.png",
+    "aspect": 1.345
+   },
+   {
+    "orbital": "HOMO",
+    "caption": "Oxygen lone pair, in the plane",
+    "svg": "orbital-homo.svg",
+    "png": "orbital-homo.png",
+    "aspect": 1.345
+   },
+   {
+    "orbital": "LUMO",
+    "caption": "C=O π*, larger on carbon",
+    "svg": "orbital-lumo.svg",
+    "png": "orbital-lumo.png",
+    "aspect": 1.345
+   }
+  ]
+ },
+ "files": [
+  "input.xyz",
+  "structure.xyz",
+  "orbitals.json",
+  "orbital-homo7.svg",
+  "orbital-homo7.png",
+  "orbital-homo1.svg",
+  "orbital-homo1.png",
+  "orbital-homo.svg",
+  "orbital-homo.png",
+  "orbital-lumo.svg",
+  "orbital-lumo.png"
+ ]
+}

@@ -29,8 +29,11 @@ const pi = m.pi_character != null;
 
 const facts: [string, string][] = [
   ...m.geometry.map((g): [string, string] => [g.name, `${g.value} ${g.unit === "pm" ? "pm" : "°"}${g.book != null ? ` (book: ${g.book}${g.unit === "pm" ? " pm" : "°"})` : ""}`]),
-  ["HOMO–LUMO gap", `${num(m.homo_lumo_gap_ev, 2)} eV`],
-  ["Dipole moment", `${num(m.dipole_debye, 2)} D${m.dipole_book != null ? ` (book: ${m.dipole_book} D)` : ""}`],
+  // A radical's gap is between orbitals of different spins, not the α levels of Figure 2.
+  ...(m.unpaired ? [] : [["HOMO–LUMO gap", `${num(m.homo_lumo_gap_ev, 2)} eV`] as [string, string]]),
+  // An ion's dipole moment depends on where it is measured from: give its charge instead.
+  m.charge ? ["Charge", m.charge > 0 ? `+${m.charge}` : minus(String(m.charge))]
+    : ["Dipole moment", `${num(m.dipole_debye, 2)} D${m.dipole_book != null ? ` (book: ${m.dipole_book} D)` : ""}`],
   ...(m.show_charges ?? []).map((a): [string, string] => [`Partial charge on ${atomName(a - 1)}`, num(m.charges[a - 1], 2, true)]),
   ["Vibrational frequencies", `all real, lowest ${num(m.lowest_frequency_cm1, 0)} cm⁻¹: a minimum`],
   ["Method", m.level],
@@ -76,7 +79,9 @@ const zipFiles = [...new Set([...files, "manifest.json"])];
         <div class="fig-body">
           <div class="drawing plate irc" data-chart="orbital-energies" role="img" aria-label={`Orbital energies of ${m.title}`} set:html={levelsSvg(m, orb)} />
         </div>
-        <figcaption><p><b>Figure 2.</b> Orbital energies ({m.level}): every filled orbital, each holding an electron pair, and the empty ones up to the highest pictured. The letters are those of Figure 1.{pi ? " π orbitals are black, σ orbitals grey." : ""} Levels of nearly the same energy sit side by side, each at its own energy.</p>
+        <figcaption><p><b>Figure 2.</b> Orbital energies ({m.level}): {m.unpaired
+            ? "the orbitals of the α-spin electrons (in a radical, the α and β electrons each get their own set; the β set has one electron fewer): every filled orbital, each holding one electron, and the empty ones up to the highest pictured."
+            : "every filled orbital, each holding an electron pair, and the empty ones up to the highest pictured."} The letters are those of Figure 1.{pi ? " π orbitals are black, σ orbitals grey." : ""} Levels of nearly the same energy sit side by side, each at its own energy.</p>
           <p class="fig-tools"><a href="#explore">Turn them in 3D</a></p></figcaption>
       </figure>
       <section class="look fig-half">

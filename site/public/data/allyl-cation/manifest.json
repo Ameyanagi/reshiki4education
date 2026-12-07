@@ -1,0 +1,216 @@
+{
+ "id": "allyl-cation",
+ "kind": "molecule",
+ "title": "Allyl cation: an empty ψ2",
+ "order": 62,
+ "chapter": 11,
+ "section": "11.5",
+ "section_title": "Characteristics of the SN1 Reaction",
+ "openstax": "11-5-characteristics-of-the-sn1-reaction",
+ "summary": "The allyl cation, CH₂=CH–CH₂⁺, has the same three π orbitals as the allyl radical (Section 10.4) with one electron fewer: only ψ1 is filled, and ψ2, with its node at the central carbon, is empty. The positive charge is therefore shared by the two end carbons. This resonance stabilization makes a primary allylic carbocation about as stable as a secondary alkyl one, so allylic halides react readily by SN1.",
+ "look_for": [
+  "The LUMO (b) is ψ2, the orbital that holds the allyl radical's unpaired electron, now empty. Its weight is all on C1 and C3: the two carbons a nucleophile can attack, which is why additions to conjugated dienes give both 1,2 and 1,4 products (Section 14.2).",
+  "The partial charges put the positive charge on C1 and C3, not on the central carbon, as the resonance forms of Figure 11.13 do.",
+  "Only ψ1 (a) is filled: two π electrons spread over three carbons.",
+  "The two C–C bonds have the same length, between ethylene's C=C (134 pm, Section 1.8) and ethane's C–C (153 pm, Section 1.7)."
+ ],
+ "also": [
+  {
+   "section": "14.2",
+   "title": "Electrophilic Additions to Conjugated Dienes: Allylic Carbocations",
+   "openstax": "14-2-electrophilic-additions-to-conjugated-dienes-allylic-carbocations"
+  }
+ ],
+ "level": "g-xTB, gas phase",
+ "reshiki_version": "0.17.1-nightly.20261207.47723050465.1",
+ "engine": "axtb 0.2.0",
+ "energy_hartree": -116.94778718613838,
+ "charge": 1,
+ "dipole_debye": 0.46,
+ "show_charges": [
+  1,
+  2
+ ],
+ "charges": [
+  0.1187,
+  -0.0582,
+  0.1187,
+  0.1571,
+  0.1707,
+  0.165,
+  0.1571,
+  0.1707
+ ],
+ "lowest_frequency_cm1": 238.8,
+ "homo_lumo_gap_ev": 8.54,
+ "geometry": [
+  {
+   "name": "C1–C2 bond",
+   "atoms": [
+    0,
+    1
+   ],
+   "value": 137.1,
+   "unit": "pm"
+  },
+  {
+   "name": "C2–C3 bond",
+   "atoms": [
+    1,
+    2
+   ],
+   "value": 137.1,
+   "unit": "pm"
+  },
+  {
+   "name": "C–C–C angle",
+   "atoms": [
+    0,
+    1,
+    2
+   ],
+   "value": 118.2,
+   "unit": "°"
+  }
+ ],
+ "key_orbitals": [
+  {
+   "orbital": "HOMO−2",
+   "index": 5,
+   "caption": "ψ1: no node, the only filled π orbital",
+   "energy_ev": -18.135,
+   "p_coefficients": [
+    -0.716,
+    -1,
+    -0.716
+   ],
+   "nodes": 0,
+   "pi": true,
+   "atom_shares": [
+    0.253,
+    0.494,
+    0.253,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 1
+  },
+  {
+   "orbital": "LUMO",
+   "index": 8,
+   "caption": "ψ2: node at the central carbon, empty",
+   "energy_ev": -9.1761,
+   "p_coefficients": [
+    1,
+    0,
+    -1
+   ],
+   "nodes": 1,
+   "pi": true,
+   "atom_shares": [
+    0.5,
+    0,
+    0.5,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 1
+  },
+  {
+   "orbital": "LUMO+1",
+   "index": 9,
+   "caption": "ψ3*: two nodes",
+   "energy_ev": -4.07,
+   "p_coefficients": [
+    0.674,
+    -1,
+    0.674
+   ],
+   "nodes": 2,
+   "pi": true,
+   "atom_shares": [
+    0.238,
+    0.524,
+    0.238,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 1
+  }
+ ],
+ "pi_character": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  1,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "view": [
+  0.006015,
+  -0.061613,
+  0.747188,
+  0.661723
+ ],
+ "orbitals": "orbitals.json",
+ "commands": [
+  "reshiki --cli calculate --task opt+freq --method gxtb --charge 1 --convergence tight input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 structure.xyz"
+ ],
+ "figures": {
+  "orbitals": [
+   {
+    "orbital": "HOMO−2",
+    "caption": "ψ1: no node, the only filled π orbital",
+    "svg": "orbital-homo2.svg",
+    "png": "orbital-homo2.png",
+    "aspect": 1.437
+   },
+   {
+    "orbital": "LUMO",
+    "caption": "ψ2: node at the central carbon, empty",
+    "svg": "orbital-lumo.svg",
+    "png": "orbital-lumo.png",
+    "aspect": 1.437
+   },
+   {
+    "orbital": "LUMO+1",
+    "caption": "ψ3*: two nodes",
+    "svg": "orbital-lumo1.svg",
+    "png": "orbital-lumo1.png",
+    "aspect": 1.437
+   }
+  ]
+ },
+ "files": [
+  "input.xyz",
+  "structure.xyz",
+  "orbitals.json",
+  "orbital-homo2.svg",
+  "orbital-homo2.png",
+  "orbital-lumo.svg",
+  "orbital-lumo.png",
+  "orbital-lumo1.svg",
+  "orbital-lumo1.png"
+ ]
+}
