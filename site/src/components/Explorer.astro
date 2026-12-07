@@ -2,7 +2,7 @@
 // A 3D explorer, filled in by the page's script. On a reaction page (src/scripts/reaction.js), the computed
 // path with canonical orbitals (`mo`: one view, their energies charted under the profile) or localized orbitals
 // (`ibo`: one panel per ticked orbital). On a molecule page (molecule.js), one structure and its orbitals
-// (`orbitals`); on a conformation page (conformation.js), the computed structures and their energies (`scan`).
+// (`orbitals`: one panel per ticked orbital); on a conformation page (conformation.js), the computed structures and their energies (`scan`).
 // Parts are found by data-el within the section. The "figure" slot holds the section's still pictures, shown
 // without JavaScript too; the 3D part appears when the script runs.
 interface Props { id: string; mode: "mo" | "ibo" | "orbitals" | "scan"; title: string }
@@ -20,7 +20,7 @@ const reaction = mode === "mo" || mode === "ibo";
     <div class="specimen">
       <div class="viewer-frame">
         <div class="viewer" data-el="viewer"></div>
-        {mode === "ibo" && <div class="viewer ibo-grid" data-el="iboGrid" hidden></div>}
+        {(mode === "ibo" || mode === "orbitals") && <div class="viewer ibo-grid" data-el="iboGrid" hidden></div>}
         <button type="button" class="chip reset-view" data-el="resetView">Reset view</button>
         {mode === "scan" && <button type="button" class="chip along-view" data-el="along" aria-pressed="false" hidden>Look down the C–C bond</button>}
         <p class="status" data-el="status" role="status"></p>
@@ -61,7 +61,7 @@ const reaction = mode === "mo" || mode === "ibo";
         </>
       )}
       {mode === "ibo" && <div class="ibos" data-el="ibos" role="group" aria-label="Localized orbitals to show" hidden></div>}
-      {(mode === "mo" || mode === "orbitals") && <div class="tracks" data-el="tracks" role="group" aria-label={mode === "mo" ? "Orbital to follow" : "Orbital to show"} hidden></div>}
+      {(mode === "mo" || mode === "orbitals") && <div class="tracks" data-el="tracks" role="group" aria-label={mode === "mo" ? "Orbital to follow" : "Orbitals to show"} hidden></div>}
       <p class="chart-note" data-el="chartNote"></p>
     </div>
   </div>

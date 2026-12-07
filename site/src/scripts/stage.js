@@ -81,6 +81,40 @@ export function bindLook(section, view) {
   if (alpha) sync();
 }
 
+// Several stages side by side in `grid` (Explorer.astro's panel grid), one per item, all turned and
+// zoomed by `view`; the lone viewer `single` shows instead when there are none. sync([{ key, label }])
+// keeps one panel per key in the given order and returns their stages.
+const NARROW = matchMedia("(max-width: 559px)");
+export function createPanels(grid, single, view) {
+  const panels = new Map();
+  let last = [];
+  NARROW.addEventListener("change", () => sync(last));
+  function sync(items) {
+    last = items;
+    const keys = items.map((item) => item.key);
+    for (const [key, panel] of panels) if (!keys.includes(key)) { panel.stage.dispose(); panel.el.remove(); panels.delete(key); }
+    items.forEach(({ key, label }, k) => {
+      let panel = panels.get(key);
+      if (!panel) {
+        const div = document.createElement("div");
+        div.className = "ibo-panel";
+        div.innerHTML = `<p class="ibo-label">${label}</p>`;
+        panel = { el: div, stage: createStage(div, view) };
+        panels.set(key, panel);
+      }
+      if (grid.children[k] !== panel.el) grid.insertBefore(panel.el, grid.children[k] ?? null);
+    });
+    // Two columns on a phone, three wider; the frame takes the grid's shape so the panels stay square.
+    const n = items.length, cols = Math.min(n, NARROW.matches ? 2 : 3), rows = Math.ceil(n / cols);
+    grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+    single.closest(".viewer-frame").style.aspectRatio = n > 1 ? `${cols} / ${rows}` : "";
+    grid.hidden = !n;
+    single.hidden = n > 0;
+    return keys.map((key) => panels.get(key).stage);
+  }
+  return sync;
+}
+
 export function createStage(element, view = createView()) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;

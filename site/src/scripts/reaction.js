@@ -5,7 +5,7 @@ import { atomShare, orbitalLabel } from "./orbitals.js";
 import { cached, cancelBackground, orbitalMesh } from "./orbital-client.js";
 import { GEOMS, GEOM_NAMES, GEOM_TITLES, byCharacter, dataUrl, esc, letter, minus, niceTicks, num, shortName } from "./chem.js";
 import { onThemeChange, reducedMotion } from "./dom.js";
-import { bindLook, createStage, createView, PAIRS } from "./stage.js";
+import { bindLook, createPanels, createStage, createView, PAIRS } from "./stage.js";
 import { figures as setupFigures } from "./figures.js";
 
 const $ = (id) => document.getElementById(id);
@@ -18,7 +18,6 @@ const file = (name) => dataUrl(id, name);
 // The computed path, shared by both explorers.
 let manifest, frames, energies, stationFrame, path, ibo;
 const MAX_PANELS = 6;
-const NARROW = matchMedia("(max-width: 559px)");
 
 const json = async (name) => {
   const r = await fetch(file(name));
@@ -102,7 +101,7 @@ const atomName = (i) => `${frames[0][i].el}${i + 1}`;
 function explorer(root, mode) {
   const el = (name) => root.querySelector(`[data-el="${name}"]`);
   const state = { frame: 0, ibos: new Set(), track: -1, iso: 0.04, playing: false, waiting: false };
-  const view = createView(), panels = new Map();
+  const view = createView();
   let prep = null, geo = null, wanted = "", raf = 0, timer = 0, pausedAt = -1;
 
   // IRC frame index of each structure the orbitals were computed at.
@@ -158,9 +157,10 @@ function explorer(root, mode) {
     const sample = jobs.length ? jobs[0].sample : -1;
     // Localized orbitals come from ReShiki's own IRC run: draw the structure they were computed on.
     const atoms = mode === "ibo" && sample >= 0 ? ibo.frames[sample].atoms : frames[state.frame];
-    syncPanels();
-    const panelled = mode === "ibo" && jobs.length > 0;
-    const stages = panelled ? jobs.map((job) => panels.get(job.ibo).stage) : [stage];
+    // One panel per ticked localized orbital, in list order; the single viewer when none is ticked.
+    const stages = mode === "ibo" ? panels(jobs.map((job) => ({ key: job.ibo, label: `${swatch(job.ibo)}${esc(ibo.ibos[job.ibo].name)}` }))) : [];
+    const panelled = stages.length > 0;
+    if (!panelled) stages.push(stage);
     stages.forEach((s) => s.setAtoms(atoms, manifest.changing_bonds ?? []));
     const key = JSON.stringify(jobs);
     wanted = key;
@@ -190,32 +190,6 @@ function explorer(root, mode) {
     el("stations").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.geom === geom)));
     if (mode === "mo") el("tracks").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.track) === state.track)));
     el("isoControl").hidden = !jobs.length;
-  }
-
-  // One panel per ticked localized orbital, in list order; the single viewer when none is ticked.
-  function syncPanels() {
-    if (mode !== "ibo") return;
-    const want = [...state.ibos].sort((a, b) => a - b);
-    for (const [i, panel] of panels) if (!want.includes(i)) { panel.stage.dispose(); panel.el.remove(); panels.delete(i); }
-    const grid = el("iboGrid");
-    want.forEach((i, k) => {
-      let panel = panels.get(i);
-      if (!panel) {
-        const div = document.createElement("div");
-        div.className = "ibo-panel";
-        div.innerHTML = `<p class="ibo-label">${swatch(i)}${esc(ibo.ibos[i].name)}</p>`;
-        panel = { el: div, stage: createStage(div, view) };
-        panels.set(i, panel);
-      }
-      if (grid.children[k] !== panel.el) grid.insertBefore(panel.el, grid.children[k] ?? null); // list order
-    });
-    // Two columns on a phone, so the panels stay square and the path slider stays in view below them.
-    const n = want.length, cols = Math.min(n, NARROW.matches ? 2 : 3), rows = Math.ceil(n / cols);
-    grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
-    // Square panels: the frame takes the grid's shape (within its maximum height).
-    el("viewer").closest(".viewer-frame").style.aspectRatio = n > 1 ? `${cols} / ${rows}` : "";
-    grid.hidden = !n;
-    el("viewer").hidden = n > 0;
   }
 
   function renderReadout(sample) {
@@ -519,6 +493,7 @@ function explorer(root, mode) {
 
   el("grid").hidden = false;
   const stage = createStage(el("viewer"), view);
+  const panels = mode === "ibo" ? createPanels(el("iboGrid"), el("viewer"), view) : null;
   bindLook(root, view);
   renderStations();
   if (mode === "ibo") {
@@ -538,7 +513,6 @@ function explorer(root, mode) {
   wire();
   stage.fit(frames[stationFrame.ts], manifest.reacting_atoms);
   new ResizeObserver(drawChart).observe(el("chart"));
-  NARROW.addEventListener("change", render);
   // Orbitals along the whole path are computed once the explorer comes near the screen.
   new IntersectionObserver((entries, seen) => {
     if (!entries.some((e) => e.isIntersecting)) return;
