@@ -1,17 +1,19 @@
 ---
 // A 3D explorer of the computed path, filled in by src/scripts/reaction.js: canonical orbitals
 // (`mo`: one view, their energies charted under the profile) or localized orbitals (`ibo`: one
-// panel per ticked orbital). Parts are found by data-el within the section.
+// panel per ticked orbital). Parts are found by data-el within the section. The "figure" slot holds
+// the section's still pictures, shown without JavaScript too; the 3D part appears when the script runs.
 interface Props { id: string; mode: "mo" | "ibo"; title: string }
 const { id, mode, title } = Astro.props;
 ---
 
-<section class="band explorer" id={id} data-explorer={mode} aria-labelledby={`${id}-title`} data-pagefind-ignore hidden>
+<section class="band explorer" id={id} data-explorer={mode} aria-labelledby={`${id}-title`} >
   <header class="band-head">
     <h2 id={`${id}-title`}>{title}</h2>
     <p><slot /></p>
   </header>
-  <div class="explorer-grid">
+  <slot name="figure" />
+  <div class="explorer-grid" data-el="grid" data-pagefind-ignore hidden>
     <div class="specimen">
       <div class="viewer-frame">
         <div class="viewer" data-el="viewer"></div>

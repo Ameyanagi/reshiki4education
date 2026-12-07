@@ -4,7 +4,6 @@ import { join } from "node:path";
 
 export type Geometry = "reactant" | "ts" | "product";
 export interface Drawing { svg?: string; png?: string; rsk?: string; caption?: string }
-export interface Motion { mp4?: string; gif?: string; poster?: string; png?: string; caption?: string }
 export interface KeyOrbital { geometry: Geometry; orbital: string; caption: string }
 export interface Manifest {
   id: string;
@@ -39,8 +38,7 @@ export interface Manifest {
     irc_profile?: Drawing;
     mo?: Partial<Record<Geometry, Drawing>> & { status?: string };
     orbitals?: (Drawing & { geometry: Geometry; orbital: string })[];
-    animation?: Motion | null;
-    ibo?: { animation?: Motion; pictures?: Drawing[]; arrows?: Drawing; note?: string };
+    ibo?: { pictures?: Drawing[] };
   };
   files?: string[];
 }

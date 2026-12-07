@@ -58,7 +58,7 @@ function parseXyz(text) {
 
 /* ---------- Figures and files ---------- */
 
-const FORMATS = [["svg", "SVG"], ["png", "PNG"], ["mp4", "MP4 video"], ["gif", "GIF"], ["poster", "Still picture (PNG)"], ["rsk", "ReShiki file (.rsk)"]];
+const FORMATS = [["svg", "SVG"], ["png", "PNG"], ["rsk", "ReShiki file (.rsk)"]];
 const fileItems = (files) => FORMATS.filter(([k]) => files[k]).map(([k, label]) => ({ label, href: file(files[k]), download: files[k] }));
 
 async function png(svgText, scale = 3) {
@@ -95,10 +95,6 @@ function figures() {
         }
       } },
     ].filter(Boolean), alt);
-  }
-  for (const el of document.querySelectorAll("[data-motion]")) {
-    if (reducedMotion()) el.querySelector("video")?.removeAttribute("loop");
-    figureMenu(el, () => fileItems(JSON.parse(el.dataset.motion)), el.dataset.alt);
   }
   // Charts the page drew from the data: the IRC energy and the orbital energies along the path.
   for (const el of document.querySelectorAll("[data-chart]")) {
@@ -309,10 +305,10 @@ function explorer(root, mode) {
     if (el("readout").innerHTML !== html) el("readout").innerHTML = html;
   }
 
+  // Each button jumps to a frame of the path and gives that frame's energy, as the chart does.
   function renderStations() {
-    const e = manifest.energies_kcal;
     el("stations").innerHTML = GEOMS.map((g) => `<button type="button" data-geom="${g}" aria-pressed="false">
-      <span class="st-name">${GEOM_TITLES[g]}</span><span class="st-e">${num(e[g], 1, true)} kcal/mol</span></button>`).join("");
+      <span class="st-name">${GEOM_TITLES[g]}</span><span class="st-e">${num(energies[stationFrame[g]], 1, true)} kcal/mol</span></button>`).join("");
     el("stations").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => goTo(stationFrame[b.dataset.geom])));
   }
 
@@ -582,7 +578,7 @@ function explorer(root, mode) {
 
   /* Start */
 
-  root.hidden = false;
+  el("grid").hidden = false;
   const stage = createStage(el("viewer"), view);
   renderStations();
   if (mode === "ibo") {
@@ -624,6 +620,5 @@ function explorer(root, mode) {
 }
 
 main().catch((err) => {
-  $("explore").hidden = false;
   $("explore").querySelector(".explorer-grid").replaceWith(`The 3D view did not load (${err.message}). Reload the page; if it keeps failing, report it on GitHub.`);
 });

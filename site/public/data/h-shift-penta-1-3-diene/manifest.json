@@ -60,31 +60,31 @@
  ],
  "level": "g-xTB, gas phase",
  "energies_kcal": {
-  "reactant": 0.0,
+  "reactant": 0,
   "ts": 36.9,
-  "product": -0.0
+  "product": 0
  },
  "barrier_kcal": {
   "forward": 36.9,
   "reverse": 36.9
  },
- "imaginary_cm1": -1765.0,
+ "imaginary_cm1": -1765,
  "irc_kcal": [
-  -0.0,
-  -0.0,
-  -0.0,
-  -0.0,
-  -0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
   0.001,
   0.002,
   0.002,
@@ -228,21 +228,21 @@
   0.002,
   0.002,
   0.001,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  -0.0,
-  -0.0,
-  -0.0,
-  -0.0,
-  -0.0
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
  ],
  "reshiki_version": "0.17.1-nightly.20261205.47468012015.1",
  "engine": "axtb 0.2.0",
@@ -295,8 +295,86 @@
    },
    "status": "axis-unverified"
   },
-  "orbitals": [],
-  "animation": null
+  "orbitals": [
+   {
+    "geometry": "reactant",
+    "orbital": "HOMO",
+    "caption": "Diene HOMO, ψ₂",
+    "svg": "orbital-reactant-homo.svg",
+    "png": "orbital-reactant-homo.png"
+   },
+   {
+    "geometry": "reactant",
+    "orbital": "HOMO−3",
+    "caption": "σ orbital of the C5–H bond that breaks",
+    "svg": "orbital-reactant-homo3.svg",
+    "png": "orbital-reactant-homo3.png"
+   },
+   {
+    "geometry": "ts",
+    "orbital": "HOMO−1",
+    "caption": "The moving hydrogen bonded equally to C1 and C5",
+    "svg": "orbital-ts-homo1.svg",
+    "png": "orbital-ts-homo1.png"
+   },
+   {
+    "geometry": "ts",
+    "orbital": "HOMO",
+    "caption": "On C1, C2, C4 and C5 (21 % each), with a node at C3 and at the moving hydrogen",
+    "svg": "orbital-ts-homo.svg",
+    "png": "orbital-ts-homo.png"
+   }
+  ],
+  "animation": null,
+  "ibo": {
+   "pictures": [
+    {
+     "caption": "σ C5–H12 → π C4=C5, reactant",
+     "svg": "ibo-0-reactant.svg",
+     "png": "ibo-0-reactant.png"
+    },
+    {
+     "caption": "σ C5–H12 → π C4=C5, transition state",
+     "svg": "ibo-0-ts.svg",
+     "png": "ibo-0-ts.png"
+    },
+    {
+     "caption": "σ C5–H12 → π C4=C5, product",
+     "svg": "ibo-0-product.svg",
+     "png": "ibo-0-product.png"
+    },
+    {
+     "caption": "π C1=C2 → σ C1–H12, reactant",
+     "svg": "ibo-1-reactant.svg",
+     "png": "ibo-1-reactant.png"
+    },
+    {
+     "caption": "π C1=C2 → σ C1–H12, transition state",
+     "svg": "ibo-1-ts.svg",
+     "png": "ibo-1-ts.png"
+    },
+    {
+     "caption": "π C1=C2 → σ C1–H12, product",
+     "svg": "ibo-1-product.svg",
+     "png": "ibo-1-product.png"
+    },
+    {
+     "caption": "π C3=C4 → π C2=C3, reactant",
+     "svg": "ibo-2-reactant.svg",
+     "png": "ibo-2-reactant.png"
+    },
+    {
+     "caption": "π C3=C4 → π C2=C3, transition state",
+     "svg": "ibo-2-ts.svg",
+     "png": "ibo-2-ts.png"
+    },
+    {
+     "caption": "π C3=C4 → π C2=C3, product",
+     "svg": "ibo-2-product.svg",
+     "png": "ibo-2-product.png"
+    }
+   ]
+  }
  },
  "files": [
   "scheme.png",
@@ -325,7 +403,33 @@
   "ts.xyz",
   "product.xyz",
   "irc.xyz",
-  "path-orbitals.json"
+  "path-orbitals.json",
+  "orbital-reactant-homo.svg",
+  "orbital-reactant-homo.png",
+  "orbital-reactant-homo3.svg",
+  "orbital-reactant-homo3.png",
+  "orbital-ts-homo1.svg",
+  "orbital-ts-homo1.png",
+  "orbital-ts-homo.svg",
+  "orbital-ts-homo.png",
+  "ibo-0-reactant.svg",
+  "ibo-0-reactant.png",
+  "ibo-0-ts.svg",
+  "ibo-0-ts.png",
+  "ibo-0-product.svg",
+  "ibo-0-product.png",
+  "ibo-1-reactant.svg",
+  "ibo-1-reactant.png",
+  "ibo-1-ts.svg",
+  "ibo-1-ts.png",
+  "ibo-1-product.svg",
+  "ibo-1-product.png",
+  "ibo-2-reactant.svg",
+  "ibo-2-reactant.png",
+  "ibo-2-ts.svg",
+  "ibo-2-ts.png",
+  "ibo-2-product.svg",
+  "ibo-2-product.png"
  ],
  "ibo_path": "ibo-path.json"
 }

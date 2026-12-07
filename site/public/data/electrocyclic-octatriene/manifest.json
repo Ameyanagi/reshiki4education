@@ -50,7 +50,7 @@
  ],
  "level": "g-xTB, gas phase",
  "energies_kcal": {
-  "reactant": 0.0,
+  "reactant": 0,
   "ts": 26.9,
   "product": -21.98
  },
@@ -60,18 +60,18 @@
  },
  "imaginary_cm1": -657.4,
  "irc_kcal": [
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
   0.001,
   0.001,
   0.001,
@@ -301,8 +301,8 @@
   1.996,
   1.998,
   1.999,
-  2.0,
-  2.0,
+  2,
+  2,
   2.001,
   2.002,
   2.005,
@@ -688,8 +688,79 @@
    },
    "status": "axis-unverified"
   },
-  "orbitals": [],
-  "animation": null
+  "orbitals": [
+   {
+    "geometry": "reactant",
+    "orbital": "HOMO",
+    "caption": "Triene HOMO, ψ₃: bonding within each C=C, with a node across each C–C single bond",
+    "svg": "orbital-reactant-homo.svg",
+    "png": "orbital-reactant-homo.png"
+   },
+   {
+    "geometry": "ts",
+    "orbital": "HOMO−1",
+    "caption": "Largest on the two end carbons and bonding between them: the new σ bond forming",
+    "svg": "orbital-ts-homo1.svg",
+    "png": "orbital-ts-homo1.png"
+   },
+   {
+    "geometry": "product",
+    "orbital": "HOMO",
+    "caption": "HOMO (ψ₂) of the new ring diene",
+    "svg": "orbital-product-homo.svg",
+    "png": "orbital-product-homo.png"
+   }
+  ],
+  "animation": null,
+  "ibo": {
+   "pictures": [
+    {
+     "caption": "π C1=C2 → σ C1–C6, reactant",
+     "svg": "ibo-0-reactant.svg",
+     "png": "ibo-0-reactant.png"
+    },
+    {
+     "caption": "π C1=C2 → σ C1–C6, transition state",
+     "svg": "ibo-0-ts.svg",
+     "png": "ibo-0-ts.png"
+    },
+    {
+     "caption": "π C1=C2 → σ C1–C6, product",
+     "svg": "ibo-0-product.svg",
+     "png": "ibo-0-product.png"
+    },
+    {
+     "caption": "π C5=C6 → π C4=C5, reactant",
+     "svg": "ibo-1-reactant.svg",
+     "png": "ibo-1-reactant.png"
+    },
+    {
+     "caption": "π C5=C6 → π C4=C5, transition state",
+     "svg": "ibo-1-ts.svg",
+     "png": "ibo-1-ts.png"
+    },
+    {
+     "caption": "π C5=C6 → π C4=C5, product",
+     "svg": "ibo-1-product.svg",
+     "png": "ibo-1-product.png"
+    },
+    {
+     "caption": "π C3=C4 → π C2=C3, reactant",
+     "svg": "ibo-2-reactant.svg",
+     "png": "ibo-2-reactant.png"
+    },
+    {
+     "caption": "π C3=C4 → π C2=C3, transition state",
+     "svg": "ibo-2-ts.svg",
+     "png": "ibo-2-ts.png"
+    },
+    {
+     "caption": "π C3=C4 → π C2=C3, product",
+     "svg": "ibo-2-product.svg",
+     "png": "ibo-2-product.png"
+    }
+   ]
+  }
  },
  "files": [
   "scheme.png",
@@ -718,7 +789,31 @@
   "ts.xyz",
   "product.xyz",
   "irc.xyz",
-  "path-orbitals.json"
+  "path-orbitals.json",
+  "orbital-reactant-homo.svg",
+  "orbital-reactant-homo.png",
+  "orbital-ts-homo1.svg",
+  "orbital-ts-homo1.png",
+  "orbital-product-homo.svg",
+  "orbital-product-homo.png",
+  "ibo-0-reactant.svg",
+  "ibo-0-reactant.png",
+  "ibo-0-ts.svg",
+  "ibo-0-ts.png",
+  "ibo-0-product.svg",
+  "ibo-0-product.png",
+  "ibo-1-reactant.svg",
+  "ibo-1-reactant.png",
+  "ibo-1-ts.svg",
+  "ibo-1-ts.png",
+  "ibo-1-product.svg",
+  "ibo-1-product.png",
+  "ibo-2-reactant.svg",
+  "ibo-2-reactant.png",
+  "ibo-2-ts.svg",
+  "ibo-2-ts.png",
+  "ibo-2-product.svg",
+  "ibo-2-product.png"
  ],
  "ibo_path": "ibo-path.json"
 }

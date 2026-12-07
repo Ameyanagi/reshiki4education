@@ -61,7 +61,7 @@
  ],
  "level": "g-xTB, gas phase",
  "energies_kcal": {
-  "reactant": 0.0,
+  "reactant": 0,
   "ts": 36.06,
   "product": -20.91
  },
@@ -409,8 +409,86 @@
    },
    "status": "axis-unverified"
   },
-  "orbitals": [],
-  "animation": null
+  "orbitals": [
+   {
+    "geometry": "reactant",
+    "orbital": "HOMO",
+    "caption": "Enol ether π with the oxygen lone pair; largest on the end carbon C1",
+    "svg": "orbital-reactant-homo.svg",
+    "png": "orbital-reactant-homo.png"
+   },
+   {
+    "geometry": "reactant",
+    "orbital": "LUMO",
+    "caption": "π* of the allyl C=C",
+    "svg": "orbital-reactant-lumo.svg",
+    "png": "orbital-reactant-lumo.png"
+   },
+   {
+    "geometry": "ts",
+    "orbital": "HOMO",
+    "caption": "Spread over the oxygen, the vinyl carbons and the allyl carbons: one delocalised six-atom system",
+    "svg": "orbital-ts-homo.svg",
+    "png": "orbital-ts-homo.png"
+   },
+   {
+    "geometry": "product",
+    "orbital": "LUMO",
+    "caption": "π* of the new C=O bond",
+    "svg": "orbital-product-lumo.svg",
+    "png": "orbital-product-lumo.png"
+   }
+  ],
+  "animation": null,
+  "ibo": {
+   "pictures": [
+    {
+     "caption": "π C5=C6 → π C4=C5, reactant",
+     "svg": "ibo-0-reactant.svg",
+     "png": "ibo-0-reactant.png"
+    },
+    {
+     "caption": "π C5=C6 → π C4=C5, transition state",
+     "svg": "ibo-0-ts.svg",
+     "png": "ibo-0-ts.png"
+    },
+    {
+     "caption": "π C5=C6 → π C4=C5, product",
+     "svg": "ibo-0-product.svg",
+     "png": "ibo-0-product.png"
+    },
+    {
+     "caption": "π C1=C2 → σ C1–C6, reactant",
+     "svg": "ibo-1-reactant.svg",
+     "png": "ibo-1-reactant.png"
+    },
+    {
+     "caption": "π C1=C2 → σ C1–C6, transition state",
+     "svg": "ibo-1-ts.svg",
+     "png": "ibo-1-ts.png"
+    },
+    {
+     "caption": "π C1=C2 → σ C1–C6, product",
+     "svg": "ibo-1-product.svg",
+     "png": "ibo-1-product.png"
+    },
+    {
+     "caption": "σ O3–C4 → π C2=O3, reactant",
+     "svg": "ibo-2-reactant.svg",
+     "png": "ibo-2-reactant.png"
+    },
+    {
+     "caption": "σ O3–C4 → π C2=O3, transition state",
+     "svg": "ibo-2-ts.svg",
+     "png": "ibo-2-ts.png"
+    },
+    {
+     "caption": "σ O3–C4 → π C2=O3, product",
+     "svg": "ibo-2-product.svg",
+     "png": "ibo-2-product.png"
+    }
+   ]
+  }
  },
  "files": [
   "scheme.png",
@@ -440,7 +518,33 @@
   "product.xyz",
   "irc.xyz",
   "path-orbitals.json",
-  "product-lowest.xyz"
+  "product-lowest.xyz",
+  "orbital-reactant-homo.svg",
+  "orbital-reactant-homo.png",
+  "orbital-reactant-lumo.svg",
+  "orbital-reactant-lumo.png",
+  "orbital-ts-homo.svg",
+  "orbital-ts-homo.png",
+  "orbital-product-lumo.svg",
+  "orbital-product-lumo.png",
+  "ibo-0-reactant.svg",
+  "ibo-0-reactant.png",
+  "ibo-0-ts.svg",
+  "ibo-0-ts.png",
+  "ibo-0-product.svg",
+  "ibo-0-product.png",
+  "ibo-1-reactant.svg",
+  "ibo-1-reactant.png",
+  "ibo-1-ts.svg",
+  "ibo-1-ts.png",
+  "ibo-1-product.svg",
+  "ibo-1-product.png",
+  "ibo-2-reactant.svg",
+  "ibo-2-reactant.png",
+  "ibo-2-ts.svg",
+  "ibo-2-ts.png",
+  "ibo-2-product.svg",
+  "ibo-2-product.png"
  ],
  "product_lowest": {
   "kcal": -21.77,

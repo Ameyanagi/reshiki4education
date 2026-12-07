@@ -1,7 +1,6 @@
 ---
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import Drawing from "../../components/Drawing.astro";
-import Motion from "../../components/Motion.astro";
 import Explorer from "../../components/Explorer.astro";
 import { pathOrbitals, reactionKcal, reactions, reverseKcal, type Drawing as Files, type Manifest } from "../../lib/data";
 import { GEOMS, GEOM_NAMES, GEOM_TITLES, byCharacter, dataUrl, ircSvg, letter, minus, num, orbitalEnergySvg, shortName } from "../../scripts/chem.js";
@@ -33,10 +32,15 @@ const low = m.product_lowest;
 const energy = ` Forward barrier ${num(m.barrier_kcal.forward)} kcal/mol, reaction energy ${num(reactionKcal(m))} kcal/mol.` + (low
   ? ` The path ends at ${low.path_end_name ?? "a higher form of the product"} (${num(m.energies_kcal.product)} kcal/mol); the reaction energy uses ${low.name ?? "its lowest form found"}, ${num(m.energies_kcal.product - low.kcal)} kcal/mol lower.`
   : "");
+// Where the path's last steps settle in another conformer than the relaxed end, say so: the barriers use the relaxed ends.
+const drift = (["reactant", "product"] as const).flatMap((g) => {
+  const d = m.irc_kcal[g === "reactant" ? 0 : m.irc_kcal.length - 1] - m.energies_kcal[g];
+  return Math.abs(d) >= 0.1 ? [`${num(Math.abs(d))} kcal/mol ${d < 0 ? "below" : "above"} the relaxed ${g}`] : [];
+});
+const driftNote = drift.length ? ` The path's ${drift.length > 1 ? "ends lie" : `${drift[0].includes("reactant") ? "first" : "last"} step lies`} ${drift.join(" and ")} (another conformer); the barriers and reaction energy use the relaxed structures.` : "";
 
 // Figures are numbered in the order they appear.
 let count = 0;
-const animation = f.animation?.mp4 || f.animation?.gif ? { n: ++count, files: f.animation } : null;
 const lead: Files = m.mechanism ?? { svg: "scheme.svg", png: "scheme.png", rsk: "scheme.rsk" };
 const mechanism = { n: ++count, alt: `${m.mechanism ? "Mechanism" : "Reaction scheme"}: ${m.title}`,
   caption: (lead.caption ?? (m.mechanism ? "Mechanism, with curved arrows for the movement of electron pairs." : "Reaction scheme.")) + names };
@@ -51,16 +55,13 @@ const orbitals = f.orbitals?.length ? { n: ++count, items: f.orbitals.map((o) =>
   const title = `${minus(o.orbital)} of the ${GEOM_NAMES[o.geometry]}`;
   return { files: o, title: o.caption ?? key?.caption ?? title, sub: o.caption || key ? title : "", alt: title };
 }) } : null;
-// ReShiki's MO diagrams stay out of the page while their energy axis is unverified.
-const moGeoms = f.mo?.status ? [] : GEOMS.filter((g) => f.mo?.[g]);
-const mo = moGeoms.length ? { n: ++count } : null;
-const ibo = f.ibo && (f.ibo.animation || f.ibo.pictures?.length || f.ibo.arrows) ? f.ibo : null;
-const iboAnimation = ibo?.animation ? { n: ++count, files: ibo.animation } : null;
-const iboPictures = ibo?.pictures?.length ? { n: ++count, items: ibo.pictures } : null;
-// ReShiki's pictures come as "<orbital>, reactant", "<orbital>, transition state", "<orbital>, product":
-// one row per orbital.
+const iboPictures = f.ibo?.pictures?.length ? { n: ++count, items: f.ibo.pictures } : null;
+// The pictures come as "<orbital>, reactant", "<orbital>, transition state", "<orbital>, product": one row per orbital.
 const iboRows = Object.entries(Object.groupBy(iboPictures?.items ?? [], (p) => (p.caption ?? "").replace(/, [^,]*$/, "")));
-const iboArrows = ibo?.arrows ? { n: ++count, files: ibo.arrows } : null;
+// "π C3=C4 → σ C4–C6" read as "π C3=C4 becomes σ C4–C6".
+const becomes = iboRows.map(([name]) => name.replace(" → ", " becomes "));
+const iboNote = `A localized orbital is one electron pair kept in one place: a bond or a lone pair, so it shows which bond becomes which.${becomes.length
+  ? ` ${becomes.length === 1 ? "One of them carries" : `${["Two", "Three"][becomes.length - 2]} of them carry`} this reaction: ${list(becomes)}.` : ""}`;
 
 const facts = [
   ["Forward barrier", `${num(m.barrier_kcal.forward)} kcal/mol`],
@@ -75,14 +76,13 @@ const facts = [
 const files = m.files ?? [];
 const has = (file: string) => files.includes(file);
 const DRAWING_NAMES: Record<string, string> = { scheme: "Reaction scheme", mechanism: "Mechanism with curved arrows", profile: "Energy profile (schematic)",
-  orbitals: "Orbital pictures", "reshiki-run": "ReShiki run: the IRC with its localized orbitals",
+  orbitals: "Orbital pictures",
   "mo-reactant": "Orbital energy levels of the reactant", "mo-ts": "Orbital energy levels of the transition state", "mo-product": "Orbital energy levels of the product" };
 const e = m.irc_kcal, lo = Math.min(...e), hi = Math.max(...e);
 const curve = e.map((v, i) => `${i ? "L" : "M"}${(10 + (i / (e.length - 1)) * 100).toFixed(1)},${(68 - ((v - lo) / (hi - lo || 1)) * 56).toFixed(1)}`).join("");
 // ReShiki files without a drawing of their own, previewed by a picture made from them.
 const PREVIEWS: Record<string, string | undefined> = {
   orbitals: f.orbitals?.find((o) => o.geometry === "ts")?.png,
-  "reshiki-run": f.ibo?.pictures?.find((p) => p.caption?.includes("transition state"))?.png,
 };
 interface Card { image?: string; curve?: boolean; title: string; text: string; links: [file: string, label: string][] }
 const stems = files.filter((x) => x.endsWith(".rsk")).map((x) => x.slice(0, -4)).filter((s) => !(f.mo?.status && s.startsWith("mo-")));
@@ -110,27 +110,13 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
     <p class="lead">{m.summary}</p>
 
     <div class="hero-figure-slot">
-      {animation ? (
-        <figure class="fig" id={`figure-${animation.n}`}>
-          <div class="fig-body"><Motion id={id} files={animation.files} alt={`Animation of the reaction path: ${m.title}`} /></div>
-          <figcaption><p><b>Figure {animation.n}.</b> {animation.files.caption ?? `The reaction path from reactant to product, animated by ReShiki (${m.level}).`}</p>
-            <p class="fig-tools"><a href="#explore">Turn it yourself</a></p></figcaption>
-        </figure>
-      ) : (
-        <figure class="fig" id={`figure-${mechanism.n}`}>
-          <div class="fig-body"><Drawing id={id} files={lead} alt={mechanism.alt} /></div>
-          <figcaption><p><b>Figure {mechanism.n}.</b> {mechanism.caption}</p></figcaption>
-        </figure>
-      )}
+      <figure class="fig" id={`figure-${mechanism.n}`}>
+        <div class="fig-body"><Drawing id={id} files={lead} alt={mechanism.alt} /></div>
+        <figcaption><p><b>Figure {mechanism.n}.</b> {mechanism.caption}</p></figcaption>
+      </figure>
     </div>
 
     <div class="figures">
-      {animation && (
-        <figure class="fig" id={`figure-${mechanism.n}`}>
-          <div class="fig-body"><Drawing id={id} files={lead} alt={mechanism.alt} /></div>
-          <figcaption><p><b>Figure {mechanism.n}.</b> {mechanism.caption}</p></figcaption>
-        </figure>
-      )}
 
       {/* The energy along the computed IRC: ReShiki's own IRC profile when the data has one, otherwise
           drawn from the IRC energies. (ReShiki's placed profile is a schematic curve, kept in Files.) */}
@@ -140,7 +126,7 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
             ? <Drawing id={id} files={f.irc_profile} alt={`Energy along the reaction path: ${m.title}`} scale={CHART_SCALE} />
             : <div class="drawing plate irc" data-chart="irc" data-schematic={f.profile?.rsk} role="img" aria-label={`Energy along the computed reaction path: ${m.title}`} set:html={ircSvg(m)} />}
         </div>
-        <figcaption><p><b>Figure {profile.n}.</b> {f.irc_profile?.caption ?? `Energy along the computed reaction path (IRC, ${m.level}); each point is one IRC step.`}{energy}</p>
+        <figcaption><p><b>Figure {profile.n}.</b> {f.irc_profile?.caption ?? `Energy along the computed reaction path (IRC, ${m.level}); each point is one IRC step.`}{energy}{driftNote}</p>
           <p class="fig-tools"><a href="#explore">Follow this path in 3D</a></p></figcaption>
       </figure>
       {levels && (
@@ -158,54 +144,33 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
         {m.gas_phase_note && <p class="aside">{m.gas_phase_note}</p>}
       </section>
 
-      {orbitals && (
-        <figure class="fig" id={`figure-${orbitals.n}`}>
-          <div class="fig-body panels">
-            {orbitals.items.map((o, i) => (
-              <div class="panel">
-                <Drawing id={id} files={o.files} alt={o.alt} raster />
-                <p class="panel-cap"><b>({letter(i)})</b> {o.title}{o.sub && <span>{o.sub}</span>}</p>
-                <p class="fig-tools"><button type="button" class="linklike" data-show3d={JSON.stringify({ geometry: o.files.geometry, orbital: o.files.orbital })} hidden>Turn it in 3D</button></p>
-              </div>
-            ))}
-          </div>
-          <figcaption><p><b>Figure {orbitals.n}.</b> Orbitals at the reactant, transition state and product, drawn by ReShiki ({m.level}).</p></figcaption>
-        </figure>
-      )}
-
-      {mo && (
-        <figure class="fig" id={`figure-${mo.n}`}>
-          <div class="fig-body panels">
-            {moGeoms.map((g, i) => (
-              <div class="panel">
-                <Drawing id={id} files={f.mo![g]!} alt={`Orbital energy levels of the ${GEOM_NAMES[g]}`} scale={CHART_SCALE} />
-                <p class="panel-cap"><b>({letter(i)})</b> {GEOM_TITLES[g]}</p>
-              </div>
-            ))}
-          </div>
-          <figcaption><p><b>Figure {mo.n}.</b> Orbital energy levels of {list(moGeoms.map((g, i) => `(${letter(i)}) the ${GEOM_NAMES[g]}`))} ({m.level}).</p></figcaption>
-        </figure>
-      )}
     </div>
 
-    <Explorer id="explore" mode="mo" title="Canonical orbitals along the path">
-      The orbitals of the whole molecule, with their energies in the lower graph. Drag the model to turn it; pinch or Ctrl-scroll to zoom. Move along the path with the slider, and pick an orbital to follow.
+    <Explorer id="explore" mode="mo" title="Canonical orbitals">
+      The orbitals of the whole molecule. Below the pictures, follow them along the path in 3D, with their energies in the lower graph: drag the model to turn it, pinch or Ctrl-scroll to zoom, move with the slider, and pick an orbital to follow.
+      {orbitals && (
+        <div class="figures" slot="figure">
+          <figure class="fig" id={`figure-${orbitals.n}`}>
+            <div class="fig-body panels">
+              {orbitals.items.map((o, i) => (
+                <div class="panel">
+                  <Drawing id={id} files={o.files} alt={o.alt} raster />
+                  <p class="panel-cap"><b>({letter(i)})</b> {o.title}{o.sub && <span>{o.sub}</span>}</p>
+                  <p class="fig-tools"><button type="button" class="linklike" data-show3d={JSON.stringify({ geometry: o.files.geometry, orbital: o.files.orbital })} hidden>Turn it in 3D</button></p>
+                </div>
+              ))}
+            </div>
+            <figcaption><p><b>Figure {orbitals.n}.</b> Key orbitals at the reactant, transition state and product, drawn by ReShiki ({m.level}; surface at |ψ| = 0.04).</p></figcaption>
+          </figure>
+        </div>
+      )}
     </Explorer>
 
-    {ibo && (
-      <section class="band" aria-labelledby="iboTitle">
-        <header class="band-head">
-          <h2 id="iboTitle">Localized orbitals</h2>
-          <p>{ibo.note ?? "Localized orbitals keep each electron pair in one place, so they show which bond or lone pair becomes which along the path."}</p>
-        </header>
-        <div class="figures">
-          {iboAnimation && (
-            <figure class="fig" id={`figure-${iboAnimation.n}`}>
-              <div class="fig-body"><Motion id={id} files={iboAnimation.files} alt={`Localized orbitals along the reaction path: ${m.title}`} /></div>
-              <figcaption><p><b>Figure {iboAnimation.n}.</b> {iboAnimation.files.caption ?? `Localized orbitals along the reaction path, animated by ReShiki (${m.level}).`}</p></figcaption>
-            </figure>
-          )}
-          {iboPictures && (
+    {m.ibo_path && (
+      <Explorer id="explore-ibo" mode="ibo" title="Localized orbitals">
+        {iboNote} Below the pictures, follow them along the path in 3D: tick the orbitals to show; each gets its own panel, and all panels turn and zoom together.
+        {iboPictures && (
+          <div class="figures" slot="figure">
             <figure class="fig" id={`figure-${iboPictures.n}`}>
               <div class="fig-body panels ibo-rows">
                 {GEOMS.map((g) => <p class="col-head" aria-hidden="true">{GEOM_TITLES[g]}</p>)}
@@ -216,22 +181,10 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
                   </>
                 ))}
               </div>
-              <figcaption><p><b>Figure {iboPictures.n}.</b> Localized orbitals drawn by ReShiki ({m.level}).</p></figcaption>
+              <figcaption><p><b>Figure {iboPictures.n}.</b> The localized orbitals that move electrons, at the reactant, transition state and product, drawn by ReShiki ({m.level}; surface at |ψ| = 0.04). Colours match the 3D view below.</p></figcaption>
             </figure>
-          )}
-          {iboArrows && (
-            <figure class="fig" id={`figure-${iboArrows.n}`}>
-              <div class="fig-body"><Drawing id={id} files={iboArrows.files} alt={`Curly arrows placed by ReShiki: ${m.title}`} /></div>
-              <figcaption><p><b>Figure {iboArrows.n}.</b> {iboArrows.files.caption ?? "Curly arrows placed by ReShiki from the localized orbitals. They are inferences from xTB orbitals, not a verified mechanism."}</p></figcaption>
-            </figure>
-          )}
-        </div>
-      </section>
-    )}
-
-    {m.ibo_path && (
-      <Explorer id="explore-ibo" mode="ibo" title="Localized orbitals along the path">
-        {!ibo && "A localized orbital is one electron pair kept in one place: a bond or a lone pair, so it shows which bond becomes which. The orbitals that move the most electrons are shown first. "}Tick the orbitals to show; each gets its own panel, and all panels turn and zoom together. Move along the path with the slider to see which bond becomes which.
+          </div>
+        )}
       </Explorer>
     )}
 

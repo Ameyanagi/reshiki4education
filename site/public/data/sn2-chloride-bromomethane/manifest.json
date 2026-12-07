@@ -44,7 +44,7 @@
  ],
  "level": "g-xTB, gas phase",
  "energies_kcal": {
-  "reactant": 0.0,
+  "reactant": 0,
   "ts": 7.94,
   "product": -8.26
  },
@@ -54,7 +54,7 @@
  },
  "imaginary_cm1": -410.6,
  "irc_kcal": [
-  -0.0,
+  0,
   0.011,
   0.021,
   0.036,
@@ -235,8 +235,57 @@
    },
    "status": "axis-unverified"
   },
-  "orbitals": [],
-  "animation": null
+  "orbitals": [
+   {
+    "geometry": "reactant",
+    "orbital": "LUMO",
+    "caption": "σ*(C–Br), the acceptor orbital",
+    "svg": "orbital-reactant-lumo.svg",
+    "png": "orbital-reactant-lumo.png"
+   },
+   {
+    "geometry": "ts",
+    "orbital": "HOMO",
+    "caption": "Cl···C···Br three-centre orbital with a node at carbon (non-bonding combination)",
+    "svg": "orbital-ts-homo.svg",
+    "png": "orbital-ts-homo.png"
+   }
+  ],
+  "animation": null,
+  "ibo": {
+   "pictures": [
+    {
+     "caption": "σ C1–Br2 → n Br2, reactant",
+     "svg": "ibo-0-reactant.svg",
+     "png": "ibo-0-reactant.png"
+    },
+    {
+     "caption": "σ C1–Br2 → n Br2, transition state",
+     "svg": "ibo-0-ts.svg",
+     "png": "ibo-0-ts.png"
+    },
+    {
+     "caption": "σ C1–Br2 → n Br2, product",
+     "svg": "ibo-0-product.svg",
+     "png": "ibo-0-product.png"
+    },
+    {
+     "caption": "n Cl6 → σ C1–Cl6, reactant",
+     "svg": "ibo-1-reactant.svg",
+     "png": "ibo-1-reactant.png"
+    },
+    {
+     "caption": "n Cl6 → σ C1–Cl6, transition state",
+     "svg": "ibo-1-ts.svg",
+     "png": "ibo-1-ts.png"
+    },
+    {
+     "caption": "n Cl6 → σ C1–Cl6, product",
+     "svg": "ibo-1-product.svg",
+     "png": "ibo-1-product.png"
+    }
+   ]
+  }
  },
  "files": [
   "scheme.png",
@@ -265,7 +314,23 @@
   "ts.xyz",
   "product.xyz",
   "irc.xyz",
-  "path-orbitals.json"
+  "path-orbitals.json",
+  "orbital-reactant-lumo.svg",
+  "orbital-reactant-lumo.png",
+  "orbital-ts-homo.svg",
+  "orbital-ts-homo.png",
+  "ibo-0-reactant.svg",
+  "ibo-0-reactant.png",
+  "ibo-0-ts.svg",
+  "ibo-0-ts.png",
+  "ibo-0-product.svg",
+  "ibo-0-product.png",
+  "ibo-1-reactant.svg",
+  "ibo-1-reactant.png",
+  "ibo-1-ts.svg",
+  "ibo-1-ts.png",
+  "ibo-1-product.svg",
+  "ibo-1-product.png"
  ],
  "ibo_path": "ibo-path.json"
 }

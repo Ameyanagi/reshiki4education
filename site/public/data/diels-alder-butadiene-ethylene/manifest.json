@@ -56,7 +56,7 @@
  ],
  "level": "g-xTB, gas phase",
  "energies_kcal": {
-  "reactant": 0.0,
+  "reactant": 0,
   "ts": 24.53,
   "product": -40.04
  },
@@ -66,7 +66,7 @@
  },
  "imaginary_cm1": -657.6,
  "irc_kcal": [
-  -0.0,
+  0,
   0.008,
   0.008,
   0.008,
@@ -514,96 +514,71 @@
     "geometry": "reactant",
     "orbital": "HOMO",
     "caption": "Diene HOMO, ψ₂",
-    "png": "orbital-reactant-homo.png",
     "svg": "orbital-reactant-homo.svg",
-    "rsk": "orbitals.rsk"
+    "png": "orbital-reactant-homo.png"
    },
    {
     "geometry": "reactant",
     "orbital": "LUMO+1",
-    "caption": "Ethylene π* (LUMO+1)",
-    "png": "orbital-reactant-pistar.png",
-    "svg": "orbital-reactant-pistar.svg",
-    "rsk": "orbitals.rsk"
+    "caption": "Ethylene π* (LUMO+1; the diene's own ψ₃ lies lower and is the LUMO)",
+    "svg": "orbital-reactant-lumo1.svg",
+    "png": "orbital-reactant-lumo1.png"
    },
    {
     "geometry": "ts",
     "orbital": "HOMO−1",
-    "caption": "ψ₂ and π* combined: both new C–C σ bonds forming in phase",
-    "png": "orbital-ts-homo-1.png",
-    "svg": "orbital-ts-homo-1.svg",
-    "rsk": "orbitals.rsk"
-   },
-   {
-    "geometry": "product",
-    "orbital": "HOMO",
-    "caption": "The new C2=C3 π bond",
-    "png": "orbital-product-pi.png",
-    "svg": "orbital-product-pi.svg",
-    "rsk": "orbitals.rsk"
+    "caption": "Diene ψ₂ + ethylene π*: both new C–C σ bonds forming in phase",
+    "svg": "orbital-ts-homo1.svg",
+    "png": "orbital-ts-homo1.png"
    }
   ],
-  "animation": {
-   "mp4": "path.mp4",
-   "poster": "path-poster.png",
-   "caption": "ReShiki's animation of the diene HOMO (ψ₂) along the IRC, from the separated reactants through the transition state (shown) to cyclohexene and back. Its ΔE readout is measured from the app's own relaxed reactant pair, so the barrier reads 24.3 rather than 24.5 kcal/mol."
-  },
+  "animation": null,
   "ibo": {
-   "note": "A localized orbital is one electron pair kept in one place: a bond or a lone pair. Three of them carry the Diels–Alder reaction: two π bonds become the two new σ bonds and the third π bond moves to the middle of the diene. In the 3D view below, tick any of them to watch them change along the path.",
    "pictures": [
     {
      "caption": "π C3=C4 → σ C4–C6, reactant",
-     "png": "ibo-c3c4-c4c6-reactant.png",
-     "svg": "ibo-c3c4-c4c6-reactant.svg",
-     "rsk": "reshiki-run.rsk"
+     "svg": "ibo-0-reactant.svg",
+     "png": "ibo-0-reactant.png"
     },
     {
      "caption": "π C3=C4 → σ C4–C6, transition state",
-     "png": "ibo-c3c4-c4c6-ts.png",
-     "svg": "ibo-c3c4-c4c6-ts.svg",
-     "rsk": "reshiki-run.rsk"
+     "svg": "ibo-0-ts.svg",
+     "png": "ibo-0-ts.png"
     },
     {
      "caption": "π C3=C4 → σ C4–C6, product",
-     "png": "ibo-c3c4-c4c6-product.png",
-     "svg": "ibo-c3c4-c4c6-product.svg",
-     "rsk": "reshiki-run.rsk"
+     "svg": "ibo-0-product.svg",
+     "png": "ibo-0-product.png"
     },
     {
      "caption": "π C5=C6 → σ C1–C5, reactant",
-     "png": "ibo-c5c6-c1c5-reactant.png",
-     "svg": "ibo-c5c6-c1c5-reactant.svg",
-     "rsk": "reshiki-run.rsk"
+     "svg": "ibo-1-reactant.svg",
+     "png": "ibo-1-reactant.png"
     },
     {
      "caption": "π C5=C6 → σ C1–C5, transition state",
-     "png": "ibo-c5c6-c1c5-ts.png",
-     "svg": "ibo-c5c6-c1c5-ts.svg",
-     "rsk": "reshiki-run.rsk"
+     "svg": "ibo-1-ts.svg",
+     "png": "ibo-1-ts.png"
     },
     {
      "caption": "π C5=C6 → σ C1–C5, product",
-     "png": "ibo-c5c6-c1c5-product.png",
-     "svg": "ibo-c5c6-c1c5-product.svg",
-     "rsk": "reshiki-run.rsk"
+     "svg": "ibo-1-product.svg",
+     "png": "ibo-1-product.png"
     },
     {
      "caption": "π C1=C2 → π C2=C3, reactant",
-     "png": "ibo-c1c2-c2c3-reactant.png",
-     "svg": "ibo-c1c2-c2c3-reactant.svg",
-     "rsk": "reshiki-run.rsk"
+     "svg": "ibo-2-reactant.svg",
+     "png": "ibo-2-reactant.png"
     },
     {
      "caption": "π C1=C2 → π C2=C3, transition state",
-     "png": "ibo-c1c2-c2c3-ts.png",
-     "svg": "ibo-c1c2-c2c3-ts.svg",
-     "rsk": "reshiki-run.rsk"
+     "svg": "ibo-2-ts.svg",
+     "png": "ibo-2-ts.png"
     },
     {
      "caption": "π C1=C2 → π C2=C3, product",
-     "png": "ibo-c1c2-c2c3-product.png",
-     "svg": "ibo-c1c2-c2c3-product.svg",
-     "rsk": "reshiki-run.rsk"
+     "svg": "ibo-2-product.svg",
+     "png": "ibo-2-product.png"
     }
    ]
   }
@@ -636,37 +611,31 @@
   "product.xyz",
   "irc.xyz",
   "path-orbitals.json",
-  "ibo-c1c2-c2c3-product.png",
-  "ibo-c1c2-c2c3-product.svg",
-  "ibo-c1c2-c2c3-reactant.png",
-  "ibo-c1c2-c2c3-reactant.svg",
-  "ibo-c1c2-c2c3-ts.png",
-  "ibo-c1c2-c2c3-ts.svg",
-  "ibo-c3c4-c4c6-product.png",
-  "ibo-c3c4-c4c6-product.svg",
-  "ibo-c3c4-c4c6-reactant.png",
-  "ibo-c3c4-c4c6-reactant.svg",
-  "ibo-c3c4-c4c6-ts.png",
-  "ibo-c3c4-c4c6-ts.svg",
-  "ibo-c5c6-c1c5-product.png",
-  "ibo-c5c6-c1c5-product.svg",
-  "ibo-c5c6-c1c5-reactant.png",
-  "ibo-c5c6-c1c5-reactant.svg",
-  "ibo-c5c6-c1c5-ts.png",
-  "ibo-c5c6-c1c5-ts.svg",
-  "orbital-product-pi.png",
-  "orbital-product-pi.svg",
-  "orbital-reactant-homo.png",
+  "product-lowest.xyz",
   "orbital-reactant-homo.svg",
-  "orbital-reactant-pistar.png",
-  "orbital-reactant-pistar.svg",
-  "orbital-ts-homo-1.png",
-  "orbital-ts-homo-1.svg",
-  "orbitals.rsk",
-  "path-poster.png",
-  "path.mp4",
-  "reshiki-run.rsk",
-  "product-lowest.xyz"
+  "orbital-reactant-homo.png",
+  "orbital-reactant-lumo1.svg",
+  "orbital-reactant-lumo1.png",
+  "orbital-ts-homo1.svg",
+  "orbital-ts-homo1.png",
+  "ibo-0-reactant.svg",
+  "ibo-0-reactant.png",
+  "ibo-0-ts.svg",
+  "ibo-0-ts.png",
+  "ibo-0-product.svg",
+  "ibo-0-product.png",
+  "ibo-1-reactant.svg",
+  "ibo-1-reactant.png",
+  "ibo-1-ts.svg",
+  "ibo-1-ts.png",
+  "ibo-1-product.svg",
+  "ibo-1-product.png",
+  "ibo-2-reactant.svg",
+  "ibo-2-reactant.png",
+  "ibo-2-ts.svg",
+  "ibo-2-ts.png",
+  "ibo-2-product.svg",
+  "ibo-2-product.png"
  ],
  "ibo_path": "ibo-path.json",
  "product_lowest": {

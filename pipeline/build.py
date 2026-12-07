@@ -15,7 +15,6 @@ import sys
 import tomllib
 from pathlib import Path
 
-import app_exports
 import conformers
 import drawings
 import ibo_path
@@ -273,9 +272,7 @@ def build(rid: str, mcp: Mcp, version: str, force: bool) -> dict:
             "profile": three("profile"),
             # ReShiki (the app too) draws the levels at equal spacing beside a numeric eV axis: work/evidence/mo-diagram-axis.
             "mo": {name: three(f"mo-{name}") for name in orbs} | {"status": "axis-unverified"},
-            # ReShiki cannot render orbital surfaces or export path animations without its window yet.
-            "orbitals": [],
-            "animation": None,
+            "orbitals": [],  # filled by orbital_pictures.ts
         },
     }
     figures = ["scheme", *(["mechanism"] if "mechanism" in drawn else []), "profile", *(f"mo-{name}" for name in orbs)]
@@ -284,9 +281,10 @@ def build(rid: str, mcp: Mcp, version: str, force: bool) -> dict:
         *(structures or {}).values(),
         "input.xyz", "reactant.xyz", "ts.xyz", "product.xyz", "irc.xyz", "path-orbitals.json",
     ]  # fmt: skip
-    app_exports.apply(rxn_dir, out, manifest)
     conformers.apply(rxn_dir, out, manifest, spec)
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False))
+    # The orbital pictures, drawn by ReShiki's headless scene; the script adds them to manifest.json.
+    subprocess.run(["bun", str(ROOT / "pipeline" / "orbital_pictures.ts"), rid], check=True)
     print(f"  barrier {manifest['barrier_kcal']['forward']} kcal/mol ({manifest['level']}), {len(irc)} IRC frames", flush=True)
     return manifest
 
