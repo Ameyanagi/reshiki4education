@@ -9,7 +9,7 @@ import comparisons from "../lib/comparisons.json";
 // A comparison page's row: its two routes' highest points, read from its data.
 const sn = JSON.parse(readFileSync(join(process.cwd(), "public/data/sn1-sn2/comparison.json"), "utf8"));
 const compared = comparisons.map((c) => ({ ...c, kind: "comparison" as const, order: 0,
-  sn2: sn.groups.methyl.sn2.ts as number, sn1: sn.groups["tert-butyl"].sn1.ts1 as number, level: sn.level as string }));
+  sn2: sn.groups.methyl.sn2.ts as number, sn1: sn.groups["tert-butyl"].sn1.ions as number, level: sn.level as string }));
 
 const listed: (AnyManifest | (typeof compared)[number])[] = [...reactions, ...molecules, ...conformations, ...compared];
 const chapters = [...new Set(listed.map((r) => r.chapter))].sort((a, b) => a - b)
@@ -65,7 +65,7 @@ const feature = reactions.findLast((r) => r.key_orbitals?.some((k) => k.geometry
                     const top = 52 - (e / Math.max(r.sn2, r.sn1)) * 44, x = 6 + i * 38;
                     return <><line x1={x} x2={x + 26} y1="52" y2="52" /><line x1={x} x2={x + 26} y1={top} y2={top} /></>;
                   })}</svg>
-                  <span><b>{num(r.sn2)} / {num(r.sn1)} kcal/mol</b>S<sub>N</sub>2 methyl / S<sub>N</sub>1 <i>tert</i>-butyl, {r.level}</span>
+                  <span><b>{num(r.sn2)} / {num(r.sn1)} kcal/mol</b>S<sub>N</sub>2 methyl TS / <i>tert</i>-butyl ions (S<sub>N</sub>1), {r.level}</span>
                 </span>
               </a></li>
             );

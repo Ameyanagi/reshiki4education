@@ -151,8 +151,10 @@ Intrinsic bond orbitals (IBOs) along the IRC from `reshiki --cli path-orbitals -
 ## sn1-sn2/ (comparison page)
 
 Written by `pipeline/sn1_sn2.py`, not `build.py`, and shown at `/compare/sn1-sn2/`. Cl⁻ + R–Br in implicit water
-(g-xTB, ALPB) for R = CH₃ (SN2) and (CH₃)₃C (SN1, two steps through a carbocation–halide ion pair).
-`comparison.json` holds every number the page shows: per group the profile energies (kcal/mol from the relaxed
-R–Br···Cl⁻ complex) and their IRCs, `from_separated` (the complex, R⁺ + Br⁻ and the products from separated
-R–Br + Cl⁻), the backside search result, and `geometry` (C–Br, C–Cl, Cl–C–Br) of every saved XYZ.
+(g-xTB, ALPB) for R = CH₃ and (CH₃)₃C. `comparison.json` holds every number the page shows, in kcal/mol from
+R–Br + Cl⁻ apart (each optimized in water). Per group: `sn1` (`ions`: R⁺ + Br⁻ + Cl⁻ apart; `products`:
+R–Cl + Br⁻), and `sn2`. For methyl, `sn2` is the verified one-step path (complex, TS, product complex, `irc`). For
+tert-butyl, `sn2` is the failed backside search (`verified: false`). tert-Butyl also has `ion_pair_tests`: R⁺···Br⁻
+optimized from C–Br 3.4 Å, bare and with waters on the bromide; both return to R–Br, so at this level ionization
+has no saddle. `geometry` gives C–Br, C–Cl and Cl–C–Br of the SN2 structures and the backside saddle.
 `profile-*.{svg,png,rsk}` are ReShiki's placed energy profiles.
