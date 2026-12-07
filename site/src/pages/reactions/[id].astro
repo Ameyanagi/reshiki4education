@@ -37,7 +37,7 @@ const drift = (["reactant", "product"] as const).flatMap((g) => {
   const d = m.irc_kcal[g === "reactant" ? 0 : m.irc_kcal.length - 1] - m.energies_kcal[g];
   return Math.abs(d) >= 0.1 ? [`${num(Math.abs(d))} kcal/mol ${d < 0 ? "below" : "above"} the relaxed ${g}`] : [];
 });
-const driftNote = drift.length ? ` The path's ${drift.length > 1 ? "ends lie" : `${drift[0].includes("reactant") ? "first" : "last"} step lies`} ${drift.join(" and ")} (another conformer); the barriers and reaction energy use the relaxed structures.` : "";
+const driftNote = drift.length ? ` The path's ${drift.length > 1 ? "ends lie" : `${drift[0].includes("reactant") ? "first" : "last"} step lies`} ${drift.join(" and ")} (${drift.length > 1 ? "other conformers" : "another conformer"}); the barriers use the relaxed structures.` : "";
 
 // Figures are numbered in the order they appear.
 let count = 0;

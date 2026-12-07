@@ -88,17 +88,72 @@ function rotation(atoms: Atom[], reacting: number[]): number[] {
   return [a1 * a2 - b1 * b2 - c1 * c2 - d1 * d2, a1 * b2 + b1 * a2 + c1 * d2 - d1 * c2, a1 * c2 - b1 * d2 + c1 * a2 + d1 * b2, a1 * d2 + b1 * c2 - c1 * b2 + d1 * a2];
 }
 
-async function draw(text: string, show: { orbital: number | string; iso?: number; colors?: string[] }[], rot: number[], out: string, stem: string) {
+async function draw(text: string, show: { orbital: number | string; iso?: number; colors?: string[] }[], rot: number[], stem: string) {
   const scene = await openScene(text, "molden");
   // Molden records no charge: the scene assumes neutral, which only matters for its bonds, not the orbitals.
   const warnings = scene.warnings.filter((w) => !w.startsWith("Charge and spin are not recorded"));
   if (warnings.length) console.log(`  ${stem}: ${warnings.join("; ")}`);
   await scene.showOrbitals(show);
-  writeFileSync(join(out, `${stem}.svg`), await scene.render({ rotation: rot, background: "#ffffff" }));
+  const svg = await scene.render({ rotation: rot, background: "#ffffff" });
   await scene.close();
-  const png = spawnSync("rsvg-convert", ["-w", "1200", "-h", "1200", "-o", join(out, `${stem}.png`), join(out, `${stem}.svg`)]);
-  if (png.status !== 0) throw new Error(`rsvg-convert ${stem}: ${png.stderr}`);
-  return { svg: `${stem}.svg`, png: `${stem}.png` };
+  return { stem, svg };
+}
+
+// The extent of what an SVG draws: circles, polygons and paths (M/L/l/C/c/z; curves by their control
+// points, which bound them). ReShiki's frame is a square that holds every rotation, mostly empty for a
+// long molecule.
+function extent(svg: string): number[] {
+  const body = svg.replace(/<defs>[\s\S]*?<\/defs>/g, "");
+  const xs: number[] = [], ys: number[] = [];
+  const add = (x: number, y: number) => { xs.push(x); ys.push(y); };
+  for (const m of body.matchAll(/<circle cx="([-\d.e]+)" cy="([-\d.e]+)" r="([-\d.e]+)"/g)) {
+    const [x, y, r] = m.slice(1).map(Number);
+    add(x - r, y - r); add(x + r, y + r);
+  }
+  for (const m of body.matchAll(/points="([^"]+)"/g)) {
+    const v = m[1].trim().split(/[\s,]+/).map(Number);
+    for (let i = 0; i < v.length; i += 2) add(v[i], v[i + 1]);
+  }
+  for (const m of body.matchAll(/ d="([^"]+)"/g)) {
+    let cmd = "", x = 0, y = 0, x0 = 0, y0 = 0;
+    const nums: number[] = [];
+    const flush = () => {
+      for (let i = 0; i < nums.length;) {
+        if (cmd === "M" || cmd === "L") { x = nums[i++]; y = nums[i++]; if (cmd === "M") { x0 = x; y0 = y; cmd = "L"; } add(x, y); }
+        else if (cmd === "l") { x += nums[i++]; y += nums[i++]; add(x, y); }
+        else if (cmd === "C") { for (let k = 0; k < 3; k++) { add(nums[i], nums[i + 1]); [x, y] = [nums[i], nums[i + 1]]; i += 2; } }
+        else if (cmd === "c") { for (let k = 0; k < 3; k++) add(x + nums[i + 2 * k], y + nums[i + 2 * k + 1]); x += nums[i + 4]; y += nums[i + 5]; i += 6; }
+        else throw new Error(`path command ${cmd} not handled`);
+      }
+      nums.length = 0;
+    };
+    for (const t of m[1].match(/[A-Za-z]|-?[\d.]+(?:e-?\d+)?/g) ?? []) {
+      if (/[A-Za-z]/.test(t)) { flush(); cmd = t; if (t === "z" || t === "Z") { x = x0; y = y0; } }
+      else nums.push(Number(t));
+    }
+    flush();
+  }
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+}
+
+// Write one figure's pictures cropped to the same box (their union, with a margin), so they keep one
+// scale, and rasterize each at 1200 px wide.
+function save(out: string, drawn: { stem: string; svg: string }[]) {
+  const boxes = drawn.map((d) => extent(d.svg));
+  const lo = [Math.min(...boxes.map((b) => b[0])), Math.min(...boxes.map((b) => b[1]))];
+  const hi = [Math.max(...boxes.map((b) => b[2])), Math.max(...boxes.map((b) => b[3]))];
+  const pad = 0.04 * Math.max(hi[0] - lo[0], hi[1] - lo[1]);
+  const [x, y, w, h] = [lo[0] - pad, lo[1] - pad, hi[0] - lo[0] + 2 * pad, hi[1] - lo[1] + 2 * pad].map((v) => +v.toFixed(3));
+  return drawn.map(({ stem, svg }) => {
+    const cropped = svg
+      .replace(/^<svg ([^>]*?)viewBox="[^"]*" width="[^"]*" height="[^"]*"/, `<svg $1viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}"`)
+      .replace(/<rect x="[^"]*" y="[^"]*" width="[^"]*" height="[^"]*"/, `<rect x="${x}" y="${y}" width="${w}" height="${h}"`);
+    if (cropped === svg) throw new Error(`${stem}: the SVG frame was not where expected`);
+    writeFileSync(join(out, `${stem}.svg`), cropped);
+    const png = spawnSync("rsvg-convert", ["-w", "1200", "-h", String(Math.round((1200 * h) / w)), "-o", join(out, `${stem}.png`), join(out, `${stem}.svg`)]);
+    if (png.status !== 0) throw new Error(`rsvg-convert ${stem}: ${png.stderr}`);
+    return { svg: `${stem}.svg`, png: `${stem}.png` };
+  });
 }
 
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : readdirSync(DATA).filter((d) => existsSync(join(DATA, d, "manifest.json")));
@@ -109,28 +164,30 @@ for (const id of ids) {
   const orbs = Object.fromEntries(GEOMS.map((g) => [g, JSON.parse(readFileSync(join(out, `orbitals-${g}.json`), "utf8")) as Orbitals]));
   const rot = rotation(orbs.ts.atoms, manifest.reacting_atoms);
 
-  const orbitals: Picture[] = [];
-  for (const key of manifest.key_orbitals as KeyOrbital[]) {
+  const keys = manifest.key_orbitals as KeyOrbital[];
+  const keyDrawn = [];
+  for (const key of keys) {
     const o = orbs[key.geometry];
     const mos = o.energies_ev.map((e, i) => ({ energy: e / HARTREE_EV, occ: o.occupations[i], c: o.coefficients[i] }));
     const label = key.orbital.replace("−", "-");
     const stem = `orbital-${key.geometry}-${label.toLowerCase().replace(/[^a-z0-9]+/g, "")}`;
-    const files = await draw(molden(o.atoms, o.shells, o.shells.map((s) => s.coef!), mos), [{ orbital: label, iso: ISO }], rot, out, stem);
-    orbitals.push({ geometry: key.geometry, orbital: key.orbital, caption: key.caption, ...files });
+    keyDrawn.push(await draw(molden(o.atoms, o.shells, o.shells.map((s) => s.coef!), mos), [{ orbital: label, iso: ISO }], rot, stem));
   }
+  const orbitals: Picture[] = save(out, keyDrawn).map((files, k) => ({ geometry: keys[k].geometry, orbital: keys[k].orbital, caption: keys[k].caption, ...files }));
 
   const ibo = JSON.parse(readFileSync(join(out, "ibo-path.json"), "utf8")) as IboPath;
   const tsFrame = manifest.irc_kcal.indexOf(Math.max(...manifest.irc_kcal));
   const at = { reactant: 0, ts: ibo.frames.findIndex((f) => f.frame >= tsFrame), product: ibo.frames.length - 1 };
   const moving = ibo.ibos.map((o, i) => ({ ...o, i })).sort((a, b) => Math.abs(b.delta_population) - Math.abs(a.delta_population))
     .filter((o, k) => k === 0 || Math.abs(o.delta_population) >= MIN_MOVED).slice(0, 3);
-  const pictures: Picture[] = [];
+  const iboDrawn = [], captions: string[] = [];
   for (const o of moving) for (const g of GEOMS) {
     const f = ibo.frames[at[g]];
     const mos = f.coefficients.map((c, k) => ({ energy: -1 + 0.001 * k, occ: 2, c }));
-    const files = await draw(molden(f.atoms, ibo.shells, f.shell_coefficients, mos), [{ orbital: o.i, iso: ISO, colors: PAIRS[o.i % PAIRS.length].split(" ") }], rot, out, `ibo-${o.i}-${g}`);
-    pictures.push({ caption: `${o.name}, ${{ reactant: "reactant", ts: "transition state", product: "product" }[g]}`, ...files });
+    iboDrawn.push(await draw(molden(f.atoms, ibo.shells, f.shell_coefficients, mos), [{ orbital: o.i, iso: ISO, colors: PAIRS[o.i % PAIRS.length].split(" ") }], rot, `ibo-${o.i}-${g}`));
+    captions.push(`${o.name}, ${{ reactant: "reactant", ts: "transition state", product: "product" }[g]}`);
   }
+  const pictures: Picture[] = save(out, iboDrawn).map((files, k) => ({ caption: captions[k], ...files }));
 
   manifest.figures.orbitals = orbitals;
   manifest.figures.ibo = { ...(manifest.figures.ibo ?? {}), pictures };
