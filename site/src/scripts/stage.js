@@ -247,6 +247,12 @@ export function createStage(element, view = createView()) {
       view.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.3));
       refreshAll();
     },
+    // Frame the molecule as fit does, turned by the given rotation [w, x, y, z] (the pipeline's `view`).
+    orient(atoms, [w, x, y, z]) {
+      this.fit(atoms);
+      view.quaternion.set(x, y, z, w).normalize();
+      refreshAll();
+    },
     // Slow turn about the vertical axis, in radians per second; 0 stops it.
     spin(speed) {
       const running = spinning !== 0;

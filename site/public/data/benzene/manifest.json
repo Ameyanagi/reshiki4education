@@ -1,0 +1,355 @@
+{
+ "id": "benzene",
+ "kind": "molecule",
+ "title": "Benzene: six π orbitals",
+ "order": 106,
+ "chapter": 15,
+ "section": "15.2",
+ "section_title": "Structure and Stability of Benzene",
+ "openstax": "15-2-structure-and-stability-of-benzene",
+ "summary": "Benzene's six carbon 2p orbitals combine into six π molecular orbitals. The three bonding orbitals ψ1, ψ2 and ψ3 hold the six π electrons; ψ2 and ψ3 have the same energy (they are degenerate), as do the antibonding ψ4* and ψ5*. Every C–C bond of the ring has the same length.",
+ "look_for": [
+  "ψ1 is in phase all around the ring: one ring of density above the plane and one below.",
+  "ψ2 and ψ3 have one nodal plane each and exactly the same energy. Any mix of the two is just as good an answer, so the computer's pair can look turned relative to the book's drawing.",
+  "Only bonding orbitals are filled: the HOMO is the ψ2/ψ3 pair, the LUMO the ψ4*/ψ5* pair."
+ ],
+ "also": [],
+ "level": "g-xTB, gas phase",
+ "reshiki_version": "0.17.1-nightly.20261207.47723050465.1",
+ "engine": "axtb 0.2.0",
+ "energy_hartree": -232.22773855600906,
+ "dipole_debye": 0,
+ "charges": [
+  -0.1086,
+  -0.1086,
+  -0.1086,
+  -0.1086,
+  -0.1086,
+  -0.1086,
+  0.1086,
+  0.1086,
+  0.1086,
+  0.1086,
+  0.1086,
+  0.1086
+ ],
+ "lowest_frequency_cm1": 394.8,
+ "homo_lumo_gap_ev": 10.86,
+ "geometry": [
+  {
+   "name": "C–C bond",
+   "atoms": [
+    0,
+    1
+   ],
+   "value": 138.5,
+   "unit": "pm",
+   "book": 139
+  },
+  {
+   "name": "C–C–C angle",
+   "atoms": [
+    0,
+    1,
+    2
+   ],
+   "value": 120,
+   "unit": "°",
+   "book": 120
+  }
+ ],
+ "key_orbitals": [
+  {
+   "orbital": "HOMO−7",
+   "index": 7,
+   "caption": "ψ1: no nodal plane across the ring",
+   "energy_ev": -12.7132,
+   "p_coefficients": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "nodes": 0,
+   "pi": true,
+   "atom_shares": [
+    0.167,
+    0.167,
+    0.167,
+    0.167,
+    0.167,
+    0.167,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 1
+  },
+  {
+   "orbital": "HOMO−1",
+   "index": 13,
+   "caption": "ψ2: one nodal plane",
+   "energy_ev": -9.9727,
+   "p_coefficients": [
+    -1,
+    -0.799,
+    0.201,
+    1,
+    0.799,
+    -0.201
+   ],
+   "nodes": 1,
+   "pi": true,
+   "atom_shares": [
+    0.298,
+    0.19,
+    0.012,
+    0.298,
+    0.19,
+    0.012,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 2
+  },
+  {
+   "orbital": "HOMO",
+   "index": 14,
+   "caption": "ψ3: one nodal plane, same energy as ψ2",
+   "energy_ev": -9.9727,
+   "p_coefficients": [
+    -0.333,
+    0.667,
+    1,
+    0.333,
+    -0.667,
+    -1
+   ],
+   "nodes": 1,
+   "pi": true,
+   "atom_shares": [
+    0.036,
+    0.143,
+    0.321,
+    0.036,
+    0.143,
+    0.321,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 2
+  },
+  {
+   "orbital": "LUMO",
+   "index": 15,
+   "caption": "ψ4*: two nodal planes",
+   "energy_ev": 0.8898,
+   "p_coefficients": [
+    0.343,
+    0.657,
+    -1,
+    0.343,
+    0.657,
+    -1
+   ],
+   "nodes": 2,
+   "pi": true,
+   "atom_shares": [
+    0.038,
+    0.139,
+    0.323,
+    0.038,
+    0.139,
+    0.323,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 2
+  },
+  {
+   "orbital": "LUMO+1",
+   "index": 16,
+   "caption": "ψ5*: two nodal planes, same energy as ψ4*",
+   "energy_ev": 0.8898,
+   "p_coefficients": [
+    -1,
+    0.81,
+    0.19,
+    -1,
+    0.81,
+    0.19
+   ],
+   "nodes": 2,
+   "pi": true,
+   "atom_shares": [
+    0.295,
+    0.194,
+    0.011,
+    0.295,
+    0.194,
+    0.011,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 2
+  },
+  {
+   "orbital": "LUMO+2",
+   "index": 17,
+   "caption": "ψ6*: three nodal planes",
+   "energy_ev": 5.5999,
+   "p_coefficients": [
+    -1,
+    1,
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "nodes": 3,
+   "pi": true,
+   "atom_shares": [
+    0.167,
+    0.167,
+    0.167,
+    0.167,
+    0.167,
+    0.167,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 1
+  }
+ ],
+ "pi_character": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  1,
+  1,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "view": [
+  0.72948,
+  -0.503684,
+  0.251781,
+  0.388287
+ ],
+ "orbitals": "orbitals.json",
+ "commands": [
+  "reshiki --cli calculate --task opt+freq --method gxtb --convergence tight input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "figures": {
+  "orbitals": [
+   {
+    "orbital": "HOMO−7",
+    "caption": "ψ1: no nodal plane across the ring",
+    "svg": "orbital-homo7.svg",
+    "png": "orbital-homo7.png",
+    "aspect": 1.312
+   },
+   {
+    "orbital": "HOMO−1",
+    "caption": "ψ2: one nodal plane",
+    "svg": "orbital-homo1.svg",
+    "png": "orbital-homo1.png",
+    "aspect": 1.312
+   },
+   {
+    "orbital": "HOMO",
+    "caption": "ψ3: one nodal plane, same energy as ψ2",
+    "svg": "orbital-homo.svg",
+    "png": "orbital-homo.png",
+    "aspect": 1.312
+   },
+   {
+    "orbital": "LUMO",
+    "caption": "ψ4*: two nodal planes",
+    "svg": "orbital-lumo.svg",
+    "png": "orbital-lumo.png",
+    "aspect": 1.312
+   },
+   {
+    "orbital": "LUMO+1",
+    "caption": "ψ5*: two nodal planes, same energy as ψ4*",
+    "svg": "orbital-lumo1.svg",
+    "png": "orbital-lumo1.png",
+    "aspect": 1.312
+   },
+   {
+    "orbital": "LUMO+2",
+    "caption": "ψ6*: three nodal planes",
+    "svg": "orbital-lumo2.svg",
+    "png": "orbital-lumo2.png",
+    "aspect": 1.312
+   }
+  ]
+ },
+ "files": [
+  "input.xyz",
+  "structure.xyz",
+  "orbitals.json",
+  "orbital-homo7.svg",
+  "orbital-homo7.png",
+  "orbital-homo1.svg",
+  "orbital-homo1.png",
+  "orbital-homo.svg",
+  "orbital-homo.png",
+  "orbital-lumo.svg",
+  "orbital-lumo.png",
+  "orbital-lumo1.svg",
+  "orbital-lumo1.png",
+  "orbital-lumo2.svg",
+  "orbital-lumo2.png"
+ ]
+}

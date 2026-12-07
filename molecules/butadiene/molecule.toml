@@ -1,0 +1,46 @@
+title = "1,3-Butadiene: four π orbitals"
+order = 105
+chapter = 14
+section = "14.1"
+section_title = "Stability of Conjugated Dienes: Molecular Orbital Theory"
+openstax = "14-1-stability-of-conjugated-dienes-molecular-orbital-theory"
+shape = "planar"
+pi_atoms = [1, 2, 3, 4]
+summary = """
+The four 2p orbitals of 1,3-butadiene's conjugated carbons combine into four π molecular orbitals: ψ1 and ψ2 are bonding and hold the four π electrons, \
+ψ3* and ψ4* are antibonding and empty. Each step up in energy adds one node between the carbons. Shown here in the planar s-trans form.\
+"""
+look_for = [
+  "ψ1 is in phase over all four carbons, including across the C2–C3 single bond: the bonding interaction that gives that bond some double-bond character.",
+  "The C2–C3 bond is shorter than the C2–C3 bond of butane calculated the same way (see Chapter 3): partial double-bond character.",
+  "ψ2 is the HOMO and ψ3* the LUMO: the orbitals that a Diels–Alder reaction uses (Chapter 30).",
+]
+
+[[geometry]]
+name = "C2–C3 bond"
+atoms = [2, 3]
+book = 147
+[[geometry]]
+name = "C1=C2 bond"
+atoms = [1, 2]
+
+[[key_orbitals]]
+orbital = "HOMO-3"
+caption = "ψ1: no node between the carbons"
+pi = true
+nodes = 0
+[[key_orbitals]]
+orbital = "HOMO"
+caption = "ψ2: one node, the HOMO"
+pi = true
+nodes = 1
+[[key_orbitals]]
+orbital = "LUMO"
+caption = "ψ3*: two nodes, the LUMO"
+pi = true
+nodes = 2
+[[key_orbitals]]
+orbital = "LUMO+1"
+caption = "ψ4*: three nodes"
+pi = true
+nodes = 3

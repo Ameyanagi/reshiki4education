@@ -1,15 +1,31 @@
 ---
-// The list of reactions by chapter, and the live orbital beside the page title.
-import { reactionKcal, reactions } from "../lib/data";
+// The list of pages by chapter (reactions, molecules and conformations), and the live orbital beside the page title.
+import { conformations, molecules, pageUrl, reactionKcal, reactions, type AnyManifest } from "../lib/data";
 import { CHAPTERS, chemTitle, dataUrl, num } from "../scripts/chem.js";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import comparisons from "../lib/comparisons.json";
 
-const chapters = [...new Set(reactions.map((r) => r.chapter))].sort((a, b) => a - b)
-  .map((chapter) => ({ chapter, items: reactions.filter((r) => r.chapter === chapter).sort((a, b) => parseFloat(a.section) - parseFloat(b.section)) }));
+// A comparison page's row: its two routes' highest points, read from its data.
+const sn = JSON.parse(readFileSync(join(process.cwd(), "public/data/sn1-sn2/comparison.json"), "utf8"));
+const compared = comparisons.map((c) => ({ ...c, kind: "comparison" as const, order: 0,
+  sn2: sn.groups.methyl.sn2.ts as number, sn1: sn.groups["tert-butyl"].sn1.ts1 as number, level: sn.level as string }));
+
+const listed: (AnyManifest | (typeof compared)[number])[] = [...reactions, ...molecules, ...conformations, ...compared];
+const chapters = [...new Set(listed.map((r) => r.chapter))].sort((a, b) => a - b)
+  .map((chapter) => ({ chapter, items: listed.filter((r) => r.chapter === chapter).sort((a, b) => parseFloat(a.section) - parseFloat(b.section) || a.order - b.order) }));
 // Reactant, transition state and product as three levels on one energy scale for the whole list,
 // so a taller sketch means a higher barrier.
 const ends = reactions.flatMap((r) => [0, r.energies_kcal.ts, reactionKcal(r)]);
 const lo = Math.min(...ends), hi = Math.max(...ends);
 const y = (e: number) => 4 + (1 - (e - lo) / (hi - lo)) * 48;
+// A molecule's HOMO and LUMO on one scale for all molecules, so a taller sketch means a larger gap.
+const gapScale = 44 / Math.max(...molecules.map((m) => m.homo_lumo_gap_ev));
+// A conformation's computed energies as a small curve.
+const sketch = (e: number[]) => {
+  const top = Math.max(...e), low = Math.min(...e);
+  return e.map((v, i) => `${i ? "L" : "M"}${(2 + (i / (e.length - 1)) * 72).toFixed(1)},${(52 - ((v - low) / (top - low || 1)) * 46).toFixed(1)}`).join("");
+};
 // The 3D figure shows the transition-state orbital that the newest page discusses.
 const feature = reactions.findLast((r) => r.key_orbitals?.some((k) => k.geometry === "ts"));
 ---
@@ -20,20 +36,58 @@ const feature = reactions.findLast((r) => r.key_orbitals?.some((k) => k.geometry
   )}
   {chapters.map(({ chapter, items }) => (
     <section class="chapter" id={`chapter-${chapter}`}>
-      <div class="chapter-head"><h2>Chapter {chapter}</h2><p>{items[0].chapter_title ?? CHAPTERS[chapter]}</p></div>
+      <div class="chapter-head"><h2>Chapter {chapter}</h2><p>{("chapter_title" in items[0] && items[0].chapter_title) || CHAPTERS[chapter]}</p></div>
       <ul class="reactions">
         {items.map((r) => {
-          const [a, b, c] = [y(0), y(r.energies_kcal.ts), y(reactionKcal(r))];
+          if (!("kind" in r)) {
+            const [a, b, c] = [y(0), y(r.energies_kcal.ts), y(reactionKcal(r))];
+            return (
+              <li><a class="row" href={pageUrl(r)}>
+                <span><span class="row-title" set:html={chemTitle(r.title)} /><span class="row-sub">{r.section} {r.section_title}</span></span>
+                <span class="row-scheme plate"><img src={dataUrl(r.id, "scheme.svg")} alt="" /></span>
+                <span class="row-energy">
+                  <svg viewBox="0 0 76 56" aria-hidden="true">
+                    <path d={`M16,${a} C27,${a} 27,${b} 32,${b} M44,${b} C49,${b} 49,${c} 60,${c}`} />
+                    <line x1="2" x2="16" y1={a} y2={a} /><line x1="32" x2="44" y1={b} y2={b} /><line x1="60" x2="74" y1={c} y2={c} />
+                  </svg>
+                  <span><b>{num(r.barrier_kcal.forward)} kcal/mol</b>barrier, {r.level}</span>
+                </span>
+              </a></li>
+            );
+          }
+          if (r.kind === "comparison") {
+            return (
+              <li><a class="row" href={r.link}>
+                <span><span class="row-title" set:html={chemTitle(r.title)} /><span class="row-sub">{r.section} {r.section_title}</span></span>
+                <span class="row-scheme plate"><img src={dataUrl(r.id, "profile-tert-butyl-sn1.svg")} alt="" /></span>
+                <span class="row-energy">
+                  <svg viewBox="0 0 76 56" aria-hidden="true">{[r.sn2, r.sn1].map((e, i) => {
+                    const top = 52 - (e / Math.max(r.sn2, r.sn1)) * 44, x = 6 + i * 38;
+                    return <><line x1={x} x2={x + 26} y1="52" y2="52" /><line x1={x} x2={x + 26} y1={top} y2={top} /></>;
+                  })}</svg>
+                  <span><b>{num(r.sn2)} / {num(r.sn1)} kcal/mol</b>S<sub>N</sub>2 methyl / S<sub>N</sub>1 <i>tert</i>-butyl, {r.level}</span>
+                </span>
+              </a></li>
+            );
+          }
+          const picture = r.kind === "molecule" ? r.figures.orbitals.find((o) => o.orbital === "HOMO") ?? r.figures.orbitals[0] : undefined;
+          const top = r.kind === "molecule" ? 52 - r.homo_lumo_gap_ev * gapScale : 0;
           return (
-            <li><a class="row" href={`/reactions/${r.id}/`}>
+            <li><a class="row" href={pageUrl(r)}>
               <span><span class="row-title" set:html={chemTitle(r.title)} /><span class="row-sub">{r.section} {r.section_title}</span></span>
-              <span class="row-scheme plate"><img src={dataUrl(r.id, "scheme.svg")} alt="" /></span>
+              <span class="row-scheme">{picture?.png && <img class="row-picture" src={dataUrl(r.id, picture.png)} alt="" />}</span>
               <span class="row-energy">
-                <svg viewBox="0 0 76 56" aria-hidden="true">
-                  <path d={`M16,${a} C27,${a} 27,${b} 32,${b} M44,${b} C49,${b} 49,${c} 60,${c}`} />
-                  <line x1="2" x2="16" y1={a} y2={a} /><line x1="32" x2="44" y1={b} y2={b} /><line x1="60" x2="74" y1={c} y2={c} />
-                </svg>
-                <span><b>{num(r.barrier_kcal.forward)} kcal/mol</b>barrier, {r.level}</span>
+                {r.kind === "molecule" ? (
+                  <>
+                    <svg viewBox="0 0 76 56" aria-hidden="true"><line x1="20" x2="56" y1="52" y2="52" /><line class="empty" x1="20" x2="56" y1={top} y2={top} /></svg>
+                    <span><b>{num(r.homo_lumo_gap_ev, 2)} eV</b>HOMO–LUMO gap, {r.level}</span>
+                  </>
+                ) : (
+                  <>
+                    <svg viewBox="0 0 76 56" aria-hidden="true"><path d={sketch(r.kcal)} /></svg>
+                    <span><b>{num(Math.max(...r.transition_states.map((t) => t.kcal)))} kcal/mol</b>highest barrier, {r.level}</span>
+                  </>
+                )}
               </span>
             </a></li>
           );
@@ -44,7 +98,7 @@ const feature = reactions.findLast((r) => r.key_orbitals?.some((k) => k.geometry
 
   <section class="method">
     <h2>How these pages are made</h2>
-    <p>Every structure, energy, orbital and drawing comes from <a href="https://reshiki.com/">ReShiki</a>: a transition-state search with g-xTB, a fast semiempirical method, in the gas phase. Barriers are useful for comparing reactions but are not experimental values. Each page lists the ReShiki version and the commands that produced it, so you can run them yourself.</p>
+    <p>Every structure, energy, orbital and drawing comes from <a href="https://reshiki.com/">ReShiki</a> with g-xTB, a fast semiempirical method, in the gas phase or in implicit water (ALPB), as each page says: transition-state searches for the reactions, optimizations for the molecules, and constrained optimizations and transition-state searches for the conformations. Barriers are useful for comparing reactions but are not experimental values. Each page lists the ReShiki version and the commands that produced it, so you can run them yourself.</p>
   </section>
 </div>
 

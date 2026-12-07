@@ -1,0 +1,55 @@
+title = "Cyclohexane: the ring-flip"
+order = 113
+chapter = 4
+section = "4.6"
+section_title = "Axial and Equatorial Bonds in Cyclohexane"
+openstax = "4-6-axial-and-equatorial-bonds-in-cyclohexane"
+also = [{ section = "4.5", title = "Conformations of Cyclohexane", openstax = "4-5-conformations-of-cyclohexane" }]
+coordinate = "Ring-flip path (IRC step)"
+summary = """
+In a ring-flip, one chair of cyclohexane turns into the other: every axial hydrogen becomes equatorial and every equatorial one axial. \
+The ring does not flip in one step. It passes over a half-chair transition state into the twist-boat, a shallow minimum, \
+and over a second half-chair into the other chair. The graph joins the two computed reaction paths (IRCs).\
+"""
+look_for = [
+    "Along the path the chair passes through a half-chair into the twist-boat, then through a second half-chair into the other chair.",
+    "Follow one hydrogen while it plays: every axial H of the first chair is equatorial in the flipped chair, and every equatorial H is axial.",
+]
+# flipped.xyz: input.xyz mirrored through the ring plane, with the two hydrogens of each carbon swapped, so that every
+# hydrogen stays on its face of the ring and turns from axial to equatorial or back.
+# twist-boat.xyz: a g-xTB minimum (opt+freq) from the end of the IRC of a direct chair -> flipped-chair search, which
+# found the boat, a saddle point between two twist-boats, instead of a path between the chairs.
+
+[ends]
+"input.xyz" = "chair"
+"twist-boat.xyz" = "twist-boat"
+"flipped.xyz" = "ring-flipped chair"
+
+[minima.chair]
+name = "chair"
+start = "input"
+[minima.twist-boat]
+name = "twist-boat"
+start = "twist-boat.xyz"
+
+[[transition_states]]
+id = "half-chair-1"
+name = "half-chair"
+reactant = "input.xyz"
+product = "twist-boat.xyz"
+[[transition_states]]
+id = "half-chair-2"
+name = "half-chair"
+reactant = "twist-boat.xyz"
+product = "flipped.xyz"
+
+[[book]]
+label = "Ring-flip barrier"
+kj = 45
+kcal = 10.8
+compare = "half-chair"
+[[book]]
+label = "Twist-boat above chair"
+kj = 23
+kcal = 5.5
+compare = "twist-boat"

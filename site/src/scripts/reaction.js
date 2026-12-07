@@ -4,9 +4,9 @@
 import { atomShare, orbitalLabel } from "./orbitals.js";
 import { cached, cancelBackground, orbitalMesh } from "./orbital-client.js";
 import { GEOMS, GEOM_NAMES, GEOM_TITLES, byCharacter, dataUrl, esc, letter, minus, niceTicks, num, shortName } from "./chem.js";
-import { onThemeChange, reducedMotion, sizeDrawing, zoomDrawing } from "./dom.js";
+import { onThemeChange, reducedMotion } from "./dom.js";
 import { createStage, createView, PAIRS } from "./stage.js";
-import { figureMenu, saveBlob } from "./figmenu.js";
+import { figures as setupFigures } from "./figures.js";
 
 const $ = (id) => document.getElementById(id);
 const GEOM_SHORT = { reactant: "R", ts: "TS‡", product: "P" };
@@ -58,74 +58,13 @@ function parseXyz(text) {
 
 /* ---------- Figures and files ---------- */
 
-const FORMATS = [["svg", "SVG"], ["png", "PNG"], ["rsk", "ReShiki file (.rsk)"]];
-const fileItems = (files) => FORMATS.filter(([k]) => files[k]).map(([k, label]) => ({ label, href: file(files[k]), download: files[k] }));
-
-async function png(svgText, scale = 3) {
-  const img = new Image();
-  img.src = URL.createObjectURL(new Blob([svgText], { type: "image/svg+xml" }));
-  await img.decode();
-  const canvas = document.createElement("canvas");
-  canvas.width = img.width * scale;
-  canvas.height = img.height * scale;
-  canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-  URL.revokeObjectURL(img.src);
-  return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-}
-
-// Menus on the figures the page was built with, the live zoom, and the zip of every file.
+// The IRC chart offers the path structures, the orbital-energy chart the orbitals along the path.
 function figures() {
-  for (const frame of document.querySelectorAll("[data-drawing]")) {
-    const files = JSON.parse(frame.dataset.drawing), alt = frame.dataset.alt;
-    const scale = Number(frame.dataset.scale) || undefined;
-    const el = frame.firstElementChild;
-    sizeDrawing(el, scale);
-    let zoomed = false;
-    figureMenu(frame, () => [
-      ...fileItems(files),
-      files.rsk && !zoomed && { label: "Zoom (live drawing)", run: async () => {
-        zoomed = true;
-        frame.dataset.note = "Loading ReShiki…";
-        try {
-          await zoomDrawing(el, file(files.rsk), alt, scale);
-          delete frame.dataset.note;
-        } catch {
-          zoomed = false;
-          frame.dataset.note = "The live drawing did not load";
-        }
-      } },
-    ].filter(Boolean), alt);
-  }
-  // Charts the page drew from the data: the IRC energy and the orbital energies along the path.
-  for (const el of document.querySelectorAll("[data-chart]")) {
-    const svg = el.innerHTML, name = el.dataset.chart, schematic = el.dataset.schematic;
-    figureMenu(el, () => [
-      { label: "SVG", run: () => saveBlob(new Blob([svg], { type: "image/svg+xml" }), `${id}-${name}.svg`) },
-      { label: "PNG", run: async () => saveBlob(await png(svg), `${id}-${name}.png`) },
-      ...(name === "irc" ? [{ label: "Path structures (irc.xyz)", href: file("irc.xyz"), download: "irc.xyz" }] : []),
-      ...(name === "orbital-energies" && manifest?.path_orbitals ? [{ label: "Orbitals along the path (JSON)", href: file(manifest.path_orbitals), download: manifest.path_orbitals }] : []),
-      ...(schematic ? [{ label: "ReShiki's schematic profile (.rsk)", href: file(schematic), download: schematic }] : []),
-    ], el.getAttribute("aria-label"));
-  }
-
-  $("zipAll").addEventListener("click", async (ev) => {
-    const button = ev.currentTarget;
-    button.disabled = true;
-    $("zipNote").textContent = "Collecting the files…";
-    try {
-      const { zip } = await import("./zip.js");
-      const entries = await Promise.all(JSON.parse($("reaction").dataset.zip).map(async (name) => {
-        const r = await fetch(file(name));
-        if (!r.ok) throw new Error(name);
-        return { name: `${id}/${name}`, bytes: new Uint8Array(await r.arrayBuffer()) };
-      }));
-      saveBlob(zip(entries), `${id}.zip`);
-      $("zipNote").textContent = "";
-    } catch (err) {
-      $("zipNote").textContent = `${err.message} did not download. Try the single files below.`;
-    }
-    button.disabled = false;
-  });
+  setupFigures($("reaction"), (name, el) => [
+    ...(name === "irc" ? [{ label: "Path structures (irc.xyz)", href: file("irc.xyz"), download: "irc.xyz" }] : []),
+    ...(name === "orbital-energies" && manifest?.path_orbitals ? [{ label: "Orbitals along the path (JSON)", href: file(manifest.path_orbitals), download: manifest.path_orbitals }] : []),
+    ...(el.dataset.schematic ? [{ label: "ReShiki's schematic profile (.rsk)", href: file(el.dataset.schematic), download: el.dataset.schematic }] : []),
+  ]);
 }
 
 /* ---------- Shared by both explorers ---------- */

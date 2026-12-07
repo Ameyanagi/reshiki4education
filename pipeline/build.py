@@ -295,6 +295,15 @@ def build(rid: str, mcp: Mcp, version: str, force: bool) -> dict:
     return manifest
 
 
+def write_index() -> None:
+    """index.json from every built page: reactions, and (with their `kind`) molecules and conformations."""
+    data = ROOT / "site" / "public" / "data"
+    built = sorted((json.loads(p.read_text()) for p in data.glob("*/manifest.json")), key=lambda m: m["order"])
+    keys = ("id", "kind", "title", "chapter", "section", "section_title", "barrier_kcal", "level")
+    index = [{k: m[k] for k in keys if k in m} for m in built]
+    (data / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False))
+
+
 def main() -> None:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     force = "--force" in sys.argv
@@ -312,12 +321,7 @@ def main() -> None:
                 failed.append(rid)
     finally:
         mcp.close()
-    built = sorted(
-        (json.loads(p.read_text()) for p in (ROOT / "site" / "public" / "data").glob("*/manifest.json")),
-        key=lambda m: m["order"],
-    )
-    index = [{k: m[k] for k in ("id", "title", "chapter", "section", "section_title", "barrier_kcal", "level")} for m in built]
-    (ROOT / "site" / "public" / "data" / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False))
+    write_index()
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 

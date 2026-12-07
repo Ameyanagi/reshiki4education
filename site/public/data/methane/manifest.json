@@ -1,0 +1,152 @@
+{
+ "id": "methane",
+ "kind": "molecule",
+ "title": "Methane: four equal C–H bonds",
+ "order": 101,
+ "chapter": 1,
+ "section": "1.6",
+ "section_title": "sp³ Hybrid Orbitals and the Structure of Methane",
+ "openstax": "1-6-sp3-hybrid-orbitals-and-the-structure-of-methane",
+ "summary": "Methane's four C–H bonds point to the corners of a regular tetrahedron. The book builds them from four equivalent sp³ hybrid orbitals. The molecular orbitals of the whole molecule share the same eight electrons out differently: one orbital built mostly from carbon's 2s and, above it, three orbitals of exactly equal energy built from carbon's three 2p orbitals.",
+ "look_for": [
+  "The optimized structure is the book's tetrahedron: every H–C–H angle is 109.5°.",
+  "The lowest filled orbital (a) puts all four C–H bonds in phase around carbon's 2s orbital, with no node between the atoms.",
+  "The three highest filled orbitals have the same energy, each with a node through carbon; (b) is one of them. Together with (a) they hold the eight bonding electrons, two per C–H bond, as the four sp³ hybrids do."
+ ],
+ "also": [
+  {
+   "section": "1.11",
+   "title": "Describing Chemical Bonds: Molecular Orbital Theory",
+   "openstax": "1-11-describing-chemical-bonds-molecular-orbital-theory"
+  }
+ ],
+ "level": "g-xTB, gas phase",
+ "reshiki_version": "0.17.1-nightly.20261207.47723050465.1",
+ "engine": "axtb 0.2.0",
+ "energy_hartree": -40.494484299696445,
+ "dipole_debye": 0,
+ "charges": [
+  -0.3609,
+  0.0902,
+  0.0902,
+  0.0902,
+  0.0902
+ ],
+ "lowest_frequency_cm1": 1392.2,
+ "homo_lumo_gap_ev": 22.78,
+ "geometry": [
+  {
+   "name": "C–H bond",
+   "atoms": [
+    0,
+    1
+   ],
+   "value": 108.8,
+   "unit": "pm",
+   "book": 109
+  },
+  {
+   "name": "H–C–H angle",
+   "atoms": [
+    1,
+    0,
+    2
+   ],
+   "value": 109.5,
+   "unit": "°",
+   "book": 109.5
+  }
+ ],
+ "key_orbitals": [
+  {
+   "orbital": "HOMO−3",
+   "index": 0,
+   "caption": "Carbon 2s with all four hydrogens in phase",
+   "energy_ev": -21.06,
+   "atom_shares": [
+    0.741,
+    0.065,
+    0.065,
+    0.065,
+    0.065
+   ],
+   "degenerate": 1
+  },
+  {
+   "orbital": "HOMO",
+   "index": 3,
+   "caption": "Carbon 2p with the hydrogens: one of three orbitals of equal energy",
+   "energy_ev": -11.7529,
+   "atom_shares": [
+    0.505,
+    0.248,
+    0.196,
+    0.035,
+    0.017
+   ],
+   "degenerate": 3
+  },
+  {
+   "orbital": "LUMO",
+   "index": 4,
+   "caption": "Antibonding C–H orbital, empty",
+   "energy_ev": 11.0292,
+   "atom_shares": [
+    0.444,
+    0.281,
+    0.261,
+    0.009,
+    0.005
+   ],
+   "degenerate": 3
+  }
+ ],
+ "pi_character": null,
+ "view": [
+  0.707995,
+  -0.343462,
+  0.190427,
+  -0.586954
+ ],
+ "orbitals": "orbitals.json",
+ "commands": [
+  "reshiki --cli calculate --task opt+freq --method gxtb --convergence tight input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "figures": {
+  "orbitals": [
+   {
+    "orbital": "HOMO−3",
+    "caption": "Carbon 2s with all four hydrogens in phase",
+    "svg": "orbital-homo3.svg",
+    "png": "orbital-homo3.png",
+    "aspect": 1.031
+   },
+   {
+    "orbital": "HOMO",
+    "caption": "Carbon 2p with the hydrogens: one of three orbitals of equal energy",
+    "svg": "orbital-homo.svg",
+    "png": "orbital-homo.png",
+    "aspect": 1.031
+   },
+   {
+    "orbital": "LUMO",
+    "caption": "Antibonding C–H orbital, empty",
+    "svg": "orbital-lumo.svg",
+    "png": "orbital-lumo.png",
+    "aspect": 1.031
+   }
+  ]
+ },
+ "files": [
+  "input.xyz",
+  "structure.xyz",
+  "orbitals.json",
+  "orbital-homo3.svg",
+  "orbital-homo3.png",
+  "orbital-homo.svg",
+  "orbital-homo.png",
+  "orbital-lumo.svg",
+  "orbital-lumo.png"
+ ]
+}

@@ -44,6 +44,17 @@ export const letter = (i) => String.fromCharCode(97 + i);
 // Address of a pipeline file. Data is fetched by URL, so each build stamps it against stale caches.
 export const dataUrl = (id, file) => `/data/${encodeURIComponent(id)}/${file}?v=${__BUILD__}`;
 
+// A shell command broken before its options, with `\` continuations, to fit the column.
+export const wrapCommand = (command) => {
+  const [head, ...options] = command.split(/ (?=--(?!cli))/);
+  const lines = [head];
+  for (const o of options) {
+    if (lines.at(-1).length + o.length < 44) lines[lines.length - 1] += ` ${o}`;
+    else lines.push(`    ${o}`);
+  }
+  return lines.join(" \\\n");
+};
+
 export function niceTicks(lo, hi, about) {
   const raw = (hi - lo) / about;
   const mag = 10 ** Math.floor(Math.log10(raw));
@@ -115,4 +126,91 @@ export function orbitalEnergySvg(manifest, path) {
         <path d="M${lx + 3},${ly} L${lx + 12},${end}" fill="none" stroke="#999" stroke-width="0.75"/>
         <text x="${lx + 15}" y="${end + 4.5}" font-size="15" font-style="italic" font-weight="700" ${font}>${letter(i)}</text>`;
     }).join("")}</svg>`;
+}
+
+// A molecule's orbital energies on a true eV scale, in the style of ircSvg: every filled orbital and the empty
+// ones up to the highest key orbital, filled levels with their electron pair. Levels too close to tell apart
+// (degenerate ones among them) sit side by side. π orbitals (pi[i]) are black, σ grey; key orbitals are lettered
+// as their pictures are.
+export function levelsSvg(manifest, orb) {
+  const keys = manifest.key_orbitals, pi = manifest.pi_character;
+  const top = Math.max(orb.homo + 1, ...keys.map((k) => k.index));
+  const shown = orb.energies_ev.slice(0, top + 1).map((e, i) => ({ e, i }));
+  const W = 560, H = 420, L = 66, T = 30, B = 30, X = 250, BAR = 44, GAP = 10;
+  const ticks = niceTicks(shown[0].e, shown.at(-1).e, 6);
+  const lo = Math.min(shown[0].e, ...ticks), hi = Math.max(shown.at(-1).e, ...ticks);
+  const y = (v) => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B);
+  const font = `font-family="Helvetica, Arial, sans-serif"`;
+  // Levels within 4 px of each other (degenerate ones among them) are laid out side by side about the centre
+  // line, each still at its own energy.
+  const groups = [];
+  for (const level of shown) {
+    const last = groups.at(-1);
+    if (last && y(last.at(-1).e) - y(level.e) < 4) last.push(level);
+    else groups.push([level]);
+  }
+  const labels = [];
+  const bars = groups.flatMap((g) => g.map((level, k) => {
+    const x = X + (k - (g.length - 1) / 2) * (BAR + GAP), yy = y(level.e);
+    const key = keys.findIndex((o) => o.index === level.i);
+    if (key >= 0) labels.push({ key, x: x + BAR / 2, y: yy, ly: yy });
+    const ink = pi && !pi[level.i] ? "#9a9a9a" : "#000";
+    return `<line x1="${x - BAR / 2}" x2="${x + BAR / 2}" y1="${yy}" y2="${yy}" stroke="${ink}" stroke-width="${key >= 0 ? 3 : 2}"/>
+      ${orb.occupations[level.i] > 0 ? `<text x="${x}" y="${yy - 3}" text-anchor="middle" font-size="11" ${font} fill="${ink}">↑↓</text>` : ""}`;
+  }));
+  // Letters right of the levels, bottom up, pushed apart where levels are close.
+  labels.sort((a, b) => b.y - a.y);
+  for (let k = 1; k < labels.length; k++) labels[k].ly = Math.min(labels[k].y, labels[k - 1].ly - 17);
+  const right = Math.max(...labels.map((l) => l.x)) + 26;
+  const gap = (y(orb.energies_ev[orb.homo]) + y(orb.energies_ev[orb.homo + 1])) / 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>
+    <line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" stroke="#000"/>
+    ${ticks.map((t) => `<line x1="${L - 5}" x2="${L}" y1="${y(t)}" y2="${y(t)}" stroke="#000"/><text x="${L - 9}" y="${y(t) + 4.5}" text-anchor="end" font-size="13" ${font}>${num(t, 0)}</text>`).join("")}
+    <text transform="translate(16 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="14" ${font}>Orbital energy (eV)</text>
+    <text x="${L + 8}" y="${T - 12}" font-size="12" ${font}>${esc(manifest.level.split(",")[0])}, ${shown.length} of ${orb.energies_ev.length} orbitals</text>
+    <line x1="${L}" x2="${W - 8}" y1="${gap}" y2="${gap}" stroke="#999" stroke-width="0.75" stroke-dasharray="2 3"/>
+    <text x="${W - 10}" y="${gap + 15}" text-anchor="end" font-size="12" ${font}>filled</text>
+    <text x="${W - 10}" y="${gap - 7}" text-anchor="end" font-size="12" ${font}>empty</text>
+    ${bars.join("")}
+    ${labels.map((l) => `<path d="M${l.x + 3},${l.y} L${right - 6},${l.ly}" fill="none" stroke="#999" stroke-width="0.75"/>
+      <text x="${right}" y="${l.ly + 5}" font-size="15" font-style="italic" font-weight="700" ${font}>${letter(l.key)}</text>
+      <text x="${right + 14}" y="${l.ly + 5}" font-size="12.5" ${font}>${esc(minus(keys[l.key].orbital))} ${num(keys[l.key].energy_ev, 2)}</text>`).join("")}</svg>`;
+}
+
+// Where a conformation's frame sits on its axis: a dihedral angle in degrees, or a step along the joined paths.
+export const isScan = (manifest) => manifest.coordinate.unit === "°";
+
+// Energy along a conformational change, in the style of ircSvg: every computed point, the named points labelled,
+// and (for a scan) the transition states as open diamonds and the relaxed minima as open circles.
+export function scanSvg(manifest) {
+  const { x: xs, kcal: e } = manifest, n = e.length, scan = isScan(manifest);
+  const W = 560, H = 370, L = 66, T = 40, B = 52, PAD = 16;
+  const ticks = niceTicks(Math.min(...e), Math.max(...e), 5);
+  const lo = Math.min(...e, ...ticks), hi = Math.max(...e, ...ticks);
+  const x = (v) => L + PAD + ((v - xs[0]) / (xs[n - 1] - xs[0])) * (W - L - 2 * PAD - 8);
+  const y = (v) => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B);
+  const font = `font-family="Helvetica, Arial, sans-serif"`;
+  const xTicks = scan ? xs.filter((v) => v % 60 === 0) : niceTicks(0, n - 1, 5).filter((v) => v <= n - 1);
+  // A transition state at 0° is also the one at 360°: the same dihedral angle.
+  const ts = scan ? manifest.transition_states.flatMap((t) => (t.dihedral === 0 ? [0, 360] : [t.dihedral]).map((d) => ({ d, kcal: t.kcal }))) : [];
+  const minima = scan ? Object.values(manifest.minima) : [];
+  // Labels sit above their points. A scan's point is named only: its energy is that of the held structure,
+  // and the transition state (the diamond) is the barrier.
+  const label = (p) => {
+    const anchor = p.frame === 0 ? "start" : p.frame === n - 1 ? "end" : "middle";
+    return `<text x="${x(xs[p.frame])}" y="${y(p.kcal) - 14}" text-anchor="${anchor}" font-size="13" ${font} stroke="#fff" stroke-width="4" paint-order="stroke">${esc(p.name)}${scan ? "" : ` ${num(p.kcal)}`}</text>`;
+  };
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>
+    <line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" stroke="#000"/>
+    ${ticks.map((t) => `<line x1="${L - 5}" x2="${L}" y1="${y(t)}" y2="${y(t)}" stroke="#000"/><text x="${L - 9}" y="${y(t) + 4.5}" text-anchor="end" font-size="13" ${font}>${num(t, 0)}</text>`).join("")}
+    <text transform="translate(16 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="14" ${font}>ΔE (kcal/mol)</text>
+    <line x1="${L}" x2="${W - 8}" y1="${H - B}" y2="${H - B}" stroke="#000"/>
+    ${xTicks.map((v) => `<line x1="${x(v)}" x2="${x(v)}" y1="${H - B}" y2="${H - B + 5}" stroke="#000"/><text x="${x(v)}" y="${H - B + 19}" text-anchor="middle" font-size="13" ${font}>${v}${scan ? "°" : ""}</text>`).join("")}
+    <text x="${(x(xs[0]) + x(xs[n - 1])) / 2}" y="${H - 8}" text-anchor="middle" font-size="14" ${font}>${esc(manifest.coordinate.label)}</text>
+    <text x="${L + 8}" y="${T - 22}" font-size="12" ${font}>${esc(manifest.level.split(",")[0])}, ${n} points</text>
+    <path d="${e.map((v, i) => `${i ? "L" : "M"}${x(xs[i]).toFixed(1)},${y(v).toFixed(1)}`).join("")}" fill="none" stroke="#000" stroke-width="1"/>
+    ${e.map((v, i) => `<circle cx="${x(xs[i]).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${scan ? 2.6 : 1.3}"/>`).join("")}
+    ${ts.map((t) => `<path d="M${x(t.d)},${y(t.kcal) - 6} l6,6 l-6,6 l-6,-6z" fill="#fff" stroke="#000" stroke-width="1.5"/>`).join("")}
+    ${minima.map((m) => `<circle cx="${x(m.dihedral)}" cy="${y(m.kcal)}" r="5.5" fill="none" stroke="#000" stroke-width="1.5"/>`).join("")}
+    ${manifest.points.map(label).join("")}</svg>`;
 }

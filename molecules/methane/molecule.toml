@@ -1,0 +1,38 @@
+title = "Methane: four equal C–H bonds"
+order = 101
+chapter = 1
+section = "1.6"
+section_title = "sp³ Hybrid Orbitals and the Structure of Methane"
+openstax = "1-6-sp3-hybrid-orbitals-and-the-structure-of-methane"
+also = [{ section = "1.11", title = "Describing Chemical Bonds: Molecular Orbital Theory", openstax = "1-11-describing-chemical-bonds-molecular-orbital-theory" }]
+shape = "tetrahedral"
+view_orbital = "HOMO"
+summary = """
+Methane's four C–H bonds point to the corners of a regular tetrahedron. The book builds them from four equivalent sp³ hybrid orbitals. \
+The molecular orbitals of the whole molecule share the same eight electrons out differently: one orbital built mostly from carbon's 2s \
+and, above it, three orbitals of exactly equal energy built from carbon's three 2p orbitals.\
+"""
+look_for = [
+  "The optimized structure is the book's tetrahedron: every H–C–H angle is 109.5°.",
+  "The lowest filled orbital (a) puts all four C–H bonds in phase around carbon's 2s orbital, with no node between the atoms.",
+  "The three highest filled orbitals have the same energy, each with a node through carbon; (b) is one of them. Together with (a) they hold the eight bonding electrons, two per C–H bond, as the four sp³ hybrids do.",
+]
+
+[[geometry]]
+name = "C–H bond"
+atoms = [1, 2]
+book = 109
+[[geometry]]
+name = "H–C–H angle"
+atoms = [2, 1, 3]
+book = 109.5
+
+[[key_orbitals]]
+orbital = "HOMO-3"
+caption = "Carbon 2s with all four hydrogens in phase"
+[[key_orbitals]]
+orbital = "HOMO"
+caption = "Carbon 2p with the hydrogens: one of three orbitals of equal energy"
+[[key_orbitals]]
+orbital = "LUMO"
+caption = "Antibonding C–H orbital, empty"

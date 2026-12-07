@@ -3,7 +3,7 @@ import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import Drawing from "../../components/Drawing.astro";
 import Explorer from "../../components/Explorer.astro";
 import { pathOrbitals, reactionKcal, reactions, reverseKcal, type Drawing as Files, type Manifest } from "../../lib/data";
-import { GEOMS, GEOM_NAMES, GEOM_TITLES, byCharacter, dataUrl, ircSvg, letter, minus, num, orbitalEnergySvg, shortName } from "../../scripts/chem.js";
+import { GEOMS, GEOM_NAMES, GEOM_TITLES, byCharacter, dataUrl, ircSvg, letter, minus, num, orbitalEnergySvg, shortName, wrapCommand } from "../../scripts/chem.js";
 
 export const getStaticPaths = () => reactions.map((manifest) => ({ params: { id: manifest.id }, props: { manifest } }));
 interface Props { manifest: Manifest }
@@ -15,16 +15,6 @@ const book = "https://openstax.org/books/organic-chemistry/pages/";
 const CHART_SCALE = 4; // ReShiki's chart figures are exported small; its drawings use the default
 
 const sentence = (s: string) => s[0].toUpperCase() + s.slice(1);
-// A shell command broken before its options, with `\` continuations, to fit the column.
-const wrapCommand = (command: string) => {
-  const [head, ...options] = command.split(/ (?=--(?!cli))/);
-  const lines = [head];
-  for (const o of options) {
-    if (lines.at(-1)!.length + o.length < 44) lines[lines.length - 1] += ` ${o}`;
-    else lines.push(`    ${o}`);
-  }
-  return lines.join(" \\\n");
-};
 const list = (items: string[]) => (items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
 const names = m.names?.reactant?.length && m.names.product?.length
   ? ` ${sentence(m.names.reactant.join(" + "))} gives ${m.names.product.join(" + ")}.` : "";

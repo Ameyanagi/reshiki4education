@@ -1,0 +1,46 @@
+title = "Ethylene: the π bond"
+order = 102
+chapter = 1
+section = "1.8"
+section_title = "sp² Hybrid Orbitals and the Structure of Ethylene"
+openstax = "1-8-sp2-hybrid-orbitals-and-the-structure-of-ethylene"
+also = [{ section = "1.11", title = "Describing Chemical Bonds: Molecular Orbital Theory", openstax = "1-11-describing-chemical-bonds-molecular-orbital-theory" }]
+shape = "planar"
+pi_atoms = [1, 2]
+summary = """
+Each carbon of ethylene is sp²-hybridized: three σ bonds in the plane of the molecule and one 2p orbital standing perpendicular to it. \
+The two 2p orbitals combine into a filled bonding π orbital, the HOMO, and an empty antibonding π* orbital, the LUMO.\
+"""
+look_for = [
+  "The π orbital (a) has one lobe above and one below the plane of the six atoms, the same sign on both carbons: no node between them.",
+  "The π* orbital (b) changes sign between the carbons: a node cuts the C=C bond.",
+  "All six atoms lie in one plane, and the C=C bond is shorter than the C–C bond of ethane (the book gives 153 pm).",
+]
+
+[[geometry]]
+name = "C=C bond"
+atoms = [1, 2]
+book = 134
+[[geometry]]
+name = "C–H bond"
+atoms = [1, 3]
+book = 108.7
+[[geometry]]
+name = "H–C–H angle"
+atoms = [3, 1, 4]
+book = 117.4
+[[geometry]]
+name = "H–C–C angle"
+atoms = [3, 1, 2]
+book = 121.3
+
+[[key_orbitals]]
+orbital = "HOMO"
+caption = "π bond: the two 2p orbitals in phase"
+pi = true
+nodes = 0
+[[key_orbitals]]
+orbital = "LUMO"
+caption = "π*: the two 2p orbitals out of phase"
+pi = true
+nodes = 1
