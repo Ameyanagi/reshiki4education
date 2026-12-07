@@ -62,10 +62,11 @@ One molecule at its g-xTB minimum (`calculate --task opt+freq`), with `kind: "mo
 | --- | --- |
 | `energy_hartree`, `dipole_debye`, `charges`, `homo_lumo_gap_ev`, `lowest_frequency_cm1` | From the optimization; all frequencies are real |
 | `dipole_book`, `show_charges` | The book's dipole moment (D) and the atoms whose partial charges the page lists, when `molecule.toml` gives them |
+| `charge`, `unpaired` | An ion's charge and a radical's unpaired electrons (`--charge`, `--uhf`), present only when not zero. An ion's page gives its charge instead of its dipole moment (which depends on the origin); for a radical, `orbitals.json` holds the α-spin orbitals (occupations of 1) and the page leaves out the gap, which `calculate` takes across both spins |
 | `geometry` | `[{name, atoms, value, unit, book?}]`: bond lengths (pm) and angles (°) of the minimum, with the book's value where it gives one |
 | `key_orbitals` | `[{orbital, index, caption, energy_ev, degenerate, pi?, nodes?, atom_shares, p_coefficients?}]`: the pictured orbitals. `degenerate` counts orbitals within 0.02 eV; `pi` and `nodes` (sign changes of the p coefficients along the π atoms) are checked by the build against `molecule.toml` |
 | `pi_character` | Per orbital, its weight in p functions across the molecular plane (or perpendicular to a linear molecule's axis): about 1 for π, 0 for σ; `null` for a molecule with no plane |
-| `view` | `[w, x, y, z]`: the rotation of the pictures and the 3D view's start |
+| `view` | `[w, x, y, z]`: the rotation of the pictures and the 3D view's start: left to right along the farthest-apart heavy atoms, or `molecule.toml`'s `view_axis` (from the centre of one atom list to the centre of another), the plane seen from `tilt` degrees above (default 25) |
 | `orbitals` | `orbitals.json`, in the format of `orbitals-<geometry>.json` below |
 | `figures.orbitals` | `[{orbital, caption, svg, png, aspect}]`: the key orbitals drawn by ReShiki's headless scene, surface at \|ψ\| = 0.04 |
 

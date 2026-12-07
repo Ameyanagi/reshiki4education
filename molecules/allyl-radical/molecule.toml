@@ -1,0 +1,46 @@
+title = "Allyl radical: the unpaired electron in ψ2"
+order = 61
+chapter = 10
+section = "10.4"
+section_title = "Stability of the Allyl Radical: Resonance Revisited"
+openstax = "10-4-stability-of-the-allyl-radical-resonance-revisited"
+unpaired = 1
+shape = "planar"
+pi_atoms = [1, 2, 3]
+summary = """
+The allyl radical, CH₂=CH–CH₂·, is the intermediate of allylic bromination. Its three carbon 2p orbitals combine into three π orbitals: \
+ψ1 is bonding and holds two electrons, ψ2 has a node at the central carbon and holds the unpaired electron, and ψ3* is empty. \
+Because ψ2 lies only on the two end carbons, the unpaired electron is shared equally between them: the orbital picture of the book's two resonance forms.\
+"""
+look_for = [
+  "ψ2 (b) has a node at the central carbon and half its weight on each end carbon: the unpaired electron is shared equally by C1 and C3, as the spin-density surface of Figure 10.5 shows. This is why NBS can brominate either end.",
+  "ψ1 (a) is in phase over all three carbons and holds the other two π electrons.",
+  "The two C–C bonds have the same length, between ethylene's C=C (134 pm, Section 1.8) and ethane's C–C (153 pm, Section 1.7): each is half a double bond.",
+  "A radical has one more electron of one spin (α) than of the other (β), and the calculation gives each spin its own orbitals. These are the α-spin orbitals; in the β set, ψ2 is empty.",
+]
+
+[[geometry]]
+name = "C1–C2 bond"
+atoms = [1, 2]
+[[geometry]]
+name = "C2–C3 bond"
+atoms = [2, 3]
+[[geometry]]
+name = "C–C–C angle"
+atoms = [1, 2, 3]
+
+[[key_orbitals]]
+orbital = "HOMO-2"
+caption = "ψ1: no node, over all three carbons"
+pi = true
+nodes = 0
+[[key_orbitals]]
+orbital = "HOMO"
+caption = "ψ2: node at the central carbon; it holds the unpaired electron"
+pi = true
+nodes = 1
+[[key_orbitals]]
+orbital = "LUMO"
+caption = "ψ3*: two nodes, empty"
+pi = true
+nodes = 2

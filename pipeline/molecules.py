@@ -27,9 +27,10 @@ THREADS = "2"  # the machine is shared
 PI = 0.8  # share of an orbital's weight in p functions across the plane (or the axis) that makes it π
 
 
-def calculate(xyz: Path, task: str, fix: list[int] | None = None) -> dict:
-    """`reshiki --cli calculate` with g-xTB, tight convergence; fix holds 0-based atoms in place."""
-    args = ["calculate", "--task", task, "--method", "gxtb", "--convergence", "tight", "--threads", THREADS]
+def calculate(xyz: Path, task: str, fix: list[int] | None = None, spin: list[str] | None = None) -> dict:
+    """`reshiki --cli calculate` with g-xTB, tight convergence; fix holds 0-based atoms in place; spin adds
+    `--charge` and `--uhf`."""
+    args = ["calculate", "--task", task, "--method", "gxtb", "--convergence", "tight", "--threads", THREADS, *(spin or [])]
     if fix:
         args += ["--fix", ",".join(str(a + 1) for a in fix)]
     value = json.loads(build.run(build.cli(*args, str(xyz))))["value"]
@@ -246,10 +247,12 @@ def molecule(rid: str, version: str) -> dict:
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     shutil.copy(src / "input.xyz", out / "input.xyz")
-    value = calculate(src / "input.xyz", "opt+freq")
+    charge, uhf = spec.get("charge", 0), spec.get("unpaired", 0)  # an ion's charge; a radical's unpaired electrons
+    spin = [*(["--charge", str(charge)] if charge else []), *(["--uhf", str(uhf)] if uhf else [])]
+    value = calculate(src / "input.xyz", "opt+freq", spin=spin)
     atoms = parse(value["optimization"]["xyz"])
     write_xyz(out / "structure.xyz", atoms, value["energy_hartree"], f"g-xTB minimum, ReShiki {version}")
-    orb = build.orbitals(out / "structure.xyz", 0)
+    orb = build.orbitals(out / "structure.xyz", charge, uhf=uhf)  # a radical's: the α-spin orbitals
     (out / "orbitals.json").write_text(json.dumps(orb, separators=(",", ":")))
     planar = spec.get("shape") in ("planar", "linear")
     pi = pi_character(orb, atoms, spec.get("shape") == "linear") if planar else None
@@ -278,9 +281,14 @@ def molecule(rid: str, version: str) -> dict:
 
     # A central atom's degenerate orbitals are any mix of the set: view the drawn one along its own p axis.
     along = p_axis(orb, index_of(spec["view_orbital"], orb["homo"])) if "view_orbital" in spec else None
+    if "view_axis" in spec:  # left to right: from the centre of the first atoms to the centre of the second
+        ends = [np.mean([atoms[a - 1][1] for a in group], axis=0) for group in spec["view_axis"]]
+        along = ends[1] - ends[0]
     freqs = value["frequencies"]["frequencies_cm1"]
     manifest = common(spec, "molecule", rid, value, version) | {
         "energy_hartree": value["energy_hartree"],
+        **({"charge": charge} if charge else {}),
+        **({"unpaired": uhf} if uhf else {}),
         "dipole_debye": round(value["dipole_debye"], 2),
         **{k: spec[k] for k in ("dipole_book", "show_charges") if k in spec},
         "charges": value["charges"],
@@ -296,8 +304,8 @@ def molecule(rid: str, version: str) -> dict:
         "view": view(atoms, along, spec.get("tilt", 25)),
         "orbitals": "orbitals.json",
         "commands": [
-            "reshiki --cli calculate --task opt+freq --method gxtb --convergence tight input.xyz",
-            "reshiki --cli calc --task orbitals --method gxtb structure.xyz",
+            " ".join(["reshiki --cli calculate --task opt+freq --method gxtb", *spin, "--convergence tight input.xyz"]),
+            " ".join(["reshiki --cli calc --task orbitals --method gxtb", *spin, "structure.xyz"]),
         ],
         "figures": {"orbitals": []},  # filled by molecule_pictures.ts
         "files": ["input.xyz", "structure.xyz", "orbitals.json"],

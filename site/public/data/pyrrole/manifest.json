@@ -1,0 +1,271 @@
+{
+ "id": "pyrrole",
+ "kind": "molecule",
+ "title": "Pyrrole: a lone pair inside the sextet",
+ "order": 64,
+ "chapter": 15,
+ "section": "15.5",
+ "section_title": "Aromatic Heterocycles: Pyridine and Pyrrole",
+ "openstax": "15-5-aromatic-heterocycles-pyridine-and-pyrrole",
+ "summary": "Pyrrole has only five ring atoms, yet six π electrons: each of the four carbons gives one, and the sp²-hybridized nitrogen gives two, its lone pair, which sits in a p orbital across the ring. Three bonding π orbitals hold the six electrons and the ring is aromatic. Because the lone pair is part of the aromatic sextet, pyrrole is not basic.",
+ "look_for": [
+  "The lowest π orbital (a) has more than half its weight on nitrogen, and (b) is large there too: nitrogen's lone pair has become part of the π system.",
+  "There is no lone pair in the plane of the ring, as pyridine's HOMO is: nitrogen's in-plane bond goes to hydrogen. A proton on nitrogen would take the pair out of the aromatic sextet, so pyrrole is not basic (pKa of the pyrrolinium ion 0.4, against 5.25 for pyridinium; Section 24.9).",
+  "The HOMO (c) has its nodal plane through nitrogen and is largest on C2 and C5, next to nitrogen: the electron-rich carbons where electrophiles react (Section 24.9)."
+ ],
+ "also": [
+  {
+   "section": "24.9",
+   "title": "Heterocyclic Amines",
+   "openstax": "24-9-heterocyclic-amines"
+  }
+ ],
+ "level": "g-xTB, gas phase",
+ "reshiki_version": "0.17.1-nightly.20261207.47723050465.1",
+ "engine": "axtb 0.2.0",
+ "energy_hartree": -210.16569338334511,
+ "dipole_debye": 2.43,
+ "show_charges": [
+  1
+ ],
+ "charges": [
+  -0.2308,
+  -0.0763,
+  -0.1744,
+  -0.1744,
+  -0.0763,
+  0.262,
+  0.119,
+  0.1161,
+  0.1161,
+  0.119
+ ],
+ "lowest_frequency_cm1": 514.9,
+ "homo_lumo_gap_ev": 11.24,
+ "geometry": [
+  {
+   "name": "C–N bond",
+   "atoms": [
+    0,
+    1
+   ],
+   "value": 136.8,
+   "unit": "pm"
+  },
+  {
+   "name": "C2–C3 bond",
+   "atoms": [
+    1,
+    2
+   ],
+   "value": 136.5,
+   "unit": "pm"
+  },
+  {
+   "name": "C3–C4 bond",
+   "atoms": [
+    2,
+    3
+   ],
+   "value": 141.8,
+   "unit": "pm"
+  }
+ ],
+ "key_orbitals": [
+  {
+   "orbital": "HOMO−6",
+   "index": 6,
+   "caption": "π: no nodal plane, mostly on nitrogen",
+   "energy_ev": -13.8247,
+   "p_coefficients": [
+    -1,
+    -0.533,
+    -0.292,
+    -0.292,
+    -0.533
+   ],
+   "nodes": 0,
+   "pi": true,
+   "atom_shares": [
+    0.575,
+    0.163,
+    0.049,
+    0.049,
+    0.163,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 1
+  },
+  {
+   "orbital": "HOMO−1",
+   "index": 11,
+   "caption": "π: one nodal plane, large on nitrogen",
+   "energy_ev": -9.8981,
+   "p_coefficients": [
+    1,
+    -0.096,
+    -0.914,
+    -0.914,
+    -0.096
+   ],
+   "nodes": 1,
+   "pi": true,
+   "atom_shares": [
+    0.372,
+    0.003,
+    0.311,
+    0.311,
+    0.003,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 1
+  },
+  {
+   "orbital": "HOMO",
+   "index": 12,
+   "caption": "π: one nodal plane, through nitrogen",
+   "energy_ev": -9.0115,
+   "p_coefficients": [
+    0,
+    1,
+    0.599,
+    -0.599,
+    -1
+   ],
+   "nodes": 1,
+   "pi": true,
+   "atom_shares": [
+    0,
+    0.368,
+    0.132,
+    0.132,
+    0.368,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 1
+  },
+  {
+   "orbital": "LUMO",
+   "index": 13,
+   "caption": "π*: two nodal planes",
+   "energy_ev": 2.2253,
+   "p_coefficients": [
+    -0.926,
+    1,
+    -0.508,
+    -0.508,
+    1
+   ],
+   "nodes": 2,
+   "pi": true,
+   "atom_shares": [
+    0.254,
+    0.297,
+    0.076,
+    0.076,
+    0.297,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 1
+  }
+ ],
+ "pi_character": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  1,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "view": [
+  0.41496,
+  0.807766,
+  0.335495,
+  -0.250531
+ ],
+ "orbitals": "orbitals.json",
+ "commands": [
+  "reshiki --cli calculate --task opt+freq --method gxtb --convergence tight input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "figures": {
+  "orbitals": [
+   {
+    "orbital": "HOMO−6",
+    "caption": "π: no nodal plane, mostly on nitrogen",
+    "svg": "orbital-homo6.svg",
+    "png": "orbital-homo6.png",
+    "aspect": 1.158
+   },
+   {
+    "orbital": "HOMO−1",
+    "caption": "π: one nodal plane, large on nitrogen",
+    "svg": "orbital-homo1.svg",
+    "png": "orbital-homo1.png",
+    "aspect": 1.158
+   },
+   {
+    "orbital": "HOMO",
+    "caption": "π: one nodal plane, through nitrogen",
+    "svg": "orbital-homo.svg",
+    "png": "orbital-homo.png",
+    "aspect": 1.158
+   },
+   {
+    "orbital": "LUMO",
+    "caption": "π*: two nodal planes",
+    "svg": "orbital-lumo.svg",
+    "png": "orbital-lumo.png",
+    "aspect": 1.158
+   }
+  ]
+ },
+ "files": [
+  "input.xyz",
+  "structure.xyz",
+  "orbitals.json",
+  "orbital-homo6.svg",
+  "orbital-homo6.png",
+  "orbital-homo1.svg",
+  "orbital-homo1.png",
+  "orbital-homo.svg",
+  "orbital-homo.png",
+  "orbital-lumo.svg",
+  "orbital-lumo.png"
+ ]
+}

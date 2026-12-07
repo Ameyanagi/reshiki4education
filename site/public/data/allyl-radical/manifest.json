@@ -1,0 +1,206 @@
+{
+ "id": "allyl-radical",
+ "kind": "molecule",
+ "title": "Allyl radical: the unpaired electron in ψ2",
+ "order": 61,
+ "chapter": 10,
+ "section": "10.4",
+ "section_title": "Stability of the Allyl Radical: Resonance Revisited",
+ "openstax": "10-4-stability-of-the-allyl-radical-resonance-revisited",
+ "summary": "The allyl radical, CH₂=CH–CH₂·, is the intermediate of allylic bromination. Its three carbon 2p orbitals combine into three π orbitals: ψ1 is bonding and holds two electrons, ψ2 has a node at the central carbon and holds the unpaired electron, and ψ3* is empty. Because ψ2 lies only on the two end carbons, the unpaired electron is shared equally between them: the orbital picture of the book's two resonance forms.",
+ "look_for": [
+  "ψ2 (b) has a node at the central carbon and half its weight on each end carbon: the unpaired electron is shared equally by C1 and C3, as the spin-density surface of Figure 10.5 shows. This is why NBS can brominate either end.",
+  "ψ1 (a) is in phase over all three carbons and holds the other two π electrons.",
+  "The two C–C bonds have the same length, between ethylene's C=C (134 pm, Section 1.8) and ethane's C–C (153 pm, Section 1.7): each is half a double bond.",
+  "A radical has one more electron of one spin (α) than of the other (β), and the calculation gives each spin its own orbitals. These are the α-spin orbitals; in the β set, ψ2 is empty."
+ ],
+ "also": [],
+ "level": "g-xTB, gas phase",
+ "reshiki_version": "0.17.1-nightly.20261207.47723050465.1",
+ "engine": "axtb 0.2.0",
+ "energy_hartree": -117.23515318206665,
+ "unpaired": 1,
+ "dipole_debye": 0.06,
+ "charges": [
+  -0.2188,
+  -0.1087,
+  -0.2188,
+  0.109,
+  0.1118,
+  0.1047,
+  0.109,
+  0.1118
+ ],
+ "lowest_frequency_cm1": 429.1,
+ "homo_lumo_gap_ev": 7.33,
+ "geometry": [
+  {
+   "name": "C1–C2 bond",
+   "atoms": [
+    0,
+    1
+   ],
+   "value": 137.6,
+   "unit": "pm"
+  },
+  {
+   "name": "C2–C3 bond",
+   "atoms": [
+    1,
+    2
+   ],
+   "value": 137.6,
+   "unit": "pm"
+  },
+  {
+   "name": "C–C–C angle",
+   "atoms": [
+    0,
+    1,
+    2
+   ],
+   "value": 124.6,
+   "unit": "°"
+  }
+ ],
+ "key_orbitals": [
+  {
+   "orbital": "HOMO−2",
+   "index": 6,
+   "caption": "ψ1: no node, over all three carbons",
+   "energy_ev": -11.7059,
+   "p_coefficients": [
+    0.923,
+    1,
+    0.923
+   ],
+   "nodes": 0,
+   "pi": true,
+   "atom_shares": [
+    0.315,
+    0.37,
+    0.315,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 1
+  },
+  {
+   "orbital": "HOMO",
+   "index": 8,
+   "caption": "ψ2: node at the central carbon; it holds the unpaired electron",
+   "energy_ev": -8.5604,
+   "p_coefficients": [
+    -1,
+    0,
+    1
+   ],
+   "nodes": 1,
+   "pi": true,
+   "atom_shares": [
+    0.5,
+    0,
+    0.5,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 1
+  },
+  {
+   "orbital": "LUMO",
+   "index": 9,
+   "caption": "ψ3*: two nodes, empty",
+   "energy_ev": 2.6244,
+   "p_coefficients": [
+    0.6,
+    -1,
+    0.6
+   ],
+   "nodes": 2,
+   "pi": true,
+   "atom_shares": [
+    0.209,
+    0.581,
+    0.209,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "degenerate": 1
+  }
+ ],
+ "pi_character": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0,
+  1,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "view": [
+  0.006017,
+  -0.007511,
+  0.738995,
+  0.673643
+ ],
+ "orbitals": "orbitals.json",
+ "commands": [
+  "reshiki --cli calculate --task opt+freq --method gxtb --uhf 1 --convergence tight input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 structure.xyz"
+ ],
+ "figures": {
+  "orbitals": [
+   {
+    "orbital": "HOMO−2",
+    "caption": "ψ1: no node, over all three carbons",
+    "svg": "orbital-homo2.svg",
+    "png": "orbital-homo2.png",
+    "aspect": 1.45
+   },
+   {
+    "orbital": "HOMO",
+    "caption": "ψ2: node at the central carbon; it holds the unpaired electron",
+    "svg": "orbital-homo.svg",
+    "png": "orbital-homo.png",
+    "aspect": 1.45
+   },
+   {
+    "orbital": "LUMO",
+    "caption": "ψ3*: two nodes, empty",
+    "svg": "orbital-lumo.svg",
+    "png": "orbital-lumo.png",
+    "aspect": 1.45
+   }
+  ]
+ },
+ "files": [
+  "input.xyz",
+  "structure.xyz",
+  "orbitals.json",
+  "orbital-homo2.svg",
+  "orbital-homo2.png",
+  "orbital-homo.svg",
+  "orbital-homo.png",
+  "orbital-lumo.svg",
+  "orbital-lumo.png"
+ ]
+}

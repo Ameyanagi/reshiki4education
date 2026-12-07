@@ -69,6 +69,8 @@ export interface MoleculeManifest extends Page {
   energy_hartree: number;
   dipole_debye: number;
   dipole_book?: number;
+  charge?: number; // an ion's charge
+  unpaired?: number; // a radical's unpaired electrons: the orbitals are then the α-spin set
   charges: number[];
   show_charges?: number[];
   lowest_frequency_cm1: number;

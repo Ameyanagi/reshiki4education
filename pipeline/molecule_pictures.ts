@@ -26,7 +26,8 @@ for (const id of ids) {
   const drawn = [];
   for (const key of keys) {
     const label = key.orbital.replace("−", "-");
-    drawn.push(await draw(text, [{ orbital: label, iso: ISO }], manifest.view, `orbital-${label.toLowerCase().replace(/[^a-z0-9]+/g, "")}`));
+    // By index: a radical's α-spin orbitals (occupations of 1) read as spin-summed, which leaves HOMO and LUMO undefined.
+    drawn.push(await draw(text, [{ orbital: key.index, iso: ISO }], manifest.view, `orbital-${label.toLowerCase().replace(/[^a-z0-9]+/g, "")}`));
   }
   const orbitals: Picture[] = save(out, drawn).map((files, k) => ({ orbital: keys[k].orbital, caption: keys[k].caption, ...files }));
   manifest.figures.orbitals = orbitals;

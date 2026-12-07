@@ -87,13 +87,14 @@ def transition_state(rid: str, spec: dict, rxn_dir: Path, work: Path, force: boo
     return gxtb, commands
 
 
-def orbitals(xyz: Path, charge: int, solvent: str | None = None) -> dict:
-    """g-xTB orbitals in the compact form the site's evaluator reads."""
+def orbitals(xyz: Path, charge: int, solvent: str | None = None, uhf: int = 0) -> dict:
+    """g-xTB orbitals in the compact form the site's evaluator reads; with unpaired electrons (uhf), the α-spin set."""
     water = ["--alpb", solvent, "--solvent-correction", "gfn2"] if solvent else []  # g-xTB takes GFN2-xTB solvation
-    out = json.loads(run(cli("calc", "--task", "orbitals", "--method", "gxtb", "--charge", str(charge), *water, str(xyz))))
+    spin = ["--uhf", str(uhf)] if uhf else []
+    out = json.loads(run(cli("calc", "--task", "orbitals", "--method", "gxtb", "--charge", str(charge), *spin, *water, str(xyz))))
     orb = out["orbitals"]
     alpha = orb["alpha"]
-    if orb["beta"] != "restricted":
+    if orb["beta"] != "restricted" and not uhf:
         raise RuntimeError(f"{xyz}: open-shell orbitals are not supported yet")
     n_ao = out["coefficients_alpha"]["shape"][1]
     flat = out["coefficients_alpha"]["values"]
