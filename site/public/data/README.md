@@ -118,7 +118,7 @@ Intrinsic bond orbitals (IBOs) along the IRC from `reshiki --cli path-orbitals -
 ```
 
 - `path-orbitals` needs the `irc-path.json` of a `ts --out-dir`, so the converter reruns the g-xTB refinement from `ts.xyz`, `reactant.xyz` and `product.xyz` (into `work/<id>/ibo/`). The rerun keeps the atom order and orientation (its TS is checked to 0.01 Å), but its IRC steps differ.
-- Each frame's `frame` is the nearest step of the site IRC. On a flat end the two runs can drift apart, so there a frame is placed at the same share of that side of the path. Draw a frame's own `atoms` with its orbitals, not `irc.xyz`.
+- Each frame's `frame` is the nearest step of the site IRC by aligned RMSD. The TS is pinned to the site's TS; on each side, keep the longest strictly increasing mapping and drop conflicting samples (ties favour smaller total squared RMSD). At least three samples must survive on each side. Draw a frame's own `atoms` with its orbitals, not `irc.xyz`.
 - `atoms` are 0-based. Coefficients are phase-aligned along the path by ReShiki. `ibos` are in ReShiki's rank order (electrons moved).
 
 ### path-orbitals.json

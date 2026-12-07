@@ -3,14 +3,14 @@
 `path-orbitals` reads the `irc-path.json` that `ts --out-dir` writes. The site's IRC came from an earlier
 ReShiki without that file, so this reruns the g-xTB refinement from the site's own TS and ends (seconds),
 then computes the orbitals on that path. The rerun keeps the atom order and orientation, but its IRC
-steps differ, so each sampled structure is pinned to the nearest step of the site's IRC (or, where the
-two runs drift apart on a flat end, to the same share of that side). The explorer draws each sample's
-own atoms. build.py calls this; to update an existing build:
+steps differ, so each sampled structure is pinned to the nearest step by aligned RMSD. Keep the TS
+and the longest strictly increasing mapping on each side, dropping conflicting samples on flat ends;
+at least three samples must survive on each side. The explorer draws each sample's own atoms.
+build.py calls this; to update an existing build:
 
     RESHIKI=/path/to/reshiki uv run pipeline/ibo_path.py [reaction-id ...]
 """
 
-import itertools
 import json
 import shutil
 import sys
@@ -41,6 +41,19 @@ def read_xyz(path: Path) -> list[tuple[list[str], np.ndarray]]:
     return frames
 
 
+def ordered_samples(steps: list[tuple[int, float]], candidates: list[int]) -> list[int]:
+    """Longest strictly increasing mapping, breaking ties by total squared RMSD."""
+    chains: list[tuple[float, list[int]]] = []
+    for i in candidates:
+        cost, chain = min(
+            (c for c in chains if steps[c[1][-1]][0] < steps[i][0]),
+            key=lambda c: (-len(c[1]), c[0]),
+            default=(0.0, []),
+        )
+        chains.append((cost + steps[i][1] ** 2, [*chain, i]))
+    return min(chains, key=lambda c: (-len(c[1]), c[0]), default=(0.0, []))[1]
+
+
 def write(out: Path, work: Path, charge: int, run: Callable[..., str], solvent: str | None = None) -> None:
     """Write out/ibo-path.json for the path in out/ (ts.xyz, reactant.xyz, product.xyz, irc.xyz).
 
@@ -63,34 +76,51 @@ def write(out: Path, work: Path, charge: int, run: Callable[..., str], solvent: 
     drift = float(np.abs(path[ts] - site_ts).max())
     if drift > 0.01:
         raise ValueError(f"the rerun's TS is {drift:.3f} Å from the site's; the paths differ")
-    site_irc = [x for _, x in read_xyz(out / "irc.xyz")]
+    site_irc = np.array([x for _, x in read_xyz(out / "irc.xyz")])
     site_ts_step = min(range(len(site_irc)), key=lambda i: float(np.abs(site_irc[i] - site_ts).max()))
+    centered_irc = site_irc - site_irc.mean(axis=1, keepdims=True)
 
-    frames, steps = [], []
+    steps = []
     for f in doc["frames"]:
         p = f["path_index"]
-        rmsd = [float(np.sqrt(((g - path[p]) ** 2).sum(1).mean())) for g in site_irc]
-        step = int(np.argmin(rmsd))
-        if rmsd[step] > 0.05:  # far out on a flat end: place the sample by its share of that side
-            end = len(path) - 1
-            step = (
-                round(p * site_ts_step / ts)
-                if p <= ts
-                else round(site_ts_step + (p - ts) * (len(site_irc) - 1 - site_ts_step) / (end - ts))
-            )
-        steps.append((step, rmsd[step]))
+        centered = path[p] - path[p].mean(axis=0)
+        u, _, vh = np.linalg.svd(centered.T @ centered_irc)
+        u[:, :, -1] *= np.linalg.det(u @ vh)[:, None]  # proper rotations, never reflections
+        rmsd = np.sqrt(((centered @ (u @ vh) - centered_irc) ** 2).sum(axis=2).mean(axis=1))
+        step = site_ts_step if p == ts else int(np.argmin(rmsd))
+        steps.append((step, float(rmsd[step])))
+
+    ts_sample = next((i for i, f in enumerate(doc["frames"]) if f["path_index"] == ts), None)
+    left = ordered_samples(
+        steps, [i for i, f in enumerate(doc["frames"]) if f["path_index"] < ts and steps[i][0] < site_ts_step]
+    )
+    right = ordered_samples(
+        steps, [i for i, f in enumerate(doc["frames"]) if f["path_index"] > ts and steps[i][0] > site_ts_step]
+    )
+    if ts_sample is None or len(left) < 3 or len(right) < 3:
+        raise ValueError(
+            f"too few ordered orbital samples: TS plus at least 3 on each side required "
+            f"(TS present: {ts_sample is not None}, reactant: {len(left)}, product: {len(right)})"
+        )
+    keep = [*left, ts_sample, *right]
+    samples = [doc["frames"][i] for i in keep]
+    print(
+        "  site IRC step and RMSD (Å) per retained sample:",
+        [(steps[i][0], round(steps[i][1], 2)) for i in keep],
+        flush=True,
+    )
+    print(f"  retained {len(keep)}/{len(steps)} orbital samples in IRC order", flush=True)
+
+    frames = []
+    for i, f in zip(keep, samples):
         frames.append(
             {
-                "frame": step,
-                "atoms": [{"el": e, "xyz": [round(v, 5) for v in xyz]} for e, xyz in zip(els, path[p])],
+                "frame": steps[i][0],
+                "atoms": [{"el": e, "xyz": [round(v, 5) for v in xyz]} for e, xyz in zip(els, path[f["path_index"]])],
                 "shell_coefficients": [[round(v, 6) for v in s["coefficients"]] for s in f["basis"]["shells"]],
                 "coefficients": [[round(v, 6) for v in t["coefficients"][f["sample"]]] for t in doc["ibos"]["tracks"]],
             }
         )
-    print("  site IRC step and RMSD (Å) per sample:", [(s, round(d, 2)) for s, d in steps], flush=True)
-    if any(b[0] < a[0] for a, b in itertools.pairwise(steps)):
-        raise ValueError("the samples do not map onto the site's IRC in order; the two paths differ")
-
     shells = doc["frames"][0]["basis"]["shells"]
     data = {
         "source": f"reshiki --cli path-orbitals ({doc['ibos']['status']})",
@@ -103,7 +133,7 @@ def write(out: Path, work: Path, charge: int, run: Callable[..., str], solvent: 
                 "name": t["label"].split(" · ")[0],
                 "atoms": sorted({a - 1 for c in t["changes"] for a in c["atoms"]}),
                 "delta_population": round(t["transferred_electrons"], 3),
-                "sparkline": [round(v, 3) for v in t["population_change"]],
+                "sparkline": [round(t["population_change"][f["sample"]], 3) for f in samples],
             }
             for t in doc["ibos"]["tracks"]
         ],
