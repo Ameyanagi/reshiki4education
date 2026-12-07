@@ -1,0 +1,41 @@
+title = "Ozonolysis, first step: ozone + ethylene"
+order = 12
+chapter = 8
+section = "8.8"
+section_title = "Oxidation of Alkenes: Cleavage to Carbonyl Compounds"
+openstax = "8-8-oxidation-of-alkenes-cleavage-to-carbonyl-compounds"
+charge = 0
+search = "gxtb"  # GFN2-xTB turns the ozone–ethylene complex into the molozonide during its own endpoint relaxation
+form = ["1-3", "2-5"]
+break = []
+summary = """
+Ozone adds across the C=C bond in one step: its two end oxygens bond to the two alkene carbons at the same time. \
+This 1,3-dipolar cycloaddition gives the five-membered molozonide (1,2,3-trioxolane), the first intermediate of ozonolysis. \
+The molozonide's later rearrangement to the ozonide is not computed here.\
+"""
+look_for = [
+  "At the TS both forming C···O distances are 2.15 Å: the two new σ bonds form together, from six π electrons moving around a five-membered ring.",
+  "Ozone's π* is the reactant LUMO at −4.10 eV, far below ethylene's π* (LUMO+1, +1.64 eV), so ozone is the electron acceptor and the ethylene π (HOMO) the donor.",
+  "Play the path with the localized orbitals: the C=C π becomes the new C2–O5 σ bond, one O–O π pair becomes the C1–O3 σ bond, and the other ends as a lone pair on the central oxygen.",
+]
+gas_phase_note = "The reactant is a loose complex (C···O 3.55 and 3.64 Å) and the barrier is measured from it. The calculation is closed-shell: it treats ozone as the 1,3-dipole drawn in the scheme and does not describe its partial diradical character."
+
+[scheme]
+conditions = ""
+reactants = [{ smiles = "C=C", label = "" }, { smiles = "[O-][O+]=O", label = "", name = "ozone" }]
+products = [{ smiles = "C1COOO1", label = "" }]
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "HOMO"
+caption = "Ethylene π, the electron donor: 98 % on the two carbons"
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "LUMO"
+caption = "Ozone π*, the acceptor: 43 % on the central oxygen and 29 % and 28 % on the end oxygens that bond to carbon"
+
+[[key_orbitals]]
+geometry = "ts"
+orbital = "HOMO"
+caption = "Spread over all five ring atoms (each carbon 20 %, the oxygens 18–24 %): the cyclic π system of the cycloaddition TS"

@@ -1,0 +1,41 @@
+title = "Epoxidation: ethylene + peroxyformic acid"
+order = 11
+chapter = 8
+section = "8.7"
+section_title = "Oxidation of Alkenes: Epoxidation and Hydroxylation"
+openstax = "8-7-oxidation-of-alkenes-epoxidation-and-hydroxylation"
+also = [{ section = "18.4", title = "Cyclic Ethers: Epoxides", openstax = "18-4-cyclic-ethers-epoxides" }]
+charge = 0
+form = ["1-3", "2-3", "6-7"]
+break = ["3-4", "3-7"]
+summary = """
+The outer oxygen of the peroxy acid adds to both alkene carbons in one step, on the same face of the double bond (syn). \
+The weak O–O bond breaks, its electrons become the new C=O of the acid, and the peroxy hydrogen ends up on the former carbonyl oxygen, \
+so the products are the epoxide and formic acid. Peroxyformic acid, HCO₃H, stands in here for the textbook's meta-chloroperoxybenzoic acid.\
+"""
+look_for = [
+  "At the TS both forming C···O distances are 2.00 Å while the O–O bond has stretched from 1.43 to 1.80 Å: the oxygen bonds to both carbons at once.",
+  "The peroxy acid's plane stands at right angles to the C=C bond (the spiro TS), and the hydrogen is still on the transferred oxygen (O–H 1.00 Å). Play the path: it moves to the carbonyl oxygen only after the TS.",
+  "The reactant LUMO is the C=O π* of the acid; the O–O σ* orbital the alkene attacks is LUMO+1, split between the two peroxy oxygens.",
+]
+gas_phase_note = "The reactant is a loose complex of ethylene and the peroxy acid (C···O 3.38 Å), and the barrier is measured from it, with no solvent."
+
+[scheme]
+conditions = ""
+reactants = [{ smiles = "C=C", label = "" }, { smiles = "O=COO", label = "" }]
+products = [{ smiles = "C1CO1", label = "" }, { smiles = "O=CO", label = "" }]
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "HOMO"
+caption = "Ethylene π, the electron donor: 94 % on the two carbons"
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "LUMO+1"
+caption = "σ*(O–O), the acceptor: split between the two peroxy oxygens, with a node between them (LUMO+1; the LUMO is the C=O π*)"
+
+[[key_orbitals]]
+geometry = "ts"
+orbital = "HOMO"
+caption = "Only 28 % on the carbons: the alkene π mixed with the lone pairs of all three oxygens"

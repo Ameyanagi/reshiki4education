@@ -1,0 +1,232 @@
+{
+ "id": "nitrogen-inversion-ethylmethylamine",
+ "title": "Pyramidal inversion: ethylmethylamine",
+ "order": 14,
+ "chapter": 24,
+ "section": "24.2",
+ "section_title": "Structure and Properties of Amines",
+ "openstax": "24-2-structure-and-properties-of-amines",
+ "summary": "An amine nitrogen is pyramidal, with its lone pair as the fourth group. Like an umbrella turning inside out, the three groups pass through a plane while the lone pair moves from one face of the nitrogen to the other. With three different groups on nitrogen (CH₃, C₂H₅ and H) the product is the mirror image of the reactant, so this fast inversion interconverts the two enantiomers and keeps a chiral amine like this one from being resolved.",
+ "look_for": [
+  "The barrier is 6.0 kcal/mol, the “about 25 kJ/mol (6 kcal/mol)” the textbook gives for amine inversion; forward and reverse barriers are equal because the two forms are enantiomers.",
+  "At the TS the nitrogen is planar: its three bond angles add up to 360°, against 332° in the pyramidal amine, and both C–N bonds shorten from 1.45 to 1.43 Å.",
+  "The HOMO is the nitrogen lone pair. It rises from −9.12 eV in the pyramidal amine to −8.48 eV at the TS, where it is a pure p orbital with no s character."
+ ],
+ "also": [
+  {
+   "section": "5.10",
+   "title": "Chirality at Nitrogen, Phosphorus, and Sulfur",
+   "openstax": "5-10-chirality-at-nitrogen-phosphorus-and-sulfur"
+  }
+ ],
+ "gas_phase_note": null,
+ "charge": 0,
+ "changing_bonds": [],
+ "reacting_atoms": [],
+ "key_orbitals": [
+  {
+   "geometry": "reactant",
+   "orbital": "HOMO",
+   "caption": "Nitrogen lone pair (63 % on N), spreading a little onto the neighbouring C–H bonds"
+  },
+  {
+   "geometry": "ts",
+   "orbital": "HOMO",
+   "caption": "The lone pair in a p orbital perpendicular to the planar nitrogen (64 % on N)"
+  }
+ ],
+ "level": "g-xTB, gas phase",
+ "solvent": null,
+ "energies_kcal": {
+  "reactant": 0,
+  "ts": 6.01,
+  "product": 0
+ },
+ "barrier_kcal": {
+  "forward": 6.01,
+  "reverse": 6.01
+ },
+ "imaginary_cm1": -704.3,
+ "irc_kcal": [
+  0,
+  0,
+  0,
+  0.001,
+  0.004,
+  0.006,
+  0.008,
+  0.009,
+  0.013,
+  0.028,
+  0.045,
+  0.058,
+  0.071,
+  0.157,
+  0.303,
+  0.582,
+  1.056,
+  1.714,
+  2.504,
+  3.355,
+  4.19,
+  4.933,
+  5.516,
+  5.88,
+  6.006,
+  5.88,
+  5.516,
+  4.933,
+  4.19,
+  3.355,
+  2.504,
+  1.714,
+  1.056,
+  0.582,
+  0.303,
+  0.157,
+  0.071,
+  0.058,
+  0.045,
+  0.028,
+  0.013,
+  0.009,
+  0.008,
+  0.006,
+  0.004,
+  0.001,
+  0,
+  0,
+  0
+ ],
+ "reshiki_version": "0.17.1-nightly.20261207.47723050465.1",
+ "engine": "axtb 0.2.0",
+ "commands": [
+  "reshiki --cli ts --method gxtb --reactant reactant.xyz --product product.xyz --charge 0 --out-dir gxtb",
+  "reshiki --cli ts --refine gxtb --ts ts.xyz --reactant reactant.xyz --product product.xyz --charge 0 --out-dir ibo",
+  "reshiki --cli path-orbitals --from ibo --json path-orbitals-ibo.json --coefficients"
+ ],
+ "mechanism": {
+  "svg": "mechanism.svg",
+  "png": "mechanism.png",
+  "rsk": "mechanism.rsk"
+ },
+ "structures": {
+  "reactant": "reactant-2d.svg",
+  "ts": "ts-2d.svg",
+  "product": "product-2d.svg"
+ },
+ "names": {
+  "reactant": [
+   "N-methylethanamine"
+  ],
+  "product": [
+   "N-methylethanamine"
+  ]
+ },
+ "path_orbitals": "path-orbitals.json",
+ "ibo_path": "ibo-path.json",
+ "figures": {
+  "profile": {
+   "svg": "profile.svg",
+   "png": "profile.png",
+   "rsk": "profile.rsk"
+  },
+  "mo": {
+   "reactant": {
+    "svg": "mo-reactant.svg",
+    "png": "mo-reactant.png",
+    "rsk": "mo-reactant.rsk"
+   },
+   "ts": {
+    "svg": "mo-ts.svg",
+    "png": "mo-ts.png",
+    "rsk": "mo-ts.rsk"
+   },
+   "product": {
+    "svg": "mo-product.svg",
+    "png": "mo-product.png",
+    "rsk": "mo-product.rsk"
+   },
+   "status": "axis-unverified"
+  },
+  "orbitals": [
+   {
+    "geometry": "reactant",
+    "orbital": "HOMO",
+    "caption": "Nitrogen lone pair (63 % on N), spreading a little onto the neighbouring C–H bonds",
+    "svg": "orbital-reactant-homo.svg",
+    "png": "orbital-reactant-homo.png",
+    "aspect": 0.877
+   },
+   {
+    "geometry": "ts",
+    "orbital": "HOMO",
+    "caption": "The lone pair in a p orbital perpendicular to the planar nitrogen (64 % on N)",
+    "svg": "orbital-ts-homo.svg",
+    "png": "orbital-ts-homo.png",
+    "aspect": 0.877
+   }
+  ],
+  "ibo": {
+   "pictures": [
+    {
+     "caption": "n N1, reactant",
+     "svg": "ibo-0-reactant.svg",
+     "png": "ibo-0-reactant.png",
+     "aspect": 0.861
+    },
+    {
+     "caption": "n N1, transition state",
+     "svg": "ibo-0-ts.svg",
+     "png": "ibo-0-ts.png",
+     "aspect": 0.861
+    },
+    {
+     "caption": "n N1, product",
+     "svg": "ibo-0-product.svg",
+     "png": "ibo-0-product.png",
+     "aspect": 0.861
+    }
+   ]
+  }
+ },
+ "files": [
+  "scheme.png",
+  "scheme.svg",
+  "scheme.rsk",
+  "mechanism.png",
+  "mechanism.svg",
+  "mechanism.rsk",
+  "profile.png",
+  "profile.svg",
+  "profile.rsk",
+  "mo-reactant.png",
+  "mo-reactant.svg",
+  "mo-reactant.rsk",
+  "mo-ts.png",
+  "mo-ts.svg",
+  "mo-ts.rsk",
+  "mo-product.png",
+  "mo-product.svg",
+  "mo-product.rsk",
+  "reactant-2d.svg",
+  "ts-2d.svg",
+  "product-2d.svg",
+  "input.xyz",
+  "reactant.xyz",
+  "ts.xyz",
+  "product.xyz",
+  "irc.xyz",
+  "path-orbitals.json",
+  "orbital-reactant-homo.svg",
+  "orbital-reactant-homo.png",
+  "orbital-ts-homo.svg",
+  "orbital-ts-homo.png",
+  "ibo-0-reactant.svg",
+  "ibo-0-reactant.png",
+  "ibo-0-ts.svg",
+  "ibo-0-ts.png",
+  "ibo-0-product.svg",
+  "ibo-0-product.png"
+ ]
+}

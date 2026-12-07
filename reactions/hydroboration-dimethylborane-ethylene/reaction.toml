@@ -1,0 +1,38 @@
+title = "Hydroboration: dimethylborane + ethylene"
+order = 10
+chapter = 8
+section = "8.5"
+section_title = "Hydration of Alkenes: Addition of H₂O by Hydroboration"
+openstax = "8-5-hydration-of-alkenes-addition-of-h2o-by-hydroboration"
+charge = 0
+search = "gxtb"  # with product.xyz; the bond-change search loses the saddle mode on the default 15-image band
+images = 21
+form = ["1-5", "2-6"]
+break = ["1-2"]
+summary = """
+A B–H bond adds across the C=C bond in one step: boron, with its empty p orbital, bonds to one carbon while its hydrogen moves to the other, \
+both on the same face of the alkene (syn addition), with no carbocation along the way. \
+Dimethylborane, Me₂BH, stands in for BH₃ here because g-xTB gives BH₃ + ethylene no barrier at all: the two slide straight to ethylborane. \
+Me₂BH is the kind of R₂BH that adds in the third of the three additions the textbook describes for BH₃.\
+"""
+look_for = [
+  "The TS is early: boron is still 2.13 and 2.16 Å from the two carbons and the B–H bond has stretched only from 1.19 to 1.20 Å, so the barrier is just 1.8 kcal/mol.",
+  "Play the path: after the TS boron settles onto one carbon while the hydrogen swings over to the other through a four-membered B–C–C–H arrangement, both from the same face of the alkene.",
+  "The localized orbitals follow the two electron pairs: the C=C π becomes the new B–C σ bond, and the B–H σ becomes the new C–H σ bond.",
+]
+gas_phase_note = "Gas phase, no solvent: the textbook uses borane as its THF complex, BH₃·THF. The reactant here is a loose complex (B···C 3.0 Å), and the barrier is measured from it."
+
+[scheme]
+conditions = ""
+reactants = [{ smiles = "C=C", label = "" }, { smiles = "CBC", label = "" }]
+products = [{ smiles = "CCB(C)C", label = "" }]
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "HOMO−1"
+caption = "Ethylene π, the electron donor: 81 % on the two carbons (the HOMO, just above it, is the B–H bond)"
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "LUMO"
+caption = "The empty p orbital on boron (75 %), the electron acceptor"

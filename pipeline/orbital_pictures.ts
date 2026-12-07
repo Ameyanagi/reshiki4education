@@ -34,7 +34,7 @@ const { openScene } = (await import(HEADLESS)) as { openScene: OpenScene };
 const ISO = 0.04; // the site's 3D views start at this surface
 const MIN_MOVED = 0.1; // e: localized orbitals that move less are bystanders (the explorer's rule too)
 const HARTREE_EV = 27.211386;
-const Z: Record<string, number> = { H: 1, C: 6, N: 7, O: 8, F: 9, P: 15, S: 16, Cl: 17, Br: 35, I: 53 };
+const Z: Record<string, number> = { H: 1, B: 5, C: 6, N: 7, O: 8, F: 9, P: 15, S: 16, Cl: 17, Br: 35, I: 53 };
 // The 3D views' colour pairs (stage.js PAIRS), so a localized orbital has the same colours in both.
 const PAIRS = ["#3a78bd #abc9e8", "#da7a30 #f3cba8", "#3e9651 #aed8b6", "#845eb8 #cfbee6", "#c84650 #eeb0b4", "#2696a0 #a4d8dc"];
 const GEOMS = ["reactant", "ts", "product"] as const;

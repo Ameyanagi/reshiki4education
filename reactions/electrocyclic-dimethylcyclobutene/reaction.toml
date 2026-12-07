@@ -1,0 +1,45 @@
+title = "Electrocyclic ring opening: cis-3,4-dimethylcyclobutene"
+order = 15
+chapter = 30
+section = "30.3"
+section_title = "Stereochemistry of Thermal Electrocyclic Reactions"
+openstax = "30-3-stereochemistry-of-thermal-electrocyclic-reactions"
+also = [{ section = "30.2", title = "Electrocyclic Reactions", openstax = "30-2-electrocyclic-reactions" }]
+charge = 0
+form = []
+break = ["2-5"]
+summary = """
+On heating, the ring's C–C σ bond breaks and its two electrons join the π bond: four electrons reorganise in one step \
+and the cyclobutene opens to a conjugated diene. The two ends rotate in the same direction (conrotatory), \
+so cis-3,4-dimethylcyclobutene gives only (2E,4Z)-2,4-hexadiene. This is the 4π counterpart of the 6π octatriene closure, \
+which runs disrotatory.\
+"""
+look_for = [
+  "At the TS the breaking C–C bond is 2.14 Å (1.57 Å in the reactant), and the other three ring bonds are already 1.37–1.42 Å: the σ electrons are joining the π system.",
+  "Play the path: both CH(CH₃) ends turn the same way (conrotatory), so one methyl ends up inside the diene's bend (Z) and the other outside (E).",
+  "The product HOMO is the diene's ψ₂, largest on the two end carbons (23 % and 22 %): the orbital whose end-lobe symmetry the textbook uses to predict the conrotatory path.",
+]
+
+[scheme]
+conditions = "heat"
+reactants = [{ smiles = "C[C@H]1C=C[C@H]1C", label = "" }]
+products = [{ smiles = 'C/C=C\C=C\C', label = "" }]
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "HOMO"
+caption = "Ring C=C π: 31 % on each alkene carbon, with smaller lobes on the CH(CH₃) groups"
+
+[[key_orbitals]]
+geometry = "ts"
+orbital = "HOMO"
+caption = "Largest on the two carbons whose σ bond is breaking (30 % and 24 %): the σ electrons moving into the π system"
+
+[[key_orbitals]]
+geometry = "product"
+orbital = "HOMO"
+caption = "Diene HOMO, ψ₂: largest on the end carbons, with a node across the central C–C bond"
+
+[product_forms]
+path_end = "a twisted s-cis (2E,4Z)-2,4-hexadiene"
+lowest = "s-trans (2E,4Z)-2,4-hexadiene"

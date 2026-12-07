@@ -1,0 +1,39 @@
+# ReShiki sketches in bond-length units (x right, y down); see pipeline/drawings.py for the fields.
+# Each panel lists its atoms in reactant.xyz order: CH3, ring CH, CH=CH, ring CH, CH3.
+
+[scheme]
+atoms = [
+  ["C", -1.2, 1.2], ["C", -0.5, 0.5], ["C", -0.5, -0.5], ["C", 0.5, -0.5], ["C", 0.5, 0.5], ["C", 1.2, 1.2],
+  ["C", 5.5, 1.23], ["C", 5.0, 0.37], ["C", 5.5, -0.5], ["C", 6.5, -0.5], ["C", 7.0, 0.37], ["C", 8.0, 0.37],
+]
+bonds = [
+  [1, 0, 1, "wedge"], [1, 2], [2, 3, 2], [3, 4], [4, 1], [4, 5, 1, "wedge"],
+  [7, 6], [7, 8, 2], [8, 9], [9, 10, 2], [10, 11],
+]
+arrows = [[2.2, 0.0, 4.0, 0.0]]
+captions = [["heat", 2.5, -0.95]]
+
+# Atoms of the mechanism drawing that make up each 2D structure.
+[structures]
+reactant = [0, 1, 2, 3, 4, 5]
+ts = [6, 7, 8, 9, 10, 11]
+product = [12, 13, 14, 15, 16, 17]
+
+[mechanism]
+atoms = [
+  ["C", -1.4, 1.4], ["C", -0.7, 0.7], ["C", -0.7, -0.7], ["C", 0.7, -0.7], ["C", 0.7, 0.7], ["C", 1.4, 1.4],
+  ["C", 4.9, 1.4], ["C", 5.6, 0.7], ["C", 5.6, -0.7], ["C", 7.0, -0.7], ["C", 7.0, 0.7], ["C", 7.7, 1.4],
+  ["C", 11.9, 1.7], ["C", 11.2, 0.5], ["C", 11.9, -0.7], ["C", 13.3, -0.7], ["C", 14.0, 0.5], ["C", 15.4, 0.5],
+]
+bonds = [
+  [1, 0, 1, "wedge"], [1, 2], [2, 3, 2], [3, 4], [4, 1], [4, 5, 1, "wedge"],
+  [7, 6], [7, 8, 7], [8, 9, 7], [9, 10, 7], [10, 7, 5, "dashed"], [10, 11],
+  [13, 12], [13, 14, 2], [14, 15], [15, 16, 2], [16, 17],
+]
+steps = [{ arrow = 0, reactants = [[0, 1, 2, 3, 4, 5]], products = [[12, 13, 14, 15, 16, 17]] }]
+arrows = [[2.4, 0.0, 3.9, 0.0], [8.8, 0.0, 10.3, 0.0]]
+curved = [
+  [0.0, 0.6, -0.6, 0.0, 0.35],    # the ring C–C σ bond onto the left C–C: one new π bond
+  [0.0, -0.6, 0.6, 0.0, 0.35],    # the C=C π onto the right C–C: the other new π bond
+]
+brackets = [[4.4, -1.5, 8.3, 2.0, "‡"]]

@@ -115,7 +115,7 @@ export function evaluate(basis, coefficients, grid) {
 
 // Gaussian cube text, the volume format 3Dmol.js reads.
 export function toCube(atoms, grid, values, title = "orbital") {
-  const Z = { H: 1, C: 6, N: 7, O: 8, F: 9, S: 16, Cl: 17, Br: 35, I: 53 };
+  const Z = { H: 1, B: 5, C: 6, N: 7, O: 8, F: 9, P: 15, S: 16, Cl: 17, Br: 35, I: 53 };
   const { origin, step, n } = grid;
   const lines = [title, "generated in the browser from ReShiki g-xTB coefficients"];
   lines.push(`${atoms.length} ${origin.map((v) => v.toFixed(6)).join(" ")}`);

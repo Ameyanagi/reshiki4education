@@ -1,0 +1,37 @@
+title = "Pyramidal inversion: ethylmethylamine"
+order = 14
+chapter = 24
+section = "24.2"
+section_title = "Structure and Properties of Amines"
+openstax = "24-2-structure-and-properties-of-amines"
+also = [{ section = "5.10", title = "Chirality at Nitrogen, Phosphorus, and Sulfur", openstax = "5-10-chirality-at-nitrogen-phosphorus-and-sulfur" }]
+charge = 0
+search = "gxtb"  # no bond changes: search from the atom-mapped mirror image in product.xyz
+form = []
+break = []
+summary = """
+An amine nitrogen is pyramidal, with its lone pair as the fourth group. Like an umbrella turning inside out, \
+the three groups pass through a plane while the lone pair moves from one face of the nitrogen to the other. \
+With three different groups on nitrogen (CH₃, C₂H₅ and H) the product is the mirror image of the reactant, \
+so this fast inversion interconverts the two enantiomers and keeps a chiral amine like this one from being resolved.\
+"""
+look_for = [
+  "The barrier is 6.0 kcal/mol, the “about 25 kJ/mol (6 kcal/mol)” the textbook gives for amine inversion; forward and reverse barriers are equal because the two forms are enantiomers.",
+  "At the TS the nitrogen is planar: its three bond angles add up to 360°, against 332° in the pyramidal amine, and both C–N bonds shorten from 1.45 to 1.43 Å.",
+  "The HOMO is the nitrogen lone pair. It rises from −9.12 eV in the pyramidal amine to −8.48 eV at the TS, where it is a pure p orbital with no s character.",
+]
+
+[scheme]
+conditions = ""
+reactants = [{ smiles = "CNCC", label = "" }]
+products = [{ smiles = "CNCC", label = "" }]
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "HOMO"
+caption = "Nitrogen lone pair (63 % on N), spreading a little onto the neighbouring C–H bonds"
+
+[[key_orbitals]]
+geometry = "ts"
+orbital = "HOMO"
+caption = "The lone pair in a p orbital perpendicular to the planar nitrogen (64 % on N)"

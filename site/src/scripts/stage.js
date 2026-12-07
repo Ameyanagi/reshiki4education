@@ -21,7 +21,7 @@ export const PAIRS = [
 const GREY = [153, 153, 153];
 const STICK_RADIUS = 0.16; // Å, models3d.rs
 const BALL_RADIUS = { Cl: 0.4, Br: 0.44, F: 0.3, O: 0.31, N: 0.32, S: 0.4, I: 0.48 }; // atoms with no bond
-const COVALENT = { H: 0.31, C: 0.76, N: 0.71, O: 0.66, F: 0.57, P: 1.07, S: 1.05, Cl: 1.02, Br: 1.2, I: 1.39 };
+const COVALENT = { H: 0.31, B: 0.84, C: 0.76, N: 0.71, O: 0.66, F: 0.57, P: 1.07, S: 1.05, Cl: 1.02, Br: 1.2, I: 1.39 };
 // Å a lobe reaches beyond the nucleus at the default surface, for framing: lone pairs on Cl or Br reach far.
 const LOBE_REACH = (el) => (el === "H" ? 1.0 : ["C", "N", "O", "F", "B"].includes(el) ? 1.4 : 2.0);
 

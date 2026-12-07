@@ -82,5 +82,77 @@
    "reverse": 36.9
   },
   "level": "g-xTB, gas phase"
+ },
+ {
+  "id": "hydroboration-dimethylborane-ethylene",
+  "title": "Hydroboration: dimethylborane + ethylene",
+  "chapter": 8,
+  "section": "8.5",
+  "section_title": "Hydration of Alkenes: Addition of H₂O by Hydroboration",
+  "barrier_kcal": {
+   "forward": 1.76,
+   "reverse": 37.89
+  },
+  "level": "g-xTB, gas phase"
+ },
+ {
+  "id": "epoxidation-peroxyformic-ethylene",
+  "title": "Epoxidation: ethylene + peroxyformic acid",
+  "chapter": 8,
+  "section": "8.7",
+  "section_title": "Oxidation of Alkenes: Epoxidation and Hydroxylation",
+  "barrier_kcal": {
+   "forward": 27.16,
+   "reverse": 90
+  },
+  "level": "g-xTB, gas phase"
+ },
+ {
+  "id": "ozonolysis-ozone-ethylene",
+  "title": "Ozonolysis, first step: ozone + ethylene",
+  "chapter": 8,
+  "section": "8.8",
+  "section_title": "Oxidation of Alkenes: Cleavage to Carbonyl Compounds",
+  "barrier_kcal": {
+   "forward": 7.37,
+   "reverse": 62.99
+  },
+  "level": "g-xTB, gas phase"
+ },
+ {
+  "id": "epoxide-opening-hydroxide",
+  "title": "Epoxide ring-opening: hydroxide + ethylene oxide",
+  "chapter": 18,
+  "section": "18.5",
+  "section_title": "Reactions of Epoxides: Ring-Opening",
+  "barrier_kcal": {
+   "forward": 28.8,
+   "reverse": 41.95
+  },
+  "level": "g-xTB, water (ALPB)"
+ },
+ {
+  "id": "nitrogen-inversion-ethylmethylamine",
+  "title": "Pyramidal inversion: ethylmethylamine",
+  "chapter": 24,
+  "section": "24.2",
+  "section_title": "Structure and Properties of Amines",
+  "barrier_kcal": {
+   "forward": 6.01,
+   "reverse": 6.01
+  },
+  "level": "g-xTB, gas phase"
+ },
+ {
+  "id": "electrocyclic-dimethylcyclobutene",
+  "title": "Electrocyclic ring opening: cis-3,4-dimethylcyclobutene",
+  "chapter": 30,
+  "section": "30.3",
+  "section_title": "Stereochemistry of Thermal Electrocyclic Reactions",
+  "barrier_kcal": {
+   "forward": 41.11,
+   "reverse": 48.78
+  },
+  "level": "g-xTB, gas phase"
  }
 ]
