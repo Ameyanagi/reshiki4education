@@ -1,0 +1,117 @@
+---
+// One conformational change: the energy of every computed structure (a relaxed dihedral scan, or transition-state
+// paths joined), the transition states and minima found, and the structures played in 3D.
+// Data: public/data/<id>/ from pipeline/molecules.py.
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import Explorer from "../../components/Explorer.astro";
+import Files from "../../components/Files.astro";
+import { conformations, type Card, type ConformationManifest } from "../../lib/data";
+import { isScan, num, scanSvg, wrapCommand } from "../../scripts/chem.js";
+
+export const getStaticPaths = () => conformations.map((manifest) => ({ params: { id: manifest.id }, props: { manifest } }));
+interface Props { manifest: ConformationManifest }
+const { manifest: m } = Astro.props;
+const id = m.id;
+const book = "https://openstax.org/books/organic-chemistry/pages/";
+const scan = isScan(m);
+const KJ = 4.184;
+const kj = (kcal: number) => num(kcal * KJ, 1);
+const list = (items: string[]) => (items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
+const minima = Object.values(m.minima);
+const lowest = minima.find((n) => n.kcal === 0) ?? minima[0];
+// One transition state per name (the ring-flip passes the same half-chair twice).
+const tss = m.transition_states.filter((t, i, all) => all.findIndex((u) => u.name === t.name) === i);
+const step = m.x[1] - m.x[0];
+const angleName = (k: number) => (m.coordinate.names ?? []).slice(k, k + 3).join("–");
+
+// Figure 1's caption: what was computed, and where the held scan points overshoot the transition states.
+const caption = scan
+  ? `Energy as the ${m.coordinate.label} is turned in ${step}° steps (${m.level}), relative to the ${lowest.name} minimum. Each dot is one optimization with the four atoms that define the angle held in place. Open diamonds are transition states found by a search with no atom held (${list(tss.map((t) => `${t.name}, ${num(t.kcal, 2)} kcal/mol`))}); open circles are fully relaxed minima.`
+  : `Energy along the ${m.coordinate.label.toLowerCase().replace(/ \(.*/, "")} (${m.level}), relative to the chair: the reaction paths (IRCs) of ${m.transition_states.length} transition-state searches, joined end to end where each ends and the next begins. Each dot is one IRC step.`;
+const overshoot = tss.filter((t) => t.scan && t.scan.kcal - t.kcal >= 0.5).map((t) =>
+  `At ${t.name} the held structure lies ${num(t.scan!.kcal - t.kcal, 1)} kcal/mol above the transition state: held in place, the ${angleName(0)} angle stays at ${t.scan!.angles[0]}°, while the transition state opens it to ${t.angles![0]}°.`);
+
+// The book's numbers beside the computed ones.
+const computed = (name: string) => tss.find((t) => t.name === name)?.kcal ?? minima.find((n) => n.name === name)?.kcal;
+const compare = m.book.flatMap((b) => {
+  const c = computed(b.compare);
+  if (c == null) return [];
+  const d = c - b.kcal;
+  return [`${b.label}: ${num(c, 1)} kcal/mol (${kj(c)} kJ/mol) here; the book gives ${b.kj} kJ/mol (${b.kcal} kcal/mol). g-xTB is ${num(Math.abs(d), 1)} kcal/mol ${d >= 0 ? "higher" : "lower"}.`];
+});
+
+const facts: [string, string][] = [
+  ...minima.map((n): [string, string] => [`${n.name[0].toUpperCase()}${n.name.slice(1)} (minimum)`,
+    `${num(n.kcal, 2)} kcal/mol${n.dihedral != null ? ` at ${num(n.dihedral, 1)}°` : ""}; all frequencies real, lowest ${num(n.lowest_frequency_cm1, 0)} cm⁻¹`]),
+  ...tss.map((t): [string, string] => [`${t.name[0].toUpperCase()}${t.name.slice(1)} (transition state)`,
+    `${num(t.kcal, 2)} kcal/mol${t.dihedral != null ? ` at ${num(t.dihedral, 1)}°` : ""}; one imaginary frequency, ${num(Math.abs(t.imaginary_cm1), 0)}i cm⁻¹`]),
+  ["Method", m.level],
+  ["Calculated with", `ReShiki ${m.reshiki_version} (${m.engine})`],
+];
+
+const files = m.files ?? [];
+const e = m.kcal, lo = Math.min(...e), hi = Math.max(...e);
+const curve = e.map((v, i) => `${i ? "L" : "M"}${(10 + (i / (e.length - 1)) * 100).toFixed(1)},${(68 - ((v - lo) / (hi - lo || 1)) * 56).toFixed(1)}`).join("");
+const cards: [string, Card[]][] = [
+  ["Structures", [
+    { curve, title: scan ? "Scan" : "Ring-flip path", text: `${e.length} structures in order, each with its energy`, links: [[m.frames, "XYZ"]] },
+    ...minima.map((n): Card => ({ title: `${n.name[0].toUpperCase()}${n.name.slice(1)}`, text: "Relaxed minimum", links: [[n.xyz, "XYZ"]] })),
+    ...m.transition_states.map((t): Card => ({ title: `${t.name[0].toUpperCase()}${t.name.slice(1)}`, text: "Transition state", links: [[t.xyz, "XYZ"]] })),
+    ...files.filter((f) => f.endsWith(".xyz") && ![m.frames, ...minima.map((n) => n.xyz), ...m.transition_states.map((t) => t.xyz)].includes(f))
+      .map((f): Card => ({ title: f === "input.xyz" ? "Starting structure" : f.replace(".xyz", ""), text: f === "input.xyz" ? "Given to the first optimization" : "Search endpoint", links: [[f, "XYZ"]] })),
+  ]],
+  ["Data", [{ title: "Numbers of this page", text: "Energies, angles and commands (JSON)", links: [["manifest.json", "JSON"]] }]],
+];
+const zipFiles = [...new Set([...files, "manifest.json"])];
+---
+
+<StarlightPage frontmatter={{ title: m.title, description: m.summary, tableOfContents: false }}>
+  <div class="not-content ro reaction conformation" id="page" data-id={id} data-zip={JSON.stringify(zipFiles)}>
+    <p class="crumb">Chapter {m.chapter} <span aria-hidden="true">/</span>
+      <a href={book + m.openstax}>{m.section} {m.section_title}</a>{(m.also ?? []).map((a) => <>, see also <a href={book + a.openstax}>{a.section} {a.title}</a></>)}</p>
+    <p class="lead">{m.summary}</p>
+
+    <div class="figures">
+      <figure class="fig fig-half" id="figure-1">
+        <div class="fig-body">
+          <div class="drawing plate irc" data-chart="energy" role="img" aria-label={`Energy of each computed structure: ${m.title}`} set:html={scanSvg(m)} />
+        </div>
+        <figcaption><p><b>Figure 1.</b> {caption} {overshoot.join(" ")}</p>
+          <p class="fig-tools"><a href="#explore">Play it in 3D</a></p></figcaption>
+      </figure>
+      <section class="look fig-half">
+        <h2>Compared with the book</h2>
+        <ul>{compare.map((text) => <li>{text}</li>)}</ul>
+        <p class="aside">The book's values are experimental or estimated; g-xTB is a fast semiempirical method, here for one molecule in the gas phase.</p>
+        {(m.look_for ?? []).length > 0 && (
+          <>
+            <h2 class="look-more">What to look for</h2>
+            <ul>{m.look_for!.map((text) => <li>{text}</li>)}</ul>
+          </>
+        )}
+      </section>
+    </div>
+
+    <Explorer id="explore" mode="scan" title={scan ? "The rotation in 3D" : "The ring-flip in 3D"}>
+      Every computed structure, in order: play them, drag the slider or the graph, or jump to a named structure. Drag the model to turn it, pinch or Ctrl-scroll to zoom.
+    </Explorer>
+
+    <section class="band calc">
+      <header class="band-head"><h2>Calculation</h2></header>
+      <div class="calc-grid">
+        <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <div>
+          <h3>Run it yourself</h3>
+          <pre tabindex="0">{(m.commands ?? []).map(wrapCommand).join("\n")}</pre>
+          {scan && <p class="aside">The scan turns one end of the molecule to each angle before optimizing; the transition-state searches start from the minimum and the scan structure on the other side of the barrier.</p>}
+        </div>
+      </div>
+    </section>
+
+    <Files id={id} groups={cards} files={files} />
+  </div>
+</StarlightPage>
+
+<script>
+  import "../../scripts/conformation.js";
+</script>

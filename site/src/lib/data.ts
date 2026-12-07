@@ -43,12 +43,76 @@ export interface Manifest {
   files?: string[];
 }
 
+// Fields every page's manifest has: reactions, molecules and conformations.
+interface Page {
+  id: string;
+  title: string;
+  order: number;
+  chapter: number;
+  chapter_title?: string;
+  section: string;
+  section_title: string;
+  openstax: string;
+  also?: { section: string; title: string; openstax: string }[];
+  summary: string;
+  look_for?: string[];
+  level: string;
+  reshiki_version: string;
+  engine: string;
+  commands?: string[];
+  files?: string[];
+}
+
+// One molecule at its g-xTB minimum (pipeline/molecules.py).
+export interface MoleculeManifest extends Page {
+  kind: "molecule";
+  energy_hartree: number;
+  dipole_debye: number;
+  dipole_book?: number;
+  charges: number[];
+  show_charges?: number[];
+  lowest_frequency_cm1: number;
+  homo_lumo_gap_ev: number;
+  geometry: { name: string; atoms: number[]; value: number; unit: string; book?: number }[];
+  key_orbitals: { orbital: string; index: number; caption: string; energy_ev: number; degenerate: number; pi?: boolean; nodes?: number }[];
+  pi_character: number[] | null;
+  view: number[];
+  orbitals: string;
+  figures: { orbitals: (Drawing & { orbital: string })[] };
+}
+
+// A conformational change: a relaxed dihedral scan, or transition-state paths joined (pipeline/molecules.py).
+export interface ConformationManifest extends Page {
+  kind: "conformation";
+  coordinate: { label: string; unit: string; atoms?: number[]; names?: string[] };
+  x: number[];
+  kcal: number[];
+  frames: string;
+  minima: Record<string, { name: string; kcal: number; xyz: string; lowest_frequency_cm1: number; dihedral?: number }>;
+  // For a scan, `angles` are the two bond angles of the four held atoms, and `scan` the nearest held structure.
+  transition_states: { name: string; kcal: number; xyz: string; imaginary_cm1: number; dihedral?: number; angles?: number[];
+    scan?: { frame: number; kcal: number; angles: number[] } }[];
+  points: { name: string; frame: number; kcal: number }[];
+  book: { label: string; kj: number; kcal: number; compare: string }[];
+  views: { side: number[]; newman?: number[] };
+}
+
+// A card of a page's Files band: a preview (an image, or a curve's SVG path in a 120 × 80 box) and its links.
+export interface Card { image?: string; curve?: string; title: string; text: string; links: [file: string, label: string][] }
+
 const root = join(process.cwd(), "public/data"); // the build runs from the project folder
 
-export const reactions: Manifest[] = readdirSync(root, { withFileTypes: true })
+const all = readdirSync(root, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
-  .map((entry) => JSON.parse(readFileSync(join(root, entry.name, "manifest.json"), "utf8")) as Manifest)
+  .map((entry) => JSON.parse(readFileSync(join(root, entry.name, "manifest.json"), "utf8")) as Manifest | MoleculeManifest | ConformationManifest)
   .sort((a, b) => a.order - b.order);
+
+export const reactions = all.filter((m): m is Manifest => !("kind" in m));
+export const molecules = all.filter((m): m is MoleculeManifest => "kind" in m && m.kind === "molecule");
+export const conformations = all.filter((m): m is ConformationManifest => "kind" in m && m.kind === "conformation");
+export type AnyManifest = (typeof all)[number];
+// Where a page lives: /reactions/<id>/, /molecules/<id>/ or /conformations/<id>/.
+export const pageUrl = (m: AnyManifest) => `/${"kind" in m ? `${m.kind}s` : "reactions"}/${m.id}/`;
 
 // Reaction energy and reverse barrier, to the lowest form of the product found.
 export const reactionKcal = (m: Manifest) => m.product_lowest?.kcal ?? m.energies_kcal.product;

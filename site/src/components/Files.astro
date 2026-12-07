@@ -1,0 +1,38 @@
+---
+// The Files band of a molecule or conformation page: cards with a preview, the zip of everything
+// (wired by src/scripts/figures.js) and every file by name. The reaction pages keep their own version.
+import type { Card } from "../lib/data";
+import { dataUrl } from "../scripts/chem.js";
+interface Props { id: string; groups: [name: string, cards: Card[]][]; files: string[] }
+const { id, groups, files } = Astro.props;
+const url = (file: string) => dataUrl(id, file);
+---
+
+<section class="band" aria-labelledby="filesTitle">
+  <header class="band-head">
+    <h2 id="filesTitle">Files</h2>
+    <p><button type="button" class="btn" id="zipAll">Download everything (.zip)</button> <span id="zipNote" role="status"></span></p>
+  </header>
+  {groups.filter(([, cards]) => cards.length).map(([name, cards]) => (
+    <>
+      <h3>{name}</h3>
+      <ul class="cards">
+        {cards.map((card) => (
+          <li class="card">
+            <div class="card-thumb">
+              {card.image ? <img src={url(card.image)} alt="" loading="lazy" />
+                : card.curve ? <svg viewBox="0 0 120 80" aria-hidden="true"><path d={card.curve} /></svg>
+                : <span class="glyph" aria-hidden="true">{"{ }"}</span>}
+            </div>
+            <p><b>{card.title}</b><span>{card.text}</span>
+              <span class="card-links">{card.links.map(([file, label]) => <a href={url(file)} download={file}>{label}</a>)}</span></p>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
+  <details class="allfiles">
+    <summary>All {files.length} files by name</summary>
+    <ul class="downloads">{files.map((file) => <li><a href={url(file)} download={file}>{file}</a></li>)}</ul>
+  </details>
+</section>

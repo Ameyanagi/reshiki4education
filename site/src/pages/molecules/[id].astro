@@ -1,0 +1,110 @@
+---
+// One molecule at its g-xTB minimum: its key orbitals drawn by ReShiki, its orbital energies, and every
+// orbital in 3D. Data: public/data/<id>/ from pipeline/molecules.py.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import Drawing from "../../components/Drawing.astro";
+import Explorer from "../../components/Explorer.astro";
+import Files from "../../components/Files.astro";
+import { molecules, type Card, type MoleculeManifest } from "../../lib/data";
+import { letter, levelsSvg, minus, num, wrapCommand } from "../../scripts/chem.js";
+
+export const getStaticPaths = () => molecules.map((manifest) => ({ params: { id: manifest.id }, props: { manifest } }));
+interface Props { manifest: MoleculeManifest }
+const { manifest: m } = Astro.props;
+const id = m.id;
+const book = "https://openstax.org/books/organic-chemistry/pages/";
+const orb = JSON.parse(readFileSync(join(process.cwd(), "public/data", id, m.orbitals), "utf8"));
+const atomName = (i: number) => `${orb.atoms[i].el}${i + 1}`;
+const COUNT = ["", "", "two", "three", "four", "five", "six"];
+
+// Figure 1: the key orbitals; Figure 2: all orbital energies.
+const pictures = m.figures.orbitals.map((p, i) => {
+  const key = m.key_orbitals[i];
+  const same = key.degenerate > 1 ? `, one of ${COUNT[key.degenerate] ?? key.degenerate} at this energy` : "";
+  return { files: p, title: key.caption, sub: `${minus(key.orbital)}, ${num(key.energy_ev, 2)} eV${same}`, alt: `${key.caption} (${minus(key.orbital)})` };
+});
+const pi = m.pi_character != null;
+
+const facts: [string, string][] = [
+  ...m.geometry.map((g): [string, string] => [g.name, `${g.value} ${g.unit === "pm" ? "pm" : "°"}${g.book != null ? ` (book: ${g.book}${g.unit === "pm" ? " pm" : "°"})` : ""}`]),
+  ["HOMO–LUMO gap", `${num(m.homo_lumo_gap_ev, 2)} eV`],
+  ["Dipole moment", `${num(m.dipole_debye, 2)} D${m.dipole_book != null ? ` (book: ${m.dipole_book} D)` : ""}`],
+  ...(m.show_charges ?? []).map((a): [string, string] => [`Partial charge on ${atomName(a - 1)}`, num(m.charges[a - 1], 2, true)]),
+  ["Vibrational frequencies", `all real, lowest ${num(m.lowest_frequency_cm1, 0)} cm⁻¹: a minimum`],
+  ["Method", m.level],
+  ["Calculated with", `ReShiki ${m.reshiki_version} (${m.engine})`],
+];
+
+const files = m.files ?? [];
+const cards: [string, Card[]][] = [
+  ["Structures", [
+    { title: "Optimized structure", text: "g-xTB minimum, Cartesian coordinates", links: [["structure.xyz", "XYZ"]] },
+    { title: "Starting structure", text: "Given to the optimization", links: [["input.xyz", "XYZ"]] },
+  ]],
+  ["Orbital pictures", m.figures.orbitals.map((p, i): Card => ({ image: p.png, title: m.key_orbitals[i].caption, text: minus(p.orbital),
+    links: [[p.png!, "PNG"], [p.svg!, "SVG"]] }))],
+  ["Data", [
+    { title: "Orbitals", text: "Basis, coefficients and energies for the 3D view (JSON)", links: [[m.orbitals, "JSON"]] },
+    { title: "Numbers of this page", text: "Energies, geometry, captions and commands (JSON)", links: [["manifest.json", "JSON"]] },
+  ]],
+];
+const zipFiles = [...new Set([...files, "manifest.json"])];
+---
+
+<StarlightPage frontmatter={{ title: m.title, description: m.summary, tableOfContents: false }}>
+  <div class="not-content ro reaction molecule" id="page" data-id={id} data-zip={JSON.stringify(zipFiles)} data-orbitals={m.orbitals}>
+    <p class="crumb">Chapter {m.chapter} <span aria-hidden="true">/</span>
+      <a href={book + m.openstax}>{m.section} {m.section_title}</a>{(m.also ?? []).map((a) => <>, see also <a href={book + a.openstax}>{a.section} {a.title}</a></>)}</p>
+    <p class="lead">{m.summary}</p>
+
+    <div class="figures">
+      <figure class="fig" id="figure-1">
+        <div class="fig-body panels">
+          {pictures.map((p, i) => (
+            <div class="panel">
+              <Drawing id={id} files={p.files} alt={p.alt} raster />
+              <p class="panel-cap"><b>({letter(i)})</b> {p.title}<span>{p.sub}</span></p>
+              <p class="fig-tools"><button type="button" class="linklike" data-show3d={m.key_orbitals[i].index} hidden>Turn it in 3D</button></p>
+            </div>
+          ))}
+        </div>
+        <figcaption><p><b>Figure 1.</b> Key orbitals of {m.title.split(":")[0]}, drawn by ReShiki ({m.level}; surface at |ψ| = 0.04). Blue and orange are the two signs (phases) of the orbital.</p></figcaption>
+      </figure>
+      <figure class="fig fig-half" id="figure-2">
+        <div class="fig-body">
+          <div class="drawing plate irc" data-chart="orbital-energies" role="img" aria-label={`Orbital energies of ${m.title}`} set:html={levelsSvg(m, orb)} />
+        </div>
+        <figcaption><p><b>Figure 2.</b> Orbital energies ({m.level}): every filled orbital, each holding an electron pair, and the empty ones up to the highest pictured. The letters are those of Figure 1.{pi ? " π orbitals are black, σ orbitals grey." : ""} Levels of nearly the same energy sit side by side, each at its own energy.</p>
+          <p class="fig-tools"><a href="#explore">Turn them in 3D</a></p></figcaption>
+      </figure>
+      <section class="look fig-half">
+        <h2>What to look for</h2>
+        <ul>{(m.look_for ?? []).map((text) => <li>{text}</li>)}</ul>
+      </section>
+    </div>
+
+    <Explorer id="explore" mode="orbitals" title="Orbitals in 3D">
+      Every orbital of the molecule, computed on the fly from ReShiki's coefficients: pick one from the list, drag the model to turn it, pinch or Ctrl-scroll to zoom.
+    </Explorer>
+
+    <section class="band calc">
+      <header class="band-head"><h2>Calculation</h2></header>
+      <div class="calc-grid">
+        <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <div>
+          <h3>Run it yourself</h3>
+          <pre tabindex="0">{(m.commands ?? []).map(wrapCommand).join("\n")}</pre>
+          <p class="aside">The book's values are experimental; g-xTB is a fast semiempirical method, in the gas phase.</p>
+        </div>
+      </div>
+    </section>
+
+    <Files id={id} groups={cards} files={files} />
+  </div>
+</StarlightPage>
+
+<script>
+  import "../../scripts/molecule.js";
+</script>

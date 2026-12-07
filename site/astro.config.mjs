@@ -2,7 +2,8 @@ import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import { readFileSync } from "node:fs";
 
-// The sidebar lists the built reactions by chapter, from the pipeline's index.
+// The sidebar lists the built pages by chapter, from the pipeline's index: reactions, and molecules and
+// conformations (entries with a `kind`).
 const index = JSON.parse(readFileSync(new URL("./public/data/index.json", import.meta.url), "utf8"));
 const chapters = [...new Set(index.map((r) => r.chapter))].sort((a, b) => a - b);
 
@@ -26,13 +27,13 @@ export default defineConfig({
         PageTitle: "./src/components/PageTitle.astro",
       },
       sidebar: [
-        { label: "All reactions", link: "/" },
+        { label: "All pages", link: "/" },
         ...chapters.map((chapter) => ({
           label: `Chapter ${chapter}`,
           items: index
             .filter((r) => r.chapter === chapter)
             .sort((a, b) => parseFloat(a.section) - parseFloat(b.section))
-            .map((r) => ({ label: r.title, link: `/reactions/${r.id}/` })),
+            .map((r) => ({ label: r.title, link: `/${r.kind ? `${r.kind}s` : "reactions"}/${r.id}/` })),
         })),
       ],
     }),

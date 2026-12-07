@@ -256,6 +256,7 @@ pre { margin: 0; padding: 0.8rem 0.9rem; background: var(--wash); border-radius:
 @media (max-width: 960px) {
   .row { grid-template-columns: minmax(0, 1fr) auto; }
   .row-scheme { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
+  .row-scheme:empty { display: none; }
 }
 @media (max-width: 560px) {
   .row { grid-template-columns: minmax(0, 1fr); }
@@ -330,3 +331,14 @@ pre { margin: 0; padding: 0.8rem 0.9rem; background: var(--wash); border-radius:
 .hero-figure figcaption { font-size: 0.875rem; line-height: 1.5; text-align: left; }
 #home .chapter:first-of-type { margin-top: 1rem; }
 .ro a.row { color: var(--ink); }
+
+/* Molecule pages: the orbital list carries each orbital's energy. Conformation pages: any number of named
+   structures to jump to, and a second chip on the 3D view. */
+.molecule .tracks button { grid-template-columns: 4.6rem minmax(0, 1fr); }
+.tracks .lvl { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.conformation .stations { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.chart .dot { fill: var(--line); }
+.along-view { left: 10px; }
+.look-more { margin-top: 1.5rem; }
+.row-picture { max-width: 100%; max-height: 6.5rem; width: auto !important; border: 1px solid var(--rule); border-radius: var(--r-card); }
+.row-energy svg line.empty { stroke-dasharray: 4 3; }
