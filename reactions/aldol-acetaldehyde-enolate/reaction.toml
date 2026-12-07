@@ -1,0 +1,48 @@
+title = "Aldol addition: acetaldehyde enolate + acetaldehyde"
+order = 23
+chapter = 23
+section = "23.1"
+section_title = "Carbonyl Condensations: The Aldol Reaction"
+openstax = "23-1-carbonyl-condensations-the-aldol-reaction"
+also = [{ section = "22.6", title = "Reactivity of Enolate Ions", openstax = "22-6-reactivity-of-enolate-ions" }]
+charge = -1
+# GFN2-xTB gives no barrier in the gas phase; in ALPB water g-xTB finds and verifies the TS directly.
+search = "gxtb"
+solvent = "water"
+form = ["1-7"]
+break = []
+summary = """
+The C–C bond-forming step of the aldol reaction: the CH₂ carbon of the acetaldehyde enolate adds to the carbonyl carbon of a second acetaldehyde. \
+The enolate's C=C π electrons become the new C–C σ bond, its oxygen becomes the C=O of an aldehyde, and the acceptor's C=O becomes an alkoxide. \
+Protonation of the alkoxide by water then gives the aldol, 3-hydroxybutanal; that step is not computed here. \
+The calculation is in implicit water (ALPB).\
+"""
+look_for = [
+  "The enolate HOMO is on the CH₂ carbon (50 %) and the oxygen (45 %), with almost nothing on the middle carbon; here the new bond forms at carbon.",
+  "At the TS the forming C···C bond is 2.22 Å and meets the acceptor's C=O at 109°, close to the Bürgi–Dunitz angle.",
+  "Play the path: the enolate C=C becomes a single bond (1.35 → 1.48 Å) and its C–O⁻ becomes the aldehyde C=O (1.30 → 1.22 Å), while the acceptor's C=O becomes the alkoxide C–O⁻ (1.22 → 1.37 Å).",
+]
+gas_phase_note = """
+In the gas phase GFN2-xTB finds no barrier: the enolate and the aldehyde fall straight to the alkoxide. \
+The barrier shown is in implicit water, measured from the complex of the enolate and the aldehyde.\
+"""
+
+[scheme]
+conditions = "H₂O"
+reactants = [{ smiles = "C=C[O-]", label = "" }, { smiles = "CC=O", label = "" }]
+products = [{ smiles = "CC([O-])CC=O", label = "" }]
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "HOMO"
+caption = "Enolate π orbital: on the CH₂ carbon (50 %) and oxygen (45 %), almost none on the middle carbon"
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "LUMO"
+caption = "π*(C=O) of the acceptor acetaldehyde, 58 % on its carbonyl carbon"
+
+[[key_orbitals]]
+geometry = "product"
+orbital = "LUMO"
+caption = "π* of the new aldehyde C=O, formed from the enolate's C–O"

@@ -156,6 +156,54 @@
   "level": "g-xTB, gas phase"
  },
  {
+  "id": "cyanohydrin-cyanide-formaldehyde",
+  "title": "Cyanohydrin formation: cyanide + formaldehyde",
+  "chapter": 19,
+  "section": "19.6",
+  "section_title": "Nucleophilic Addition of HCN: Cyanohydrin Formation",
+  "barrier_kcal": {
+   "forward": 3.17,
+   "reverse": 22.36
+  },
+  "level": "g-xTB, water (ALPB)"
+ },
+ {
+  "id": "saponification-hydroxide-methyl-acetate",
+  "title": "Saponification: hydroxide + methyl acetate",
+  "chapter": 21,
+  "section": "21.6",
+  "section_title": "Chemistry of Esters",
+  "barrier_kcal": {
+   "forward": 9.22,
+   "reverse": 13.74
+  },
+  "level": "g-xTB, water (ALPB)"
+ },
+ {
+  "id": "keto-enol-acetaldehyde-water",
+  "title": "Keto–enol tautomerism: acetaldehyde with two waters",
+  "chapter": 22,
+  "section": "22.1",
+  "section_title": "Keto–Enol Tautomerism",
+  "barrier_kcal": {
+   "forward": 40.09,
+   "reverse": 33.47
+  },
+  "level": "g-xTB, gas phase"
+ },
+ {
+  "id": "aldol-acetaldehyde-enolate",
+  "title": "Aldol addition: acetaldehyde enolate + acetaldehyde",
+  "chapter": 23,
+  "section": "23.1",
+  "section_title": "Carbonyl Condensations: The Aldol Reaction",
+  "barrier_kcal": {
+   "forward": 9.77,
+   "reverse": 12.85
+  },
+  "level": "g-xTB, water (ALPB)"
+ },
+ {
   "id": "methane",
   "kind": "molecule",
   "title": "Methane: four equal C–H bonds",

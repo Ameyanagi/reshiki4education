@@ -1,0 +1,49 @@
+title = "Saponification: hydroxide + methyl acetate"
+order = 21
+chapter = 21
+section = "21.6"
+section_title = "Chemistry of Esters"
+openstax = "21-6-chemistry-of-esters"
+also = [{ section = "21.2", title = "Nucleophilic Acyl Substitution Reactions", openstax = "21-2-nucleophilic-acyl-substitution-reactions" }]
+charge = -1
+# In the gas phase bare hydroxide deprotonates the CH3 group (g-xTB) or adds without a barrier (GFN2-xTB); in ALPB water
+# g-xTB finds and verifies the addition TS directly.
+search = "gxtb"
+solvent = "water"
+form = ["1-12"]
+break = []
+summary = """
+The first step of saponification (basic ester hydrolysis): hydroxide adds to the carbonyl carbon of the ester. \
+The C=O π electrons move onto the carbonyl oxygen, and the trigonal carbon becomes the tetrahedral alkoxide intermediate. \
+Loss of methoxide from this intermediate, the second step of the nucleophilic acyl substitution, is not computed here. \
+The calculation is in implicit water (ALPB).\
+"""
+look_for = [
+  "The reactant LUMO is the C=O π* orbital, 56 % on the carbonyl carbon; the HOMO is a lone pair of hydroxide, 99 % on its oxygen.",
+  "At the TS the forming C···O bond is 2.15 Å; it shortens to 1.46 Å in the intermediate, while C=O stretches from 1.21 to 1.30 Å as it becomes C–O⁻.",
+  "Play the path: the carbonyl carbon turns from trigonal (its other three bond angles sum to 360°) to tetrahedral (333°), and the C–OCH₃ bond lengthens from 1.33 to 1.48 Å.",
+]
+gas_phase_note = """
+Bare hydroxide does not give this step in the gas phase: with g-xTB it removes a proton from the CH₃ group (giving the enolate and water), \
+and with GFN2-xTB it adds to the carbonyl carbon without a barrier. In implicit water the hydroxide is stabilised, and the addition has the barrier shown.\
+"""
+
+[scheme]
+conditions = "H₂O"
+reactants = [{ smiles = "CC(=O)OC", label = "" }, { smiles = "[OH-]", label = "" }]
+products = [{ smiles = "CC([O-])(O)OC", label = "" }]
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "HOMO"
+caption = "Hydroxide lone pair, 99 % on its oxygen (HOMO−1 is the other, equal in energy): the donor orbital"
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "LUMO"
+caption = "π*(C=O) of the ester, 56 % on the carbonyl carbon: the acceptor orbital"
+
+[[key_orbitals]]
+geometry = "product"
+orbital = "HOMO"
+caption = "Lone pair of the former carbonyl oxygen (75 %), now the alkoxide O⁻, with a share on the CH₃ carbon (12 %)"

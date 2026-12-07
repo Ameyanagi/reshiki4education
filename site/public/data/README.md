@@ -22,7 +22,8 @@ Atom and orbital indices are zero-based everywhere. Atom order is that of `react
 | `changing_bonds` | `[[a, b]]` atom pairs: bonds that form, then bonds that break |
 | `reacting_atoms` | Atoms in any changing bond |
 | `key_orbitals` | `[{geometry, orbital, caption}]`; `geometry` is `reactant`, `ts` or `product`, `orbital` is `HOMO`, `HOMO−1`, `LUMO+1`, … at that geometry |
-| `level` | Method, e.g. `g-xTB, gas phase` |
+| `level` | Method, e.g. `g-xTB, gas phase` or `g-xTB, water (ALPB)` |
+| `solvent` | Implicit solvent of the search, orbitals and localized orbitals (`water`), or absent for the gas phase |
 | `energies_kcal` | `{reactant, ts, product}` relative to the reactant, kcal/mol |
 | `barrier_kcal` | `{forward, reverse}` |
 | `imaginary_cm1` | The TS's imaginary frequency (negative) |

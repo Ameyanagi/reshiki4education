@@ -8,7 +8,7 @@ The site is also a test bed for ReShiki: problems found while building it are fi
 
 | Path | Contents |
 | --- | --- |
-| `reactions/<id>/reaction.toml` | Textbook section, bonds formed and broken, charge, scheme SMILES, teaching notes, key orbitals |
+| `reactions/<id>/reaction.toml` | Textbook section, bonds formed and broken, charge, optional `solvent = "water"` (ALPB) and `images`, scheme SMILES, teaching notes, key orbitals |
 | `reactions/<id>/reactant.xyz` | Starting geometry; atom numbers match `form` and `break` |
 | `pipeline/build.py` | Runs `reshiki --cli ts` (GFN2-xTB, then `--refine gxtb`; or g-xTB directly with `search = "gxtb"` and an optional mapped `product.xyz`), `calc --task orbitals`, and the MCP `compose`/`file_save` tools |
 | `molecules/<id>/molecule.toml`, `input.xyz` | One molecule: textbook section, key orbitals (with the π character and node counts the build checks), geometry and dipole beside the book's |

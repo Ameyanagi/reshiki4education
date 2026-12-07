@@ -1,0 +1,48 @@
+title = "Cyanohydrin formation: cyanide + formaldehyde"
+order = 20
+chapter = 19
+section = "19.6"
+section_title = "Nucleophilic Addition of HCN: Cyanohydrin Formation"
+openstax = "19-6-nucleophilic-addition-of-hcn-cyanohydrin-formation"
+also = [{ section = "19.4", title = "Nucleophilic Addition Reactions of Aldehydes and Ketones", openstax = "19-4-nucleophilic-addition-reactions-of-aldehydes-and-ketones" }]
+charge = -1
+# In the gas phase cyanide adds to formaldehyde without a barrier (GFN2-xTB and g-xTB); in ALPB water g-xTB finds the TS directly.
+search = "gxtb"
+solvent = "water"
+form = ["1-5"]
+break = []
+summary = """
+Cyanide adds to the carbonyl carbon of formaldehyde: the C–C bond-forming step of cyanohydrin formation. \
+The C=O π electrons move onto oxygen, and the planar carbonyl carbon becomes the tetrahedral alkoxide. \
+In the textbook reaction HCN then protonates the alkoxide to give the cyanohydrin and regenerates cyanide; that step is not computed here. \
+The calculation is in implicit water (ALPB).\
+"""
+look_for = [
+  "The reactant HOMO is the lone pair on cyanide's carbon (76 %), and the LUMO is π*(C=O), 62 % on the carbonyl carbon: cyanide bonds through carbon.",
+  "At the TS the forming C···C bond is 2.33 Å, and cyanide approaches at 107° to the C=O bond, close to the Bürgi–Dunitz angle.",
+  "Play the path: cyanide starts lying side-on over the carbonyl carbon (C–C≡N 73°), turns end-on as it bonds (123° at the TS, 178° in the product), and C=O lengthens from 1.21 to 1.37 Å.",
+]
+gas_phase_note = """
+In the gas phase cyanide adds to formaldehyde with no barrier (GFN2-xTB and g-xTB): the complex falls straight to the alkoxide, \
+also with a few water molecules hydrogen-bonded to the cyanide (GFN2-xTB). In implicit water there is a small barrier, shown here.\
+"""
+
+[scheme]
+conditions = "H₂O"
+reactants = [{ smiles = "C=O", label = "" }, { smiles = "[C-]#N", label = "" }]
+products = [{ smiles = "N#CC[O-]", label = "" }]
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "HOMO"
+caption = "Lone pair on cyanide's carbon (76 %), pointing away from nitrogen: the donor orbital"
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "LUMO"
+caption = "π*(C=O) of formaldehyde, 62 % on carbon: the acceptor orbital"
+
+[[key_orbitals]]
+geometry = "product"
+orbital = "HOMO"
+caption = "Lone pair of the alkoxide oxygen (79 %), with small shares on the two CH₂ hydrogens (9 % each)"

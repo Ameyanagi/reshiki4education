@@ -1,0 +1,369 @@
+{
+ "id": "cyanohydrin-cyanide-formaldehyde",
+ "title": "Cyanohydrin formation: cyanide + formaldehyde",
+ "order": 20,
+ "chapter": 19,
+ "section": "19.6",
+ "section_title": "Nucleophilic Addition of HCN: Cyanohydrin Formation",
+ "openstax": "19-6-nucleophilic-addition-of-hcn-cyanohydrin-formation",
+ "summary": "Cyanide adds to the carbonyl carbon of formaldehyde: the C–C bond-forming step of cyanohydrin formation. The C=O π electrons move onto oxygen, and the planar carbonyl carbon becomes the tetrahedral alkoxide. In the textbook reaction HCN then protonates the alkoxide to give the cyanohydrin and regenerates cyanide; that step is not computed here. The calculation is in implicit water (ALPB).",
+ "look_for": [
+  "The reactant HOMO is the lone pair on cyanide's carbon (76 %), and the LUMO is π*(C=O), 62 % on the carbonyl carbon: cyanide bonds through carbon.",
+  "At the TS the forming C···C bond is 2.33 Å, and cyanide approaches at 107° to the C=O bond, close to the Bürgi–Dunitz angle.",
+  "Play the path: cyanide starts lying side-on over the carbonyl carbon (C–C≡N 73°), turns end-on as it bonds (123° at the TS, 178° in the product), and C=O lengthens from 1.21 to 1.37 Å."
+ ],
+ "also": [
+  {
+   "section": "19.4",
+   "title": "Nucleophilic Addition Reactions of Aldehydes and Ketones",
+   "openstax": "19-4-nucleophilic-addition-reactions-of-aldehydes-and-ketones"
+  }
+ ],
+ "gas_phase_note": "In the gas phase cyanide adds to formaldehyde with no barrier (GFN2-xTB and g-xTB): the complex falls straight to the alkoxide, also with a few water molecules hydrogen-bonded to the cyanide (GFN2-xTB). In implicit water there is a small barrier, shown here.",
+ "charge": -1,
+ "changing_bonds": [
+  [
+   0,
+   4
+  ]
+ ],
+ "reacting_atoms": [
+  0,
+  4
+ ],
+ "key_orbitals": [
+  {
+   "geometry": "reactant",
+   "orbital": "HOMO",
+   "caption": "Lone pair on cyanide's carbon (76 %), pointing away from nitrogen: the donor orbital"
+  },
+  {
+   "geometry": "reactant",
+   "orbital": "LUMO",
+   "caption": "π*(C=O) of formaldehyde, 62 % on carbon: the acceptor orbital"
+  },
+  {
+   "geometry": "product",
+   "orbital": "HOMO",
+   "caption": "Lone pair of the alkoxide oxygen (79 %), with small shares on the two CH₂ hydrogens (9 % each)"
+  }
+ ],
+ "level": "g-xTB, water (ALPB)",
+ "solvent": "water",
+ "energies_kcal": {
+  "reactant": 0,
+  "ts": 3.17,
+  "product": -19.19
+ },
+ "barrier_kcal": {
+  "forward": 3.17,
+  "reverse": 22.36
+ },
+ "imaginary_cm1": -159.9,
+ "irc_kcal": [
+  0.004,
+  0.004,
+  0.004,
+  0.005,
+  0.006,
+  0.011,
+  0.019,
+  0.03,
+  0.04,
+  0.047,
+  0.053,
+  0.056,
+  0.059,
+  0.061,
+  0.062,
+  0.069,
+  0.087,
+  0.109,
+  0.133,
+  0.159,
+  0.186,
+  0.215,
+  0.247,
+  0.279,
+  0.313,
+  0.348,
+  0.386,
+  0.428,
+  0.478,
+  0.528,
+  0.566,
+  0.593,
+  0.612,
+  0.633,
+  0.707,
+  0.801,
+  0.887,
+  0.981,
+  1.09,
+  1.213,
+  1.344,
+  1.48,
+  1.617,
+  1.754,
+  1.886,
+  2.015,
+  2.139,
+  2.257,
+  2.368,
+  2.472,
+  2.568,
+  2.657,
+  2.74,
+  2.815,
+  2.885,
+  2.947,
+  3.003,
+  3.052,
+  3.094,
+  3.129,
+  3.155,
+  3.171,
+  3.168,
+  3.168,
+  3.143,
+  3.096,
+  3.025,
+  2.924,
+  2.788,
+  2.611,
+  2.389,
+  2.115,
+  1.784,
+  1.393,
+  0.935,
+  0.406,
+  -0.197,
+  -0.879,
+  -1.643,
+  -2.488,
+  -3.413,
+  -4.416,
+  -5.489,
+  -6.625,
+  -7.813,
+  -9.038,
+  -10.281,
+  -11.522,
+  -12.737,
+  -13.899,
+  -14.98,
+  -15.951,
+  -16.787,
+  -17.469,
+  -17.991,
+  -18.366,
+  -18.628,
+  -18.816,
+  -18.94,
+  -18.966,
+  -18.982,
+  -19.003,
+  -19.032,
+  -19.067,
+  -19.098,
+  -19.121,
+  -19.135,
+  -19.153,
+  -19.173,
+  -19.189,
+  -19.192,
+  -19.193,
+  -19.194,
+  -19.194
+ ],
+ "reshiki_version": "0.17.1-nightly.20261207.47723050465.1",
+ "engine": "axtb 0.2.0",
+ "commands": [
+  "reshiki --cli ts --method gxtb --reactant reactant.xyz --form 1-5 --charge -1 --alpb water --out-dir gxtb",
+  "reshiki --cli ts --refine gxtb --ts ts.xyz --reactant reactant.xyz --product product.xyz --charge -1 --alpb water --out-dir ibo",
+  "reshiki --cli path-orbitals --from ibo --json path-orbitals-ibo.json --coefficients"
+ ],
+ "mechanism": {
+  "svg": "mechanism.svg",
+  "png": "mechanism.png",
+  "rsk": "mechanism.rsk"
+ },
+ "structures": {
+  "reactant": "reactant-2d.svg",
+  "ts": "ts-2d.svg",
+  "product": "product-2d.svg"
+ },
+ "names": {
+  "reactant": [
+   "formaldehyde",
+   "cyanide"
+  ],
+  "product": [
+   "cyanomethanolate"
+  ]
+ },
+ "path_orbitals": "path-orbitals.json",
+ "ibo_path": "ibo-path.json",
+ "figures": {
+  "profile": {
+   "svg": "profile.svg",
+   "png": "profile.png",
+   "rsk": "profile.rsk"
+  },
+  "mo": {
+   "reactant": {
+    "svg": "mo-reactant.svg",
+    "png": "mo-reactant.png",
+    "rsk": "mo-reactant.rsk"
+   },
+   "ts": {
+    "svg": "mo-ts.svg",
+    "png": "mo-ts.png",
+    "rsk": "mo-ts.rsk"
+   },
+   "product": {
+    "svg": "mo-product.svg",
+    "png": "mo-product.png",
+    "rsk": "mo-product.rsk"
+   },
+   "status": "axis-unverified"
+  },
+  "orbitals": [
+   {
+    "geometry": "reactant",
+    "orbital": "HOMO",
+    "caption": "Lone pair on cyanide's carbon (76 %), pointing away from nitrogen: the donor orbital",
+    "svg": "orbital-reactant-homo.svg",
+    "png": "orbital-reactant-homo.png",
+    "aspect": 1.203
+   },
+   {
+    "geometry": "reactant",
+    "orbital": "LUMO",
+    "caption": "π*(C=O) of formaldehyde, 62 % on carbon: the acceptor orbital",
+    "svg": "orbital-reactant-lumo.svg",
+    "png": "orbital-reactant-lumo.png",
+    "aspect": 1.203
+   },
+   {
+    "geometry": "product",
+    "orbital": "HOMO",
+    "caption": "Lone pair of the alkoxide oxygen (79 %), with small shares on the two CH₂ hydrogens (9 % each)",
+    "svg": "orbital-product-homo.svg",
+    "png": "orbital-product-homo.png",
+    "aspect": 1.203
+   }
+  ],
+  "ibo": {
+   "pictures": [
+    {
+     "caption": "n C5 → σ C1–C5, reactant",
+     "svg": "ibo-0-reactant.svg",
+     "png": "ibo-0-reactant.png",
+     "aspect": 1.414
+    },
+    {
+     "caption": "n C5 → σ C1–C5, transition state",
+     "svg": "ibo-0-ts.svg",
+     "png": "ibo-0-ts.png",
+     "aspect": 1.414
+    },
+    {
+     "caption": "n C5 → σ C1–C5, product",
+     "svg": "ibo-0-product.svg",
+     "png": "ibo-0-product.png",
+     "aspect": 1.414
+    },
+    {
+     "caption": "π C1=O2 → n O2, reactant",
+     "svg": "ibo-1-reactant.svg",
+     "png": "ibo-1-reactant.png",
+     "aspect": 1.414
+    },
+    {
+     "caption": "π C1=O2 → n O2, transition state",
+     "svg": "ibo-1-ts.svg",
+     "png": "ibo-1-ts.png",
+     "aspect": 1.414
+    },
+    {
+     "caption": "π C1=O2 → n O2, product",
+     "svg": "ibo-1-product.svg",
+     "png": "ibo-1-product.png",
+     "aspect": 1.414
+    },
+    {
+     "caption": "π C5=N6, reactant",
+     "svg": "ibo-2-reactant.svg",
+     "png": "ibo-2-reactant.png",
+     "aspect": 1.414
+    },
+    {
+     "caption": "π C5=N6, transition state",
+     "svg": "ibo-2-ts.svg",
+     "png": "ibo-2-ts.png",
+     "aspect": 1.414
+    },
+    {
+     "caption": "π C5=N6, product",
+     "svg": "ibo-2-product.svg",
+     "png": "ibo-2-product.png",
+     "aspect": 1.414
+    }
+   ]
+  }
+ },
+ "files": [
+  "scheme.png",
+  "scheme.svg",
+  "scheme.rsk",
+  "mechanism.png",
+  "mechanism.svg",
+  "mechanism.rsk",
+  "profile.png",
+  "profile.svg",
+  "profile.rsk",
+  "mo-reactant.png",
+  "mo-reactant.svg",
+  "mo-reactant.rsk",
+  "mo-ts.png",
+  "mo-ts.svg",
+  "mo-ts.rsk",
+  "mo-product.png",
+  "mo-product.svg",
+  "mo-product.rsk",
+  "reactant-2d.svg",
+  "ts-2d.svg",
+  "product-2d.svg",
+  "input.xyz",
+  "reactant.xyz",
+  "ts.xyz",
+  "product.xyz",
+  "irc.xyz",
+  "path-orbitals.json",
+  "orbital-reactant-homo.svg",
+  "orbital-reactant-homo.png",
+  "orbital-reactant-lumo.svg",
+  "orbital-reactant-lumo.png",
+  "orbital-product-homo.svg",
+  "orbital-product-homo.png",
+  "ibo-0-reactant.svg",
+  "ibo-0-reactant.png",
+  "ibo-0-ts.svg",
+  "ibo-0-ts.png",
+  "ibo-0-product.svg",
+  "ibo-0-product.png",
+  "ibo-1-reactant.svg",
+  "ibo-1-reactant.png",
+  "ibo-1-ts.svg",
+  "ibo-1-ts.png",
+  "ibo-1-product.svg",
+  "ibo-1-product.png",
+  "ibo-2-reactant.svg",
+  "ibo-2-reactant.png",
+  "ibo-2-ts.svg",
+  "ibo-2-ts.png",
+  "ibo-2-product.svg",
+  "ibo-2-product.png"
+ ]
+}
