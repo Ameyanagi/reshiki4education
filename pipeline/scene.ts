@@ -12,7 +12,7 @@ export interface Orbitals { atoms: Atom[]; shells: Shell[]; energies_ev: number[
 export interface Picture { geometry?: string; orbital?: string; caption: string; png: string; svg: string; aspect: number }
 interface Scene {
   showOrbitals(list: ({ orbital: number | string; iso?: number; colors?: string[] })[]): Promise<void>;
-  render(options: { rotation: number[]; background: string }): Promise<string>;
+  render(options: { rotation: number[]; background: string; surface?: { fill?: string; mesh?: boolean; opacity?: number } }): Promise<string>;
   close(): Promise<void>;
   warnings: string[];
 }
@@ -22,6 +22,9 @@ const HEADLESS = process.env.RESHIKI_HEADLESS ?? "@ameyanagi/reshiki-headless";
 const { openScene } = (await import(HEADLESS)) as { openScene: OpenScene };
 
 export const ISO = 0.04; // the site's 3D views start at this surface
+// ReShiki's surface look for every still: half see-through, so atoms inside a lobe (methane's lowest orbital,
+// any σ bond) stay visible and both phase colours still read.
+export const SURFACE = { opacity: 50 };
 export const HARTREE_EV = 27.211386;
 const Z: Record<string, number> = { H: 1, B: 5, C: 6, N: 7, O: 8, F: 9, P: 15, S: 16, Cl: 17, Br: 35, I: 53 };
 const SHELL = "spdf";
@@ -64,7 +67,7 @@ export async function draw(text: string, show: { orbital: number | string; iso?:
   const warnings = scene.warnings.filter((w) => !w.startsWith("Charge and spin are not recorded"));
   if (warnings.length) console.log(`  ${stem}: ${warnings.join("; ")}`);
   await scene.showOrbitals(show);
-  const svg = await scene.render({ rotation: rot, background: "#ffffff" });
+  const svg = await scene.render({ rotation: rot, background: "#ffffff", surface: SURFACE });
   await scene.close();
   return { stem, svg };
 }

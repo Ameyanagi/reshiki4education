@@ -155,8 +155,10 @@ export function levelsSvg(manifest, orb) {
     const key = keys.findIndex((o) => o.index === level.i);
     if (key >= 0) labels.push({ key, x: x + BAR / 2, y: yy, ly: yy });
     const ink = pi && !pi[level.i] ? "#9a9a9a" : "#000";
+    // Electrons as half-arrows through the level, as ReShiki's MO diagram draws them: up, then down for a pair.
+    const spins = orb.occupations[level.i] > 1 ? [[x - 7, -1], [x + 7, 1]] : orb.occupations[level.i] > 0 ? [[x, -1]] : [];
     return `<line x1="${x - BAR / 2}" x2="${x + BAR / 2}" y1="${yy}" y2="${yy}" stroke="${ink}" stroke-width="${key >= 0 ? 3 : 2}"/>
-      ${orb.occupations[level.i] > 0 ? `<text x="${x}" y="${yy - 3}" text-anchor="middle" font-size="11" ${font} fill="${ink}">${orb.occupations[level.i] > 1 ? "↑↓" : "↑"}</text>` : ""}`;
+      ${spins.map(([ax, d]) => `<path d="M${ax},${yy - 7 * d} V${yy + 7 * d} M${ax - 3},${yy + 4 * d} L${ax},${yy + 7 * d} L${ax + 3},${yy + 4 * d}" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>`).join("")}`;
   }));
   // Letters right of the levels, bottom up, pushed apart where levels are close.
   labels.sort((a, b) => b.y - a.y);
