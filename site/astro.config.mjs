@@ -4,7 +4,9 @@ import { readFileSync } from "node:fs";
 
 // The sidebar lists the built reactions by chapter, from the pipeline's index.
 const index = JSON.parse(readFileSync(new URL("./public/data/index.json", import.meta.url), "utf8"));
-const chapters = [...new Set(index.map((r) => r.chapter))].sort((a, b) => a - b);
+// Pages that compare reactions, listed with their chapter's reactions.
+const comparisons = [{ chapter: 11, section: "11.4", label: "SN1 and SN2 compared: energy", link: "/compare/sn1-sn2/" }];
+const chapters = [...new Set([...index, ...comparisons].map((r) => r.chapter))].sort((a, b) => a - b);
 
 export default defineConfig({
   output: "static",
@@ -29,10 +31,10 @@ export default defineConfig({
         { label: "All reactions", link: "/" },
         ...chapters.map((chapter) => ({
           label: `Chapter ${chapter}`,
-          items: index
+          items: [...index.map((r) => ({ ...r, label: r.title, link: `/reactions/${r.id}/` })), ...comparisons]
             .filter((r) => r.chapter === chapter)
             .sort((a, b) => parseFloat(a.section) - parseFloat(b.section))
-            .map((r) => ({ label: r.title, link: `/reactions/${r.id}/` })),
+            .map(({ label, link }) => ({ label, link })),
         })),
       ],
     }),

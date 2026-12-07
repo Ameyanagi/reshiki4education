@@ -1,5 +1,5 @@
 // The pipeline's output (public/data, described in public/data/README.md), read at build time.
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 export type Geometry = "reactant" | "ts" | "product";
@@ -46,7 +46,7 @@ export interface Manifest {
 const root = join(process.cwd(), "public/data"); // the build runs from the project folder
 
 export const reactions: Manifest[] = readdirSync(root, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory())
+  .filter((entry) => entry.isDirectory() && existsSync(join(root, entry.name, "manifest.json"))) // a reaction has a manifest
   .map((entry) => JSON.parse(readFileSync(join(root, entry.name, "manifest.json"), "utf8")) as Manifest)
   .sort((a, b) => a.order - b.order);
 

@@ -110,3 +110,12 @@ Intrinsic bond orbitals (IBOs) along the IRC from `reshiki --cli path-orbitals -
 - The overlap of an orbital of one frame with those of the next is c·C⁻¹ (equal to c·S·Cᵀ with the next frame's AO overlap S), which treats the two frames' basis functions as the same. Frames are close enough that the followed orbital's overlap stays above 0.8.
 - Coefficients are sign-aligned to the neighbouring frame, so a lobe keeps its colour along a track. Tracks that are the same orbital at every frame are merged: the key orbital with the longest caption is kept and `also` lists the labels it replaces (in the SN2 reaction `TS HOMO` has `also: ["HOMO"]`), so do not assume a track labelled `HOMO` or `LUMO` exists; look in `also` too.
 - Coefficients have 5 significant figures.
+
+## sn1-sn2/ (comparison page)
+
+Written by `pipeline/sn1_sn2.py`, not `build.py`, and shown at `/compare/sn1-sn2/`. Cl⁻ + R–Br in implicit water
+(g-xTB, ALPB) for R = CH₃ (SN2) and (CH₃)₃C (SN1, two steps through a carbocation–halide ion pair).
+`comparison.json` holds every number the page shows: per group the profile energies (kcal/mol from the relaxed
+R–Br···Cl⁻ complex) and their IRCs, `from_separated` (the complex, R⁺ + Br⁻ and the products from separated
+R–Br + Cl⁻), the backside search result, and `geometry` (C–Br, C–Cl, Cl–C–Br) of every saved XYZ.
+`profile-*.{svg,png,rsk}` are ReShiki's placed energy profiles.
