@@ -105,6 +105,10 @@
   color: var(--sl-color-gray-2);
 }
 
+[data-has-hero] .hero .tagline a {
+  color: var(--sl-color-text-accent);
+}
+
 [data-has-hero] .hero .actions {
   justify-content: flex-start;
   gap: 0.75rem;
