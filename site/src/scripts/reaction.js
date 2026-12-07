@@ -4,7 +4,7 @@
 import { atomShare, orbitalLabel } from "./orbitals.js";
 import { cached, cancelBackground, orbitalMesh } from "./orbital-client.js";
 import { GEOMS, GEOM_NAMES, GEOM_TITLES, byCharacter, dataUrl, esc, letter, minus, niceTicks, num, shortName } from "./chem.js";
-import { onThemeChange, reducedMotion } from "./dom.js";
+import { HEADLESS, onThemeChange, reducedMotion, theme } from "./dom.js";
 import { bindLook, createPanels, createStage, createView, PAIRS } from "./stage.js";
 import { figures as setupFigures } from "./figures.js";
 
@@ -34,6 +34,7 @@ async function main() {
   stationFrame = { reactant: 0, ts: energies.indexOf(Math.max(...energies)), product: energies.length - 1 };
   if (manifest.path_orbitals) path = await json(manifest.path_orbitals).catch(() => null);
   if (manifest.ibo_path && $("explore-ibo")) ibo = await json(manifest.ibo_path).catch(() => null);
+  if (manifest.viewer) await import(/* @vite-ignore */ `${HEADLESS}/src/viewer.js`);
   const canonical = explorer($("explore"), "mo");
   if (ibo) explorer($("explore-ibo"), "ibo");
   // "Turn it in 3D" under a ReShiki orbital picture: follow that orbital in the canonical explorer.
@@ -92,6 +93,7 @@ const swatch = (i) => {
   return `<i class="sw" style="background:linear-gradient(90deg, ${a} 50%, ${b} 50%)"></i>`;
 };
 const atomName = (i) => `${frames[0][i].el}${i + 1}`;
+const hex = (rgb) => `#${rgb.map((c) => c.toString(16).padStart(2, "0")).join("")}`;
 
 /* ---------- One explorer ---------- */
 
@@ -136,6 +138,7 @@ function explorer(root, mode) {
 
   // Compute the shown orbitals at every sampled structure ahead of playback.
   function prepare() {
+    if (viewer) return; // ReShiki's viewer builds its own path samples
     cancelBackground(mode);
     prep = null;
     if (!jobsAt(0).length) return;
@@ -153,6 +156,7 @@ function explorer(root, mode) {
   /* Rendering */
 
   function render() {
+    if (viewer) return renderViewer();
     const jobs = samples().length ? jobsAt(nearestSample(state.frame)) : [];
     const sample = jobs.length ? jobs[0].sample : -1;
     // Localized orbitals come from ReShiki's own IRC run: draw the structure they were computed on.
@@ -190,6 +194,61 @@ function explorer(root, mode) {
     el("stations").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.geom === geom)));
     if (mode === "mo") el("tracks").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.track) === state.track)));
     el("isoControl").hidden = !jobs.length;
+  }
+
+  /* ReShiki's own viewer: a reaction saved from ReShiki with full results (manifest.viewer) */
+
+  // The viewer draws ReShiki's own IRC, which has its own number of frames: a frame of this page's path
+  // maps onto it piecewise, reactant to transition state and transition state to product.
+  function mapFrame(frame, from, to) {
+    const [a, b, c] = from, [x, y, z] = to;
+    const [f0, f1, t0, t1] = frame <= b ? [a, b, x, y] : [b, c, y, z];
+    return Math.round(t0 + ((frame - f0) / (f1 - f0 || 1)) * (t1 - t0));
+  }
+  const ends = () => [stationFrame.reactant, stationFrame.ts, stationFrame.product];
+  const theirs = () => { const p = viewer.scene?.path; return p && [p.reactant ?? 0, p.ts, p.product ?? p.frames - 1]; };
+  // ReShiki follows a canonical orbital from the transition state: name the followed one as it is there.
+  function tsName(ti) {
+    const i = path.tracks[ti].indices[nearestSample(stationFrame.ts)], h = path.homo;
+    return i <= h ? (i === h ? "HOMO" : `HOMO-${h - i}`) : i === h + 1 ? "LUMO" : `LUMO+${i - h - 1}`;
+  }
+
+  function mountViewer() {
+    const v = document.createElement("reshiki-viewer");
+    v.setAttribute("src", file(manifest.viewer.rsk));
+    v.setAttribute("result", String(manifest.viewer.result ?? 0));
+    v.setAttribute("controls", "zoom");
+    v.setAttribute("theme", theme());
+    v.setAttribute("aria-label", mode === "ibo" ? "Localized orbitals along the reaction path" : "Orbital along the reaction path");
+    el("viewer").replaceChildren(v);
+    // A frame stepped in the viewer itself (Page Up or Down) moves this page's path too.
+    v.addEventListener("change", (e) => {
+      const to = theirs();
+      if (!to || e.detail.frame == null) return;
+      const frame = mapFrame(e.detail.frame, to, ends());
+      if (frame !== state.frame) goTo(frame);
+    });
+    v.ready.then(render, (err) => { el("status").textContent = `The 3D view did not load (${err.message}).`; });
+    return v;
+  }
+
+  function renderViewer() {
+    const ticked = mode === "ibo" ? [...state.ibos].sort((a, b) => a - b) : [];
+    const shown = mode === "ibo" ? ticked.map((i) => `ibo:${i}`) : state.track >= 0 ? [tsName(state.track)] : [];
+    const set = (name, value) => { if (viewer.getAttribute(name) !== value) viewer.setAttribute(name, value); };
+    set("orbital", shown.join(" "));
+    // Each localized orbital in its own colour pair, as in the list; a canonical orbital in ReShiki's.
+    if (mode === "ibo") set("colors", ticked.map((i) => PAIRS[i % PAIRS.length].map(hex).join(" ")).join(" "));
+    set("iso", String(state.iso));
+    const to = theirs();
+    if (to) viewer.frame = mapFrame(state.frame, ends(), to);
+    const sample = shown.length && samples().length ? nearestSample(state.frame) : -1;
+    renderReadout(mode === "mo" ? sample : -1);
+    updateCursor();
+    const geom = stationAt(state.frame);
+    el("stations").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.geom === geom)));
+    if (mode === "mo") el("tracks").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.track) === state.track)));
+    el("isoControl").hidden = !shown.length;
   }
 
   function renderReadout(sample) {
@@ -263,6 +322,11 @@ function explorer(root, mode) {
       });
     }
     ul.querySelectorAll("input").forEach((box) => box.addEventListener("change", () => {
+      if (!box.checked && viewer && state.ibos.size === 1) {
+        box.checked = true;
+        el("chartNote").textContent = "Keep one localized orbital ticked: tick another first.";
+        return;
+      }
       if (box.checked && state.ibos.size >= MAX_PANELS) {
         box.checked = false;
         el("chartNote").textContent = `Up to ${MAX_PANELS} localized orbitals at once: untick one first.`;
@@ -311,7 +375,7 @@ function explorer(root, mode) {
     </g>
     <g class="pathaxis">
       <line class="axis" x1="${x0 - PAD}" x2="${x1 + PAD}" y1="${axisY}" y2="${axisY}"/>
-      ${samples().map((f, k) => `<line class="sample${prep?.done[k] ? " ready" : ""}" data-sample="${k}" x1="${x(f)}" x2="${x(f)}" y1="${axisY}" y2="${axisY + 5}"/>`).join("")}
+      ${(viewer ? [] : samples()).map((f, k) => `<line class="sample${prep?.done[k] ? " ready" : ""}" data-sample="${k}" x1="${x(f)}" x2="${x(f)}" y1="${axisY}" y2="${axisY + 5}"/>`).join("")}
       <text class="axis-title" x="${(x0 + x1) / 2}" y="${H - 6}" text-anchor="middle">Reaction path (IRC step)</text>
     </g>`;
 
@@ -463,8 +527,15 @@ function explorer(root, mode) {
       render();
     });
     el("iso").addEventListener("change", () => { stop(); prepare(); drawChart(); });
-    el("resetView").addEventListener("click", () => { stage.fit(frames[stationFrame.ts], manifest.reacting_atoms); view.stages.forEach((s) => s.render()); });
-    onThemeChange(() => view.stages.forEach((s) => { s.retheme(); s.render(); }));
+    el("resetView").addEventListener("click", () => {
+      if (viewer) return viewer.reset();
+      stage.fit(frames[stationFrame.ts], manifest.reacting_atoms);
+      view.stages.forEach((s) => s.render());
+    });
+    onThemeChange(() => {
+      if (viewer) return viewer.setAttribute("theme", theme());
+      view.stages.forEach((s) => { s.retheme(); s.render(); });
+    });
 
     // Drag anywhere on the chart to move along the path; click a line to follow that orbital.
     const svg = el("chartSvg");
@@ -492,9 +563,12 @@ function explorer(root, mode) {
   /* Start */
 
   el("grid").hidden = false;
-  const stage = createStage(el("viewer"), view);
-  const panels = mode === "ibo" ? createPanels(el("iboGrid"), el("viewer"), view) : null;
-  bindLook(root, view);
+  const viewer = manifest.viewer ? mountViewer() : null;
+  const stage = viewer ? null : createStage(el("viewer"), view);
+  const panels = mode === "ibo" && !viewer ? createPanels(el("iboGrid"), el("viewer"), view) : null;
+  // ReShiki's viewer has no surface look of its own yet: Show and Opacity are the site's three.js view's.
+  if (viewer) [el("look"), el("alpha").closest("label")].forEach((node) => { node.hidden = true; });
+  else bindLook(root, view);
   renderStations();
   if (mode === "ibo") {
     // Start with the localized orbitals that move electrons (at least 0.1 e; up to three).
@@ -511,7 +585,7 @@ function explorer(root, mode) {
   }
   el(mode === "ibo" ? "ibos" : "tracks").hidden = mode === "mo" && !path?.tracks.length;
   wire();
-  stage.fit(frames[stationFrame.ts], manifest.reacting_atoms);
+  stage?.fit(frames[stationFrame.ts], manifest.reacting_atoms);
   new ResizeObserver(drawChart).observe(el("chart"));
   // Orbitals along the whole path are computed once the explorer comes near the screen.
   new IntersectionObserver((entries, seen) => {

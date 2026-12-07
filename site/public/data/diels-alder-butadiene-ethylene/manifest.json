@@ -647,7 +647,8 @@
   "ibo-2-ts.svg",
   "ibo-2-ts.png",
   "ibo-2-product.svg",
-  "ibo-2-product.png"
+  "ibo-2-product.png",
+  "path.rsk"
  ],
  "product_lowest": {
   "kcal": -45.88,
@@ -655,5 +656,9 @@
   "name": "half-chair cyclohexene",
   "path_end_name": "boat cyclohexene",
   "source": "conformers/product-half-chair.xyz"
+ },
+ "viewer": {
+  "rsk": "path.rsk",
+  "result": 1
  }
 }

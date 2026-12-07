@@ -66,7 +66,7 @@ const facts = [
 const files = m.files ?? [];
 const has = (file: string) => files.includes(file);
 const DRAWING_NAMES: Record<string, string> = { scheme: "Reaction scheme", mechanism: "Mechanism with curved arrows", profile: "Energy profile (schematic)",
-  orbitals: "Orbital pictures",
+  orbitals: "Orbital pictures", path: "Reaction path with its orbitals (ReShiki's full results)",
   "mo-reactant": "Orbital energy levels of the reactant", "mo-ts": "Orbital energy levels of the transition state", "mo-product": "Orbital energy levels of the product" };
 const e = m.irc_kcal, lo = Math.min(...e), hi = Math.max(...e);
 const curve = e.map((v, i) => `${i ? "L" : "M"}${(10 + (i / (e.length - 1)) * 100).toFixed(1)},${(68 - ((v - lo) / (hi - lo || 1)) * 56).toFixed(1)}`).join("");

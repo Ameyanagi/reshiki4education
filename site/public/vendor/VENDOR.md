@@ -1,6 +1,15 @@
-# Vendored: @ameyanagi/reshiki-headless 0.17.1
+# Vendored: @ameyanagi/reshiki-headless
 
-`reshiki-headless-0.17.1/` is the unmodified npm package, unpacked. The version is in the folder name so that browsers and the CDN never mix files of two versions; `src/scripts/embed.js` names the same folder.
+**Pilot, not for merge as is.** The pages load `reshiki-headless-next/` (the folder `src/scripts/dom.js`
+names), a local build of ReShiki's `main` with `<reshiki-viewer>` and its `colors` attribute, kept out
+of git. Before merging, unpack the first release that ships the viewer as `reshiki-headless-<version>/`,
+name that folder in `dom.js`, remove `reshiki-headless-0.17.1/` and the `.gitignore` line, and update the
+record below. To try the pilot now, build the package in a ReShiki checkout (`scripts/build_wasm.sh`)
+and copy `packages/headless/{src,dist,package.json,README.md}` into `reshiki-headless-next/`.
+
+## 0.17.1 (still in the repository)
+
+`reshiki-headless-0.17.1/` is the unmodified npm package, unpacked. The version is in the folder name so that browsers and the CDN never mix files of two versions; `src/scripts/dom.js` names the folder every script loads.
 
 - Version: 0.17.1 (the `latest` tag on 2026-12-05)
 - Source: https://registry.npmjs.org/@ameyanagi/reshiki-headless/-/reshiki-headless-0.17.1.tgz
@@ -19,5 +28,5 @@ To update, replace the folder with a newer tarball and change this file:
 
 ```sh
 curl -sL https://registry.npmjs.org/@ameyanagi/reshiki-headless/-/reshiki-headless-<version>.tgz | tar xz
-mv package reshiki-headless-<version>   # and change the folder name in src/scripts/embed.js
+mv package reshiki-headless-<version>   # and change the folder name in src/scripts/dom.js
 ```

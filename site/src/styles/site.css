@@ -120,6 +120,9 @@ figcaption p { margin: 0; }
 @media (max-width: 559px) { .ibo-label { font-size: 0.72rem; left: 0.4rem; bottom: 0.3rem; } }
 @media (min-width: 700px) and (max-width: 1499px) { .viewer-frame { aspect-ratio: 16 / 10; } }
 .viewer { position: absolute; inset: 0; }
+/* ReShiki's own viewer (a reaction with manifest.viewer) fills the frame in the site's colours. */
+.viewer reshiki-viewer { height: 100%; --reshiki-viewer-min-height: 0; --reshiki-viewer-ink: var(--ink);
+  --reshiki-viewer-muted: var(--muted); --reshiki-viewer-border: var(--rule); --reshiki-viewer-accent: var(--accent); --reshiki-viewer-bar: transparent; }
 .ibo-grid:not([hidden]) { display: grid; grid-auto-rows: minmax(0, 1fr); }
 .ibo-panel { position: relative; min-width: 0; min-height: 0; box-shadow: -1px -1px 0 var(--rule); }
 .ibo-panel canvas { position: absolute; inset: 0; }

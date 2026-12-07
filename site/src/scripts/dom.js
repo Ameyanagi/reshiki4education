@@ -1,5 +1,8 @@
 // What the pages' scripts share in the browser: the theme, motion preference and ReShiki drawings.
 const root = document.documentElement;
+// @ameyanagi/reshiki-headless, unmodified, from public/vendor (see VENDOR.md). The version is in the
+// folder name, so caches stay right; every script loads this one copy.
+export const HEADLESS = `${location.origin}/vendor/reshiki-headless-next`;
 export const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Starlight keeps the chosen theme (light, dark or the system's) in data-theme on <html>.
 export const theme = () => (root.dataset.theme === "light" ? "light" : "dark");
