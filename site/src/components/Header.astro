@@ -5,6 +5,7 @@ import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
 const isHome = Astro.url.pathname === "/";
 ---
 
+<p class="dev-banner" role="note"><b>Under development</b> — this is an unofficial concept demo. Energies and calculations may be incorrect.</p>
 <div class:list={["site-header", { "home-header": isHome }]}>
   <a class="wordmark" href="/" aria-label="Reaction Orbitals home"><span class="brand-mark" aria-hidden="true"></span>Reaction Orbitals</a>
   <a class="made-with" href="https://reshiki.com/">Made with ReShiki</a>
