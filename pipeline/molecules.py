@@ -378,7 +378,7 @@ def conformation(rid: str, version: str) -> dict:
             minimum(name, None if m["start"] == "input" else frames[angles.index(m["start"])], m["name"])
         for t in spec.get("transition_states", []):
             search(t, out / f"{t['reactant']}.xyz", work / f"frame-{t['product']:03d}.xyz")
-        coordinate = {"label": spec["coordinate"], "unit": "°", "atoms": idx}
+        coordinate = {"label": spec["coordinate"], "unit": "°", "atoms": idx, "names": [f"{start[a][0]}{a + 1}" for a in idx]}
         x = angles
         fixed = ",".join(str(a + 1) for a in idx)
         commands = [

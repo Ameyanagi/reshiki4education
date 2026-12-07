@@ -8,10 +8,13 @@
  "section_title": "Conformations of Ethane",
  "openstax": "3-6-conformations-of-ethane",
  "summary": "Turning one CH₃ group of ethane about the C–C bond takes the molecule from staggered, the lowest-energy conformation, through eclipsed, the highest, and back. Each point of the graph is one g-xTB optimization with the H–C–C–H dihedral angle held at that value.",
- "look_for": [],
+ "look_for": [
+  "Three staggered minima (60°, 180°, 300°) and three eclipsed maxima (0°, 120°, 240°): turning one CH₃ group by 120° gives the same conformation back.",
+  "Look down the C–C bond: in staggered ethane each front C–H bond sits between two back ones; in eclipsed ethane they line up."
+ ],
  "also": [],
  "level": "g-xTB, gas phase",
- "reshiki_version": "0.17.1-nightly.20261207.47723050465.1",
+ "reshiki_version": "0.17.1-nightly.20261205.47468012015.1",
  "engine": "axtb 0.2.0",
  "coordinate": {
   "label": "H–C–C–H dihedral angle",
@@ -21,6 +24,12 @@
    0,
    1,
    5
+  ],
+  "names": [
+   "H3",
+   "C1",
+   "C2",
+   "H6"
   ]
  },
  "x": [
@@ -126,10 +135,10 @@
  ],
  "book": [
   {
-   "label": "Rotation barrier, experiment",
+   "label": "Rotation barrier",
    "kj": 12,
    "kcal": 2.9,
-   "compare": "barrier"
+   "compare": "eclipsed"
   }
  ],
  "views": {

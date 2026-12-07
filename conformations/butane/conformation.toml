@@ -11,7 +11,10 @@ summary = """
 Rotation about butane's central C2–C3 bond passes through two kinds of staggered conformation, anti and gauche, \
 and two kinds of eclipsed one. Each point of the graph is one g-xTB optimization with the four carbons held in place at that dihedral angle.\
 """
-look_for = []
+look_for = [
+    "Two kinds of minimum: anti at 180°, the lowest, and gauche near 60° and 300°, where the two CH₃ groups are neighbours.",
+    "Two kinds of maximum: a CH₃ group eclipsing an H near 120° and 240°, and the two CH₃ groups eclipsing each other at 0°, the highest point.",
+]
 
 [minima.anti]
 name = "anti"
@@ -44,7 +47,7 @@ kj = 16
 kcal = 3.8
 compare = "eclipsed, CH₃ ↔ H"
 [[book]]
-label = "Eclipsed (CH₃ ↔ CH₃) above anti, estimate"
+label = "Eclipsed (CH₃ ↔ CH₃) above anti (the book's estimate)"
 kj = 19
 kcal = 4.5
 compare = "eclipsed, CH₃ ↔ CH₃"

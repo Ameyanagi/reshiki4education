@@ -8,7 +8,10 @@
  "section_title": "Axial and Equatorial Bonds in Cyclohexane",
  "openstax": "4-6-axial-and-equatorial-bonds-in-cyclohexane",
  "summary": "In a ring-flip, one chair of cyclohexane turns into the other: every axial hydrogen becomes equatorial and every equatorial one axial. The ring does not flip in one step. It passes over a half-chair transition state into the twist-boat, a shallow minimum, and over a second half-chair into the other chair. The graph joins the two computed reaction paths (IRCs).",
- "look_for": [],
+ "look_for": [
+  "Along the path the chair passes through a half-chair into the twist-boat, then through a second half-chair into the other chair.",
+  "Follow one hydrogen while it plays: every axial H of the first chair is equatorial in the flipped chair, and every equatorial H is axial."
+ ],
  "also": [
   {
    "section": "4.5",
@@ -17,7 +20,7 @@
   }
  ],
  "level": "g-xTB, gas phase",
- "reshiki_version": "0.17.1-nightly.20261207.47723050465.1",
+ "reshiki_version": "0.17.1-nightly.20261205.47468012015.1",
  "engine": "axtb 0.2.0",
  "coordinate": {
   "label": "Ring-flip path (IRC step)",
