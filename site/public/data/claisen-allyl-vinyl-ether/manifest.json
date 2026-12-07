@@ -358,7 +358,7 @@
   -21.233,
   -21.234
  ],
- "reshiki_version": "0.17.1-nightly.20261205.47468012015.1",
+ "reshiki_version": "0.17.1-nightly.20261207.47723050465.1",
  "engine": "axtb 0.2.0",
  "commands": [
   "reshiki --cli ts --reactant reactant.xyz --form 1-6 --break 3-4 --charge 0 --out-dir gfn2",
@@ -385,6 +385,7 @@
   ]
  },
  "path_orbitals": "path-orbitals.json",
+ "ibo_path": "ibo-path.json",
  "figures": {
   "profile": {
    "svg": "profile.svg",
@@ -443,7 +444,6 @@
     "aspect": 1.117
    }
   ],
-  "animation": null,
   "ibo": {
    "pictures": [
     {
@@ -565,6 +565,5 @@
   "name": "the lowest pent-4-enal rotamer found",
   "path_end_name": "a higher pent-4-enal rotamer",
   "source": "conformers/product-rotamer.xyz"
- },
- "ibo_path": "ibo-path.json"
+ }
 }

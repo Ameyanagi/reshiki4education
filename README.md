@@ -1,6 +1,6 @@
 # Reaction Orbitals
 
-A companion site to OpenStax [*Organic Chemistry: A Tenth Edition*](https://openstax.org/details/books/organic-chemistry) (McMurry). Each page follows one textbook reaction through its transition state: the scheme (PNG, SVG and editable `.rsk`), g-xTB structures (XYZ), the IRC energy profile, and molecular orbitals you can click through in 3D. Everything is calculated with the [ReShiki](https://github.com/Ameyanagi/ReShiki) nightly.
+A companion site to OpenStax [*Organic Chemistry: A Tenth Edition*](https://openstax.org/details/books/organic-chemistry) (McMurry; [free PDF](https://assets.openstax.org/oscms-prodcms/media/documents/organic-chemistry_-_WEB.pdf)). Each page follows one textbook reaction through its transition state: the scheme (PNG, SVG and editable `.rsk`), g-xTB structures (XYZ), the IRC energy profile, and molecular orbitals you can click through in 3D. Everything is calculated with the [ReShiki](https://github.com/Ameyanagi/ReShiki) nightly.
 
 The site is also a test bed for ReShiki: problems found while building it are filed on ReShiki's issue tracker with evidence in [ReShiki-evidence](https://github.com/Ameyanagi/ReShiki-evidence).
 
@@ -17,7 +17,7 @@ The site is also a test bed for ReShiki: problems found while building it are fi
 
 ## Rebuild the data
 
-Needs a ReShiki build with xTB (the macOS nightly at `/Applications/ReShiki.app`, or set `RESHIKI`).
+Needs a ReShiki build with xTB and `path-orbitals`: nightly 0.17.1-nightly.20261207 or later, at `/Applications/ReShiki.app` or set by `RESHIKI`. The orbital pictures need `@ameyanagi/reshiki-headless` with `openScene`, which npm does not have yet (0.17.1); until it does, set `RESHIKI_HEADLESS` to `packages/headless/src/index.js` of a ReShiki checkout built with `scripts/build_wasm.sh`.
 
 ```sh
 uv run pipeline/build.py                 # every reaction

@@ -638,7 +638,7 @@
   -21.983,
   -21.983
  ],
- "reshiki_version": "0.17.1-nightly.20261205.47468012015.1",
+ "reshiki_version": "0.17.1-nightly.20261207.47723050465.1",
  "engine": "axtb 0.2.0",
  "commands": [
   "reshiki --cli ts --method gxtb --reactant reactant.xyz --product product.xyz --charge 0 --out-dir gxtb",
@@ -664,6 +664,7 @@
   ]
  },
  "path_orbitals": "path-orbitals.json",
+ "ibo_path": "ibo-path.json",
  "figures": {
   "profile": {
    "svg": "profile.svg",
@@ -714,7 +715,6 @@
     "aspect": 1.084
    }
   ],
-  "animation": null,
   "ibo": {
    "pictures": [
     {
@@ -826,6 +826,5 @@
   "ibo-2-ts.png",
   "ibo-2-product.svg",
   "ibo-2-product.png"
- ],
- "ibo_path": "ibo-path.json"
+ ]
 }
