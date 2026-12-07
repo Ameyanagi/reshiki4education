@@ -70,7 +70,7 @@ const feature = reactions.findLast((r) => r.key_orbitals?.some((k) => k.geometry
               </a></li>
             );
           }
-          const picture = r.kind === "molecule" ? r.figures.orbitals.find((o) => o.orbital === "HOMO") ?? r.figures.orbitals[0] : undefined;
+          const picture = r.kind === "molecule" ? r.figures.orbitals.find((o) => o.orbital === (r.featured ?? "HOMO")) ?? r.figures.orbitals[0] : undefined;
           const top = r.kind === "molecule" ? 52 - r.homo_lumo_gap_ev * gapScale : 0;
           return (
             <li><a class="row" href={pageUrl(r)}>

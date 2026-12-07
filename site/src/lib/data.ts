@@ -73,6 +73,7 @@ export interface MoleculeManifest extends Page {
   unpaired?: number; // a radical's unpaired electrons: the orbitals are then the α-spin set
   charges: number[];
   show_charges?: number[];
+  featured?: string; // the orbital the home page shows; the HOMO when absent
   lowest_frequency_cm1: number;
   homo_lumo_gap_ev: number;
   geometry: { name: string; atoms: number[]; value: number; unit: string; book?: number }[];

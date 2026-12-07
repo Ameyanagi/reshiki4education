@@ -62,6 +62,7 @@ One molecule at its g-xTB minimum (`calculate --task opt+freq`), with `kind: "mo
 | --- | --- |
 | `energy_hartree`, `dipole_debye`, `charges`, `homo_lumo_gap_ev`, `lowest_frequency_cm1` | From the optimization; all frequencies are real |
 | `dipole_book`, `show_charges` | The book's dipole moment (D) and the atoms whose partial charges the page lists, when `molecule.toml` gives them |
+| `featured` | The orbital the home page shows for the molecule, when it is not the HOMO |
 | `charge`, `unpaired` | An ion's charge and a radical's unpaired electrons (`--charge`, `--uhf`), present only when not zero. An ion's page gives its charge instead of its dipole moment (which depends on the origin); for a radical, `orbitals.json` holds the α-spin orbitals (occupations of 1) and the page leaves out the gap, which `calculate` takes across both spins |
 | `geometry` | `[{name, atoms, value, unit, book?}]`: bond lengths (pm) and angles (°) of the minimum, with the book's value where it gives one |
 | `key_orbitals` | `[{orbital, index, caption, energy_ev, degenerate, pi?, nodes?, atom_shares, p_coefficients?}]`: the pictured orbitals. `degenerate` counts orbitals within 0.02 eV; `pi` and `nodes` (sign changes of the p coefficients along the π atoms) are checked by the build against `molecule.toml` |

@@ -21,6 +21,7 @@ look_for = [
   "The two C–C bonds have the same length, between ethylene's C=C (134 pm, Section 1.8) and ethane's C–C (153 pm, Section 1.7).",
 ]
 
+featured = "LUMO"  # the home page shows this orbital
 [[geometry]]
 name = "C1–C2 bond"
 atoms = [1, 2]

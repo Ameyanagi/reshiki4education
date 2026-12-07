@@ -21,6 +21,7 @@ look_for = [
   "The partial charge on the central carbon is much less than +1. The methyl groups take most of the positive charge: the inductive effect of Figure 7.12.",
 ]
 
+featured = "LUMO"  # the home page shows this orbital
 [[geometry]]
 name = "C–C bond"
 atoms = [1, 2]

@@ -290,7 +290,7 @@ def molecule(rid: str, version: str) -> dict:
         **({"charge": charge} if charge else {}),
         **({"unpaired": uhf} if uhf else {}),
         "dipole_debye": round(value["dipole_debye"], 2),
-        **{k: spec[k] for k in ("dipole_book", "show_charges") if k in spec},
+        **{k: spec[k] for k in ("dipole_book", "show_charges", "featured") if k in spec},
         "charges": value["charges"],
         "lowest_frequency_cm1": round(min(freqs), 1),
         "homo_lumo_gap_ev": round(value["homo_lumo_gap_ev"], 2),
