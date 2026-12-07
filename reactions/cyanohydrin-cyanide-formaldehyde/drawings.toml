@@ -33,11 +33,9 @@ carbons = [1, 2, 7, 8, 13, 14]
 hide_charge = [7]
 steps = [{ arrow = 0, reactants = [[0, 1], [2, 3, 4, 5]], products = [[12, 13, 14, 15, 16, 17]] }]
 arrows = [[5.0, 0.0, 6.6, 0.0], [12.4, 0.0, 14.0, 0.0]]
-lone_pairs = [[0, 180], [1, 0], [3, 180, 270], [6, 180], [12, 180], [15, 180, 270, 0]]
-charge_at = [[1, 295], [15, 315]]
 partial = [[7, "-", 270], [9, "-", 205]]
 curved = [
-  [1.55, -0.12, 3.15, -0.15, 0.35],    # cyanide carbon lone pair to the carbonyl carbon: C–C forms
+  [1.45, -0.09, 3.15, -0.15, 0.35],    # cyanide carbon lone pair to the carbonyl carbon: C–C forms
   [3.48, -0.55, 3.95, -0.6, 4.0, -1.05, 3.68, -1.15],    # C=O π onto oxygen
 ]
 brackets = [[6.9, -2.0, 11.8, 1.6, "‡"]]

@@ -31,11 +31,9 @@ carbons = [7]
 hide_charge = [7]
 steps = [{ arrow = 0, reactants = [[0, 1], [2, 3, 4]], products = [[10, 11, 12, 13, 14]] }]
 arrows = [[4.3, 0.0, 5.7, 0.0], [12.3, 0.0, 13.7, 0.0]]
-lone_pairs = [[1, 0, 90, 270], [3, 270, 0], [11, 45, 135], [14, 250, 340, 60]]
-charge_at = [[1, 315], [14, 300]]
 partial = [[6, "-", 270], [8, "-", 270]]
 curved = [
-  [0.45, -0.1, 2.05, -0.1, 0.35],    # HO⁻ lone pair to the back of carbon: the new C–O bond
+  [0.35, -0.08, 2.05, -0.1, 0.35],    # HO⁻ lone pair to the back of carbon: the new C–O bond
   [2.8, -0.08, 2.85, -0.75, 3.25, -0.95, 3.4, -0.45],    # C–O bond onto the ring oxygen: the ring opens
 ]
 brackets = [[6.1, -1.4, 11.6, 1.7, "‡"]]

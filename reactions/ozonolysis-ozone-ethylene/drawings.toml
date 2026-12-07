@@ -29,10 +29,8 @@ bonds = [
 ]
 steps = [{ arrow = 0, reactants = [[0, 1], [2, 3, 4]], products = [[10, 11, 12, 13, 14]] }]
 arrows = [[4.5, 0.0, 6.5, 0.0], [11.7, 0.0, 13.7, 0.0]]
-lone_pairs = [[2, 165, 250, 330], [3, 0], [4, 80, 150], [12, 240, 320], [13, 330, 30], [14, 40, 120]]
-charge_at = [[2, 290]]
 curved = [
-  [1.6, -1.1, 0.45, -0.8, 0.35],    # O⁻ lone pair to the near carbon: the first C–O bond
+  [1.64, -1.11, 0.45, -0.8, 0.35],    # O⁻ lone pair to the near carbon: the first C–O bond
   [0.12, 0.1, 1.55, 0.95, -0.35],    # C=C π to the far oxygen: the second C–O bond
   [2.62, 0.6, 3.1, 0.35, -0.8],    # O=O π onto the central O⁺
 ]

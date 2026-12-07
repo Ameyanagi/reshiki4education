@@ -26,9 +26,10 @@ final .rsk, .svg and .png. The energy profile and the MO diagrams are ReShiki's 
     maps     = [[atom, number]]                    reaction atom-map numbers: the same number on a reactant atom and
                                                    the product atom it becomes (needed when both are one compound)
     show_maps = true                               print the map numbers (ReShiki's default; off here unless asked)
-    lone_pairs = [[atom, angle, ...]]              degrees, 0 right, 90 down
+    lone_pairs = [[atom, angle, ...]]              degrees, 0 right, 90 down; only where the reaction is about a lone
+                                                   pair (nitrogen inversion): curved arrows start at the atom instead
     partial  = [[atom, "+" or "-", angle]]         δ+ / δ− marks
-    charge_at = [[atom, angle]]                    where an atom's charge is printed, to keep it off its lone pairs
+    charge_at = [[atom, angle]]                    where an atom's charge is printed, to keep it off an arrow or bond
     curved   = [[x1, y1, x2, y2, bend]]            electron-pair arrows; bend is the bulge as a fraction of the
                                                    length, positive to the left of the direction of travel;
                                                    or [x1, y1, cx1, cy1, cx2, cy2, x2, y2] with Bézier controls
@@ -76,7 +77,8 @@ def sketch(spec: dict) -> dict:
 
 
 def subset(spec: dict, keep: list[int]) -> dict:
-    """The part of a drawing made of the given atoms: one species or one panel of the mechanism."""
+    """The part of a drawing made of the given atoms: one species or one panel of the mechanism. Lone pairs
+    are left out: a structure on its own has no curved arrow that needs one."""
     index = {old: new for new, old in enumerate(keep)}
     xs = [spec["atoms"][i][1] for i in keep]
     bonds = [(k, b) for k, b in enumerate(spec.get("bonds", [])) if b[0] in index and b[1] in index]
@@ -86,7 +88,7 @@ def subset(spec: dict, keep: list[int]) -> dict:
         "captions": [c for c in spec.get("captions", []) if min(xs) < c[1] < max(xs)],
         "carbons": [index[i] for i in spec.get("carbons", []) if i in index],
         "hide_charge": [index[i] for i in spec.get("hide_charge", []) if i in index],
-        **{k: [[index[m[0]], *m[1:]] for m in spec.get(k, []) if m[0] in index] for k in ("lone_pairs", "partial", "charge_at", "maps")},
+        **{k: [[index[m[0]], *m[1:]] for m in spec.get(k, []) if m[0] in index] for k in ("partial", "charge_at", "maps")},
         "brackets": [b for b in spec.get("brackets", []) if b[0] < min(xs) and max(xs) < b[2]],
     }
 
@@ -105,7 +107,7 @@ def decorate(doc: dict, spec: dict) -> None:
         rx = (0.36 if len(atom["element"]) == 1 else 0.5) * WORLD
         ry = 0.4 * WORLD
         if kind != "lone_pair":
-            pad = (0.5 if kind == "charge" else 0.1) * WORLD
+            pad = (0.2 if kind == "charge" else 0.1) * WORLD
             rx, ry = rx + pad, ry + pad
         marks = atom.setdefault("marks", [])
         marks.append(

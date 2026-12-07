@@ -22,11 +22,10 @@ hide_charge = [6]
 steps = [{ arrow = 0, reactants = [[0, 1], [2, 3, 4, 5]], products = [[12, 13], [14], [15]] }]
 arrows = [[4.9, 0.0, 6.2, 0.0], [14.0, 0.0, 15.3, 0.0]]
 captions = [["+", 19.55, -0.3], ["+", 22.35, -0.3]]
-lone_pairs = [[0, 306, 90, 220], [5, 180, 255, 330], [15, 0, 90, 180, 270]]
-charge_at = [[0, 30], [15, 315]]
 partial = [[6, "-", 60], [11, "-", 0]]
+charge_at = [[0, 60]]
 curved = [
-  [0.1, 2.15, 0.6, 1.65, -0.5],     # O lone pair to the β H: O–H forms
+  [0.0, 2.3, 0.6, 1.65, -0.5],     # O lone pair to the β H: O–H forms
   [1.0, 0.75, 2.25, 0.15, -0.5],    # C–H bond to C–C: the new π bond
   [3.45, -0.55, 4.2, -1.0, -0.6], # C–Br bond to Br: bromide leaves
 ]

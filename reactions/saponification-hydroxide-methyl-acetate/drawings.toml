@@ -30,11 +30,9 @@ bonds = [
 hide_charge = [7]
 steps = [{ arrow = 0, reactants = [[0, 1], [2, 3, 4, 5, 6]], products = [[13, 14, 15, 16, 17, 18]] }]
 arrows = [[5.4, 0.0, 7.0, 0.0], [13.5, 0.0, 15.1, 0.0]]
-lone_pairs = [[1, 0, 90, 270], [3, 180, 270], [5, 30, 150], [11, 30, 150], [13, 90, 270], [15, 180, 270, 0], [17, 270, 100]]
-charge_at = [[1, 315], [15, 315]]
 partial = [[7, "-", 270], [9, "-", 205]]
 curved = [
-  [0.45, -0.1, 2.4, -0.12, 0.3],    # hydroxide lone pair to the carbonyl carbon: C–O forms
+  [0.35, -0.08, 2.4, -0.12, 0.3],    # hydroxide lone pair to the carbonyl carbon: C–O forms
   [2.68, -0.5, 3.25, -0.5, 3.35, -0.95, 2.98, -1.02],    # C=O π onto oxygen
 ]
 brackets = [[7.7, -2.0, 13.0, 1.6, "‡"]]
