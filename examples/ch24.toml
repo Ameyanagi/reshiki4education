@@ -1,0 +1,109 @@
+[[example]]
+id = "we-24-1-reductive-amination-phenylethylamine"
+section = "24.6"
+source = "Worked Example 24.1"
+title = "Reductive amination: phenylacetaldehyde + methylamine"
+reactants = ["O=CCc1ccccc1", "CN"]
+products = ["CNCCc1ccccc1"]
+conditions = "NaBH₄"
+note = "Methylamine and the aldehyde form an imine, which NaBH₄ reduces as it forms; the aldehyde carbon becomes the CH₂ bonded to nitrogen, giving a secondary amine."
+
+[[example]]
+id = "we-24-2-hofmann-methylbenzylamine"
+section = "24.6"
+source = "Worked Example 24.2"
+title = "Hofmann rearrangement route to o-methylbenzylamine"
+reactants = ["Cc1ccccc1CC(=O)O"]
+products = ["Cc1ccccc1CN"]
+conditions = "1. SOCl₂\n2. NH₃\n3. Br₂, NaOH, H₂O"
+note = "The acid is converted to a primary amide, and in the Hofmann rearrangement the o-methylbenzyl group migrates to nitrogen to form an isocyanate. Water adds to give a carbamic acid, which loses CO₂ to yield the primary amine."
+
+[[example]]
+id = "24-30-gabriel-isopentylamine"
+section = "24.6"
+source = "Problem 24-30"
+title = "Gabriel synthesis from 1-chloro-3-methylbutane"
+reactants = ["CC(C)CCCl"]
+products = ["CC(C)CCN"]
+conditions = "1. Sodium phthalimide\n2. OH⁻, H₂O"
+note = "The phthalimide anion alkylates once by SN2 and cannot react again, so overalkylation is avoided; basic hydrolysis then frees the primary amine."
+
+[[example]]
+id = "24-33-curtius-allylamine"
+section = "24.6"
+source = "Problem 24-33"
+title = "Curtius rearrangement of 3-butenoyl chloride"
+reactants = ["ClC(=O)CC=C"]
+products = ["NCC=C"]
+conditions = "1. NaN₃\n2. H₂O, heat"
+note = "Azide replaces chloride to give an acyl azide; on heating, N₂ is lost as the allyl group shifts to nitrogen, and water converts the isocyanate to the amine plus CO₂."
+
+[[example]]
+id = "24-64-dibromobutane-methylpyrrolidine"
+section = "24.6"
+source = "Problem 24-64"
+title = "1,4-Dibromobutane + methylamine"
+reactants = ["BrCCCCBr", { smiles = "CN", label = "1 equiv" }]
+products = ["CN1CCCC1"]
+conditions = "NaOH, H₂O"
+note = "Methylamine displaces one bromide by SN2; the secondary amine formed then attacks the other end of the chain, closing a five-membered ring."
+
+[[example]]
+id = "we-24-3-hofmann-elimination-ethylene"
+section = "24.7"
+source = "Worked Example 24.3"
+title = "Hofmann elimination: loss of ethylene"
+reactants = ["CCNC(CC)C1CCCCC1"]
+products = ["CCC(N(C)C)C1CCCCC1", "C=C"]
+conditions = "1. Excess CH₃I\n2. Ag₂O, H₂O, heat"
+note = "Excess CH₃I installs two methyl groups on nitrogen, forming a quaternary ammonium salt. Hydroxide abstracts a β hydrogen from the terminal CH₃ of the N-ethyl group, giving ethylene and a tertiary amine bearing two N-methyl groups."
+
+[[example]]
+id = "24-39-choline-from-ethylene-oxide"
+section = "24.7"
+source = "Problem 24-39"
+title = "Trimethylamine + ethylene oxide: choline"
+reactants = ["CN(C)C", "C1CO1"]
+products = ["C[N+](C)(C)CCO"]
+conditions = "H₂O"
+note = "The amine's lone pair opens the strained epoxide by SN2 at carbon; the alkoxide is protonated, leaving a quaternary ammonium ion with a 2-hydroxyethyl group."
+
+[[example]]
+id = "24-62-hofmann-elimination-hexene"
+section = "24.7"
+source = "Problem 24-62"
+title = "Hofmann elimination of N-(2-hexyl)aniline"
+reactants = ["CCCCC(C)Nc1ccccc1"]
+products = [{ smiles = "C=CCCCC", label = "major" }, "CN(C)c1ccccc1"]
+conditions = "1. Excess CH₃I\n2. Ag₂O, H₂O, heat"
+note = "Hofmann elimination occurs on the hexan-2-yl group. Hydroxide abstracts a β hydrogen from its less hindered terminal CH₃, giving 1-hexene as the major alkene and releasing N,N-dimethylaniline."
+
+[[example]]
+id = "we-24-4-m-hydroxyacetophenone"
+section = "24.8"
+source = "Worked Example 24.4"
+title = "Benzene → m-hydroxyacetophenone"
+reactants = ["c1ccccc1"]
+products = ["CC(=O)c1cccc(O)c1"]
+conditions = "1. CH₃COCl, AlCl₃\n2. HNO₃, H₂SO₄\n3. SnCl₂, H₃O⁺\n4. HNO₂, H₂SO₄\n5. Cu₂O, Cu(NO₃)₂, H₂O"
+note = "The acetyl group directs nitration to the meta position. The resulting nitro group is reduced to an aryl amine, which is diazotized before the diazonium group is replaced with OH to give m-hydroxyacetophenone."
+
+[[example]]
+id = "24-61-sandmeyer-bromochlorobenzene"
+section = "24.8"
+source = "Problem 24-61"
+title = "Sandmeyer reaction of p-bromoaniline"
+reactants = ["Nc1ccc(Br)cc1"]
+products = ["Clc1ccc(Br)cc1"]
+conditions = "1. HNO₂, H₂SO₄\n2. CuCl, HCl"
+note = "Nitrous acid turns the NH₂ into a diazonium group, an excellent leaving group; CuCl replaces it with Cl at the same ring position, releasing N₂."
+
+[[example]]
+id = "24-36-dimethylisoxazole"
+section = "24.9"
+source = "Problem 24-36"
+title = "2,4-Pentanedione + hydroxylamine"
+reactants = ["CC(=O)CC(C)=O"]
+products = ["Cc1cc(C)on1"]
+conditions = "H₂NOH"
+note = "Hydroxylamine's nitrogen condenses with one carbonyl to form an oxime, whose OH then adds to the other carbonyl; loss of water gives the aromatic isoxazole ring."

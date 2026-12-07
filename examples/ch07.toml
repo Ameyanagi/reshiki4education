@@ -1,0 +1,69 @@
+[[example]]
+id = "7-26-hi-1-methylcyclopentene"
+section = "7.7"
+source = "Problem 7-26"
+title = "HI + 1-methylcyclopentene"
+reactants = ["CC1=CCCC1"]
+products = ["CC1(I)CCCC1"]
+conditions = "KI, H₃PO₄"
+note = "KI and phosphoric acid generate HI in the flask. H⁺ adds to the ring CH so the cation is tertiary, and iodide bonds to the methyl-bearing carbon."
+
+[[example]]
+id = "7-2-hcl-1-ethylcyclopentene"
+section = "7.8"
+source = "Worked Example 7.2"
+title = "HCl + 1-ethylcyclopentene"
+reactants = ["CCC1=CCCC1"]
+products = ["CCC1(Cl)CCCC1"]
+conditions = "HCl"
+note = "Markovnikov's rule: H adds to the double-bond carbon with fewer alkyl groups, so Cl ends up on the ring carbon that carries the ethyl group, via the more stable tertiary cation."
+
+[[example]]
+id = "7-16-hydration-4-methyl-1-pentene"
+section = "7.8"
+source = "Problem 7-16"
+title = "Acid-catalyzed hydration of 4-methyl-1-pentene"
+reactants = ["C=CCC(C)C"]
+products = ["CC(O)CC(C)C"]
+conditions = "H₂O, H₂SO₄"
+note = "H⁺ adds to the terminal CH₂ to give a secondary carbocation at C2. Water can attack either face of the planar carbocation, giving racemic 4-methyl-2-pentanol after deprotonation."
+
+[[example]]
+id = "7-57-2hcl-1-6-heptadiene"
+section = "7.8"
+source = "Problem 7-57"
+title = "2 HCl + 1,6-heptadiene"
+reactants = ["C=CCCCC=C"]
+products = ["CC(Cl)CCCC(C)Cl"]
+conditions = "2 HCl"
+note = "Each terminal double bond adds HCl independently with Markovnikov orientation, with H adding to the CH₂ end and Cl to the inner carbon. The stereoisomeric products are meso-(2R,6S)-2,6-dichloroheptane and the (2R,6R)/(2S,6S) enantiomeric pair."
+
+[[example]]
+id = "7-21-hbr-vinylcyclohexane-rearrangement"
+section = "7.11"
+source = "Problem 7-21"
+title = "HBr + vinylcyclohexane (hydride shift)"
+reactants = ["C=CC1CCCCC1"]
+products = ["CCC1(Br)CCCCC1"]
+conditions = "HBr"
+note = "Protonation gives a secondary cation next to the ring; the ring C–H shifts over with its electron pair, making a more stable tertiary cation on the ring carbon, which bromide then captures."
+
+[[example]]
+id = "7-27-hcl-3-methyl-1-pentene-rearrangement"
+section = "7.11"
+source = "Problem 7-27"
+title = "HCl + 3-methyl-1-pentene (hydride shift)"
+reactants = ["C=CC(C)CC"]
+products = ["CCC(C)(Cl)CC"]
+conditions = "HCl"
+note = "The first-formed secondary cation on C2 is converted by a 1,2-hydride shift from C3 into a tertiary cation, so chloride ends up on C3: 3-chloro-3-methylpentane."
+
+[[example]]
+id = "7-31-hcl-isopropenylmethylcyclopentane-ring-expansion"
+section = "7.11"
+source = "Problem 7-31"
+title = "HCl + 1-isopropenyl-1-methylcyclopentane (ring expansion)"
+reactants = ["CC(=C)C1(C)CCCC1"]
+products = ["CC1(C)CCCCC1(C)Cl"]
+conditions = "HCl"
+note = "Protonation gives a tertiary carbocation next to the ring, followed by a C–C bond shift that expands the ring from five to six members and places the charge on a tertiary ring carbon. Chloride can attack either face of the rearranged carbocation, giving racemic 1-chloro-1,2,2-trimethylcyclohexane."

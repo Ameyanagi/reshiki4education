@@ -1,0 +1,119 @@
+[[example]]
+id = "we-21-1-benzoyl-chloride-2-propanol"
+section = "21.2"
+source = "Worked Example 21.1"
+title = "2-Propanol + benzoyl chloride"
+reactants = ["O=C(Cl)c1ccccc1"]
+products = ["CC(C)OC(=O)c1ccccc1"]
+conditions = "(CH₃)₂CHOH"
+note = "The alcohol oxygen adds to the acyl carbon and chloride leaves from the tetrahedral intermediate: the nucleophile simply replaces the leaving group, giving isopropyl benzoate."
+
+[[example]]
+id = "we-21-2-fischer-propyl-o-bromobenzoate"
+section = "21.3"
+source = "Worked Example 21.2"
+title = "Fischer esterification of o-bromobenzoic acid"
+reactants = ["OC(=O)c1ccccc1Br", "CCCO"]
+products = ["CCCOC(=O)c1ccccc1Br"]
+conditions = "HCl catalyst"
+note = "Acid protonates the carbonyl so the weakly nucleophilic alcohol can add; water is then lost, and the acyl part of the ester comes from the acid while the OR comes from 1-propanol."
+
+[[example]]
+id = "21-8-hydroxypentanoic-acid-lactone"
+section = "21.3"
+source = "Problem 21-8"
+title = "Intramolecular esterification of 5-hydroxypentanoic acid"
+reactants = ["OCCCCC(=O)O"]
+products = ["O=C1CCCCO1"]
+conditions = "H⁺ catalyst"
+note = "The chain's own OH adds to the protonated carboxyl group, so Fischer esterification closes a six-membered ring: a lactone."
+
+[[example]]
+id = "21-57-aminopentanoic-acid-dcc-lactam"
+section = "21.3"
+source = "Problem 21-57"
+title = "DCC lactam formation from 5-aminopentanoic acid"
+reactants = ["NCCCCC(=O)O"]
+products = ["O=C1CCCCN1"]
+conditions = "DCC"
+note = "DCC turns the carboxyl OH into a good leaving group; the chain's amine then attacks the activated acyl carbon, closing a six-membered cyclic amide (a lactam)."
+
+[[example]]
+id = "we-21-3-propanoyl-chloride-methylamine"
+section = "21.4"
+source = "Worked Example 21.3"
+title = "Methylamine + propanoyl chloride"
+reactants = ["CCC(=O)Cl"]
+products = ["CCC(=O)NC"]
+conditions = "2 CH₃NH₂"
+note = "One equivalent of amine replaces chloride on the acyl carbon; the second equivalent takes up the HCl formed, which would otherwise protonate the amine."
+
+[[example]]
+id = "21-48a-propanoyl-chloride-diphenylcuprate"
+section = "21.4"
+source = "Problem 21-48"
+title = "Lithium diphenylcopper + propanoyl chloride"
+reactants = ["CCC(=O)Cl"]
+products = ["CCC(=O)c1ccccc1"]
+conditions = "(C₆H₅)₂CuLi, ether"
+note = "A diorganocopper reagent substitutes one phenyl group for chloride and, unlike a Grignard reagent, does not add again to the ketone, so propiophenone is isolated."
+
+[[example]]
+id = "21-14-acetaminophen-from-p-hydroxyaniline"
+section = "21.5"
+source = "Problem 21-14"
+title = "Acetic anhydride + p-hydroxyaniline"
+reactants = ["Nc1ccc(O)cc1"]
+products = ["CC(=O)Nc1ccc(O)cc1"]
+conditions = "(CH₃CO)₂O"
+note = "The amino group is more nucleophilic than the phenolic oxygen, so N-acetylation predominates and gives acetaminophen."
+
+[[example]]
+id = "21-17-butyrolactone-lialh4"
+section = "21.6"
+source = "Problem 21-17"
+title = "LiAlH₄ reduction of butyrolactone"
+reactants = ["O=C1CCCO1"]
+products = ["OCCCCO"]
+conditions = "1. LiAlH₄, ether\n2. H₃O⁺"
+note = "Hydride opens the lactone by acyl substitution to an aldehyde, which is reduced again; the ring oxygen ends up as the second OH, giving 1,4-butanediol."
+
+[[example]]
+id = "21-34a-ester-two-phenylmagnesium-bromide"
+section = "21.6"
+source = "Problem 21-34"
+title = "2 PhMgBr + ethyl 3-methylbutanoate"
+reactants = ["CC(C)CC(=O)OCC"]
+products = ["CC(C)CC(O)(c1ccccc1)c1ccccc1"]
+conditions = "1. 2 C₆H₅MgBr, ether\n2. H₃O⁺"
+note = "The first phenyl replaces the ethoxy group to give a ketone, which reacts faster than the ester with a second phenyl; the product is a tertiary alcohol with two phenyls."
+
+[[example]]
+id = "21-53b-ester-dibah-aldehyde"
+section = "21.6"
+source = "Problem 21-53"
+title = "DIBAH reduction of methyl 4-methylpentanoate"
+reactants = ["CC(C)CCC(=O)OC"]
+products = ["CC(C)CCC=O"]
+conditions = "1. DIBAH (1 equiv), toluene, −78 °C\n2. H₃O⁺"
+note = "At low temperature the tetrahedral intermediate from one hydride addition survives until workup, so the ester stops at the aldehyde instead of going on to the alcohol."
+
+[[example]]
+id = "we-21-4-n-phenylacetamide-lialh4"
+section = "21.7"
+source = "Worked Example 21.4"
+title = "LiAlH₄ reduction of N-phenylacetamide"
+reactants = ["CC(=O)Nc1ccccc1"]
+products = ["CCNc1ccccc1"]
+conditions = "1. LiAlH₄, ether\n2. H₂O"
+note = "LiAlH₄ turns the amide C=O into CH₂ (the oxygen leaves as an aluminate and an iminium ion is reduced), so the acetyl group becomes the N-ethyl group."
+
+[[example]]
+id = "21-20a-n-ethylbenzamide-hydrolysis"
+section = "21.7"
+source = "Problem 21-20"
+title = "Acid hydrolysis of N-ethylbenzamide"
+reactants = ["CCNC(=O)c1ccccc1"]
+products = ["OC(=O)c1ccccc1"]
+conditions = "H₃O⁺, heat"
+note = "Water adds to the protonated amide carbonyl, and proton transfer to nitrogen allows neutral ethylamine to leave as the tetrahedral intermediate collapses. The products in acid are benzoic acid and ethylammonium."

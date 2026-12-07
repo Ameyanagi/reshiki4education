@@ -1,0 +1,39 @@
+[[example]]
+id = "27-20-glyceryl-trioleate-hydrogenation"
+section = "27.1"
+source = "Problem 27-20"
+title = "H₂/Pd + glyceryl trioleate"
+reactants = ["CCCCCCCC/C=C\\CCCCCCCC(=O)OCC(OC(=O)CCCCCCC/C=C\\CCCCCCCC)COC(=O)CCCCCCC/C=C\\CCCCCCCC"]
+products = ["CCCCCCCCCCCCCCCCCC(=O)OCC(OC(=O)CCCCCCCCCCCCCCCCC)COC(=O)CCCCCCCCCCCCCCCCC"]
+conditions = "H₂, Pd"
+note = "Catalytic hydrogenation saturates the cis C=C bond in each of the three oleate chains, while the ester groups are not reduced. The liquid oil becomes glyceryl tristearate, a solid fat: this is how vegetable oils are hardened."
+
+[[example]]
+id = "27-20-glyceryl-trioleate-saponification"
+section = "27.2"
+source = "Problem 27-20"
+title = "Saponification of glyceryl trioleate"
+reactants = ["CCCCCCCC/C=C\\CCCCCCCC(=O)OCC(OC(=O)CCCCCCC/C=C\\CCCCCCCC)COC(=O)CCCCCCC/C=C\\CCCCCCCC"]
+products = ["OCC(O)CO", { smiles = "CCCCCCCC/C=C\\CCCCCCCC(=O)[O-].[Na+]", label = "3 equiv" }]
+conditions = "NaOH, H₂O"
+note = "Hydroxide attacks each ester carbonyl in a nucleophilic acyl substitution, releasing glycerol and the carboxylate. Three equivalents of sodium oleate, a soap, form; the cis double bonds are untouched."
+
+[[example]]
+id = "27-15-psi-ionone-to-beta-ionone"
+section = "27.5"
+source = "Problem 27-15"
+title = "Acid cyclization of ψ-ionone"
+reactants = ["CC(C)=CCC/C(C)=C/C=C/C(C)=O"]
+products = ["CC(=O)/C=C/C1=C(C)CCCC1(C)C"]
+conditions = "Concentrated H₂SO₄"
+note = "Acid protonates the isolated trisubstituted C=C at the chain end, giving a tertiary carbocation, and the C5=C6 double bond attacks it to close a six-membered ring. The new tertiary cation loses the proton next to it, leaving a tetrasubstituted ring alkene conjugated with the enone side chain."
+
+[[example]]
+id = "27-16-isoborneol-to-camphene"
+section = "27.5"
+source = "Problem 27-16"
+title = "Isoborneol to camphene"
+reactants = ["CC1(C)[C@H]2CC[C@]1(C)[C@@H](O)C2"]
+products = ["C=C1[C@@H]2CC[C@@H](C2)C1(C)C"]
+conditions = "Dilute H₂SO₄"
+note = "Loss of water gives a secondary carbocation, and the ring C–C bond anti to the departing exo –OH shifts to it (a Wagner–Meerwein rearrangement). The new tertiary cation sits next to the gem-dimethyl carbon and loses a proton from its methyl to form the exocyclic C=CH₂."

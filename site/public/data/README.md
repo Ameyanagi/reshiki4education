@@ -158,3 +158,11 @@ tert-butyl, `sn2` is the failed backside search (`verified: false`). tert-Butyl 
 optimized from C–Br 3.4 Å, bare and with waters on the bromide; both return to R–Br, so at this level ionization
 has no saddle. `geometry` gives C–Br, C–Cl and Cl–C–Br of the SN2 structures and the backside saddle.
 `profile-*.{svg,png,rsk}` are ReShiki's placed energy profiles.
+
+## `examples/`
+
+Schemes from the book's worked examples and problems, written by `pipeline/examples.py` from `examples/ch<NN>.toml`.
+`examples.json` lists every entry as given in the TOML (`id`, `section`, `source`, `title`, `reactants`, `products`,
+`conditions`, `note`) plus `chapter`, `section_title`, `openstax`, the file names `svg` and `rsk`, `aspect` (the
+drawing's width over height) and `hash` (of the drawn content, so unchanged schemes are not redrawn). `<id>.svg` and
+`<id>.rsk` are ReShiki's layout of the scheme from SMILES (MCP `compose`).

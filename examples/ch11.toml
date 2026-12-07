@@ -1,0 +1,139 @@
+[[example]]
+id = "11-1-cyanide-r-1-bromo-1-phenylethane"
+section = "11.1"
+source = "Worked Example 11.1"
+title = "Cyanide + (R)-1-bromo-1-phenylethane"
+reactants = ["C[C@@H](Br)c1ccccc1"]
+products = ["C[C@H](C#N)c1ccccc1"]
+conditions = "NaCN"
+note = "Cyanide attacks the carbon from the side opposite Br, so the configuration inverts. CN takes the top CIP priority that Br had, so the descriptor flips as well: (S)-2-phenylpropanenitrile."
+
+[[example]]
+id = "11-1-acetate-s-2-bromohexane"
+section = "11.1"
+source = "Problem 11-1"
+title = "Acetate + (S)-2-bromohexane"
+reactants = ["CCCC[C@H](C)Br"]
+products = ["CCCC[C@@H](C)OC(C)=O"]
+conditions = "CH₃CO₂⁻ Na⁺"
+note = "Acetate oxygen attacks opposite the leaving bromide, so the chirality center inverts and (S)-2-bromohexane becomes (R)-hexan-2-yl acetate."
+
+[[example]]
+id = "11-59-cyanide-s-tosylate-retained-label"
+section = "11.2"
+source = "Problem 11-59"
+title = "Cyanide + an (S) tosylate"
+reactants = ["C[C@@H](COC)OS(=O)(=O)c1ccc(C)cc1"]
+products = ["C[C@H](COC)C#N"]
+conditions = "NaCN"
+note = "The SN2 step does invert the carbon, but the label stays S: OTs ranked first, whereas CN ranks below CH₂OCH₃. Inversion plus the change in priority order cancel in the descriptor."
+
+[[example]]
+id = "11-4-acetylide-1-bromobutane"
+section = "11.3"
+source = "Problem 11-4"
+title = "Lithium acetylide + 1-bromobutane"
+reactants = ["CCCCBr"]
+products = ["CCCCC#C"]
+conditions = "HC≡C⁻ Li⁺"
+note = "The acetylide anion is a strong nucleophile and the primary carbon is unhindered, so it displaces bromide by SN2 and a new C–C bond forms: 1-hexyne."
+
+[[example]]
+id = "11-58-cyanide-cis-4-methylcyclohexyl-tosylate"
+section = "11.3"
+source = "Problem 11-58"
+title = "KCN + cis-4-methylcyclohexyl tosylate"
+reactants = ["C[C@H]1CC[C@@H](OS(=O)(=O)c2ccc(C)cc2)CC1"]
+products = ["C[C@H]1CC[C@H](C#N)CC1"]
+conditions = "KCN, DMSO"
+note = "A good nucleophile in a polar aprotic solvent favors SN2, so CN⁻ enters from the face opposite the tosylate. The cis starting material becomes the trans nitrile; both are achiral, so the product is optically inactive."
+
+[[example]]
+id = "11-8-acetic-acid-s-3-chloro-3-methyloctane"
+section = "11.4"
+source = "Problem 11-8"
+title = "Acetic acid + (S)-3-chloro-3-methyloctane (SN1)"
+reactants = ["CCCCC[C@@](C)(Cl)CC"]
+products = [{ smiles = "CCCCC[C@](C)(OC(C)=O)CC", label = "inversion" }, { smiles = "CCCCC[C@@](C)(OC(C)=O)CC", label = "retention" }]
+conditions = "CH₃CO₂H"
+note = "The tertiary chloride ionizes to a planar carbocation. Acetic acid attacks either face to give equal amounts of the (R)- and (S)-acetates."
+
+[[example]]
+id = "11-2-sn1-1-chloro-1-phenylpropane-acetate"
+section = "11.5"
+source = "Worked Example 11.2"
+title = "Acetate in acetic acid + (1-chloropropyl)benzene"
+reactants = ["CCC(Cl)c1ccccc1"]
+products = ["CCC(OC(C)=O)c1ccccc1"]
+conditions = "CH₃CO₂⁻ Na⁺, CH₃CO₂H, H₂O"
+note = "The substrate is secondary and benzylic, the nucleophile weakly basic, the solvent protic: all of these favor SN1 through a resonance-stabilized benzylic cation, which acetate traps to give 1-phenylpropyl acetate."
+
+[[example]]
+id = "11-3-koh-1-chloro-1-methylcyclohexane"
+section = "11.7"
+source = "Worked Example 11.3"
+title = "KOH + 1-chloro-1-methylcyclohexane"
+reactants = ["CC1(Cl)CCCCC1"]
+products = [{ smiles = "CC1=CCCCC1", label = "major" }, { smiles = "C=C1CCCCC1", label = "minor" }]
+conditions = "KOH, ethanol"
+note = "H can be lost from a ring carbon or from the methyl group. By Zaitsev's rule the more substituted (trisubstituted) alkene, 1-methylcyclohexene, predominates over methylenecyclohexane."
+
+[[example]]
+id = "11-4-e2-1s-2s-dibromo-diphenylethane"
+section = "11.8"
+source = "Worked Example 11.4"
+title = "E2 of (1S,2S)-1,2-dibromo-1,2-diphenylethane"
+reactants = ["Br[C@@H](c1ccccc1)[C@@H](Br)c1ccccc1"]
+products = ["Br/C(c1ccccc1)=C\\c1ccccc1"]
+conditions = "KOH, ethanol"
+note = "E2 needs the H and the Br that leave to be anti periplanar. In that conformation of the (S,S) isomer the remaining Br sits on the same side as the phenyl on the other carbon, so the alkene formed is (Z)-1-bromo-1,2-diphenylethylene."
+
+[[example]]
+id = "11-51-e2-1-chloro-1-2-diphenylethane"
+section = "11.8"
+source = "Problem 11-51"
+title = "Methoxide + 1-chloro-1,2-diphenylethane"
+reactants = ["ClC(Cc1ccccc1)c1ccccc1"]
+products = ["c1ccc(cc1)/C=C/c1ccccc1"]
+conditions = "CH₃O⁻"
+note = "Of the two anti periplanar conformations that can eliminate HCl, the one with the phenyl groups anti to each other is less crowded, so its transition state is lower and trans-stilbene is the main product."
+
+[[example]]
+id = "11-61-e2-trans-1-bromo-2-methylcyclohexane"
+section = "11.9"
+source = "Problem 11-61"
+title = "E2 of trans-1-bromo-2-methylcyclohexane"
+reactants = [{ smiles = "Br[C@@H]1CCCC[C@H]1C", label = "+ enantiomer" }]
+products = [{ smiles = "C1=CCCC[C@H]1C", label = "+ enantiomer" }]
+conditions = "KOH"
+note = "Br is axial only in the chair where CH₃ is axial too, and then the H on the methyl-bearing carbon is equatorial, not anti to Br. The only trans-diaxial H is on the other neighboring CH₂, so the non-Zaitsev 3-methylcyclohexene forms."
+
+[[example]]
+id = "11-52-e1-3-bromo-2-3-dimethylpentane"
+section = "11.10"
+source = "Problem 11-52"
+title = "E1 of 3-bromo-2,3-dimethylpentane"
+reactants = ["CC(C)C(C)(Br)CC"]
+products = ["CC(C)=C(C)CC"]
+conditions = "CH₃CO₂H, heat"
+note = "The tertiary bromide ionizes to a tertiary carbocation, which then loses a proton from a neighboring carbon. Losing the H on the isopropyl CH gives the tetrasubstituted, most stable alkene, 2,3-dimethyl-2-pentene (Zaitsev)."
+
+[[example]]
+id = "11-30-e1cb-2-acetylcyclohexanol"
+section = "11.10"
+source = "Problem 11-30"
+title = "NaOH + 1-(2-hydroxycyclohexyl)ethanone (E1cB)"
+reactants = ["CC(=O)C1CCCCC1O"]
+products = ["CC(=O)C1=CCCCC1"]
+conditions = "NaOH, H₂O"
+note = "The OH is two carbons from the C=O. Base first removes the acidic H α to the carbonyl, and the resulting enolate expels hydroxide, so a C=C conjugated with the C=O forms: 1-acetylcyclohexene."
+
+[[example]]
+id = "11-5-methoxide-chlorocyclopentane"
+section = "11.12"
+source = "Worked Example 11.5"
+title = "Methoxide + chlorocyclopentane"
+reactants = ["ClC1CCCC1"]
+products = ["C1=CCCC1"]
+conditions = "CH₃O⁻ Na⁺, CH₃OH"
+note = "A secondary, non-allylic halide with a strong base in a protic solvent mostly eliminates rather than substitutes, so E2 gives cyclopentene."

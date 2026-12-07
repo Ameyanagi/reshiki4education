@@ -1,0 +1,119 @@
+[[example]]
+id = "we-23-1-propanal-aldol"
+section = "23.1"
+source = "Worked Example 23.1"
+title = "Aldol reaction of propanal"
+reactants = ["CCC=O"]
+products = ["CCC(O)C(C)C=O"]
+conditions = "NaOH, ethanol"
+note = "The α carbon of the propanal enolate attacks the carbonyl carbon of a second propanal molecule, and protonation gives 3-hydroxy-2-methylpentanal. The two new stereocenters allow syn and anti diastereomers, each with an enantiomeric partner."
+
+[[example]]
+id = "we-23-2-acetaldehyde-crotonaldehyde"
+section = "23.3"
+source = "Worked Example 23.2"
+title = "Aldol condensation of acetaldehyde"
+reactants = ["CC=O"]
+products = ["C/C=C/C=O"]
+conditions = "NaOH, heat"
+note = "Base removes one α proton from the aldol adduct. The resulting enolate expels β-hydroxide by E1cB elimination, giving predominantly (E)-but-2-enal."
+
+[[example]]
+id = "23-3-cyclopentanone-aldol-condensation"
+section = "23.3"
+source = "Problem 23-3"
+title = "Aldol condensation of cyclopentanone"
+reactants = ["O=C1CCCC1"]
+products = ["O=C1CCCC1=C2CCCC2"]
+conditions = "NaOH, ethanol, heat"
+note = "The enolate of one ketone adds to the C=O of another; dehydration then joins the two rings by a C=C conjugated with the remaining carbonyl."
+
+[[example]]
+id = "23-56-cinnamaldehyde-mixed-aldol"
+section = "23.5"
+source = "Problem 23-56"
+title = "Mixed aldol: cinnamaldehyde"
+reactants = ["O=Cc1ccccc1", "CC=O"]
+products = ["O=C/C=C/c1ccccc1"]
+conditions = "NaOH, ethanol"
+note = "Benzaldehyde has no α hydrogens, so it can only accept; acetaldehyde's enolate adds to it, and dehydration gives a C=C conjugated with both the ring and the CHO."
+
+[[example]]
+id = "23-10-cyclodecanedione-intramolecular-aldol"
+section = "23.6"
+source = "Problem 23-10"
+title = "Intramolecular aldol of 1,6-cyclodecanedione"
+reactants = ["O=C1CCCCC(=O)CCCC1"]
+products = ["O=C1CCCCC2=C1CCC2"]
+conditions = "NaOH, ethanol, heat"
+note = "An enolate α to one carbonyl reaches across the ring to the other carbonyl, closing a five-membered ring; dehydration gives a fused 5/7 bicyclic enone."
+
+[[example]]
+id = "we-23-3-ethyl-propanoate-claisen"
+section = "23.7"
+source = "Worked Example 23.3"
+title = "Claisen condensation of ethyl propanoate"
+reactants = ["CCC(=O)OCC"]
+products = [{ smiles = "CCC(=O)C(C)C(=O)OCC", label = "racemic" }]
+conditions = "1. Na⁺ ⁻OEt, ethanol\n2. H₃O⁺"
+note = "The ester enolate adds to a second ester and ethoxide is expelled (nucleophilic acyl substitution); the product is a β-keto ester with the new bond at the α carbon."
+
+[[example]]
+id = "23-11-ethyl-phenylacetate-claisen"
+section = "23.7"
+source = "Problem 23-11"
+title = "Claisen condensation of ethyl phenylacetate"
+reactants = ["CCOC(=O)Cc1ccccc1"]
+products = [{ smiles = "CCOC(=O)C(C(=O)Cc1ccccc1)c1ccccc1", label = "racemic" }]
+conditions = "1. Na⁺ ⁻OEt, ethanol\n2. H₃O⁺"
+note = "The benzylic α carbon of one ester attacks the carbonyl of another, giving a β-keto ester; deprotonation of its doubly activated C–H drives the equilibrium."
+
+[[example]]
+id = "we-23-4-oxalate-mixed-claisen"
+section = "23.8"
+source = "Worked Example 23.4"
+title = "Mixed Claisen: diethyl oxalate + ethyl acetate"
+reactants = ["CCOC(=O)C(=O)OCC", "CCOC(=O)C"]
+products = ["CCOC(=O)CC(=O)C(=O)OCC"]
+conditions = "1. Na⁺ ⁻OEt, ethanol\n2. H₃O⁺"
+note = "Diethyl oxalate has no α hydrogens and is a reactive acceptor, so only ethyl acetate forms an enolate; it adds to one oxalate carbonyl, which loses ethoxide."
+
+[[example]]
+id = "23-14-dieckmann-methylheptanedioate"
+section = "23.9"
+source = "Problem 23-14"
+title = "Dieckmann cyclization of a 1,7-diester"
+reactants = ["CCOC(=O)CCC(C)CCC(=O)OCC"]
+products = ["CCOC(=O)C1CC(C)CCC1=O"]
+conditions = "1. Na⁺ ⁻OEt\n2. H₃O⁺"
+note = "An enolate at one end attacks the ester at the other end, closing a six-membered ring; the diester is symmetric, so either enolate gives the same cyclic β-keto ester."
+
+[[example]]
+id = "23-16-pentanedione-cyclohexenone-michael"
+section = "23.10"
+source = "Problem 23-16"
+title = "Michael: 2,4-pentanedione + 2-cyclohexenone"
+reactants = ["CC(=O)CC(C)=O", "O=C1CCCC=C1"]
+products = [{ smiles = "CC(=O)C(C(C)=O)C1CCCC(=O)C1", label = "racemic" }]
+conditions = "Na⁺ ⁻OEt, ethanol"
+note = "The stable β-diketone enolate adds to the β carbon of the enone (conjugate addition), not to its C=O, giving a 1,5-dicarbonyl product."
+
+[[example]]
+id = "23-31-stork-enamine-methyl-acrylate"
+section = "23.11"
+source = "Problem 23-31"
+title = "Stork enamine reaction with methyl acrylate"
+reactants = ["C1CCC(=CC1)N1CCCC1", "C=CC(=O)OC"]
+products = ["COC(=O)CCC1CCCCC1=O"]
+conditions = "1. THF\n2. H₃O⁺"
+note = "The enamine carbon farthest from nitrogen, which was the ketone’s α carbon, adds to the β carbon of methyl acrylate. Aqueous acid hydrolyzes the iminium ion to give the racemic ketone."
+
+[[example]]
+id = "23-21-robinson-hajos-dione"
+section = "23.12"
+source = "Problem 23-21"
+title = "Robinson annulation with 3-buten-2-one"
+reactants = ["CC1C(=O)CCC1=O", "C=CC(C)=O"]
+products = ["CC12CCC(=O)C=C1CCC2=O"]
+conditions = "Na⁺ ⁻OEt, ethanol"
+note = "Michael addition at C2 of the cyclic diketone gives a triketone containing a 1,5-dicarbonyl unit. Intramolecular aldol condensation closes a six-membered ring and gives the fused enone as a racemate."

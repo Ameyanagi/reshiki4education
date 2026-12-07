@@ -1,0 +1,49 @@
+[[example]]
+id = "6-4-hbr-cyclohexene"
+section = "6.4"
+source = "Problem 6-4"
+title = "HBr + cyclohexene"
+reactants = ["C1=CCCCC1"]
+products = ["BrC1CCCCC1"]
+conditions = "HBr"
+note = "The π bond donates its electron pair to H⁺, giving a cyclohexyl carbocation that bromide then captures. Both alkene carbons are equivalent, so only one product forms (HCl gives chlorocyclohexane the same way)."
+
+[[example]]
+id = "6-27-hbr-styrene"
+section = "6.5"
+source = "Problem 6-27"
+title = "HBr + styrene"
+reactants = ["C=Cc1ccccc1"]
+products = ["CC(Br)c1ccccc1"]
+conditions = "HBr"
+note = "H⁺ adds to the terminal CH₂ to give a resonance-stabilized benzylic carbocation. Bromide can attack either face of the planar carbocation, giving racemic (1-bromoethyl)benzene."
+
+[[example]]
+id = "6-43-methoxide-bromoethane-elimination"
+section = "6.5"
+source = "Problem 6-43"
+title = "E2 pathway for methoxide and bromoethane"
+reactants = ["CCBr"]
+products = ["C=C"]
+conditions = "CH₃O⁻"
+note = "Problem 6-43 specifies this elimination pathway. Under typical substitution conditions, methoxide attacks bromoethane by SN2 to give methoxyethane. In the E2 pathway, methoxide removes a β proton as the π bond forms and bromide leaves, giving ethylene, methanol and Br⁻."
+
+[[example]]
+id = "6-25-isopropylidenecyclohexane-isomerization"
+section = "6.7"
+source = "Problem 6-25"
+title = "Acid isomerization of isopropylidenecyclohexane"
+reactants = ["CC(C)=C1CCCCC1"]
+products = ["CC(C)C1=CCCCC1"]
+conditions = "H⁺ (acid catalyst)"
+note = "Protonation gives a tertiary carbocation on the ring, and deprotonation at an adjacent ring CH₂ gives 1-isopropylcyclohexene. Deprotonation at the isopropyl methine regenerates the starting alkene, and the equilibrium ratio is about 70:30 in favor of 1-isopropylcyclohexene, so K_eq ≈ 2.3."
+
+[[example]]
+id = "6-40-tert-butyl-chloride-hydrolysis"
+section = "6.10"
+source = "Problem 6-40"
+title = "Water + 2-chloro-2-methylpropane"
+reactants = ["CC(C)(C)Cl"]
+products = ["CC(C)(C)O"]
+conditions = "H₂O"
+note = "Three steps with two intermediates: chloride leaves to give the tert-butyl carbocation (slowest step), water adds to it, and the oxonium ion loses H⁺ to give 2-methyl-2-propanol."

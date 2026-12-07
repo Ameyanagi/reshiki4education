@@ -1,0 +1,39 @@
+[[example]]
+id = "31-16-aniline-to-mdi"
+section = "31.4"
+source = "Problem 31-16"
+title = "MDI from aniline"
+reactants = ["Nc1ccccc1"]
+products = ["O=C=Nc1ccc(Cc2ccc(N=C=O)cc2)cc1"]
+conditions = "1. CH₂O, H₃O⁺\n2. COCl₂"
+note = "In an established pathway, aniline and formaldehyde form an aminal that undergoes acid-catalyzed rearrangement through an aminobenzylaniline intermediate to give 4,4′-methylenedianiline. Phosgene converts each amino group to a carbamoyl chloride, which loses HCl to give the isocyanate."
+
+[[example]]
+id = "31-33-bisphenol-a-epichlorohydrin"
+section = "31.4"
+source = "Problem 31-33"
+title = "Bisphenol A + epichlorohydrin"
+reactants = ["CC(C)(c1ccc(O)cc1)c1ccc(O)cc1", "ClCC1CO1"]
+products = ["CC(C)(c1ccc(OCC2CO2)cc1)c1ccc(OCC2CO2)cc1"]
+conditions = "NaOH"
+note = "Each phenoxide ion displaces chloride from epichlorohydrin by SN2, leaving the epoxide ring in place. The bis-epoxide shown is the shortest member of the epoxy prepolymer; the epoxide ends are what a triamine later opens to cross-link the resin."
+
+[[example]]
+id = "31-19-cyclopentadiene-dimerization"
+section = "31.5"
+source = "Problem 31-19"
+title = "Dimerization of 1,3-cyclopentadiene"
+reactants = ["C1=CCC=C1", "C1=CCC=C1"]
+products = [{ smiles = "C1=C[C@H]2[C@@H](C1)[C@H]1C=C[C@@H]2C1", label = "+ enantiomer" }]
+conditions = "Heat"
+note = "One cyclopentadiene acts as the diene and one double bond of the other as the dienophile in a Diels–Alder reaction. The endo transition state is preferred, so the cyclopentene ring of the product points away from the CH₂ bridge: endo-dicyclopentadiene."
+
+[[example]]
+id = "31-35-butanal-to-2-ethylhexanol"
+section = "31.7"
+source = "Problem 31-35"
+title = "2-Ethyl-1-hexanol from butanal"
+reactants = ["CCCC=O"]
+products = [{ smiles = "CCCC[C@H](CC)CO", label = "+ enantiomer" }]
+conditions = "1. NaOH, heat\n2. H₂ (2 equiv), Ni"
+note = "Base-catalyzed aldol condensation of two butanal molecules joins the α carbon of one to the carbonyl of the other and dehydrates the adduct to 2-ethyl-2-hexenal. Catalytic hydrogenation then reduces both the C=C and the C=O bonds."

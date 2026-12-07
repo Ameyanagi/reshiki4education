@@ -129,3 +129,24 @@ export interface PathOrbitals {
 }
 export const pathOrbitals = (m: Manifest): PathOrbitals | null =>
   m.path_orbitals ? JSON.parse(readFileSync(join(root, m.id, m.path_orbitals), "utf8")) : null;
+
+// A scheme from the book's worked examples and problems (pipeline/examples.py): ReShiki's drawing from SMILES.
+type Species = string | { smiles: string; label?: string };
+export interface Example {
+  id: string;
+  chapter: number;
+  section: string;
+  section_title: string;
+  openstax: string;
+  source: string;
+  title: string;
+  reactants: Species[];
+  products: Species[];
+  conditions?: string;
+  note: string;
+  svg: string;
+  rsk: string;
+  aspect: number;
+}
+const examplesFile = join(root, "examples", "examples.json");
+export const examples: Example[] = existsSync(examplesFile) ? JSON.parse(readFileSync(examplesFile, "utf8")) : [];

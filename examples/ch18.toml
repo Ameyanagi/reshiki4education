@@ -1,0 +1,89 @@
+[[example]]
+id = "18-4-alkoxymercuration-methylcyclopentene"
+section = "18.2"
+source = "Problem 18-4"
+title = "Alkoxymercuration of 1-methylcyclopentene"
+reactants = ["CC1=CCCC1"]
+products = ["CCOC1(C)CCCC1"]
+conditions = "1. Hg(O₂CCF₃)₂, CH₃CH₂OH\n2. NaBH₄"
+note = "Ethanol opens the mercurinium ion at the more substituted carbon (Markovnikov), and NaBH₄ replaces mercury with hydrogen, giving the tertiary ether."
+
+[[example]]
+id = "we18-2-hbr-tert-butyl-propyl-ether"
+section = "18.3"
+source = "Worked Example 18.2"
+title = "HBr cleavage of tert-butyl propyl ether"
+reactants = ["CCCOC(C)(C)C"]
+products = ["CC(C)(C)Br", "CCCO"]
+conditions = "HBr"
+note = "After protonation, the tertiary C–O bond breaks by SN1 to give the stable tert-butyl cation, which picks up bromide. The propyl group stays on oxygen as 1-propanol."
+
+[[example]]
+id = "18-7-hbr-cumyl-methyl-ether"
+section = "18.3"
+source = "Problem 18-7(a)"
+title = "HBr cleavage of (2-methoxypropan-2-yl)benzene"
+reactants = ["COC(C)(C)c1ccccc1"]
+products = ["CC(C)(Br)c1ccccc1", "CO"]
+conditions = "HBr"
+note = "The protonated ether ionizes at the tertiary benzylic carbon, whose cation is especially stable, so bromide ends up there (SN1) and the methyl group leaves as methanol."
+
+[[example]]
+id = "18-10-mcpba-trans-2-butene"
+section = "18.4"
+source = "Problem 18-10"
+title = "mCPBA + trans-2-butene"
+reactants = ["C/C=C/C"]
+products = [{ smiles = "C[C@H]1O[C@@H]1C", label = "+ enantiomer" }]
+conditions = "mCPBA, CH₂Cl₂"
+note = "The peroxyacid transfers its oxygen to one face of the alkene in a single step, so the alkene geometry is kept: trans-2-butene gives the trans epoxide, a racemic pair."
+
+[[example]]
+id = "18-43-trans-2-chlorocyclohexanol-naoh"
+section = "18.4"
+source = "Problem 18-43"
+title = "NaOH + trans-2-chlorocyclohexanol"
+reactants = [{ smiles = "O[C@@H]1CCCC[C@H]1Cl", label = "+ enantiomer" }]
+products = ["C1CC[C@H]2O[C@H]2C1"]
+conditions = "NaOH, H₂O"
+note = "The alkoxide attacks the neighboring carbon from the back side and displaces chloride in an intramolecular SN2. That needs O⁻ and Cl anti to each other, which the trans isomer can reach (both axial); the cis isomer cannot."
+
+[[example]]
+id = "we18-3-hcl-cyclohexyloxirane"
+section = "18.5"
+source = "Worked Example 18.3"
+title = "HCl + cyclohexyloxirane"
+reactants = ["C1CCC(CC1)C1CO1"]
+products = ["OC(CCl)C1CCCCC1"]
+conditions = "HCl, ether"
+note = "With only primary and secondary epoxide carbons, the acid-catalyzed opening is SN2-like and chloride attacks the less hindered primary carbon."
+
+[[example]]
+id = "18-12-hcl-oxaspirooctane"
+section = "18.5"
+source = "Problem 18-12(b)"
+title = "HCl + 1-oxaspiro[2.5]octane"
+reactants = ["C1CCC2(CC1)CO2"]
+products = ["OCC1(Cl)CCCCC1"]
+conditions = "HCl, ether"
+note = "One epoxide carbon is tertiary, so the protonated epoxide has strong SN1-like character and chloride attacks the more substituted carbon."
+
+[[example]]
+id = "18-47-acid-hydrolysis-cis-5-6-epoxydecane"
+section = "18.5"
+source = "Problem 18-47"
+title = "Acid hydrolysis of cis-5,6-epoxydecane"
+reactants = ["CCCC[C@@H]1O[C@@H]1CCCC"]
+products = [{ smiles = "CCCC[C@@H](O)[C@H](O)CCCC", label = "+ enantiomer" }]
+conditions = "H₃O⁺"
+note = "Water attacks the protonated epoxide from the back side, inverting the carbon it hits. Anti opening of the meso cis epoxide gives the chiral (5R,6R) diol, formed together with its (5S,6S) enantiomer since either carbon can be attacked."
+
+[[example]]
+id = "18-52-deuteride-cyclohexene-oxide"
+section = "18.5"
+source = "Problem 18-52"
+title = "LiAlD₄ + cyclohexene oxide"
+reactants = ["C1CC[C@H]2O[C@H]2C1"]
+products = [{ smiles = "[2H][C@@H]1CCCC[C@H]1O", label = "+ enantiomer" }]
+conditions = "1. LiAlD₄, ether\n2. H₃O⁺"
+note = "Deuteride attacks an epoxide carbon by SN2 from the face opposite the oxygen, so D and OH end up trans."

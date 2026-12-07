@@ -1,0 +1,79 @@
+[[example]]
+id = "we-20-2-benzyl-bromide-to-phenylacetic-acid"
+section = "20.5"
+source = "Worked Example 20.2"
+title = "Benzyl bromide to phenylacetic acid"
+reactants = ["BrCc1ccccc1"]
+products = ["OC(=O)Cc1ccccc1"]
+conditions = "1. NaCN\n2. H₃O⁺, heat"
+note = "Cyanide displaces bromide by SN2 at the primary benzylic carbon, and hydrolysis turns the nitrile carbon into the CO₂H carbon, so the chain grows by one carbon."
+
+[[example]]
+id = "20-10a-tert-butyl-chloride-grignard-carboxylation"
+section = "20.5"
+source = "Problem 20-10"
+title = "Carboxylation of tert-butylmagnesium chloride"
+reactants = ["CC(C)(C)Cl"]
+products = ["CC(C)(C)C(=O)O"]
+conditions = "1. Mg, ether\n2. CO₂\n3. H₃O⁺"
+note = "A tertiary halide would eliminate rather than undergo SN2 with cyanide, so the Grignard route is used: the carbanion carbon adds to CO₂ and protonation gives the acid."
+
+[[example]]
+id = "20-47a-p-toluic-acid-lialh4"
+section = "20.6"
+source = "Problem 20-47"
+title = "LiAlH₄ reduction of p-methylbenzoic acid"
+reactants = ["Cc1ccc(cc1)C(=O)O"]
+products = ["Cc1ccc(CO)cc1"]
+conditions = "1. LiAlH₄, THF\n2. H₃O⁺"
+note = "LiAlH₄ reduces the carboxylic acid all the way to the primary alcohol; the aromatic ring and the methyl group are untouched."
+
+[[example]]
+id = "20-22a-cyclopentanecarboxamide-dehydration"
+section = "20.7"
+source = "Problem 20-22"
+title = "SOCl₂ dehydration of a primary amide"
+reactants = ["NC(=O)C1CCCC1"]
+products = ["N#CC1CCCC1"]
+conditions = "SOCl₂"
+note = "The amide oxygen attacks SOCl₂ and becomes a leaving group; loss of the two N–H protons then forms the C≡N, so the primary amide loses water to become a nitrile."
+
+[[example]]
+id = "20-24a-methoxybenzonitrile-methylmagnesium-bromide"
+section = "20.7"
+source = "Problem 20-24"
+title = "CH₃MgBr + 2-methoxybenzonitrile"
+reactants = ["COc1ccccc1C#N"]
+products = ["COc1ccccc1C(C)=O"]
+conditions = "1. CH₃MgBr, ether\n2. H₃O⁺"
+note = "Methylmagnesium bromide adds once to the nitrile carbon, and the resulting imine anion does not undergo a second Grignard addition. Aqueous acid hydrolyzes the intermediate to the ketone."
+
+[[example]]
+id = "20-25b-p-tolunitrile-acid-hydrolysis"
+section = "20.7"
+source = "Problem 20-25"
+title = "Acid hydrolysis of p-methylbenzonitrile"
+reactants = ["Cc1ccc(cc1)C#N"]
+products = ["Cc1ccc(cc1)C(=O)O"]
+conditions = "HCl, H₂O"
+note = "Protonating the nitrile nitrogen lets water add to the carbon; the amide formed is hydrolyzed in turn, giving the carboxylic acid and ammonium ion."
+
+[[example]]
+id = "20-45b-butanenitrile-to-butylamine"
+section = "20.7"
+source = "Problem 20-45"
+title = "LiAlH₄ reduction of butanenitrile"
+reactants = ["CCCC#N"]
+products = ["CCCCN"]
+conditions = "1. LiAlH₄, ether\n2. H₂O"
+note = "Two hydride additions to the C≡N carbon give a dianion that water protonates, so the nitrile becomes a primary amine with the same carbon count."
+
+[[example]]
+id = "20-14-benzyl-bromide-to-1-phenyl-2-butanone"
+section = "20.7"
+source = "Problem 20-14"
+title = "Benzyl bromide to 1-phenyl-2-butanone"
+reactants = ["BrCc1ccccc1"]
+products = ["CCC(=O)Cc1ccccc1"]
+conditions = "1. NaCN\n2. CH₃CH₂MgBr, ether\n3. H₃O⁺"
+note = "SN2 with cyanide gives phenylacetonitrile; the ethyl Grignard then adds to the nitrile carbon, and hydrolysis of the imine gives the ketone."

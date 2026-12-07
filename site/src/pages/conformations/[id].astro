@@ -67,7 +67,7 @@ const zipFiles = [...new Set([...files, "manifest.json"])];
 
 <StarlightPage frontmatter={{ title: m.title, description: m.summary, tableOfContents: false }}>
   <div class="not-content ro reaction conformation" id="page" data-id={id} data-zip={JSON.stringify(zipFiles)}>
-    <p class="crumb">Chapter {m.chapter} <span aria-hidden="true">/</span>
+    <p class="crumb"><a href={`/chapters/${m.chapter}/`}>Chapter {m.chapter}</a> <span aria-hidden="true">/</span>
       <a href={book + m.openstax}>{m.section} {m.section_title}</a>{(m.also ?? []).map((a) => <>, see also <a href={book + a.openstax}>{a.section} {a.title}</a></>)}</p>
     <p class="lead">{m.summary}</p>
 

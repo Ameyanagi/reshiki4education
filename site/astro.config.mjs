@@ -1,14 +1,17 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 // The sidebar lists the built pages by chapter, from the pipeline's index: reactions, and molecules and
-// conformations (entries with a `kind`).
+// conformations (entries with a `kind`). Each chapter opens with its chapter page.
 const index = JSON.parse(readFileSync(new URL("./public/data/index.json", import.meta.url), "utf8"));
 // Pages that compare reactions, listed with their chapter's reactions.
 const comparisons = JSON.parse(readFileSync(new URL("./src/lib/comparisons.json", import.meta.url), "utf8"))
   .map((c) => ({ ...c, label: c.title }));
-const chapters = [...new Set([...index, ...comparisons].map((r) => r.chapter))].sort((a, b) => a - b);
+// Schemes from the book's problems (pipeline/examples.py) give a chapter a page of its own too.
+const examplesFile = new URL("./public/data/examples/examples.json", import.meta.url);
+const examples = existsSync(examplesFile) ? JSON.parse(readFileSync(examplesFile, "utf8")) : [];
+const chapters = [...new Set([...index, ...comparisons, ...examples].map((r) => r.chapter))].sort((a, b) => a - b);
 
 export default defineConfig({
   output: "static",
@@ -30,13 +33,17 @@ export default defineConfig({
         PageTitle: "./src/components/PageTitle.astro",
       },
       sidebar: [
-        { label: "All pages", link: "/" },
+        { label: "All chapters", link: "/" },
         ...chapters.map((chapter) => ({
           label: `Chapter ${chapter}`,
-          items: [...index.map((r) => ({ ...r, label: r.title, link: `/${r.kind ? `${r.kind}s` : "reactions"}/${r.id}/` })), ...comparisons]
-            .filter((r) => r.chapter === chapter)
-            .sort((a, b) => parseFloat(a.section) - parseFloat(b.section))
-            .map(({ label, link }) => ({ label, link })),
+          collapsed: true,
+          items: [
+            { label: "The whole chapter", link: `/chapters/${chapter}/` },
+            ...[...index.map((r) => ({ ...r, label: r.title, link: `/${r.kind ? `${r.kind}s` : "reactions"}/${r.id}/` })), ...comparisons]
+              .filter((r) => r.chapter === chapter)
+              .sort((a, b) => Number(a.section.split(".")[1]) - Number(b.section.split(".")[1]))
+              .map(({ label, link }) => ({ label, link })),
+          ],
         })),
       ],
     }),

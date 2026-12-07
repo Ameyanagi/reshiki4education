@@ -1,12 +1,9 @@
-// The list page: scheme sizes, and one real orbital drawn live beside the title.
+// The home page: one real orbital drawn live beside the title.
 import { orbitalIndex } from "./orbitals.js";
 import { orbitalMesh } from "./orbital-client.js";
 import { chemTitle, dataUrl, esc } from "./chem.js";
-import { onThemeChange, reducedMotion, sizeDrawing } from "./dom.js";
+import { onThemeChange, reducedMotion } from "./dom.js";
 import { createStage } from "./stage.js";
-
-// Schemes keep one scale, so bond lengths match from row to row.
-for (const el of document.querySelectorAll(".row-scheme.plate")) sizeDrawing(el, 1.5);
 
 async function feature(id) {
   const json = async (name) => (await fetch(dataUrl(id, name))).json();

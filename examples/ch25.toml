@@ -1,0 +1,59 @@
+[[example]]
+id = "25-16-ribofuranose-methylation"
+section = "25.6"
+source = "Problem 25-16"
+title = "CH₃I, Ag₂O + β-D-ribofuranose"
+reactants = ["O[C@@H]1O[C@H](CO)[C@@H](O)[C@H]1O"]
+products = ["CO[C@@H]1O[C@H](COC)[C@@H](OC)[C@H]1OC"]
+conditions = "CH₃I, Ag₂O"
+note = "Silver oxide is a base mild enough for a Williamson ether synthesis on a sugar, so every –OH, the anomeric one included, becomes –OCH₃. No bond to the anomeric carbon is broken, so it stays β: the product is a methyl β-glycoside."
+
+[[example]]
+id = "25-17-galactose-nabh4-galactitol"
+section = "25.6"
+source = "Problem 25-17"
+title = "NaBH₄ + D-galactose"
+reactants = ["O=C[C@H](O)[C@@H](O)[C@@H](O)[C@H](O)CO"]
+products = ["OC[C@H](O)[C@@H](O)[C@@H](O)[C@H](O)CO"]
+conditions = "NaBH₄, H₂O"
+note = "NaBH₄ reduces the aldehyde of the small amount of open-chain sugar to –CH₂OH. Both ends of galactitol are now –CH₂OH, and the chain has a mirror plane between C3 and C4, so the alditol is meso and optically inactive."
+
+[[example]]
+id = "25-19-allose-hno3-allaric-acid"
+section = "25.6"
+source = "Problem 25-19"
+title = "HNO₃ + D-allose"
+reactants = ["O=C[C@H](O)[C@H](O)[C@H](O)[C@H](O)CO"]
+products = ["O=C(O)[C@H](O)[C@H](O)[C@H](O)[C@H](O)C(=O)O"]
+conditions = "HNO₃, H₂O, warm"
+note = "Warm dilute nitric acid oxidizes both the aldehyde and the terminal –CH₂OH to –CO₂H. In D-allose all four –OH groups sit on the same side of the Fischer projection, so the aldaric acid, with identical ends, has a mirror plane and is meso."
+
+[[example]]
+id = "25-21-ribose-kiliani-fischer"
+section = "25.6"
+source = "Problem 25-21"
+title = "Kiliani–Fischer synthesis from D-ribose"
+reactants = ["O=C[C@H](O)[C@H](O)[C@H](O)CO"]
+products = ["O=C[C@H](O)[C@H](O)[C@H](O)[C@H](O)CO", "O=C[C@@H](O)[C@H](O)[C@H](O)[C@H](O)CO"]
+conditions = "1. HCN\n2. H₂, Pd/BaSO₄\n3. H₃O⁺"
+note = "Cyanide adds to either face of the aldehyde, so the new C2 chirality center forms both ways. Reducing the nitrile to an imine and hydrolyzing it gives two aldohexoses that differ only at C2: D-allose and D-altrose."
+
+[[example]]
+id = "25-23-xylose-wohl-threose"
+section = "25.6"
+source = "Problem 25-23"
+title = "Wohl degradation of D-xylose"
+reactants = ["O=C[C@H](O)[C@@H](O)[C@H](O)CO"]
+products = ["O=C[C@@H](O)[C@H](O)CO"]
+conditions = "1. NH₂OH\n2. (CH₃CO)₂O, CH₃CO₂Na\n3. NaOCH₃"
+note = "The aldehyde becomes an oxime, then a nitrile; base then expels cyanide from the cyanohydrin and C1 is lost. Old C2 becomes the new aldehyde, and the remaining centers are untouched, so D-xylose gives D-threose (D-lyxose, its C2 epimer, gives the same tetrose)."
+
+[[example]]
+id = "25-25-cellobiose-bromine-water"
+section = "25.8"
+source = "Problem 25-25"
+title = "Br₂, H₂O + cellobiose"
+reactants = ["OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)[C@H](O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O"]
+products = ["O=C(O)[C@H](O)[C@@H](O)[C@H](O[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O)[C@H](O)CO"]
+conditions = "Br₂, H₂O"
+note = "Only the right-hand glucose is a hemiacetal in equilibrium with an open-chain aldehyde, and bromine water oxidizes that aldehyde to an aldonic acid. The β-1→4 glycoside is an acetal and survives."

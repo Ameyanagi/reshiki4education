@@ -1,0 +1,66 @@
+---
+// One calculated page in a chapter's list: its title, its scheme or picture, and an energy sketch.
+import { molecules, pageUrl, reactionKcal, reactions } from "../lib/data";
+import type { Listed } from "../lib/chapters";
+import { chemTitle, dataUrl, num } from "../scripts/chem.js";
+
+interface Props { item: Listed }
+const { item: r } = Astro.props;
+// Reactant, transition state and product as three levels on one energy scale for every reaction,
+// so a taller sketch means a higher barrier.
+const ends = reactions.flatMap((m) => [0, m.energies_kcal.ts, reactionKcal(m)]);
+const lo = Math.min(...ends), hi = Math.max(...ends);
+const y = (e: number) => 4 + (1 - (e - lo) / (hi - lo)) * 48;
+// A molecule's HOMO and LUMO on one scale for all molecules, so a taller sketch means a larger gap.
+const gapScale = 44 / Math.max(...molecules.map((m) => m.homo_lumo_gap_ev));
+// A conformation's computed energies as a small curve.
+const sketch = (e: number[]) => {
+  const top = Math.max(...e), low = Math.min(...e);
+  return e.map((v, i) => `${i ? "L" : "M"}${(2 + (i / (e.length - 1)) * 72).toFixed(1)},${(52 - ((v - low) / (top - low || 1)) * 46).toFixed(1)}`).join("");
+};
+const href = "link" in r ? r.link : pageUrl(r);
+const picture = "kind" in r && r.kind === "molecule" ? r.figures.orbitals.find((o) => o.orbital === (r.featured ?? "HOMO")) ?? r.figures.orbitals[0] : undefined;
+---
+
+<li><a class="row" href={href}>
+  <span><span class="row-title" set:html={chemTitle(r.title)} /><span class="row-sub">{r.section} {r.section_title}</span></span>
+  {!("kind" in r) ? (
+    <>
+      <span class="row-scheme plate"><img src={dataUrl(r.id, "scheme.svg")} alt="" /></span>
+      <span class="row-energy">
+        <svg viewBox="0 0 76 56" aria-hidden="true">
+          <path d={`M16,${y(0)} C27,${y(0)} 27,${y(r.energies_kcal.ts)} 32,${y(r.energies_kcal.ts)} M44,${y(r.energies_kcal.ts)} C49,${y(r.energies_kcal.ts)} 49,${y(reactionKcal(r))} 60,${y(reactionKcal(r))}`} />
+          <line x1="2" x2="16" y1={y(0)} y2={y(0)} /><line x1="32" x2="44" y1={y(r.energies_kcal.ts)} y2={y(r.energies_kcal.ts)} /><line x1="60" x2="74" y1={y(reactionKcal(r))} y2={y(reactionKcal(r))} />
+        </svg>
+        <span><b>{num(r.barrier_kcal.forward)} kcal/mol</b>barrier, {r.level}</span>
+      </span>
+    </>
+  ) : r.kind === "comparison" ? (
+    <>
+      <span class="row-scheme plate"><img src={dataUrl(r.id, "profile-tert-butyl-sn1.svg")} alt="" /></span>
+      <span class="row-energy">
+        <svg viewBox="0 0 76 56" aria-hidden="true">{[r.sn2, r.sn1].map((e, i) => {
+          const top = 52 - (e / Math.max(r.sn2, r.sn1)) * 44, x = 6 + i * 38;
+          return <><line x1={x} x2={x + 26} y1="52" y2="52" /><line x1={x} x2={x + 26} y1={top} y2={top} /></>;
+        })}</svg>
+        <span><b>{num(r.sn2)} / {num(r.sn1)} kcal/mol</b>S<sub>N</sub>2 methyl TS / <i>tert</i>-butyl ions (S<sub>N</sub>1), {r.level}</span>
+      </span>
+    </>
+  ) : r.kind === "molecule" ? (
+    <>
+      <span class="row-scheme">{picture?.png && <img class="row-picture" src={dataUrl(r.id, picture.png)} alt="" />}</span>
+      <span class="row-energy">
+        <svg viewBox="0 0 76 56" aria-hidden="true"><line x1="20" x2="56" y1="52" y2="52" /><line class="empty" x1="20" x2="56" y1={52 - r.homo_lumo_gap_ev * gapScale} y2={52 - r.homo_lumo_gap_ev * gapScale} /></svg>
+        <span><b>{num(r.homo_lumo_gap_ev, 2)} eV</b>HOMO–LUMO gap, {r.level}</span>
+      </span>
+    </>
+  ) : (
+    <>
+      <span class="row-scheme" />
+      <span class="row-energy">
+        <svg viewBox="0 0 76 56" aria-hidden="true"><path d={sketch(r.kcal)} /></svg>
+        <span><b>{num(Math.max(...r.transition_states.map((t) => t.kcal)))} kcal/mol</b>highest barrier, {r.level}</span>
+      </span>
+    </>
+  )}
+</a></li>

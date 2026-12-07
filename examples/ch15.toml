@@ -1,0 +1,29 @@
+[[example]]
+id = "15-7-cyclooctatetraene-dianion"
+section = "15.4"
+source = "Problem 15-7"
+title = "Potassium + cyclooctatetraene"
+reactants = ["C1=CC=CC=CC=C1"]
+products = ["[CH-]1C=CC=C[CH-]C=C1"]
+conditions = "2 K"
+note = "Two electrons from potassium turn the tub-shaped 8 π-electron ring into a 10 π-electron dianion. With 4n + 2 π electrons (n = 2) the ring flattens into a planar, aromatic octagon, so the reduction is easy."
+
+[[example]]
+id = "15-29-cyclopropenyl-cation"
+section = "15.4"
+source = "Problem 15-29"
+title = "AgBF₄ + 3-chlorocyclopropene"
+reactants = ["ClC1C=C1"]
+products = ["C1=C[CH+]1"]
+conditions = "AgBF₄"
+note = "Ag⁺ removes chloride as AgCl, leaving cyclopropenyl tetrafluoroborate. The planar cation has 2 π electrons, satisfying Hückel’s rule with n = 0, and its three equivalent ring protons give one ¹H NMR signal."
+
+[[example]]
+id = "15-42-protonated-4-pyrone"
+section = "15.5"
+source = "Problem 15-42"
+title = "Acid + 4-pyrone"
+reactants = ["O=c1ccocc1"]
+products = ["Oc1cc[o+]cc1"]
+conditions = "H₃O⁺"
+note = "Acid protonates the carbonyl oxygen. The resulting cation has a 4-hydroxypyrylium resonance contributor with three π bonds in the planar ring, and delocalization of those six π electrons stabilizes the cation."

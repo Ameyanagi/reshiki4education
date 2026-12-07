@@ -245,10 +245,7 @@ pre { margin: 0; padding: 0.8rem 0.9rem; background: var(--wash); border-radius:
 .hero-figure figcaption b { display: block; }
 .hero-figure figcaption span { color: var(--muted); }
 
-.chapter-nav { margin-top: clamp(2.5rem, 5vw, 4rem); font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: baseline; color: var(--muted); }
-.chapter { margin-top: clamp(2.5rem, 5vw, 4rem); }
-.chapter-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; border-top: 1.5px solid var(--line); padding-top: 0.9rem; }
-.chapter-head p { font-size: 0.875rem; color: var(--muted); margin: 0; }
+/* Calculated pages in a chapter's list (PageRow.astro) */
 .reactions { list-style: none; margin: 0.75rem 0 0; padding: 0; }
 .reactions li + li { border-top: 1px solid var(--rule); }
 .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem) 14.5rem; gap: 1rem 2.5rem; align-items: center; padding: 1.6rem 0; color: inherit; text-decoration: none; }
@@ -271,6 +268,41 @@ pre { margin: 0; padding: 0.8rem 0.9rem; background: var(--wash); border-radius:
   .row { grid-template-columns: minmax(0, 1fr); }
   .row-scheme { grid-row: auto; }
 }
+
+/* Home: one card per chapter */
+.home-count { margin: clamp(2rem, 4vw, 3rem) 0 1rem; font-size: 0.9375rem; color: var(--muted); }
+.home-count b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.ch-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.ch-card { display: flex; flex-direction: column; min-width: 0; padding: 0.9rem 1rem 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-card); }
+.ro .ch-head { display: grid; gap: 0.15rem; color: var(--ink); text-decoration: none; }
+.ch-thumb { display: grid; place-items: center; height: 5.5rem; margin-bottom: 0.7rem; border-radius: var(--r-control); overflow: hidden; }
+.ch-thumb.plate { background: #fff; padding: 0.5rem 0.75rem; }
+.ch-thumb img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.ch-num { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.ch-title { font-size: 1.0625rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+.ch-head:hover .ch-title { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.16em; }
+.ch-pages { list-style: none; margin: 0.6rem 0 0; padding: 0; font-size: 0.875rem; line-height: 1.35; }
+.ch-pages li { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.35rem 0; border-top: 1px solid var(--rule); }
+.ch-pages span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.ro .ch-more { margin-top: auto; padding-top: 0.6rem; font-size: 0.8125rem; font-weight: 600; }
+.ch-pages + .ch-more { border-top: 1px solid var(--rule); }
+
+/* Chapter pages: sections, each with its calculated pages and its problem schemes */
+.lede { max-width: 66ch; margin: 0 0 1rem; color: var(--muted); }
+.section-nav { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.book-section { margin-top: clamp(2rem, 4vw, 3rem); padding-top: 0.9rem; border-top: 1.5px solid var(--line); scroll-margin-top: calc(var(--sl-nav-height) + 1rem); }
+.book-section h2 { font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem); }
+.sec-num { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 0.2em; }
+.sec-book { display: inline-block; margin-top: 0.3rem; font-size: 0.8125rem; }
+.schemes { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 1rem; }
+.scheme-card { display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; padding: 0.85rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-card); scroll-margin-top: calc(var(--sl-nav-height) + 1rem); }
+.scheme-card .drawing-frame { margin-inline: 0; }
+.scheme-head { margin: 0; font-size: 0.9375rem; line-height: 1.3; }
+.scheme-head b { font-weight: 600; }
+.scheme-src { display: inline-block; margin-right: 0.35rem; padding: 0.05rem 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--muted); border: 1px solid var(--rule); border-radius: var(--r-control); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scheme-note { margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--muted); }
+.scheme-credit { margin-top: 2.5rem; max-width: 66ch; font-size: 0.8125rem; color: var(--muted); }
+.chapter-steps { display: flex; justify-content: space-between; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9375rem; font-weight: 600; }
 .method { margin-top: clamp(3rem, 6vw, 5rem); }
 .method h2 { margin-bottom: 0.9rem; }
 .method p { max-width: 66ch; }
@@ -338,7 +370,6 @@ pre { margin: 0; padding: 0.8rem 0.9rem; background: var(--wash); border-radius:
 /* Home: the live orbital in Starlight's hero, and the list */
 .hero-figure { width: min(100%, 30rem); margin-inline: auto; }
 .hero-figure figcaption { font-size: 0.875rem; line-height: 1.5; text-align: left; }
-#home .chapter:first-of-type { margin-top: 1rem; }
 .ro a.row { color: var(--ink); }
 
 /* Molecule pages: the orbital list carries each orbital's energy. Conformation pages: any number of named
@@ -351,3 +382,20 @@ pre { margin: 0; padding: 0.8rem 0.9rem; background: var(--wash); border-radius:
 .look-more { margin-top: 1.5rem; }
 .row-picture { max-width: 100%; max-height: 6.5rem; width: auto !important; border: 1px solid var(--rule); border-radius: var(--r-card); }
 .row-energy svg line.empty { stroke-dasharray: 4 3; }
+
+/* The development notice: a slim bar across the top of the fixed header on every page (Header.astro).
+   The header grows by the bar's height, so everything Starlight places under it moves down too. */
+:root { --banner-h: 2.2rem; --banner-bg: #3a3220; --banner-ink: #f3dfae; --sl-nav-height: calc(3.5rem + var(--banner-h)); }
+:root[data-theme="light"] { --banner-bg: #fbefcf; --banner-ink: #5b4310; }
+@media (min-width: 36rem) { :root { --banner-h: 1.6rem; } }
+@media (min-width: 50em) { :root { --sl-nav-height: calc(4rem + var(--banner-h)); } }
+.header { padding-top: calc(var(--sl-nav-pad-y) + var(--banner-h)); }
+.dev-banner {
+  position: absolute; inset: 0 0 auto; height: var(--banner-h); margin: 0; padding: 0 var(--sl-nav-pad-x);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  background: var(--banner-bg); color: var(--banner-ink); font-size: .74rem; line-height: 1.2;
+  border-bottom: 1px solid color-mix(in srgb, var(--banner-ink) 25%, transparent);
+}
+.dev-banner b { font-weight: 700; margin-right: .2em; }
+/* Starlight centres the phone menu button in the header's height; keep it below the bar. */
+.sl-menu-button { top: calc(var(--banner-h) + (var(--sl-nav-height) - var(--banner-h) - var(--sl-menu-button-size)) / 2); }

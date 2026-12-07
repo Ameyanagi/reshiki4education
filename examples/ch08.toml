@@ -1,0 +1,139 @@
+[[example]]
+id = "8-3-cl2-1-2-dimethylcyclohexene"
+section = "8.2"
+source = "Problem 8-3"
+title = "Cl₂ + 1,2-dimethylcyclohexene"
+reactants = ["CC1=C(C)CCCC1"]
+products = [{ smiles = "C[C@]1(Cl)CCCC[C@]1(C)Cl", label = "+ enantiomer" }]
+conditions = "Cl₂, CH₂Cl₂"
+note = "The alkene reacts with Cl₂ to form a bridged chloronium ion and chloride. Backside attack by chloride gives racemic trans-1,2-dichloro-1,2-dimethylcyclohexane."
+
+[[example]]
+id = "8-5-nbs-water-cyclopentene"
+section = "8.3"
+source = "Problem 8-5"
+title = "NBS, H₂O + cyclopentene (bromohydrin)"
+reactants = ["C1=CCCC1"]
+products = [{ smiles = "O[C@@H]1CCC[C@H]1Br", label = "+ enantiomer" }]
+conditions = "NBS, H₂O, DMSO"
+note = "NBS supplies Br₂ in aqueous DMSO. The alkene forms a bromonium ion, which water opens by backside attack, and deprotonation gives racemic trans-2-bromocyclopentanol."
+
+[[example]]
+id = "8-38-bromoetherification-4-penten-1-ol"
+section = "8.3"
+source = "Problem 8-38"
+title = "Br₂, H₂O + 4-penten-1-ol (cyclic bromo ether)"
+reactants = ["C=CCCCO"]
+products = ["BrCC1CCCO1"]
+conditions = "Br₂, H₂O"
+note = "The molecule's own OH group opens the bromonium ion at the more substituted carbon before water can, closing a five-membered ring. Cyclization through either alkene face gives racemic 2-(bromomethyl)tetrahydrofuran after deprotonation."
+
+[[example]]
+id = "8-1-oxymercuration-2-methyl-2-pentene"
+section = "8.4"
+source = "Worked Example 8.1"
+title = "Oxymercuration of 2-methyl-2-pentene"
+reactants = ["CCC=C(C)C"]
+products = ["CCCC(C)(C)O"]
+conditions = "1. Hg(OAc)₂, H₂O/THF\n2. NaBH₄"
+note = "Mercury(II) acetate forms an acetate-bearing mercurinium ion. Water opens it at the more substituted carbon, and NaBH₄ replaces the carbon-bound mercury group with hydrogen, giving 2-methyl-2-pentanol."
+
+[[example]]
+id = "8-36-alkoxymercuration-cyclohexene"
+section = "8.4"
+source = "Problem 8-36"
+title = "Hg(OAc)₂ in methanol + cyclohexene"
+reactants = ["C1=CCCCC1"]
+products = ["COC1CCCCC1"]
+conditions = "1. Hg(OAc)₂, CH₃OH\n2. NaBH₄"
+note = "With methanol as solvent, CH₃OH instead of water opens the mercurinium ion; demercuration with NaBH₄ then gives cyclohexyl methyl ether rather than cyclohexanol."
+
+[[example]]
+id = "8-1-hydroboration-2-methyl-2-pentene"
+section = "8.5"
+source = "Worked Example 8.1"
+title = "Hydroboration–oxidation of 2-methyl-2-pentene"
+reactants = ["CCC=C(C)C"]
+products = ["CCC(O)C(C)C"]
+conditions = "1. BH₃, THF\n2. H₂O₂, OH⁻"
+note = "Boron attaches to the less crowded alkene carbon (C3) and H to C2 in one concerted step. Hydroboration can occur on either alkene face, giving racemic 2-methyl-3-pentanol after oxidation replaces B with OH."
+
+[[example]]
+id = "8-42-hydroboration-1-methylcyclohexene"
+section = "8.5"
+source = "Problem 8-42"
+title = "Hydroboration–oxidation of 1-methylcyclohexene"
+reactants = ["CC1=CCCCC1"]
+products = [{ smiles = "C[C@@H]1CCCC[C@H]1O", label = "+ enantiomer" }]
+conditions = "1. BH₃, THF\n2. H₂O₂, OH⁻"
+note = "H and B add to the same face (syn), with B on the less substituted carbon; oxidation keeps that geometry, so the new OH is trans to the methyl: racemic trans-2-methylcyclohexanol."
+
+[[example]]
+id = "8-40-hydrogenation-styrene"
+section = "8.6"
+source = "Problem 8-40"
+title = "H₂, Pd + styrene"
+reactants = ["C=Cc1ccccc1"]
+products = ["CCc1ccccc1"]
+conditions = "H₂, Pd/C"
+note = "Catalytic hydrogenation reduces the C=C double bond to give ethylbenzene; the aromatic ring is far less reactive and survives these conditions."
+
+[[example]]
+id = "8-13-epoxidation-cis-2-butene"
+section = "8.7"
+source = "Problem 8-13"
+title = "mCPBA + cis-2-butene"
+reactants = ["C/C=C\\C"]
+products = ["C[C@@H]1O[C@@H]1C"]
+conditions = "mCPBA, CH₂Cl₂"
+note = "The peroxyacid transfers its oxygen to one face of the alkene in a single step, so the cis relationship of the methyls is kept: cis-2,3-dimethyloxirane, a meso compound."
+
+[[example]]
+id = "8-29-acid-hydrolysis-cyclopentene-oxide"
+section = "8.7"
+source = "Problem 8-29"
+title = "H₃O⁺ + cyclopentene oxide"
+reactants = ["C1C[C@H]2O[C@H]2C1"]
+products = [{ smiles = "O[C@@H]1CCC[C@H]1O", label = "+ enantiomer" }]
+conditions = "H₃O⁺"
+note = "Acid protonates the epoxide oxygen and water attacks a ring carbon from the side opposite the C–O bond, like the opening of a bromonium ion, so the diol is trans: racemic trans-1,2-cyclopentanediol."
+
+[[example]]
+id = "8-15-kmno4-1-methylcyclohexene"
+section = "8.8"
+source = "Problem 8-15"
+title = "KMnO₄, H₃O⁺ + 1-methylcyclohexene"
+reactants = ["CC1=CCCCC1"]
+products = ["CC(=O)CCCCC(=O)O"]
+conditions = "KMnO₄, H₃O⁺"
+note = "Permanganate cleaves the ring C=C, opening the ring. The methyl-bearing carbon becomes a ketone and the carbon with an H becomes a carboxylic acid: 6-oxoheptanoic acid."
+
+[[example]]
+id = "8-60-ozonolysis-1-5-cyclooctadiene"
+section = "8.8"
+source = "Problem 8-60"
+title = "Ozonolysis of 1,5-cyclooctadiene"
+reactants = ["C1=C\\CC/C=C\\CC/1"]
+products = [{ smiles = "O=CCCC=O", label = "2 equiv" }]
+conditions = "1. O₃\n2. Zn, CH₃CO₂H"
+note = "Ozone cuts both C=C bonds, splitting the eight-carbon ring into two identical four-carbon pieces, each with an aldehyde at both ends: butanedial."
+
+[[example]]
+id = "8-17-dichlorocarbene-methylenecyclohexane"
+section = "8.9"
+source = "Problem 8-17"
+title = "CHCl₃, KOH + methylenecyclohexane"
+reactants = ["C=C1CCCCC1"]
+products = ["ClC1(Cl)CC12CCCCC2"]
+conditions = "CHCl₃, KOH"
+note = "Base removes H⁺ from chloroform and the anion expels Cl⁻ to give dichlorocarbene, which adds across the C=C in one step to build a cyclopropane spiro-fused to the cyclohexane."
+
+[[example]]
+id = "8-45-simmons-smith-cis-2-butene"
+section = "8.9"
+source = "Problem 8-45"
+title = "Simmons–Smith reaction of cis-2-butene"
+reactants = ["C/C=C\\C"]
+products = ["C[C@@H]1C[C@@H]1C"]
+conditions = "CH₂I₂, Zn(Cu), ether"
+note = "The carbenoid ICH₂ZnI delivers CH₂ to both alkene carbons at once from one face, so the alkene's geometry is kept: cis-2-butene gives only cis-1,2-dimethylcyclopropane (trans-2-butene gives the trans isomer)."

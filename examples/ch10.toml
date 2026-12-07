@@ -1,0 +1,79 @@
+[[example]]
+id = "10-31-nbs-toluene-benzylic-bromination"
+section = "10.3"
+source = "Problem 10-31"
+title = "NBS + toluene (benzylic bromination)"
+reactants = ["Cc1ccccc1"]
+products = ["BrCc1ccccc1"]
+conditions = "NBS, hν, CCl₄"
+note = "The weakest C–H bond is the benzylic one, because the radical left behind is delocalized into the ring. Br therefore replaces a CH₃ hydrogen and the ring is untouched: benzyl bromide."
+
+[[example]]
+id = "10-1-nbs-4-4-dimethylcyclohexene"
+section = "10.4"
+source = "Worked Example 10.1"
+title = "NBS + 4,4-dimethylcyclohexene"
+reactants = ["CC1(C)CC=CCC1"]
+products = ["CC1(C)CCC=CC1Br", "CC1(C)C=CC(Br)CC1", "CC1(C)CC=CC(Br)C1"]
+conditions = "NBS, hν, CCl₄"
+note = "The two distinct allylic CH₂ groups give delocalized radicals that can take Br at either end, but the ends of the second radical are equivalent, so three bromides form. Each of the three allylic bromides forms as a racemic mixture."
+
+[[example]]
+id = "10-6-nbs-methylenecyclohexane"
+section = "10.4"
+source = "Problem 10-6"
+title = "NBS + methylenecyclohexane"
+reactants = ["C=C1CCCCC1"]
+products = [{ smiles = "BrCC1=CCCCC1", label = "major" }]
+conditions = "NBS, hν, CCl₄"
+note = "Hydrogen abstraction from an allylic ring CH₂ gives a delocalized radical. Bromination at its less hindered, exocyclic CH₂ end gives the major product, which has a trisubstituted double bond inside the ring."
+
+[[example]]
+id = "10-16-pbr3-s-2-pentanol"
+section = "10.5"
+source = "Problem 10-16"
+title = "PBr₃ + (S)-2-pentanol"
+reactants = ["CCC[C@H](C)O"]
+products = ["CCC[C@@H](C)Br"]
+conditions = "PBr₃, ether"
+note = "PBr₃ turns OH into a good leaving group, and bromide then displaces it from the back side (SN2). The configuration inverts, so (S)-2-pentanol gives (R)-2-bromopentane."
+
+[[example]]
+id = "10-22-grignard-2-bromobutane-protonation"
+section = "10.6"
+source = "Problem 10-22"
+title = "Grignard reagent from 2-bromobutane, then water"
+reactants = ["CCC(C)Br"]
+products = ["CCCC"]
+conditions = "1. Mg, ether\n2. H₂O"
+note = "Mg inserts into the C–Br bond to give sec-butylmagnesium bromide, whose carbon is strongly basic. Water protonates it at once, so Br is replaced by H: butane."
+
+[[example]]
+id = "10-11-cyclohexene-to-3-methylcyclohexene"
+section = "10.7"
+source = "Problem 10-11"
+title = "Cyclohexene → 3-methylcyclohexene"
+reactants = ["C1=CCCCC1"]
+products = [{ smiles = "CC1C=CCCC1", label = "racemic" }]
+conditions = "1. NBS, hν, CCl₄\n2. (CH₃)₂CuLi, ether"
+note = "Allylic bromination first puts Br next to the double bond (3-bromocyclohexene); lithium dimethylcopper then couples a methyl group to that carbon in place of Br."
+
+[[example]]
+id = "10-40-ethylidenecyclohexane-to-isopropylcyclohexane"
+section = "10.7"
+source = "Problem 10-40"
+title = "Ethylidenecyclohexane → isopropylcyclohexane"
+reactants = ["CC=C1CCCCC1"]
+products = ["CC(C)C1CCCCC1"]
+conditions = "1. BH₃, THF\n2. H₂O₂, NaOH\n3. PBr₃, ether\n4. (CH₃)₂CuLi, ether"
+note = "Hydroboration–oxidation puts OH on the less substituted alkene carbon, giving 1-cyclohexylethanol; PBr₃ converts it to the bromide, and the diorganocopper reagent replaces Br with CH₃."
+
+[[example]]
+id = "10-46-suzuki-4-bromobenzoic-acid"
+section = "10.7"
+source = "Problem 10-46"
+title = "Suzuki–Miyaura coupling: 4-bromobenzoic acid + phenylboronic acid"
+reactants = ["OC(=O)c1ccc(Br)cc1", "OB(O)c1ccccc1"]
+products = ["OC(=O)c1ccc(-c2ccccc2)cc1"]
+conditions = "1. Pd(OAc)₂ (cat.), Na₂CO₃, H₂O\n2. H₃O⁺"
+note = "Pd inserts into the aryl C–Br bond, picks up the phenyl group from boron, and releases the two aryl groups joined together. The new C–C bond forms exactly where Br was, para to CO₂H."

@@ -1,0 +1,4521 @@
+[
+ {
+  "id": "6-4-hbr-cyclohexene",
+  "section": "6.4",
+  "source": "Problem 6-4",
+  "title": "HBr + cyclohexene",
+  "reactants": [
+   "C1=CCCCC1"
+  ],
+  "products": [
+   "BrC1CCCCC1"
+  ],
+  "conditions": "HBr",
+  "note": "The π bond donates its electron pair to H⁺, giving a cyclohexyl carbocation that bromide then captures. Both alkene carbons are equivalent, so only one product forms (HCl gives chlorocyclohexane the same way).",
+  "chapter": 6,
+  "section_title": "An Example of a Polar Reaction: Addition of HBr to Ethylene",
+  "openstax": "6-4-an-example-of-a-polar-reaction-addition-of-hbr-to-ethylene",
+  "svg": "6-4-hbr-cyclohexene.svg",
+  "rsk": "6-4-hbr-cyclohexene.rsk",
+  "aspect": 3.424,
+  "hash": "6d1e834928f8799e"
+ },
+ {
+  "id": "6-27-hbr-styrene",
+  "section": "6.5",
+  "source": "Problem 6-27",
+  "title": "HBr + styrene",
+  "reactants": [
+   "C=Cc1ccccc1"
+  ],
+  "products": [
+   "CC(Br)c1ccccc1"
+  ],
+  "conditions": "HBr",
+  "note": "H⁺ adds to the terminal CH₂ to give a resonance-stabilized benzylic carbocation. Bromide can attack either face of the planar carbocation, giving racemic (1-bromoethyl)benzene.",
+  "chapter": 6,
+  "section_title": "Using Curved Arrows in Polar Reaction Mechanisms",
+  "openstax": "6-5-using-curved-arrows-in-polar-reaction-mechanisms",
+  "svg": "6-27-hbr-styrene.svg",
+  "rsk": "6-27-hbr-styrene.rsk",
+  "aspect": 3.211,
+  "hash": "9ea7047fa16fef1b"
+ },
+ {
+  "id": "6-43-methoxide-bromoethane-elimination",
+  "section": "6.5",
+  "source": "Problem 6-43",
+  "title": "E2 pathway for methoxide and bromoethane",
+  "reactants": [
+   "CCBr"
+  ],
+  "products": [
+   "C=C"
+  ],
+  "conditions": "CH₃O⁻",
+  "note": "Problem 6-43 specifies this elimination pathway. Under typical substitution conditions, methoxide attacks bromoethane by SN2 to give methoxyethane. In the E2 pathway, methoxide removes a β proton as the π bond forms and bromide leaves, giving ethylene, methanol and Br⁻.",
+  "chapter": 6,
+  "section_title": "Using Curved Arrows in Polar Reaction Mechanisms",
+  "openstax": "6-5-using-curved-arrows-in-polar-reaction-mechanisms",
+  "svg": "6-43-methoxide-bromoethane-elimination.svg",
+  "rsk": "6-43-methoxide-bromoethane-elimination.rsk",
+  "aspect": 3.82,
+  "hash": "5bbf4b518a5949d2"
+ },
+ {
+  "id": "6-25-isopropylidenecyclohexane-isomerization",
+  "section": "6.7",
+  "source": "Problem 6-25",
+  "title": "Acid isomerization of isopropylidenecyclohexane",
+  "reactants": [
+   "CC(C)=C1CCCCC1"
+  ],
+  "products": [
+   "CC(C)C1=CCCCC1"
+  ],
+  "conditions": "H⁺ (acid catalyst)",
+  "note": "Protonation gives a tertiary carbocation on the ring, and deprotonation at an adjacent ring CH₂ gives 1-isopropylcyclohexene. Deprotonation at the isopropyl methine regenerates the starting alkene, and the equilibrium ratio is about 70:30 in favor of 1-isopropylcyclohexene, so K_eq ≈ 2.3.",
+  "chapter": 6,
+  "section_title": "Describing a Reaction: Equilibria, Rates, and Energy Changes",
+  "openstax": "6-7-describing-a-reaction-equilibria-rates-and-energy-changes",
+  "svg": "6-25-isopropylidenecyclohexane-isomerization.svg",
+  "rsk": "6-25-isopropylidenecyclohexane-isomerization.rsk",
+  "aspect": 4.253,
+  "hash": "9b82f494e92d99d8"
+ },
+ {
+  "id": "6-40-tert-butyl-chloride-hydrolysis",
+  "section": "6.10",
+  "source": "Problem 6-40",
+  "title": "Water + 2-chloro-2-methylpropane",
+  "reactants": [
+   "CC(C)(C)Cl"
+  ],
+  "products": [
+   "CC(C)(C)O"
+  ],
+  "conditions": "H₂O",
+  "note": "Three steps with two intermediates: chloride leaves to give the tert-butyl carbocation (slowest step), water adds to it, and the oxonium ion loses H⁺ to give 2-methyl-2-propanol.",
+  "chapter": 6,
+  "section_title": "Describing a Reaction: Intermediates",
+  "openstax": "6-10-describing-a-reaction-intermediates",
+  "svg": "6-40-tert-butyl-chloride-hydrolysis.svg",
+  "rsk": "6-40-tert-butyl-chloride-hydrolysis.rsk",
+  "aspect": 3.316,
+  "hash": "fdf06d17a49c56c3"
+ },
+ {
+  "id": "7-26-hi-1-methylcyclopentene",
+  "section": "7.7",
+  "source": "Problem 7-26",
+  "title": "HI + 1-methylcyclopentene",
+  "reactants": [
+   "CC1=CCCC1"
+  ],
+  "products": [
+   "CC1(I)CCCC1"
+  ],
+  "conditions": "KI, H₃PO₄",
+  "note": "KI and phosphoric acid generate HI in the flask. H⁺ adds to the ring CH so the cation is tertiary, and iodide bonds to the methyl-bearing carbon.",
+  "chapter": 7,
+  "section_title": "Electrophilic Addition Reactions of Alkenes",
+  "openstax": "7-7-electrophilic-addition-reactions-of-alkenes",
+  "svg": "7-26-hi-1-methylcyclopentene.svg",
+  "rsk": "7-26-hi-1-methylcyclopentene.rsk",
+  "aspect": 3.915,
+  "hash": "41d2c50a3a95d0df"
+ },
+ {
+  "id": "7-2-hcl-1-ethylcyclopentene",
+  "section": "7.8",
+  "source": "Worked Example 7.2",
+  "title": "HCl + 1-ethylcyclopentene",
+  "reactants": [
+   "CCC1=CCCC1"
+  ],
+  "products": [
+   "CCC1(Cl)CCCC1"
+  ],
+  "conditions": "HCl",
+  "note": "Markovnikov's rule: H adds to the double-bond carbon with fewer alkyl groups, so Cl ends up on the ring carbon that carries the ethyl group, via the more stable tertiary cation.",
+  "chapter": 7,
+  "section_title": "Orientation of Electrophilic Additions: Markovnikov’s Rule",
+  "openstax": "7-8-orientation-of-electrophilic-additions-markovnikov-s-rule",
+  "svg": "7-2-hcl-1-ethylcyclopentene.svg",
+  "rsk": "7-2-hcl-1-ethylcyclopentene.rsk",
+  "aspect": 4.177,
+  "hash": "2aa42d92ea5757dd"
+ },
+ {
+  "id": "7-16-hydration-4-methyl-1-pentene",
+  "section": "7.8",
+  "source": "Problem 7-16",
+  "title": "Acid-catalyzed hydration of 4-methyl-1-pentene",
+  "reactants": [
+   "C=CCC(C)C"
+  ],
+  "products": [
+   "CC(O)CC(C)C"
+  ],
+  "conditions": "H₂O, H₂SO₄",
+  "note": "H⁺ adds to the terminal CH₂ to give a secondary carbocation at C2. Water can attack either face of the planar carbocation, giving racemic 4-methyl-2-pentanol after deprotonation.",
+  "chapter": 7,
+  "section_title": "Orientation of Electrophilic Additions: Markovnikov’s Rule",
+  "openstax": "7-8-orientation-of-electrophilic-additions-markovnikov-s-rule",
+  "svg": "7-16-hydration-4-methyl-1-pentene.svg",
+  "rsk": "7-16-hydration-4-methyl-1-pentene.rsk",
+  "aspect": 4.869,
+  "hash": "e270eb09159cf822"
+ },
+ {
+  "id": "7-57-2hcl-1-6-heptadiene",
+  "section": "7.8",
+  "source": "Problem 7-57",
+  "title": "2 HCl + 1,6-heptadiene",
+  "reactants": [
+   "C=CCCCC=C"
+  ],
+  "products": [
+   "CC(Cl)CCCC(C)Cl"
+  ],
+  "conditions": "2 HCl",
+  "note": "Each terminal double bond adds HCl independently with Markovnikov orientation, with H adding to the CH₂ end and Cl to the inner carbon. The stereoisomeric products are meso-(2R,6S)-2,6-dichloroheptane and the (2R,6R)/(2S,6S) enantiomeric pair.",
+  "chapter": 7,
+  "section_title": "Orientation of Electrophilic Additions: Markovnikov’s Rule",
+  "openstax": "7-8-orientation-of-electrophilic-additions-markovnikov-s-rule",
+  "svg": "7-57-2hcl-1-6-heptadiene.svg",
+  "rsk": "7-57-2hcl-1-6-heptadiene.rsk",
+  "aspect": 5.768,
+  "hash": "93fe04c6db018ea9"
+ },
+ {
+  "id": "7-21-hbr-vinylcyclohexane-rearrangement",
+  "section": "7.11",
+  "source": "Problem 7-21",
+  "title": "HBr + vinylcyclohexane (hydride shift)",
+  "reactants": [
+   "C=CC1CCCCC1"
+  ],
+  "products": [
+   "CCC1(Br)CCCCC1"
+  ],
+  "conditions": "HBr",
+  "note": "Protonation gives a secondary cation next to the ring; the ring C–H shifts over with its electron pair, making a more stable tertiary cation on the ring carbon, which bromide then captures.",
+  "chapter": 7,
+  "section_title": "Evidence for the Mechanism of Electrophilic Additions: Carbocation Rearrangements",
+  "openstax": "7-11-evidence-for-the-mechanism-of-electrophilic-additions-carbocation-rearrangements",
+  "svg": "7-21-hbr-vinylcyclohexane-rearrangement.svg",
+  "rsk": "7-21-hbr-vinylcyclohexane-rearrangement.rsk",
+  "aspect": 3.829,
+  "hash": "edfc07c682b043a6"
+ },
+ {
+  "id": "7-27-hcl-3-methyl-1-pentene-rearrangement",
+  "section": "7.11",
+  "source": "Problem 7-27",
+  "title": "HCl + 3-methyl-1-pentene (hydride shift)",
+  "reactants": [
+   "C=CC(C)CC"
+  ],
+  "products": [
+   "CCC(C)(Cl)CC"
+  ],
+  "conditions": "HCl",
+  "note": "The first-formed secondary cation on C2 is converted by a 1,2-hydride shift from C3 into a tertiary cation, so chloride ends up on C3: 3-chloro-3-methylpentane.",
+  "chapter": 7,
+  "section_title": "Evidence for the Mechanism of Electrophilic Additions: Carbocation Rearrangements",
+  "openstax": "7-11-evidence-for-the-mechanism-of-electrophilic-additions-carbocation-rearrangements",
+  "svg": "7-27-hcl-3-methyl-1-pentene-rearrangement.svg",
+  "rsk": "7-27-hcl-3-methyl-1-pentene-rearrangement.rsk",
+  "aspect": 3.261,
+  "hash": "6379f2727e0e5878"
+ },
+ {
+  "id": "7-31-hcl-isopropenylmethylcyclopentane-ring-expansion",
+  "section": "7.11",
+  "source": "Problem 7-31",
+  "title": "HCl + 1-isopropenyl-1-methylcyclopentane (ring expansion)",
+  "reactants": [
+   "CC(=C)C1(C)CCCC1"
+  ],
+  "products": [
+   "CC1(C)CCCCC1(C)Cl"
+  ],
+  "conditions": "HCl",
+  "note": "Protonation gives a tertiary carbocation next to the ring, followed by a C–C bond shift that expands the ring from five to six members and places the charge on a tertiary ring carbon. Chloride can attack either face of the rearranged carbocation, giving racemic 1-chloro-1,2,2-trimethylcyclohexane.",
+  "chapter": 7,
+  "section_title": "Evidence for the Mechanism of Electrophilic Additions: Carbocation Rearrangements",
+  "openstax": "7-11-evidence-for-the-mechanism-of-electrophilic-additions-carbocation-rearrangements",
+  "svg": "7-31-hcl-isopropenylmethylcyclopentane-ring-expansion.svg",
+  "rsk": "7-31-hcl-isopropenylmethylcyclopentane-ring-expansion.rsk",
+  "aspect": 3.098,
+  "hash": "458557dd0a23e49c"
+ },
+ {
+  "id": "8-3-cl2-1-2-dimethylcyclohexene",
+  "section": "8.2",
+  "source": "Problem 8-3",
+  "title": "Cl₂ + 1,2-dimethylcyclohexene",
+  "reactants": [
+   "CC1=C(C)CCCC1"
+  ],
+  "products": [
+   {
+    "smiles": "C[C@]1(Cl)CCCC[C@]1(C)Cl",
+    "label": "+ enantiomer"
+   }
+  ],
+  "conditions": "Cl₂, CH₂Cl₂",
+  "note": "The alkene reacts with Cl₂ to form a bridged chloronium ion and chloride. Backside attack by chloride gives racemic trans-1,2-dichloro-1,2-dimethylcyclohexane.",
+  "chapter": 8,
+  "section_title": "Halogenation of Alkenes: Addition of X₂",
+  "openstax": "8-2-halogenation-of-alkenes-addition-of-x2",
+  "svg": "8-3-cl2-1-2-dimethylcyclohexene.svg",
+  "rsk": "8-3-cl2-1-2-dimethylcyclohexene.rsk",
+  "aspect": 2.541,
+  "hash": "eeef9cab58c3befb"
+ },
+ {
+  "id": "8-5-nbs-water-cyclopentene",
+  "section": "8.3",
+  "source": "Problem 8-5",
+  "title": "NBS, H₂O + cyclopentene (bromohydrin)",
+  "reactants": [
+   "C1=CCCC1"
+  ],
+  "products": [
+   {
+    "smiles": "O[C@@H]1CCC[C@H]1Br",
+    "label": "+ enantiomer"
+   }
+  ],
+  "conditions": "NBS, H₂O, DMSO",
+  "note": "NBS supplies Br₂ in aqueous DMSO. The alkene forms a bromonium ion, which water opens by backside attack, and deprotonation gives racemic trans-2-bromocyclopentanol.",
+  "chapter": 8,
+  "section_title": "Halohydrins from Alkenes: Addition of HO-X",
+  "openstax": "8-3-halohydrins-from-alkenes-addition-of-ho-x",
+  "svg": "8-5-nbs-water-cyclopentene.svg",
+  "rsk": "8-5-nbs-water-cyclopentene.rsk",
+  "aspect": 2.961,
+  "hash": "d836e3b727098a7c"
+ },
+ {
+  "id": "8-38-bromoetherification-4-penten-1-ol",
+  "section": "8.3",
+  "source": "Problem 8-38",
+  "title": "Br₂, H₂O + 4-penten-1-ol (cyclic bromo ether)",
+  "reactants": [
+   "C=CCCCO"
+  ],
+  "products": [
+   "BrCC1CCCO1"
+  ],
+  "conditions": "Br₂, H₂O",
+  "note": "The molecule's own OH group opens the bromonium ion at the more substituted carbon before water can, closing a five-membered ring. Cyclization through either alkene face gives racemic 2-(bromomethyl)tetrahydrofuran after deprotonation.",
+  "chapter": 8,
+  "section_title": "Halohydrins from Alkenes: Addition of HO-X",
+  "openstax": "8-3-halohydrins-from-alkenes-addition-of-ho-x",
+  "svg": "8-38-bromoetherification-4-penten-1-ol.svg",
+  "rsk": "8-38-bromoetherification-4-penten-1-ol.rsk",
+  "aspect": 4.93,
+  "hash": "8343f0d9a7a4f849"
+ },
+ {
+  "id": "8-1-oxymercuration-2-methyl-2-pentene",
+  "section": "8.4",
+  "source": "Worked Example 8.1",
+  "title": "Oxymercuration of 2-methyl-2-pentene",
+  "reactants": [
+   "CCC=C(C)C"
+  ],
+  "products": [
+   "CCCC(C)(C)O"
+  ],
+  "conditions": "1. Hg(OAc)₂, H₂O/THF\n2. NaBH₄",
+  "note": "Mercury(II) acetate forms an acetate-bearing mercurinium ion. Water opens it at the more substituted carbon, and NaBH₄ replaces the carbon-bound mercury group with hydrogen, giving 2-methyl-2-pentanol.",
+  "chapter": 8,
+  "section_title": "Hydration of Alkenes: Addition of H₂O by Oxymercuration",
+  "openstax": "8-4-hydration-of-alkenes-addition-of-h2o-by-oxymercuration",
+  "svg": "8-1-oxymercuration-2-methyl-2-pentene.svg",
+  "rsk": "8-1-oxymercuration-2-methyl-2-pentene.rsk",
+  "aspect": 4.964,
+  "hash": "85f9a3ec5ed3f1c7"
+ },
+ {
+  "id": "8-36-alkoxymercuration-cyclohexene",
+  "section": "8.4",
+  "source": "Problem 8-36",
+  "title": "Hg(OAc)₂ in methanol + cyclohexene",
+  "reactants": [
+   "C1=CCCCC1"
+  ],
+  "products": [
+   "COC1CCCCC1"
+  ],
+  "conditions": "1. Hg(OAc)₂, CH₃OH\n2. NaBH₄",
+  "note": "With methanol as solvent, CH₃OH instead of water opens the mercurinium ion; demercuration with NaBH₄ then gives cyclohexyl methyl ether rather than cyclohexanol.",
+  "chapter": 8,
+  "section_title": "Hydration of Alkenes: Addition of H₂O by Oxymercuration",
+  "openstax": "8-4-hydration-of-alkenes-addition-of-h2o-by-oxymercuration",
+  "svg": "8-36-alkoxymercuration-cyclohexene.svg",
+  "rsk": "8-36-alkoxymercuration-cyclohexene.rsk",
+  "aspect": 3.764,
+  "hash": "f1d62e6f43f3cbe3"
+ },
+ {
+  "id": "8-1-hydroboration-2-methyl-2-pentene",
+  "section": "8.5",
+  "source": "Worked Example 8.1",
+  "title": "Hydroboration–oxidation of 2-methyl-2-pentene",
+  "reactants": [
+   "CCC=C(C)C"
+  ],
+  "products": [
+   "CCC(O)C(C)C"
+  ],
+  "conditions": "1. BH₃, THF\n2. H₂O₂, OH⁻",
+  "note": "Boron attaches to the less crowded alkene carbon (C3) and H to C2 in one concerted step. Hydroboration can occur on either alkene face, giving racemic 2-methyl-3-pentanol after oxidation replaces B with OH.",
+  "chapter": 8,
+  "section_title": "Hydration of Alkenes: Addition of H₂O by Hydroboration",
+  "openstax": "8-5-hydration-of-alkenes-addition-of-h2o-by-hydroboration",
+  "svg": "8-1-hydroboration-2-methyl-2-pentene.svg",
+  "rsk": "8-1-hydroboration-2-methyl-2-pentene.rsk",
+  "aspect": 3.378,
+  "hash": "1f63d526dc800bc7"
+ },
+ {
+  "id": "8-42-hydroboration-1-methylcyclohexene",
+  "section": "8.5",
+  "source": "Problem 8-42",
+  "title": "Hydroboration–oxidation of 1-methylcyclohexene",
+  "reactants": [
+   "CC1=CCCCC1"
+  ],
+  "products": [
+   {
+    "smiles": "C[C@@H]1CCCC[C@H]1O",
+    "label": "+ enantiomer"
+   }
+  ],
+  "conditions": "1. BH₃, THF\n2. H₂O₂, OH⁻",
+  "note": "H and B add to the same face (syn), with B on the less substituted carbon; oxidation keeps that geometry, so the new OH is trans to the methyl: racemic trans-2-methylcyclohexanol.",
+  "chapter": 8,
+  "section_title": "Hydration of Alkenes: Addition of H₂O by Hydroboration",
+  "openstax": "8-5-hydration-of-alkenes-addition-of-h2o-by-hydroboration",
+  "svg": "8-42-hydroboration-1-methylcyclohexene.svg",
+  "rsk": "8-42-hydroboration-1-methylcyclohexene.rsk",
+  "aspect": 2.633,
+  "hash": "fa55a2bdeffbea8f"
+ },
+ {
+  "id": "8-40-hydrogenation-styrene",
+  "section": "8.6",
+  "source": "Problem 8-40",
+  "title": "H₂, Pd + styrene",
+  "reactants": [
+   "C=Cc1ccccc1"
+  ],
+  "products": [
+   "CCc1ccccc1"
+  ],
+  "conditions": "H₂, Pd/C",
+  "note": "Catalytic hydrogenation reduces the C=C double bond to give ethylbenzene; the aromatic ring is far less reactive and survives these conditions.",
+  "chapter": 8,
+  "section_title": "Reduction of Alkenes: Hydrogenation",
+  "openstax": "8-6-reduction-of-alkenes-hydrogenation",
+  "svg": "8-40-hydrogenation-styrene.svg",
+  "rsk": "8-40-hydrogenation-styrene.rsk",
+  "aspect": 4.441,
+  "hash": "b6cb6d60b2638149"
+ },
+ {
+  "id": "8-13-epoxidation-cis-2-butene",
+  "section": "8.7",
+  "source": "Problem 8-13",
+  "title": "mCPBA + cis-2-butene",
+  "reactants": [
+   "C/C=C\\C"
+  ],
+  "products": [
+   "C[C@@H]1O[C@@H]1C"
+  ],
+  "conditions": "mCPBA, CH₂Cl₂",
+  "note": "The peroxyacid transfers its oxygen to one face of the alkene in a single step, so the cis relationship of the methyls is kept: cis-2,3-dimethyloxirane, a meso compound.",
+  "chapter": 8,
+  "section_title": "Oxidation of Alkenes: Epoxidation and Hydroxylation",
+  "openstax": "8-7-oxidation-of-alkenes-epoxidation-and-hydroxylation",
+  "svg": "8-13-epoxidation-cis-2-butene.svg",
+  "rsk": "8-13-epoxidation-cis-2-butene.rsk",
+  "aspect": 4.612,
+  "hash": "4a1239640b8c7f52"
+ },
+ {
+  "id": "8-29-acid-hydrolysis-cyclopentene-oxide",
+  "section": "8.7",
+  "source": "Problem 8-29",
+  "title": "H₃O⁺ + cyclopentene oxide",
+  "reactants": [
+   "C1C[C@H]2O[C@H]2C1"
+  ],
+  "products": [
+   {
+    "smiles": "O[C@@H]1CCC[C@H]1O",
+    "label": "+ enantiomer"
+   }
+  ],
+  "conditions": "H₃O⁺",
+  "note": "Acid protonates the epoxide oxygen and water attacks a ring carbon from the side opposite the C–O bond, like the opening of a bromonium ion, so the diol is trans: racemic trans-1,2-cyclopentanediol.",
+  "chapter": 8,
+  "section_title": "Oxidation of Alkenes: Epoxidation and Hydroxylation",
+  "openstax": "8-7-oxidation-of-alkenes-epoxidation-and-hydroxylation",
+  "svg": "8-29-acid-hydrolysis-cyclopentene-oxide.svg",
+  "rsk": "8-29-acid-hydrolysis-cyclopentene-oxide.rsk",
+  "aspect": 2.303,
+  "hash": "6f0517e0388a4f36"
+ },
+ {
+  "id": "8-15-kmno4-1-methylcyclohexene",
+  "section": "8.8",
+  "source": "Problem 8-15",
+  "title": "KMnO₄, H₃O⁺ + 1-methylcyclohexene",
+  "reactants": [
+   "CC1=CCCCC1"
+  ],
+  "products": [
+   "CC(=O)CCCCC(=O)O"
+  ],
+  "conditions": "KMnO₄, H₃O⁺",
+  "note": "Permanganate cleaves the ring C=C, opening the ring. The methyl-bearing carbon becomes a ketone and the carbon with an H becomes a carboxylic acid: 6-oxoheptanoic acid.",
+  "chapter": 8,
+  "section_title": "Oxidation of Alkenes: Cleavage to Carbonyl Compounds",
+  "openstax": "8-8-oxidation-of-alkenes-cleavage-to-carbonyl-compounds",
+  "svg": "8-15-kmno4-1-methylcyclohexene.svg",
+  "rsk": "8-15-kmno4-1-methylcyclohexene.rsk",
+  "aspect": 4.366,
+  "hash": "fc19e46e68d515f2"
+ },
+ {
+  "id": "8-60-ozonolysis-1-5-cyclooctadiene",
+  "section": "8.8",
+  "source": "Problem 8-60",
+  "title": "Ozonolysis of 1,5-cyclooctadiene",
+  "reactants": [
+   "C1=C\\CC/C=C\\CC/1"
+  ],
+  "products": [
+   {
+    "smiles": "O=CCCC=O",
+    "label": "2 equiv"
+   }
+  ],
+  "conditions": "1. O₃\n2. Zn, CH₃CO₂H",
+  "note": "Ozone cuts both C=C bonds, splitting the eight-carbon ring into two identical four-carbon pieces, each with an aldehyde at both ends: butanedial.",
+  "chapter": 8,
+  "section_title": "Oxidation of Alkenes: Cleavage to Carbonyl Compounds",
+  "openstax": "8-8-oxidation-of-alkenes-cleavage-to-carbonyl-compounds",
+  "svg": "8-60-ozonolysis-1-5-cyclooctadiene.svg",
+  "rsk": "8-60-ozonolysis-1-5-cyclooctadiene.rsk",
+  "aspect": 2.904,
+  "hash": "2519133ca942d7e5"
+ },
+ {
+  "id": "8-17-dichlorocarbene-methylenecyclohexane",
+  "section": "8.9",
+  "source": "Problem 8-17",
+  "title": "CHCl₃, KOH + methylenecyclohexane",
+  "reactants": [
+   "C=C1CCCCC1"
+  ],
+  "products": [
+   "ClC1(Cl)CC12CCCCC2"
+  ],
+  "conditions": "CHCl₃, KOH",
+  "note": "Base removes H⁺ from chloroform and the anion expels Cl⁻ to give dichlorocarbene, which adds across the C=C in one step to build a cyclopropane spiro-fused to the cyclohexane.",
+  "chapter": 8,
+  "section_title": "Addition of Carbenes to Alkenes: Cyclopropane Synthesis",
+  "openstax": "8-9-addition-of-carbenes-to-alkenes-cyclopropane-synthesis",
+  "svg": "8-17-dichlorocarbene-methylenecyclohexane.svg",
+  "rsk": "8-17-dichlorocarbene-methylenecyclohexane.rsk",
+  "aspect": 4.372,
+  "hash": "da528d7911bc6502"
+ },
+ {
+  "id": "8-45-simmons-smith-cis-2-butene",
+  "section": "8.9",
+  "source": "Problem 8-45",
+  "title": "Simmons–Smith reaction of cis-2-butene",
+  "reactants": [
+   "C/C=C\\C"
+  ],
+  "products": [
+   "C[C@@H]1C[C@@H]1C"
+  ],
+  "conditions": "CH₂I₂, Zn(Cu), ether",
+  "note": "The carbenoid ICH₂ZnI delivers CH₂ to both alkene carbons at once from one face, so the alkene's geometry is kept: cis-2-butene gives only cis-1,2-dimethylcyclopropane (trans-2-butene gives the trans isomer).",
+  "chapter": 8,
+  "section_title": "Addition of Carbenes to Alkenes: Cyclopropane Synthesis",
+  "openstax": "8-9-addition-of-carbenes-to-alkenes-cyclopropane-synthesis",
+  "svg": "8-45-simmons-smith-cis-2-butene.svg",
+  "rsk": "8-45-simmons-smith-cis-2-butene.rsk",
+  "aspect": 5.412,
+  "hash": "b02aa7c193e22072"
+ },
+ {
+  "id": "9-37-1-hexene-to-1-hexyne",
+  "section": "9.2",
+  "source": "Problem 9-37",
+  "title": "1-Hexene → 1-hexyne",
+  "reactants": [
+   "C=CCCCC"
+  ],
+  "products": [
+   "C#CCCCC"
+  ],
+  "conditions": "1. Br₂, CH₂Cl₂\n2. 3 NaNH₂, NH₃\n3. H₃O⁺",
+  "note": "Br₂ adds to give the vicinal dibromide 1,2-dibromohexane; strong base then removes HBr twice to form the triple bond. With a terminal alkyne a third equivalent of NaNH₂ is used up deprotonating it, so an aqueous acid workup returns the neutral alkyne.",
+  "chapter": 9,
+  "section_title": "Preparation of Alkynes: Elimination Reactions of Dihalides",
+  "openstax": "9-2-preparation-of-alkynes-elimination-reactions-of-dihalides",
+  "svg": "9-37-1-hexene-to-1-hexyne.svg",
+  "rsk": "9-37-1-hexene-to-1-hexyne.rsk",
+  "aspect": 4.058,
+  "hash": "a7d51a19dadfff1b"
+ },
+ {
+  "id": "9-3-2cl2-1-pentyne",
+  "section": "9.3",
+  "source": "Problem 9-3",
+  "title": "2 Cl₂ + 1-pentyne",
+  "reactants": [
+   "C#CCCC"
+  ],
+  "products": [
+   "ClC(Cl)C(Cl)(Cl)CCC"
+  ],
+  "conditions": "2 Cl₂",
+  "note": "The first equivalent of Cl₂ adds across the triple bond to give a dichloroalkene; the second adds across that double bond, leaving two Cl atoms on each former sp carbon: 1,1,2,2-tetrachloropentane.",
+  "chapter": 9,
+  "section_title": "Reactions of Alkynes: Addition of HX and X₂",
+  "openstax": "9-3-reactions-of-alkynes-addition-of-hx-and-x2",
+  "svg": "9-3-2cl2-1-pentyne.svg",
+  "rsk": "9-3-2cl2-1-pentyne.rsk",
+  "aspect": 3.768,
+  "hash": "57c351f6f46096e2"
+ },
+ {
+  "id": "9-3-hbr-ethynylcyclopentane",
+  "section": "9.3",
+  "source": "Problem 9-3",
+  "title": "HBr + ethynylcyclopentane",
+  "reactants": [
+   "C#CC1CCCC1"
+  ],
+  "products": [
+   "C=C(Br)C1CCCC1"
+  ],
+  "conditions": "1 equiv HBr",
+  "note": "One equivalent of HBr adds with Markovnikov orientation. Hydrogen goes to the terminal carbon and bromine to the carbon bonded to the ring, giving (1-bromovinyl)cyclopentane.",
+  "chapter": 9,
+  "section_title": "Reactions of Alkynes: Addition of HX and X₂",
+  "openstax": "9-3-reactions-of-alkynes-addition-of-hx-and-x2",
+  "svg": "9-3-hbr-ethynylcyclopentane.svg",
+  "rsk": "9-3-hbr-ethynylcyclopentane.rsk",
+  "aspect": 4.533,
+  "hash": "f5ef15ad8785a4c8"
+ },
+ {
+  "id": "9-4-hydration-4-octyne",
+  "section": "9.4",
+  "source": "Problem 9-4",
+  "title": "Hg²⁺-catalyzed hydration of 4-octyne",
+  "reactants": [
+   "CCCC#CCCC"
+  ],
+  "products": [
+   "CCCC(=O)CCCC"
+  ],
+  "conditions": "H₂O, H₂SO₄, HgSO₄",
+  "note": "Water adds to the triple bond to give an enol, which tautomerizes to the ketone. Because 4-octyne is symmetric, either orientation gives the same product, 4-octanone, instead of the mixture an unsymmetric internal alkyne would give.",
+  "chapter": 9,
+  "section_title": "Hydration of Alkynes",
+  "openstax": "9-4-hydration-of-alkynes",
+  "svg": "9-4-hydration-4-octyne.svg",
+  "rsk": "9-4-hydration-4-octyne.rsk",
+  "aspect": 7.632,
+  "hash": "8e2cc1d8b1784782"
+ },
+ {
+  "id": "9-6-hydroboration-phenylacetylene",
+  "section": "9.4",
+  "source": "Problem 9-6",
+  "title": "Hydroboration–oxidation of phenylacetylene",
+  "reactants": [
+   "C#Cc1ccccc1"
+  ],
+  "products": [
+   "O=CCc1ccccc1"
+  ],
+  "conditions": "1. Sia₂BH, THF\n2. H₂O₂, NaOH",
+  "note": "Boron adds to the terminal carbon (the bulky disiamylborane, Sia₂BH, stops a second addition); oxidation gives an enol with OH on that terminal carbon, which tautomerizes to the aldehyde phenylacetaldehyde rather than the methyl ketone from Hg²⁺ hydration.",
+  "chapter": 9,
+  "section_title": "Hydration of Alkynes",
+  "openstax": "9-4-hydration-of-alkynes",
+  "svg": "9-6-hydroboration-phenylacetylene.svg",
+  "rsk": "9-6-hydroboration-phenylacetylene.rsk",
+  "aspect": 4.001,
+  "hash": "faa41fbde4ceffd7"
+ },
+ {
+  "id": "9-32-lindlar-5-decyne",
+  "section": "9.5",
+  "source": "Problem 9-32",
+  "title": "H₂, Lindlar catalyst + 5-decyne",
+  "reactants": [
+   "CCCCC#CCCCC"
+  ],
+  "products": [
+   "CCCC/C=C\\CCCC"
+  ],
+  "conditions": "H₂, Lindlar catalyst",
+  "note": "The deactivated palladium catalyst stops after one equivalent of H₂, and both H atoms are delivered to the same face of the triple bond (syn), so the product is the cis alkene, (Z)-5-decene.",
+  "chapter": 9,
+  "section_title": "Reduction of Alkynes",
+  "openstax": "9-5-reduction-of-alkynes",
+  "svg": "9-32-lindlar-5-decyne.svg",
+  "rsk": "9-32-lindlar-5-decyne.rsk",
+  "aspect": 8.64,
+  "hash": "938495e00243803f"
+ },
+ {
+  "id": "9-32-li-nh3-5-decyne",
+  "section": "9.5",
+  "source": "Problem 9-32",
+  "title": "Li, NH₃ + 5-decyne",
+  "reactants": [
+   "CCCCC#CCCCC"
+  ],
+  "products": [
+   "CCCC/C=C/CCCC"
+  ],
+  "conditions": "Li, NH₃",
+  "note": "Dissolving-metal reduction adds electrons and protons one at a time; the vinylic radical and anion intermediates take the less crowded trans geometry, so the product is (E)-5-decene.",
+  "chapter": 9,
+  "section_title": "Reduction of Alkynes",
+  "openstax": "9-5-reduction-of-alkynes",
+  "svg": "9-32-li-nh3-5-decyne.svg",
+  "rsk": "9-32-li-nh3-5-decyne.rsk",
+  "aspect": 8.177,
+  "hash": "966e7de912d242ba"
+ },
+ {
+  "id": "9-31-alkylation-1-hexyne",
+  "section": "9.8",
+  "source": "Problem 9-31",
+  "title": "Alkylation of 1-hexyne with CH₃Br",
+  "reactants": [
+   "C#CCCCC"
+  ],
+  "products": [
+   "CC#CCCCC"
+  ],
+  "conditions": "1. NaNH₂, NH₃\n2. CH₃Br",
+  "note": "Amide ion removes the terminal alkyne H to make an acetylide anion, which displaces bromide from the methyl halide CH₃Br in an SN2 step, forming a new C–C bond: 2-heptyne.",
+  "chapter": 9,
+  "section_title": "Alkylation of Acetylide Anions",
+  "openstax": "9-8-alkylation-of-acetylide-anions",
+  "svg": "9-31-alkylation-1-hexyne.svg",
+  "rsk": "9-31-alkylation-1-hexyne.rsk",
+  "aspect": 4.995,
+  "hash": "a731bf73be96ecac"
+ },
+ {
+  "id": "9-1-synthesis-cis-2-hexene",
+  "section": "9.9",
+  "source": "Worked Example 9.1",
+  "title": "Synthesis of cis-2-hexene from 1-pentyne",
+  "reactants": [
+   "C#CCCC"
+  ],
+  "products": [
+   "C/C=C\\CCC"
+  ],
+  "conditions": "1. NaNH₂, NH₃\n2. CH₃I, THF\n3. H₂, Lindlar catalyst",
+  "note": "Work backward: a cis alkene comes from Lindlar reduction of an internal alkyne, and 2-hexyne comes from alkylating the 1-pentyne anion with iodomethane.",
+  "chapter": 9,
+  "section_title": "An Introduction to Organic Synthesis",
+  "openstax": "9-9-an-introduction-to-organic-synthesis",
+  "svg": "9-1-synthesis-cis-2-hexene.svg",
+  "rsk": "9-1-synthesis-cis-2-hexene.rsk",
+  "aspect": 3.85,
+  "hash": "ba3f1fcac08af53b"
+ },
+ {
+  "id": "9-3-synthesis-5-methyl-1-hexanol",
+  "section": "9.9",
+  "source": "Worked Example 9.3",
+  "title": "Synthesis of 5-methyl-1-hexanol from acetylene",
+  "reactants": [
+   "C#C"
+  ],
+  "products": [
+   "CC(C)CCCCO"
+  ],
+  "conditions": "1. NaNH₂\n2. (CH₃)₂CHCH₂CH₂Br\n3. H₂, Lindlar catalyst\n4. BH₃\n5. H₂O₂, NaOH",
+  "note": "Work backward: a primary alcohol comes from non-Markovnikov hydroboration of a terminal alkene, the alkene from Lindlar reduction of 5-methyl-1-hexyne, and that alkyne from acetylide plus 1-bromo-3-methylbutane.",
+  "chapter": 9,
+  "section_title": "An Introduction to Organic Synthesis",
+  "openstax": "9-9-an-introduction-to-organic-synthesis",
+  "svg": "9-3-synthesis-5-methyl-1-hexanol.svg",
+  "rsk": "9-3-synthesis-5-methyl-1-hexanol.rsk",
+  "aspect": 2.772,
+  "hash": "a82194d2ebf6c431"
+ },
+ {
+  "id": "10-31-nbs-toluene-benzylic-bromination",
+  "section": "10.3",
+  "source": "Problem 10-31",
+  "title": "NBS + toluene (benzylic bromination)",
+  "reactants": [
+   "Cc1ccccc1"
+  ],
+  "products": [
+   "BrCc1ccccc1"
+  ],
+  "conditions": "NBS, hν, CCl₄",
+  "note": "The weakest C–H bond is the benzylic one, because the radical left behind is delocalized into the ring. Br therefore replaces a CH₃ hydrogen and the ring is untouched: benzyl bromide.",
+  "chapter": 10,
+  "section_title": "Preparing Alkyl Halides from Alkenes: Allylic Bromination",
+  "openstax": "10-3-preparing-alkyl-halides-from-alkenes-allylic-bromination",
+  "svg": "10-31-nbs-toluene-benzylic-bromination.svg",
+  "rsk": "10-31-nbs-toluene-benzylic-bromination.rsk",
+  "aspect": 4.802,
+  "hash": "1622b9cb781387df"
+ },
+ {
+  "id": "10-1-nbs-4-4-dimethylcyclohexene",
+  "section": "10.4",
+  "source": "Worked Example 10.1",
+  "title": "NBS + 4,4-dimethylcyclohexene",
+  "reactants": [
+   "CC1(C)CC=CCC1"
+  ],
+  "products": [
+   "CC1(C)CCC=CC1Br",
+   "CC1(C)C=CC(Br)CC1",
+   "CC1(C)CC=CC(Br)C1"
+  ],
+  "conditions": "NBS, hν, CCl₄",
+  "note": "The two distinct allylic CH₂ groups give delocalized radicals that can take Br at either end, but the ends of the second radical are equivalent, so three bromides form. Each of the three allylic bromides forms as a racemic mixture.",
+  "chapter": 10,
+  "section_title": "Stability of the Allyl Radical: Resonance Revisited",
+  "openstax": "10-4-stability-of-the-allyl-radical-resonance-revisited",
+  "svg": "10-1-nbs-4-4-dimethylcyclohexene.svg",
+  "rsk": "10-1-nbs-4-4-dimethylcyclohexene.rsk",
+  "aspect": 6.817,
+  "hash": "1198b9b14ec4e6d9"
+ },
+ {
+  "id": "10-6-nbs-methylenecyclohexane",
+  "section": "10.4",
+  "source": "Problem 10-6",
+  "title": "NBS + methylenecyclohexane",
+  "reactants": [
+   "C=C1CCCCC1"
+  ],
+  "products": [
+   {
+    "smiles": "BrCC1=CCCCC1",
+    "label": "major"
+   }
+  ],
+  "conditions": "NBS, hν, CCl₄",
+  "note": "Hydrogen abstraction from an allylic ring CH₂ gives a delocalized radical. Bromination at its less hindered, exocyclic CH₂ end gives the major product, which has a trisubstituted double bond inside the ring.",
+  "chapter": 10,
+  "section_title": "Stability of the Allyl Radical: Resonance Revisited",
+  "openstax": "10-4-stability-of-the-allyl-radical-resonance-revisited",
+  "svg": "10-6-nbs-methylenecyclohexane.svg",
+  "rsk": "10-6-nbs-methylenecyclohexane.rsk",
+  "aspect": 3.271,
+  "hash": "fcbc83e9ac859f9c"
+ },
+ {
+  "id": "10-16-pbr3-s-2-pentanol",
+  "section": "10.5",
+  "source": "Problem 10-16",
+  "title": "PBr₃ + (S)-2-pentanol",
+  "reactants": [
+   "CCC[C@H](C)O"
+  ],
+  "products": [
+   "CCC[C@@H](C)Br"
+  ],
+  "conditions": "PBr₃, ether",
+  "note": "PBr₃ turns OH into a good leaving group, and bromide then displaces it from the back side (SN2). The configuration inverts, so (S)-2-pentanol gives (R)-2-bromopentane.",
+  "chapter": 10,
+  "section_title": "Preparing Alkyl Halides from Alcohols",
+  "openstax": "10-5-preparing-alkyl-halides-from-alcohols",
+  "svg": "10-16-pbr3-s-2-pentanol.svg",
+  "rsk": "10-16-pbr3-s-2-pentanol.rsk",
+  "aspect": 4.652,
+  "hash": "cc7d9b2c2a6dbe4a"
+ },
+ {
+  "id": "10-22-grignard-2-bromobutane-protonation",
+  "section": "10.6",
+  "source": "Problem 10-22",
+  "title": "Grignard reagent from 2-bromobutane, then water",
+  "reactants": [
+   "CCC(C)Br"
+  ],
+  "products": [
+   "CCCC"
+  ],
+  "conditions": "1. Mg, ether\n2. H₂O",
+  "note": "Mg inserts into the C–Br bond to give sec-butylmagnesium bromide, whose carbon is strongly basic. Water protonates it at once, so Br is replaced by H: butane.",
+  "chapter": 10,
+  "section_title": "Reactions of Alkyl Halides: Grignard Reagents",
+  "openstax": "10-6-reactions-of-alkyl-halides-grignard-reagents",
+  "svg": "10-22-grignard-2-bromobutane-protonation.svg",
+  "rsk": "10-22-grignard-2-bromobutane-protonation.rsk",
+  "aspect": 3.255,
+  "hash": "cf243f281c92b847"
+ },
+ {
+  "id": "10-11-cyclohexene-to-3-methylcyclohexene",
+  "section": "10.7",
+  "source": "Problem 10-11",
+  "title": "Cyclohexene → 3-methylcyclohexene",
+  "reactants": [
+   "C1=CCCCC1"
+  ],
+  "products": [
+   {
+    "smiles": "CC1C=CCCC1",
+    "label": "racemic"
+   }
+  ],
+  "conditions": "1. NBS, hν, CCl₄\n2. (CH₃)₂CuLi, ether",
+  "note": "Allylic bromination first puts Br next to the double bond (3-bromocyclohexene); lithium dimethylcopper then couples a methyl group to that carbon in place of Br.",
+  "chapter": 10,
+  "section_title": "Organometallic Coupling Reactions",
+  "openstax": "10-7-organometallic-coupling-reactions",
+  "svg": "10-11-cyclohexene-to-3-methylcyclohexene.svg",
+  "rsk": "10-11-cyclohexene-to-3-methylcyclohexene.rsk",
+  "aspect": 2.679,
+  "hash": "f018a8fc2f6e0cd6"
+ },
+ {
+  "id": "10-40-ethylidenecyclohexane-to-isopropylcyclohexane",
+  "section": "10.7",
+  "source": "Problem 10-40",
+  "title": "Ethylidenecyclohexane → isopropylcyclohexane",
+  "reactants": [
+   "CC=C1CCCCC1"
+  ],
+  "products": [
+   "CC(C)C1CCCCC1"
+  ],
+  "conditions": "1. BH₃, THF\n2. H₂O₂, NaOH\n3. PBr₃, ether\n4. (CH₃)₂CuLi, ether",
+  "note": "Hydroboration–oxidation puts OH on the less substituted alkene carbon, giving 1-cyclohexylethanol; PBr₃ converts it to the bromide, and the diorganocopper reagent replaces Br with CH₃.",
+  "chapter": 10,
+  "section_title": "Organometallic Coupling Reactions",
+  "openstax": "10-7-organometallic-coupling-reactions",
+  "svg": "10-40-ethylidenecyclohexane-to-isopropylcyclohexane.svg",
+  "rsk": "10-40-ethylidenecyclohexane-to-isopropylcyclohexane.rsk",
+  "aspect": 2.744,
+  "hash": "7ee2525b0f55f24d"
+ },
+ {
+  "id": "10-46-suzuki-4-bromobenzoic-acid",
+  "section": "10.7",
+  "source": "Problem 10-46",
+  "title": "Suzuki–Miyaura coupling: 4-bromobenzoic acid + phenylboronic acid",
+  "reactants": [
+   "OC(=O)c1ccc(Br)cc1",
+   "OB(O)c1ccccc1"
+  ],
+  "products": [
+   "OC(=O)c1ccc(-c2ccccc2)cc1"
+  ],
+  "conditions": "1. Pd(OAc)₂ (cat.), Na₂CO₃, H₂O\n2. H₃O⁺",
+  "note": "Pd inserts into the aryl C–Br bond, picks up the phenyl group from boron, and releases the two aryl groups joined together. The new C–C bond forms exactly where Br was, para to CO₂H.",
+  "chapter": 10,
+  "section_title": "Organometallic Coupling Reactions",
+  "openstax": "10-7-organometallic-coupling-reactions",
+  "svg": "10-46-suzuki-4-bromobenzoic-acid.svg",
+  "rsk": "10-46-suzuki-4-bromobenzoic-acid.rsk",
+  "aspect": 4.803,
+  "hash": "b3ca06cbd7800543"
+ },
+ {
+  "id": "11-1-cyanide-r-1-bromo-1-phenylethane",
+  "section": "11.1",
+  "source": "Worked Example 11.1",
+  "title": "Cyanide + (R)-1-bromo-1-phenylethane",
+  "reactants": [
+   "C[C@@H](Br)c1ccccc1"
+  ],
+  "products": [
+   "C[C@H](C#N)c1ccccc1"
+  ],
+  "conditions": "NaCN",
+  "note": "Cyanide attacks the carbon from the side opposite Br, so the configuration inverts. CN takes the top CIP priority that Br had, so the descriptor flips as well: (S)-2-phenylpropanenitrile.",
+  "chapter": 11,
+  "section_title": "The Discovery of Nucleophilic Substitution Reactions",
+  "openstax": "11-1-the-discovery-of-nucleophilic-substitution-reactions",
+  "svg": "11-1-cyanide-r-1-bromo-1-phenylethane.svg",
+  "rsk": "11-1-cyanide-r-1-bromo-1-phenylethane.rsk",
+  "aspect": 3.49,
+  "hash": "c8edf9d28ed12cf4"
+ },
+ {
+  "id": "11-1-acetate-s-2-bromohexane",
+  "section": "11.1",
+  "source": "Problem 11-1",
+  "title": "Acetate + (S)-2-bromohexane",
+  "reactants": [
+   "CCCC[C@H](C)Br"
+  ],
+  "products": [
+   "CCCC[C@@H](C)OC(C)=O"
+  ],
+  "conditions": "CH₃CO₂⁻ Na⁺",
+  "note": "Acetate oxygen attacks opposite the leaving bromide, so the chirality center inverts and (S)-2-bromohexane becomes (R)-hexan-2-yl acetate.",
+  "chapter": 11,
+  "section_title": "The Discovery of Nucleophilic Substitution Reactions",
+  "openstax": "11-1-the-discovery-of-nucleophilic-substitution-reactions",
+  "svg": "11-1-acetate-s-2-bromohexane.svg",
+  "rsk": "11-1-acetate-s-2-bromohexane.rsk",
+  "aspect": 5.281,
+  "hash": "1842081057572740"
+ },
+ {
+  "id": "11-59-cyanide-s-tosylate-retained-label",
+  "section": "11.2",
+  "source": "Problem 11-59",
+  "title": "Cyanide + an (S) tosylate",
+  "reactants": [
+   "C[C@@H](COC)OS(=O)(=O)c1ccc(C)cc1"
+  ],
+  "products": [
+   "C[C@H](COC)C#N"
+  ],
+  "conditions": "NaCN",
+  "note": "The SN2 step does invert the carbon, but the label stays S: OTs ranked first, whereas CN ranks below CH₂OCH₃. Inversion plus the change in priority order cancel in the descriptor.",
+  "chapter": 11,
+  "section_title": "The SN2 Reaction",
+  "openstax": "11-2-the-sn2-reaction",
+  "svg": "11-59-cyanide-s-tosylate-retained-label.svg",
+  "rsk": "11-59-cyanide-s-tosylate-retained-label.rsk",
+  "aspect": 3.685,
+  "hash": "cee90e041eabc0bd"
+ },
+ {
+  "id": "11-4-acetylide-1-bromobutane",
+  "section": "11.3",
+  "source": "Problem 11-4",
+  "title": "Lithium acetylide + 1-bromobutane",
+  "reactants": [
+   "CCCCBr"
+  ],
+  "products": [
+   "CCCCC#C"
+  ],
+  "conditions": "HC≡C⁻ Li⁺",
+  "note": "The acetylide anion is a strong nucleophile and the primary carbon is unhindered, so it displaces bromide by SN2 and a new C–C bond forms: 1-hexyne.",
+  "chapter": 11,
+  "section_title": "Characteristics of the SN2 Reaction",
+  "openstax": "11-3-characteristics-of-the-sn2-reaction",
+  "svg": "11-4-acetylide-1-bromobutane.svg",
+  "rsk": "11-4-acetylide-1-bromobutane.rsk",
+  "aspect": 6.103,
+  "hash": "80c3575010c89b67"
+ },
+ {
+  "id": "11-58-cyanide-cis-4-methylcyclohexyl-tosylate",
+  "section": "11.3",
+  "source": "Problem 11-58",
+  "title": "KCN + cis-4-methylcyclohexyl tosylate",
+  "reactants": [
+   "C[C@H]1CC[C@@H](OS(=O)(=O)c2ccc(C)cc2)CC1"
+  ],
+  "products": [
+   "C[C@H]1CC[C@H](C#N)CC1"
+  ],
+  "conditions": "KCN, DMSO",
+  "note": "A good nucleophile in a polar aprotic solvent favors SN2, so CN⁻ enters from the face opposite the tosylate. The cis starting material becomes the trans nitrile; both are achiral, so the product is optically inactive.",
+  "chapter": 11,
+  "section_title": "Characteristics of the SN2 Reaction",
+  "openstax": "11-3-characteristics-of-the-sn2-reaction",
+  "svg": "11-58-cyanide-cis-4-methylcyclohexyl-tosylate.svg",
+  "rsk": "11-58-cyanide-cis-4-methylcyclohexyl-tosylate.rsk",
+  "aspect": 5.04,
+  "hash": "36f093c98e55f1f6"
+ },
+ {
+  "id": "11-8-acetic-acid-s-3-chloro-3-methyloctane",
+  "section": "11.4",
+  "source": "Problem 11-8",
+  "title": "Acetic acid + (S)-3-chloro-3-methyloctane (SN1)",
+  "reactants": [
+   "CCCCC[C@@](C)(Cl)CC"
+  ],
+  "products": [
+   {
+    "smiles": "CCCCC[C@](C)(OC(C)=O)CC",
+    "label": "inversion"
+   },
+   {
+    "smiles": "CCCCC[C@@](C)(OC(C)=O)CC",
+    "label": "retention"
+   }
+  ],
+  "conditions": "CH₃CO₂H",
+  "note": "The tertiary chloride ionizes to a planar carbocation. Acetic acid attacks either face to give equal amounts of the (R)- and (S)-acetates.",
+  "chapter": 11,
+  "section_title": "The SN1 Reaction",
+  "openstax": "11-4-the-sn1-reaction",
+  "svg": "11-8-acetic-acid-s-3-chloro-3-methyloctane.svg",
+  "rsk": "11-8-acetic-acid-s-3-chloro-3-methyloctane.rsk",
+  "aspect": 4.715,
+  "hash": "fc448e9536ce87a2"
+ },
+ {
+  "id": "11-2-sn1-1-chloro-1-phenylpropane-acetate",
+  "section": "11.5",
+  "source": "Worked Example 11.2",
+  "title": "Acetate in acetic acid + (1-chloropropyl)benzene",
+  "reactants": [
+   "CCC(Cl)c1ccccc1"
+  ],
+  "products": [
+   "CCC(OC(C)=O)c1ccccc1"
+  ],
+  "conditions": "CH₃CO₂⁻ Na⁺, CH₃CO₂H, H₂O",
+  "note": "The substrate is secondary and benzylic, the nucleophile weakly basic, the solvent protic: all of these favor SN1 through a resonance-stabilized benzylic cation, which acetate traps to give 1-phenylpropyl acetate.",
+  "chapter": 11,
+  "section_title": "Characteristics of the SN1 Reaction",
+  "openstax": "11-5-characteristics-of-the-sn1-reaction",
+  "svg": "11-2-sn1-1-chloro-1-phenylpropane-acetate.svg",
+  "rsk": "11-2-sn1-1-chloro-1-phenylpropane-acetate.rsk",
+  "aspect": 3.919,
+  "hash": "707418ea7bd71dbb"
+ },
+ {
+  "id": "11-3-koh-1-chloro-1-methylcyclohexane",
+  "section": "11.7",
+  "source": "Worked Example 11.3",
+  "title": "KOH + 1-chloro-1-methylcyclohexane",
+  "reactants": [
+   "CC1(Cl)CCCCC1"
+  ],
+  "products": [
+   {
+    "smiles": "CC1=CCCCC1",
+    "label": "major"
+   },
+   {
+    "smiles": "C=C1CCCCC1",
+    "label": "minor"
+   }
+  ],
+  "conditions": "KOH, ethanol",
+  "note": "H can be lost from a ring carbon or from the methyl group. By Zaitsev's rule the more substituted (trisubstituted) alkene, 1-methylcyclohexene, predominates over methylenecyclohexane.",
+  "chapter": 11,
+  "section_title": "Elimination Reactions: Zaitsev’s Rule",
+  "openstax": "11-7-elimination-reactions-zaitsev-s-rule",
+  "svg": "11-3-koh-1-chloro-1-methylcyclohexane.svg",
+  "rsk": "11-3-koh-1-chloro-1-methylcyclohexane.rsk",
+  "aspect": 3.753,
+  "hash": "5284cd6f7d9b5205"
+ },
+ {
+  "id": "11-4-e2-1s-2s-dibromo-diphenylethane",
+  "section": "11.8",
+  "source": "Worked Example 11.4",
+  "title": "E2 of (1S,2S)-1,2-dibromo-1,2-diphenylethane",
+  "reactants": [
+   "Br[C@@H](c1ccccc1)[C@@H](Br)c1ccccc1"
+  ],
+  "products": [
+   "Br/C(c1ccccc1)=C\\c1ccccc1"
+  ],
+  "conditions": "KOH, ethanol",
+  "note": "E2 needs the H and the Br that leave to be anti periplanar. In that conformation of the (S,S) isomer the remaining Br sits on the same side as the phenyl on the other carbon, so the alkene formed is (Z)-1-bromo-1,2-diphenylethylene.",
+  "chapter": 11,
+  "section_title": "The E2 Reaction and the Deuterium Isotope Effect",
+  "openstax": "11-8-the-e2-reaction-and-the-deuterium-isotope-effect",
+  "svg": "11-4-e2-1s-2s-dibromo-diphenylethane.svg",
+  "rsk": "11-4-e2-1s-2s-dibromo-diphenylethane.rsk",
+  "aspect": 3.288,
+  "hash": "70365ae2ee1dcd54"
+ },
+ {
+  "id": "11-51-e2-1-chloro-1-2-diphenylethane",
+  "section": "11.8",
+  "source": "Problem 11-51",
+  "title": "Methoxide + 1-chloro-1,2-diphenylethane",
+  "reactants": [
+   "ClC(Cc1ccccc1)c1ccccc1"
+  ],
+  "products": [
+   "c1ccc(cc1)/C=C/c1ccccc1"
+  ],
+  "conditions": "CH₃O⁻",
+  "note": "Of the two anti periplanar conformations that can eliminate HCl, the one with the phenyl groups anti to each other is less crowded, so its transition state is lower and trans-stilbene is the main product.",
+  "chapter": 11,
+  "section_title": "The E2 Reaction and the Deuterium Isotope Effect",
+  "openstax": "11-8-the-e2-reaction-and-the-deuterium-isotope-effect",
+  "svg": "11-51-e2-1-chloro-1-2-diphenylethane.svg",
+  "rsk": "11-51-e2-1-chloro-1-2-diphenylethane.rsk",
+  "aspect": 4.367,
+  "hash": "4c7fcb0b36613ce2"
+ },
+ {
+  "id": "11-61-e2-trans-1-bromo-2-methylcyclohexane",
+  "section": "11.9",
+  "source": "Problem 11-61",
+  "title": "E2 of trans-1-bromo-2-methylcyclohexane",
+  "reactants": [
+   {
+    "smiles": "Br[C@@H]1CCCC[C@H]1C",
+    "label": "+ enantiomer"
+   }
+  ],
+  "products": [
+   {
+    "smiles": "C1=CCCC[C@H]1C",
+    "label": "+ enantiomer"
+   }
+  ],
+  "conditions": "KOH",
+  "note": "Br is axial only in the chair where CH₃ is axial too, and then the H on the methyl-bearing carbon is equatorial, not anti to Br. The only trans-diaxial H is on the other neighboring CH₂, so the non-Zaitsev 3-methylcyclohexene forms.",
+  "chapter": 11,
+  "section_title": "The E2 Reaction and Cyclohexane Conformation",
+  "openstax": "11-9-the-e2-reaction-and-cyclohexane-conformation",
+  "svg": "11-61-e2-trans-1-bromo-2-methylcyclohexane.svg",
+  "rsk": "11-61-e2-trans-1-bromo-2-methylcyclohexane.rsk",
+  "aspect": 3.188,
+  "hash": "5f6ab8b81cfe51bc"
+ },
+ {
+  "id": "11-52-e1-3-bromo-2-3-dimethylpentane",
+  "section": "11.10",
+  "source": "Problem 11-52",
+  "title": "E1 of 3-bromo-2,3-dimethylpentane",
+  "reactants": [
+   "CC(C)C(C)(Br)CC"
+  ],
+  "products": [
+   "CC(C)=C(C)CC"
+  ],
+  "conditions": "CH₃CO₂H, heat",
+  "note": "The tertiary bromide ionizes to a tertiary carbocation, which then loses a proton from a neighboring carbon. Losing the H on the isopropyl CH gives the tetrasubstituted, most stable alkene, 2,3-dimethyl-2-pentene (Zaitsev).",
+  "chapter": 11,
+  "section_title": "The E1 and E1cB Reactions",
+  "openstax": "11-10-the-e1-and-e1cb-reactions",
+  "svg": "11-52-e1-3-bromo-2-3-dimethylpentane.svg",
+  "rsk": "11-52-e1-3-bromo-2-3-dimethylpentane.rsk",
+  "aspect": 4.693,
+  "hash": "6d5c124000609182"
+ },
+ {
+  "id": "11-30-e1cb-2-acetylcyclohexanol",
+  "section": "11.10",
+  "source": "Problem 11-30",
+  "title": "NaOH + 1-(2-hydroxycyclohexyl)ethanone (E1cB)",
+  "reactants": [
+   "CC(=O)C1CCCCC1O"
+  ],
+  "products": [
+   "CC(=O)C1=CCCCC1"
+  ],
+  "conditions": "NaOH, H₂O",
+  "note": "The OH is two carbons from the C=O. Base first removes the acidic H α to the carbonyl, and the resulting enolate expels hydroxide, so a C=C conjugated with the C=O forms: 1-acetylcyclohexene.",
+  "chapter": 11,
+  "section_title": "The E1 and E1cB Reactions",
+  "openstax": "11-10-the-e1-and-e1cb-reactions",
+  "svg": "11-30-e1cb-2-acetylcyclohexanol.svg",
+  "rsk": "11-30-e1cb-2-acetylcyclohexanol.rsk",
+  "aspect": 3.135,
+  "hash": "3d2aaeaf0e59d79c"
+ },
+ {
+  "id": "11-5-methoxide-chlorocyclopentane",
+  "section": "11.12",
+  "source": "Worked Example 11.5",
+  "title": "Methoxide + chlorocyclopentane",
+  "reactants": [
+   "ClC1CCCC1"
+  ],
+  "products": [
+   "C1=CCCC1"
+  ],
+  "conditions": "CH₃O⁻ Na⁺, CH₃OH",
+  "note": "A secondary, non-allylic halide with a strong base in a protic solvent mostly eliminates rather than substitutes, so E2 gives cyclopentene.",
+  "chapter": 11,
+  "section_title": "A Summary of Reactivity: SN1, SN2, E1, E1cB, and E2",
+  "openstax": "11-12-a-summary-of-reactivity-sn1-sn2-e1-e1cb-and-e2",
+  "svg": "11-5-methoxide-chlorocyclopentane.svg",
+  "rsk": "11-5-methoxide-chlorocyclopentane.rsk",
+  "aspect": 5.113,
+  "hash": "16eb528addb5ea39"
+ },
+ {
+  "id": "14-1-hcl-2-methyl-1-3-cyclohexadiene",
+  "section": "14.2",
+  "source": "Worked Example 14.1",
+  "title": "HCl + 2-methyl-1,3-cyclohexadiene",
+  "reactants": [
+   "CC1=CCCC=C1"
+  ],
+  "products": [
+   {
+    "smiles": "CC1(Cl)CCCC=C1",
+    "label": "1,2 adduct"
+   },
+   {
+    "smiles": "CC1=CC(Cl)CCC1",
+    "label": "1,4 adduct"
+   },
+   {
+    "smiles": "CC1=CCCCC1Cl",
+    "label": "1,2 and 1,4 adduct"
+   }
+  ],
+  "conditions": "HCl (1 equiv)",
+  "note": "Protonation at C1 gives the favored allylic cation, which has a tertiary resonance contributor and gives the first two adducts when chloride attacks at C2 or C4. Protonation at C4 gives a less favored, symmetric allylic cation whose two termini yield the same third adduct, and all three adducts are racemic.",
+  "chapter": 14,
+  "section_title": "Electrophilic Additions to Conjugated Dienes: Allylic Carbocations",
+  "openstax": "14-2-electrophilic-additions-to-conjugated-dienes-allylic-carbocations",
+  "svg": "14-1-hcl-2-methyl-1-3-cyclohexadiene.svg",
+  "rsk": "14-1-hcl-2-methyl-1-3-cyclohexadiene.rsk",
+  "aspect": 4.404,
+  "hash": "371fe595b16958fe"
+ },
+ {
+  "id": "14-28-br2-isoprene",
+  "section": "14.2",
+  "source": "Problem 14-28",
+  "title": "Br₂ + isoprene",
+  "reactants": [
+   "C=CC(C)=C"
+  ],
+  "products": [
+   {
+    "smiles": "BrC/C=C(\\C)CBr",
+    "label": "76%"
+   },
+   {
+    "smiles": "C=CC(C)(Br)CBr",
+    "label": "21% (racemic)"
+   },
+   {
+    "smiles": "C=C(C)C(Br)CBr",
+    "label": "3% (racemic)"
+   }
+  ],
+  "conditions": "Br₂",
+  "note": "Most Br₂ adds at the two ends of the diene (1,4 addition), giving the internal double bond. Of the 1,2 adducts, the one from the methyl-bearing double bond wins, because there the intermediate positive charge can sit on a tertiary carbon.",
+  "chapter": 14,
+  "section_title": "Electrophilic Additions to Conjugated Dienes: Allylic Carbocations",
+  "openstax": "14-2-electrophilic-additions-to-conjugated-dienes-allylic-carbocations",
+  "svg": "14-28-br2-isoprene.svg",
+  "rsk": "14-28-br2-isoprene.rsk",
+  "aspect": 4.763,
+  "hash": "b5ccb8ba16e7414d"
+ },
+ {
+  "id": "14-36-isoprene-ethyl-propenoate",
+  "section": "14.4",
+  "source": "Problem 14-36",
+  "title": "Diels–Alder: isoprene + ethyl propenoate",
+  "reactants": [
+   "C=CC(C)=C",
+   "C=CC(=O)OCC"
+  ],
+  "products": [
+   {
+    "smiles": "CCOC(=O)C1CCC(C)=CC1",
+    "label": "major (racemic)"
+   },
+   {
+    "smiles": "CCOC(=O)C1CC(C)=CCC1",
+    "label": "minor (racemic)"
+   }
+  ],
+  "conditions": "heat",
+  "note": "Both partners are unsymmetrical, so the dienophile can line up in two orientations and two regioisomers form. The 1,4 (“para”) product, with CH₃ and the ester across the ring, predominates.",
+  "chapter": 14,
+  "section_title": "The Diels–Alder Cycloaddition Reaction",
+  "openstax": "14-4-the-diels-alder-cycloaddition-reaction",
+  "svg": "14-36-isoprene-ethyl-propenoate.svg",
+  "rsk": "14-36-isoprene-ethyl-propenoate.rsk",
+  "aspect": 5.138,
+  "hash": "9585c5956f317e6c"
+ },
+ {
+  "id": "14-40-butadiene-methyl-propynoate",
+  "section": "14.5",
+  "source": "Problem 14-40(d)",
+  "title": "Diels–Alder: 1,3-butadiene + methyl propynoate",
+  "reactants": [
+   "C=CC=C",
+   "C#CC(=O)OC"
+  ],
+  "products": [
+   "COC(=O)C1=CCC=CC1"
+  ],
+  "conditions": "heat",
+  "note": "An alkyne can serve as the dienophile: its triple bond becomes a double bond in the new ring, so the product is a 1,4-cyclohexadiene. The ester makes the alkyne electron-poor and reactive.",
+  "chapter": 14,
+  "section_title": "Characteristics of the Diels–Alder Reaction",
+  "openstax": "14-5-characteristics-of-the-diels-alder-reaction",
+  "svg": "14-40-butadiene-methyl-propynoate.svg",
+  "rsk": "14-40-butadiene-methyl-propynoate.rsk",
+  "aspect": 4.396,
+  "hash": "4a11d96d759053d8"
+ },
+ {
+  "id": "14-2-isoprene-benzoquinone",
+  "section": "14.5",
+  "source": "Worked Example 14.2",
+  "title": "Diels–Alder: isoprene + p-benzoquinone",
+  "reactants": [
+   "C=CC(C)=C",
+   "O=C1C=CC(=O)C=C1"
+  ],
+  "products": [
+   {
+    "smiles": "CC1=CC[C@@H]2C(=O)C=CC(=O)[C@@H]2C1",
+    "label": "+ enantiomer"
+   }
+  ],
+  "conditions": "heat",
+  "note": "One C=C of the quinone acts as the dienophile. Its two hydrogens are cis to begin with, and the reaction is suprafacial, so they stay cis: the new six-membered ring is cis-fused.",
+  "chapter": 14,
+  "section_title": "Characteristics of the Diels–Alder Reaction",
+  "openstax": "14-5-characteristics-of-the-diels-alder-reaction",
+  "svg": "14-2-isoprene-benzoquinone.svg",
+  "rsk": "14-2-isoprene-benzoquinone.rsk",
+  "aspect": 2.709,
+  "hash": "11edff12d43ac0e5"
+ },
+ {
+  "id": "14-7-2-3-dimethylbutadiene-methyl-e-butenoate",
+  "section": "14.5",
+  "source": "Problem 14-7",
+  "title": "Diels–Alder: 2,3-dimethylbutadiene + methyl (E)-2-butenoate",
+  "reactants": [
+   "CC(=C)C(C)=C",
+   "C/C=C/C(=O)OC"
+  ],
+  "products": [
+   {
+    "smiles": "COC(=O)[C@@H]1CC(C)=C(C)C[C@H]1C",
+    "label": "+ enantiomer"
+   }
+  ],
+  "conditions": "heat",
+  "note": "The dienophile's geometry is kept in the product. CH₃ and CO₂CH₃ are trans on the alkene, so they end up trans on the new ring.",
+  "chapter": 14,
+  "section_title": "Characteristics of the Diels–Alder Reaction",
+  "openstax": "14-5-characteristics-of-the-diels-alder-reaction",
+  "svg": "14-7-2-3-dimethylbutadiene-methyl-e-butenoate.svg",
+  "rsk": "14-7-2-3-dimethylbutadiene-methyl-e-butenoate.rsk",
+  "aspect": 3.267,
+  "hash": "e0bcd1c2d214a209"
+ },
+ {
+  "id": "14-31-cyclopentadiene-maleic-anhydride",
+  "section": "14.5",
+  "source": "Problem 14-31",
+  "title": "Diels–Alder: cyclopentadiene + maleic anhydride",
+  "reactants": [
+   "C1=CCC=C1",
+   "O=C1OC(=O)C=C1"
+  ],
+  "products": [
+   "O=C1OC(=O)[C@H]2[C@H]3C=C[C@H](C3)[C@@H]12"
+  ],
+  "conditions": "heat",
+  "note": "The cyclic diene gives a bridged bicyclic product. The anhydride's C=O groups lie under the diene in the transition state (endo rule), so the anhydride ring ends up endo, on the side opposite the CH₂ bridge.",
+  "chapter": 14,
+  "section_title": "Characteristics of the Diels–Alder Reaction",
+  "openstax": "14-5-characteristics-of-the-diels-alder-reaction",
+  "svg": "14-31-cyclopentadiene-maleic-anhydride.svg",
+  "rsk": "14-31-cyclopentadiene-maleic-anhydride.rsk",
+  "aspect": 3.365,
+  "hash": "596e662b2822870a"
+ },
+ {
+  "id": "14-61-e-e-2-4-hexadiene-dimethyl-butynedioate",
+  "section": "14.5",
+  "source": "Problem 14-61",
+  "title": "Diels–Alder: (2E,4E)-2,4-hexadiene + dimethyl butynedioate",
+  "reactants": [
+   "C/C=C/C=C/C",
+   "COC(=O)C#CC(=O)OC"
+  ],
+  "products": [
+   "COC(=O)C1=C(C(=O)OC)[C@@H](C)C=C[C@H]1C"
+  ],
+  "conditions": "heat",
+  "note": "In the s-cis (2E,4E)-diene both methyls point outward, so they rotate the same way as the new bonds form and end up on the same face: the cis (meso) 3,6-dimethylcyclohexa-1,4-diene diester.",
+  "chapter": 14,
+  "section_title": "Characteristics of the Diels–Alder Reaction",
+  "openstax": "14-5-characteristics-of-the-diels-alder-reaction",
+  "svg": "14-61-e-e-2-4-hexadiene-dimethyl-butynedioate.svg",
+  "rsk": "14-61-e-e-2-4-hexadiene-dimethyl-butynedioate.rsk",
+  "aspect": 4.067,
+  "hash": "388a17ff895b1a3c"
+ },
+ {
+  "id": "15-7-cyclooctatetraene-dianion",
+  "section": "15.4",
+  "source": "Problem 15-7",
+  "title": "Potassium + cyclooctatetraene",
+  "reactants": [
+   "C1=CC=CC=CC=C1"
+  ],
+  "products": [
+   "[CH-]1C=CC=C[CH-]C=C1"
+  ],
+  "conditions": "2 K",
+  "note": "Two electrons from potassium turn the tub-shaped 8 π-electron ring into a 10 π-electron dianion. With 4n + 2 π electrons (n = 2) the ring flattens into a planar, aromatic octagon, so the reduction is easy.",
+  "chapter": 15,
+  "section_title": "Aromatic Ions",
+  "openstax": "15-4-aromatic-ions",
+  "svg": "15-7-cyclooctatetraene-dianion.svg",
+  "rsk": "15-7-cyclooctatetraene-dianion.rsk",
+  "aspect": 3.59,
+  "hash": "c7e42ea085631395"
+ },
+ {
+  "id": "15-29-cyclopropenyl-cation",
+  "section": "15.4",
+  "source": "Problem 15-29",
+  "title": "AgBF₄ + 3-chlorocyclopropene",
+  "reactants": [
+   "ClC1C=C1"
+  ],
+  "products": [
+   "C1=C[CH+]1"
+  ],
+  "conditions": "AgBF₄",
+  "note": "Ag⁺ removes chloride as AgCl, leaving cyclopropenyl tetrafluoroborate. The planar cation has 2 π electrons, satisfying Hückel’s rule with n = 0, and its three equivalent ring protons give one ¹H NMR signal.",
+  "chapter": 15,
+  "section_title": "Aromatic Ions",
+  "openstax": "15-4-aromatic-ions",
+  "svg": "15-29-cyclopropenyl-cation.svg",
+  "rsk": "15-29-cyclopropenyl-cation.rsk",
+  "aspect": 3.738,
+  "hash": "7317a84c78ee0cdb"
+ },
+ {
+  "id": "15-42-protonated-4-pyrone",
+  "section": "15.5",
+  "source": "Problem 15-42",
+  "title": "Acid + 4-pyrone",
+  "reactants": [
+   "O=c1ccocc1"
+  ],
+  "products": [
+   "Oc1cc[o+]cc1"
+  ],
+  "conditions": "H₃O⁺",
+  "note": "Acid protonates the carbonyl oxygen. The resulting cation has a 4-hydroxypyrylium resonance contributor with three π bonds in the planar ring, and delocalization of those six π electrons stabilizes the cation.",
+  "chapter": 15,
+  "section_title": "Aromatic Heterocycles: Pyridine and Pyrrole",
+  "openstax": "15-5-aromatic-heterocycles-pyridine-and-pyrrole",
+  "svg": "15-42-protonated-4-pyrone.svg",
+  "rsk": "15-42-protonated-4-pyrone.rsk",
+  "aspect": 4.105,
+  "hash": "43947f0e7855ee7d"
+ },
+ {
+  "id": "16-4-benzene-d2so4",
+  "section": "16.2",
+  "source": "Problem 16-4",
+  "title": "D₂SO₄ + benzene",
+  "reactants": [
+   "c1ccccc1"
+  ],
+  "products": [
+   "[2H]c1c([2H])c([2H])c([2H])c([2H])c1[2H]"
+  ],
+  "conditions": "D₂SO₄",
+  "note": "D⁺ is the electrophile: it adds to the ring, and the carbocation intermediate can lose either H⁺ or D⁺. Repeating the exchange many times with a large excess of D₂SO₄ replaces all six ring hydrogens.",
+  "chapter": 16,
+  "section_title": "Other Aromatic Substitutions",
+  "openstax": "16-2-other-aromatic-substitutions",
+  "svg": "16-4-benzene-d2so4.svg",
+  "rsk": "16-4-benzene-d2so4.rsk",
+  "aspect": 2.157,
+  "hash": "49d14a54ac640bca"
+ },
+ {
+  "id": "we16-1-friedel-crafts-rearrangement",
+  "section": "16.3",
+  "source": "Worked Example 16.1",
+  "title": "Friedel–Crafts alkylation with 2-chloro-3-methylbutane",
+  "reactants": [
+   "c1ccccc1",
+   "CC(C)C(C)Cl"
+  ],
+  "products": [
+   "CCC(C)(C)c1ccccc1"
+  ],
+  "conditions": "AlCl₃",
+  "note": "AlCl₃ gives a secondary carbocation, which shifts a hydride from the neighboring carbon to become tertiary. Benzene is alkylated by the rearranged tertiary cation, giving (2-methylbutan-2-yl)benzene.",
+  "chapter": 16,
+  "section_title": "Alkylation and Acylation of Aromatic Rings: The Friedel–Crafts Reaction",
+  "openstax": "16-3-alkylation-and-acylation-of-aromatic-rings-the-friedel-crafts-reaction",
+  "svg": "we16-1-friedel-crafts-rearrangement.svg",
+  "rsk": "we16-1-friedel-crafts-rearrangement.rsk",
+  "aspect": 3.559,
+  "hash": "86a47f746bf2005e"
+ },
+ {
+  "id": "16-40-intramolecular-friedel-crafts",
+  "section": "16.3",
+  "source": "Problem 16-40",
+  "title": "Intramolecular Friedel–Crafts alkylation",
+  "reactants": [
+   "CC(=O)c1ccc(CCCCCl)cc1"
+  ],
+  "products": [
+   {
+    "smiles": "CC(=O)c1ccc2CC[C@H](C)c2c1",
+    "label": "+ enantiomer"
+   }
+  ],
+  "conditions": "AlCl₃",
+  "note": "AlCl₃ activates the terminal C–Cl bond, and a 1,2-hydride shift generates a secondary carbocation. Attack by the ring ortho to the tether closes a five-membered ring, and deprotonation restores aromaticity, giving the methyl-substituted indane as a racemate.",
+  "chapter": 16,
+  "section_title": "Alkylation and Acylation of Aromatic Rings: The Friedel–Crafts Reaction",
+  "openstax": "16-3-alkylation-and-acylation-of-aromatic-rings-the-friedel-crafts-reaction",
+  "svg": "16-40-intramolecular-friedel-crafts.svg",
+  "rsk": "16-40-intramolecular-friedel-crafts.rsk",
+  "aspect": 3.413,
+  "hash": "7b5ae4a99a0571e4"
+ },
+ {
+  "id": "16-41-gattermann-koch-toluene",
+  "section": "16.3",
+  "source": "Problem 16-41",
+  "title": "Gattermann–Koch formylation of toluene",
+  "reactants": [
+   "Cc1ccccc1"
+  ],
+  "products": [
+   "Cc1ccc(C=O)cc1"
+  ],
+  "conditions": "CO, HCl, CuCl/AlCl₃",
+  "note": "CO and HCl with the Lewis acid generate the formyl cation (HC≡O⁺), which substitutes like an acylium ion. The methyl group directs it ortho/para, and the para product dominates.",
+  "chapter": 16,
+  "section_title": "Alkylation and Acylation of Aromatic Rings: The Friedel–Crafts Reaction",
+  "openstax": "16-3-alkylation-and-acylation-of-aromatic-rings-the-friedel-crafts-reaction",
+  "svg": "16-41-gattermann-koch-toluene.svg",
+  "rsk": "16-41-gattermann-koch-toluene.rsk",
+  "aspect": 5.631,
+  "hash": "f3def571714d68d8"
+ },
+ {
+  "id": "we16-2-sulfonation-toluene",
+  "section": "16.4",
+  "source": "Worked Example 16.2",
+  "title": "Sulfonation of toluene",
+  "reactants": [
+   "Cc1ccccc1"
+  ],
+  "products": [
+   "Cc1ccc(S(=O)(=O)O)cc1",
+   "Cc1ccccc1S(=O)(=O)O"
+  ],
+  "conditions": "SO₃, H₂SO₄",
+  "note": "The methyl group activates the ortho and para positions, so sulfonation gives mainly o- and p-toluenesulfonic acids. Their relative amounts depend on the reaction conditions.",
+  "chapter": 16,
+  "section_title": "Substituent Effects in Electrophilic Substitutions",
+  "openstax": "16-4-substituent-effects-in-electrophilic-substitutions",
+  "svg": "we16-2-sulfonation-toluene.svg",
+  "rsk": "we16-2-sulfonation-toluene.rsk",
+  "aspect": 5.18,
+  "hash": "dfde6a5d0f4d6baf"
+ },
+ {
+  "id": "16-54-nitration-benzoic-acid",
+  "section": "16.4",
+  "source": "Problem 16-54(c)",
+  "title": "Nitration of benzoic acid",
+  "reactants": [
+   "OC(=O)c1ccccc1"
+  ],
+  "products": [
+   "OC(=O)c1cccc([N+](=O)[O-])c1"
+  ],
+  "conditions": "HNO₃, H₂SO₄",
+  "note": "The carboxyl group withdraws electrons by resonance, deactivating the ring and directing to the meta position, where the carbocation intermediate avoids a positive charge next to the carbonyl carbon.",
+  "chapter": 16,
+  "section_title": "Substituent Effects in Electrophilic Substitutions",
+  "openstax": "16-4-substituent-effects-in-electrophilic-substitutions",
+  "svg": "16-54-nitration-benzoic-acid.svg",
+  "rsk": "16-54-nitration-benzoic-acid.rsk",
+  "aspect": 4.4,
+  "hash": "797a5c813f6585db"
+ },
+ {
+  "id": "we16-3-bromination-p-methylbenzoic-acid",
+  "section": "16.5",
+  "source": "Worked Example 16.3",
+  "title": "Bromination of p-methylbenzoic acid",
+  "reactants": [
+   "Cc1ccc(C(=O)O)cc1"
+  ],
+  "products": [
+   "Cc1ccc(C(=O)O)cc1Br"
+  ],
+  "conditions": "Br₂, FeBr₃",
+  "note": "Methyl directs bromination ortho to itself, and carboxyl directs it meta to itself. Both groups favor the same two symmetry-equivalent sites, giving 3-bromo-4-methylbenzoic acid as the major product.",
+  "chapter": 16,
+  "section_title": "Trisubstituted Benzenes: Additivity of Effects",
+  "openstax": "16-5-trisubstituted-benzenes-additivity-of-effects",
+  "svg": "we16-3-bromination-p-methylbenzoic-acid.svg",
+  "rsk": "we16-3-bromination-p-methylbenzoic-acid.rsk",
+  "aspect": 4.203,
+  "hash": "b4fd028850cbad4f"
+ },
+ {
+  "id": "16-51-sulfonation-2-4-dibromophenol",
+  "section": "16.5",
+  "source": "Problem 16-51(d)",
+  "title": "Sulfonation of 2,4-dibromophenol",
+  "reactants": [
+   "Oc1ccc(Br)cc1Br"
+  ],
+  "products": [
+   "Oc1c(Br)cc(Br)cc1S(=O)(=O)O"
+  ],
+  "conditions": "SO₃, H₂SO₄",
+  "note": "The strongly activating OH group controls the orientation. Its para position and one ortho position already carry bromine, so sulfonation goes to the remaining ortho carbon.",
+  "chapter": 16,
+  "section_title": "Trisubstituted Benzenes: Additivity of Effects",
+  "openstax": "16-5-trisubstituted-benzenes-additivity-of-effects",
+  "svg": "16-51-sulfonation-2-4-dibromophenol.svg",
+  "rsk": "16-51-sulfonation-2-4-dibromophenol.rsk",
+  "aspect": 3.138,
+  "hash": "26e35e697848fc93"
+ },
+ {
+  "id": "16-39-4-chloropyridine-dimethylamine",
+  "section": "16.6",
+  "source": "Problem 16-39",
+  "title": "Dimethylamine + 4-chloropyridine",
+  "reactants": [
+   "Clc1ccncc1"
+  ],
+  "products": [
+   "CN(C)c1ccncc1"
+  ],
+  "conditions": "HN(CH₃)₂",
+  "note": "Dimethylamine attacks C4, forming a zwitterionic intermediate whose negative charge can delocalize onto the pyridine nitrogen. Chloride elimination restores aromaticity, and deprotonation of the incoming nitrogen gives neutral 4-(dimethylamino)pyridine.",
+  "chapter": 16,
+  "section_title": "Nucleophilic Aromatic Substitution",
+  "openstax": "16-6-nucleophilic-aromatic-substitution",
+  "svg": "16-39-4-chloropyridine-dimethylamine.svg",
+  "rsk": "16-39-4-chloropyridine-dimethylamine.rsk",
+  "aspect": 3.592,
+  "hash": "fa2288eca8e62fc3"
+ },
+ {
+  "id": "16-38-benzyne-furan",
+  "section": "16.7",
+  "source": "Problem 16-38",
+  "title": "Benzyne trapped by furan",
+  "reactants": [
+   "O=C([O-])c1ccccc1[N+]#N",
+   "c1ccoc1"
+  ],
+  "products": [
+   "C1=C[C@H]2O[C@@H]1c1ccccc12"
+  ],
+  "conditions": "heat",
+  "note": "Heating benzenediazonium-2-carboxylate expels N₂ and CO₂ to form benzyne. Furan traps benzyne in a Diels–Alder reaction to give the oxygen-bridged tricyclic adduct.",
+  "chapter": 16,
+  "section_title": "Benzyne",
+  "openstax": "16-7-benzyne",
+  "svg": "16-38-benzyne-furan.svg",
+  "rsk": "16-38-benzyne-furan.rsk",
+  "aspect": 3.415,
+  "hash": "085707a2df789551"
+ },
+ {
+  "id": "16-18-kmno4-4-tert-butyltoluene",
+  "section": "16.8",
+  "source": "Problem 16-18(b)",
+  "title": "KMnO₄ + 4-tert-butyltoluene",
+  "reactants": [
+   "Cc1ccc(C(C)(C)C)cc1"
+  ],
+  "products": [
+   "CC(C)(C)c1ccc(C(=O)O)cc1"
+  ],
+  "conditions": "KMnO₄, H₂O",
+  "note": "Side-chain oxidation needs a benzylic C–H. The methyl group has three and is oxidized to CO₂H; the tert-butyl group has none and survives untouched.",
+  "chapter": 16,
+  "section_title": "Oxidation of Aromatic Compounds",
+  "openstax": "16-8-oxidation-of-aromatic-compounds",
+  "svg": "16-18-kmno4-4-tert-butyltoluene.svg",
+  "rsk": "16-18-kmno4-4-tert-butyltoluene.rsk",
+  "aspect": 3.574,
+  "hash": "f0ca1b0e8f536849"
+ },
+ {
+  "id": "16-53-h2-pd-2-nitroacetophenone",
+  "section": "16.9",
+  "source": "Problem 16-53(a)",
+  "title": "H₂/Pd + o-nitroacetophenone",
+  "reactants": [
+   "CC(=O)c1ccccc1[N+](=O)[O-]"
+  ],
+  "products": [
+   "CCc1ccccc1N"
+  ],
+  "conditions": "H₂, Pd",
+  "note": "Catalytic hydrogenation reduces the aryl ketone (a benzylic carbonyl) all the way to CH₂, and under the same conditions the nitro group is reduced to an amino group. The ring itself is not hydrogenated.",
+  "chapter": 16,
+  "section_title": "Reduction of Aromatic Compounds",
+  "openstax": "16-9-reduction-of-aromatic-compounds",
+  "svg": "16-53-h2-pd-2-nitroacetophenone.svg",
+  "rsk": "16-53-h2-pd-2-nitroacetophenone.rsk",
+  "aspect": 2.469,
+  "hash": "89deae70ceec72e5"
+ },
+ {
+  "id": "we16-4-synthesis-4-bromo-2-nitrotoluene",
+  "section": "16.10",
+  "source": "Worked Example 16.4",
+  "title": "Synthesis of 4-bromo-2-nitrotoluene",
+  "reactants": [
+   "c1ccccc1"
+  ],
+  "products": [
+   "Cc1ccc(Br)cc1[N+](=O)[O-]"
+  ],
+  "conditions": "1. CH₃Cl, AlCl₃\n2. Br₂, FeBr₃ (separate para)\n3. HNO₃, H₂SO₄",
+  "note": "Methylate benzene first, then brominate toluene and isolate p-bromotoluene. Nitration favors substitution ortho to methyl, giving 4-bromo-2-nitrotoluene as the major regioisomer alongside 4-bromo-3-nitrotoluene.",
+  "chapter": 16,
+  "section_title": "Synthesis of Polysubstituted Benzenes",
+  "openstax": "16-10-synthesis-of-polysubstituted-benzenes",
+  "svg": "we16-4-synthesis-4-bromo-2-nitrotoluene.svg",
+  "rsk": "we16-4-synthesis-4-bromo-2-nitrotoluene.rsk",
+  "aspect": 2.876,
+  "hash": "cb17613d6ac15818"
+ },
+ {
+  "id": "17-6-oxymercuration-phenylbutene",
+  "section": "17.3",
+  "source": "Problem 17-6(b)",
+  "title": "Oxymercuration of 2-methyl-4-phenyl-1-butene",
+  "reactants": [
+   "CC(=C)CCc1ccccc1"
+  ],
+  "products": [
+   "CC(C)(O)CCc1ccccc1"
+  ],
+  "conditions": "1. Hg(OAc)₂, H₂O\n2. NaBH₄",
+  "note": "Oxymercuration–demercuration adds H₂O with Markovnikov regiochemistry and no rearrangement: OH ends up on the more substituted alkene carbon, giving a tertiary alcohol.",
+  "chapter": 17,
+  "section_title": "Preparation of Alcohols: A Review",
+  "openstax": "17-3-preparation-of-alcohols-a-review",
+  "svg": "17-6-oxymercuration-phenylbutene.svg",
+  "rsk": "17-6-oxymercuration-phenylbutene.rsk",
+  "aspect": 4.666,
+  "hash": "7c5e7516febb5dbe"
+ },
+ {
+  "id": "17-6-oso4-cis-5-decene",
+  "section": "17.3",
+  "source": "Problem 17-6(c)",
+  "title": "OsO₄ + (Z)-5-decene",
+  "reactants": [
+   "CCCC/C=C\\CCCC"
+  ],
+  "products": [
+   "CCCC[C@@H](O)[C@@H](O)CCCC"
+  ],
+  "conditions": "1. OsO₄\n2. NaHSO₃, H₂O",
+  "note": "OsO₄ delivers both oxygens to the same face of the double bond (syn addition). Syn addition to a cis alkene with identical ends gives the meso (5R,6S) diol.",
+  "chapter": 17,
+  "section_title": "Preparation of Alcohols: A Review",
+  "openstax": "17-3-preparation-of-alcohols-a-review",
+  "svg": "17-6-oso4-cis-5-decene.svg",
+  "rsk": "17-6-oso4-cis-5-decene.rsk",
+  "aspect": 5.276,
+  "hash": "52070fa44c28c031"
+ },
+ {
+  "id": "17-7-nabh4-keto-ester",
+  "section": "17.4",
+  "source": "Problem 17-7(a)",
+  "title": "NaBH₄ + methyl 4-oxopentanoate",
+  "reactants": [
+   "CC(=O)CCC(=O)OC"
+  ],
+  "products": [
+   {
+    "smiles": "C[C@H](O)CCC(=O)OC",
+    "label": "+ enantiomer"
+   }
+  ],
+  "conditions": "1. NaBH₄\n2. H₃O⁺",
+  "note": "NaBH₄ reduces the ketone from either face, giving racemic methyl 4-hydroxypentanoate while leaving the ester intact. LiAlH₄ would reduce both carbonyl groups.",
+  "chapter": 17,
+  "section_title": "Alcohols from Carbonyl Compounds: Reduction",
+  "openstax": "17-4-alcohols-from-carbonyl-compounds-reduction",
+  "svg": "17-7-nabh4-keto-ester.svg",
+  "rsk": "17-7-nabh4-keto-ester.rsk",
+  "aspect": 2.887,
+  "hash": "fc2e8580a6c4fb19"
+ },
+ {
+  "id": "17-61-grignard-s-3-methyl-2-pentanone",
+  "section": "17.5",
+  "source": "Problem 17-61",
+  "title": "CH₃MgBr + (S)-3-methyl-2-pentanone",
+  "reactants": [
+   "CC[C@H](C)C(C)=O"
+  ],
+  "products": [
+   "CC[C@H](C)C(C)(C)O"
+  ],
+  "conditions": "1. CH₃MgBr\n2. H₃O⁺",
+  "note": "Methyl adds to the carbonyl carbon, which now carries two methyl groups and so is not a chirality center. The existing chirality center is untouched and keeps its S configuration, so the product is optically active.",
+  "chapter": 17,
+  "section_title": "Alcohols from Carbonyl Compounds: Grignard Reaction",
+  "openstax": "17-5-alcohols-from-carbonyl-compounds-grignard-reaction",
+  "svg": "17-61-grignard-s-3-methyl-2-pentanone.svg",
+  "rsk": "17-61-grignard-s-3-methyl-2-pentanone.rsk",
+  "aspect": 3.082,
+  "hash": "c91aac0c740294e8"
+ },
+ {
+  "id": "17-27-grignard-cyclohexene-oxide",
+  "section": "17.5",
+  "source": "Problem 17-27",
+  "title": "CH₃MgBr + cyclohexene oxide",
+  "reactants": [
+   "C1CC[C@H]2O[C@H]2C1"
+  ],
+  "products": [
+   {
+    "smiles": "C[C@@H]1CCCC[C@H]1O",
+    "label": "+ enantiomer"
+   }
+  ],
+  "conditions": "1. CH₃MgBr\n2. H₃O⁺",
+  "note": "The Grignard carbon attacks an epoxide carbon from the back side in an SN2-like ring-opening, so the methyl and the resulting alkoxide end up on opposite faces: trans-2-methylcyclohexanol. Attack at either carbon of the meso epoxide is equally likely, so the product is racemic.",
+  "chapter": 17,
+  "section_title": "Alcohols from Carbonyl Compounds: Grignard Reaction",
+  "openstax": "17-5-alcohols-from-carbonyl-compounds-grignard-reaction",
+  "svg": "17-27-grignard-cyclohexene-oxide.svg",
+  "rsk": "17-27-grignard-cyclohexene-oxide.rsk",
+  "aspect": 2.321,
+  "hash": "5dd4c4351fd62111"
+ },
+ {
+  "id": "17-12-ibuprofen-nitrile",
+  "section": "17.6",
+  "source": "Problem 17-12",
+  "title": "Alcohol → nitrile with inversion",
+  "reactants": [
+   "CC(C)Cc1ccc([C@@H](C)O)cc1"
+  ],
+  "products": [
+   "CC(C)Cc1ccc([C@H](C)C#N)cc1"
+  ],
+  "conditions": "1. TsCl, pyridine\n2. NaCN",
+  "note": "Tosylation turns OH into a good leaving group without touching the C–O bond, so the configuration is kept. Cyanide then displaces tosylate by SN2 with inversion, turning the (R) alcohol into the (S) nitrile needed for (S)-ibuprofen.",
+  "chapter": 17,
+  "section_title": "Reactions of Alcohols",
+  "openstax": "17-6-reactions-of-alcohols",
+  "svg": "17-12-ibuprofen-nitrile.svg",
+  "rsk": "17-12-ibuprofen-nitrile.rsk",
+  "aspect": 4.061,
+  "hash": "61e9dd43e2f3caf3"
+ },
+ {
+  "id": "17-13-pocl3-trans-2-methylcyclohexanol",
+  "section": "17.6",
+  "source": "Problem 17-13(b)",
+  "title": "POCl₃ dehydration of trans-2-methylcyclohexanol",
+  "reactants": [
+   "O[C@@H]1CCCC[C@H]1C"
+  ],
+  "products": [
+   "C[C@@H]1CCCC=C1"
+  ],
+  "conditions": "POCl₃, pyridine",
+  "note": "POCl₃ dehydration is an E2 reaction that needs an anti-periplanar (trans-diaxial) hydrogen. In the trans isomer the hydrogen on the methyl-bearing carbon is cis to OH, so elimination goes toward CH₂ and gives non-Zaitsev 3-methylcyclohexene; the methyl-bearing carbon keeps its configuration.",
+  "chapter": 17,
+  "section_title": "Reactions of Alcohols",
+  "openstax": "17-6-reactions-of-alcohols",
+  "svg": "17-13-pocl3-trans-2-methylcyclohexanol.svg",
+  "rsk": "17-13-pocl3-trans-2-methylcyclohexanol.rsk",
+  "aspect": 4.477,
+  "hash": "ae7592026619ed3d"
+ },
+ {
+  "id": "17-68-pinacol-rearrangement",
+  "section": "17.6",
+  "source": "Problem 17-68",
+  "title": "Pinacol rearrangement",
+  "reactants": [
+   "CC(C)(O)C(C)(C)O"
+  ],
+  "products": [
+   "CC(=O)C(C)(C)C"
+  ],
+  "conditions": "H₃O⁺, heat",
+  "note": "Protonation of one hydroxyl group and loss of water give a tertiary carbocation. A neighboring methyl group migrates as the remaining oxygen forms the C=O bond, giving protonated pinacolone, which then deprotonates to yield pinacolone.",
+  "chapter": 17,
+  "section_title": "Reactions of Alcohols",
+  "openstax": "17-6-reactions-of-alcohols",
+  "svg": "17-68-pinacol-rearrangement.svg",
+  "rsk": "17-68-pinacol-rearrangement.rsk",
+  "aspect": 4.608,
+  "hash": "ee432e0c22bd5eec"
+ },
+ {
+  "id": "17-15-cro3-1-hexanol",
+  "section": "17.7",
+  "source": "Problem 17-15(a)",
+  "title": "CrO₃ oxidation of 1-hexanol",
+  "reactants": [
+   "CCCCCCO"
+  ],
+  "products": [
+   "CCCCCC(=O)O"
+  ],
+  "conditions": "CrO₃, H₃O⁺",
+  "note": "In aqueous acid the aldehyde first formed is hydrated and oxidized again, so a primary alcohol goes all the way to the carboxylic acid.",
+  "chapter": 17,
+  "section_title": "Oxidation of Alcohols",
+  "openstax": "17-7-oxidation-of-alcohols",
+  "svg": "17-15-cro3-1-hexanol.svg",
+  "rsk": "17-15-cro3-1-hexanol.rsk",
+  "aspect": 6.146,
+  "hash": "929da07fc4abf76b"
+ },
+ {
+  "id": "17-15-dess-martin-1-hexanol",
+  "section": "17.7",
+  "source": "Problem 17-15(a)",
+  "title": "Dess–Martin oxidation of 1-hexanol",
+  "reactants": [
+   "CCCCCCO"
+  ],
+  "products": [
+   "CCCCCC=O"
+  ],
+  "conditions": "Dess–Martin periodinane, CH₂Cl₂",
+  "note": "The Dess–Martin periodinane works in a non-aqueous solvent, so no aldehyde hydrate forms and the oxidation stops at the aldehyde.",
+  "chapter": 17,
+  "section_title": "Oxidation of Alcohols",
+  "openstax": "17-7-oxidation-of-alcohols",
+  "svg": "17-15-dess-martin-1-hexanol.svg",
+  "rsk": "17-15-dess-martin-1-hexanol.rsk",
+  "aspect": 7.022,
+  "hash": "99b0d47216b2b7f1"
+ },
+ {
+  "id": "17-34-tbs-protection",
+  "section": "17.8",
+  "source": "Problem 17-34(a)",
+  "title": "TBS protection of (R)-3-bromo-1-butanol",
+  "reactants": [
+   "C[C@@H](Br)CCO"
+  ],
+  "products": [
+   "C[C@@H](Br)CCO[Si](C)(C)C(C)(C)C"
+  ],
+  "conditions": "TBS-Cl, (CH₃CH₂)₃N",
+  "note": "The alcohol oxygen attacks silicon, displacing chloride, and triethylamine takes up the proton. Formation of the O–Si bond leaves the bromine-bearing stereocenter in its R configuration.",
+  "chapter": 17,
+  "section_title": "Protection of Alcohols",
+  "openstax": "17-8-protection-of-alcohols",
+  "svg": "17-34-tbs-protection.svg",
+  "rsk": "17-34-tbs-protection.rsk",
+  "aspect": 6.486,
+  "hash": "9e996aa3ab987efe"
+ },
+ {
+  "id": "17-17-bht-synthesis",
+  "section": "17.9",
+  "source": "Problem 17-17",
+  "title": "BHT from p-cresol and 2-methylpropene",
+  "reactants": [
+   "Cc1ccc(O)cc1"
+  ],
+  "products": [
+   "Cc1cc(C(C)(C)C)c(O)c(C(C)(C)C)c1"
+  ],
+  "conditions": "2 (CH₃)₂C=CH₂, H₃PO₄",
+  "note": "Acid protonates 2-methylpropene to the tert-butyl cation, which alkylates the activated phenol ring. With the para position blocked by methyl, both ortho positions are alkylated, giving BHT (2,6-di-tert-butyl-4-methylphenol).",
+  "chapter": 17,
+  "section_title": "Phenols and Their Uses",
+  "openstax": "17-9-phenols-and-their-uses",
+  "svg": "17-17-bht-synthesis.svg",
+  "rsk": "17-17-bht-synthesis.rsk",
+  "aspect": 3.972,
+  "hash": "e81c009338533a80"
+ },
+ {
+  "id": "17-58-benzoquinone-butadiene",
+  "section": "17.10",
+  "source": "Problem 17-58",
+  "title": "Diels–Alder: benzoquinone + 1,3-butadiene",
+  "reactants": [
+   "O=C1C=CC(=O)C=C1",
+   "C=CC=C"
+  ],
+  "products": [
+   "O=C1C=CC(=O)[C@@H]2CC=CC[C@H]12"
+  ],
+  "conditions": "1 equiv 1,3-butadiene, heat",
+  "note": "One C=C of the quinone, activated by both carbonyls, acts as the dienophile. The cycloaddition is suprafacial, so the two ring-fusion hydrogens end up cis.",
+  "chapter": 17,
+  "section_title": "Reactions of Phenols",
+  "openstax": "17-10-reactions-of-phenols",
+  "svg": "17-58-benzoquinone-butadiene.svg",
+  "rsk": "17-58-benzoquinone-butadiene.rsk",
+  "aspect": 4.181,
+  "hash": "12eb1cf6d5b33f8b"
+ },
+ {
+  "id": "18-4-alkoxymercuration-methylcyclopentene",
+  "section": "18.2",
+  "source": "Problem 18-4",
+  "title": "Alkoxymercuration of 1-methylcyclopentene",
+  "reactants": [
+   "CC1=CCCC1"
+  ],
+  "products": [
+   "CCOC1(C)CCCC1"
+  ],
+  "conditions": "1. Hg(O₂CCF₃)₂, CH₃CH₂OH\n2. NaBH₄",
+  "note": "Ethanol opens the mercurinium ion at the more substituted carbon (Markovnikov), and NaBH₄ replaces mercury with hydrogen, giving the tertiary ether.",
+  "chapter": 18,
+  "section_title": "Preparing Ethers",
+  "openstax": "18-2-preparing-ethers",
+  "svg": "18-4-alkoxymercuration-methylcyclopentene.svg",
+  "rsk": "18-4-alkoxymercuration-methylcyclopentene.rsk",
+  "aspect": 3.699,
+  "hash": "e15464b408e2c32e"
+ },
+ {
+  "id": "we18-2-hbr-tert-butyl-propyl-ether",
+  "section": "18.3",
+  "source": "Worked Example 18.2",
+  "title": "HBr cleavage of tert-butyl propyl ether",
+  "reactants": [
+   "CCCOC(C)(C)C"
+  ],
+  "products": [
+   "CC(C)(C)Br",
+   "CCCO"
+  ],
+  "conditions": "HBr",
+  "note": "After protonation, the tertiary C–O bond breaks by SN1 to give the stable tert-butyl cation, which picks up bromide. The propyl group stays on oxygen as 1-propanol.",
+  "chapter": 18,
+  "section_title": "Reactions of Ethers: Acidic Cleavage",
+  "openstax": "18-3-reactions-of-ethers-acidic-cleavage",
+  "svg": "we18-2-hbr-tert-butyl-propyl-ether.svg",
+  "rsk": "we18-2-hbr-tert-butyl-propyl-ether.rsk",
+  "aspect": 5.644,
+  "hash": "04e020f486ed570e"
+ },
+ {
+  "id": "18-7-hbr-cumyl-methyl-ether",
+  "section": "18.3",
+  "source": "Problem 18-7(a)",
+  "title": "HBr cleavage of (2-methoxypropan-2-yl)benzene",
+  "reactants": [
+   "COC(C)(C)c1ccccc1"
+  ],
+  "products": [
+   "CC(C)(Br)c1ccccc1",
+   "CO"
+  ],
+  "conditions": "HBr",
+  "note": "The protonated ether ionizes at the tertiary benzylic carbon, whose cation is especially stable, so bromide ends up there (SN1) and the methyl group leaves as methanol.",
+  "chapter": 18,
+  "section_title": "Reactions of Ethers: Acidic Cleavage",
+  "openstax": "18-3-reactions-of-ethers-acidic-cleavage",
+  "svg": "18-7-hbr-cumyl-methyl-ether.svg",
+  "rsk": "18-7-hbr-cumyl-methyl-ether.rsk",
+  "aspect": 3.994,
+  "hash": "66cfe193d10dbc04"
+ },
+ {
+  "id": "18-10-mcpba-trans-2-butene",
+  "section": "18.4",
+  "source": "Problem 18-10",
+  "title": "mCPBA + trans-2-butene",
+  "reactants": [
+   "C/C=C/C"
+  ],
+  "products": [
+   {
+    "smiles": "C[C@H]1O[C@@H]1C",
+    "label": "+ enantiomer"
+   }
+  ],
+  "conditions": "mCPBA, CH₂Cl₂",
+  "note": "The peroxyacid transfers its oxygen to one face of the alkene in a single step, so the alkene geometry is kept: trans-2-butene gives the trans epoxide, a racemic pair.",
+  "chapter": 18,
+  "section_title": "Cyclic Ethers: Epoxides",
+  "openstax": "18-4-cyclic-ethers-epoxides",
+  "svg": "18-10-mcpba-trans-2-butene.svg",
+  "rsk": "18-10-mcpba-trans-2-butene.rsk",
+  "aspect": 3.634,
+  "hash": "981b43abd73a2451"
+ },
+ {
+  "id": "18-43-trans-2-chlorocyclohexanol-naoh",
+  "section": "18.4",
+  "source": "Problem 18-43",
+  "title": "NaOH + trans-2-chlorocyclohexanol",
+  "reactants": [
+   {
+    "smiles": "O[C@@H]1CCCC[C@H]1Cl",
+    "label": "+ enantiomer"
+   }
+  ],
+  "products": [
+   "C1CC[C@H]2O[C@H]2C1"
+  ],
+  "conditions": "NaOH, H₂O",
+  "note": "The alkoxide attacks the neighboring carbon from the back side and displaces chloride in an intramolecular SN2. That needs O⁻ and Cl anti to each other, which the trans isomer can reach (both axial); the cis isomer cannot.",
+  "chapter": 18,
+  "section_title": "Cyclic Ethers: Epoxides",
+  "openstax": "18-4-cyclic-ethers-epoxides",
+  "svg": "18-43-trans-2-chlorocyclohexanol-naoh.svg",
+  "rsk": "18-43-trans-2-chlorocyclohexanol-naoh.rsk",
+  "aspect": 2.422,
+  "hash": "c4b61a0f6cfd105a"
+ },
+ {
+  "id": "we18-3-hcl-cyclohexyloxirane",
+  "section": "18.5",
+  "source": "Worked Example 18.3",
+  "title": "HCl + cyclohexyloxirane",
+  "reactants": [
+   "C1CCC(CC1)C1CO1"
+  ],
+  "products": [
+   "OC(CCl)C1CCCCC1"
+  ],
+  "conditions": "HCl, ether",
+  "note": "With only primary and secondary epoxide carbons, the acid-catalyzed opening is SN2-like and chloride attacks the less hindered primary carbon.",
+  "chapter": 18,
+  "section_title": "Reactions of Epoxides: Ring-Opening",
+  "openstax": "18-5-reactions-of-epoxides-ring-opening",
+  "svg": "we18-3-hcl-cyclohexyloxirane.svg",
+  "rsk": "we18-3-hcl-cyclohexyloxirane.rsk",
+  "aspect": 3.626,
+  "hash": "6dfc940fdfbb3942"
+ },
+ {
+  "id": "18-12-hcl-oxaspirooctane",
+  "section": "18.5",
+  "source": "Problem 18-12(b)",
+  "title": "HCl + 1-oxaspiro[2.5]octane",
+  "reactants": [
+   "C1CCC2(CC1)CO2"
+  ],
+  "products": [
+   "OCC1(Cl)CCCCC1"
+  ],
+  "conditions": "HCl, ether",
+  "note": "One epoxide carbon is tertiary, so the protonated epoxide has strong SN1-like character and chloride attacks the more substituted carbon.",
+  "chapter": 18,
+  "section_title": "Reactions of Epoxides: Ring-Opening",
+  "openstax": "18-5-reactions-of-epoxides-ring-opening",
+  "svg": "18-12-hcl-oxaspirooctane.svg",
+  "rsk": "18-12-hcl-oxaspirooctane.rsk",
+  "aspect": 3.545,
+  "hash": "3d3e5cfc8638501c"
+ },
+ {
+  "id": "18-47-acid-hydrolysis-cis-5-6-epoxydecane",
+  "section": "18.5",
+  "source": "Problem 18-47",
+  "title": "Acid hydrolysis of cis-5,6-epoxydecane",
+  "reactants": [
+   "CCCC[C@@H]1O[C@@H]1CCCC"
+  ],
+  "products": [
+   {
+    "smiles": "CCCC[C@@H](O)[C@H](O)CCCC",
+    "label": "+ enantiomer"
+   }
+  ],
+  "conditions": "H₃O⁺",
+  "note": "Water attacks the protonated epoxide from the back side, inverting the carbon it hits. Anti opening of the meso cis epoxide gives the chiral (5R,6R) diol, formed together with its (5S,6S) enantiomer since either carbon can be attacked.",
+  "chapter": 18,
+  "section_title": "Reactions of Epoxides: Ring-Opening",
+  "openstax": "18-5-reactions-of-epoxides-ring-opening",
+  "svg": "18-47-acid-hydrolysis-cis-5-6-epoxydecane.svg",
+  "rsk": "18-47-acid-hydrolysis-cis-5-6-epoxydecane.rsk",
+  "aspect": 3.998,
+  "hash": "e97fa1ac206b3a9c"
+ },
+ {
+  "id": "18-52-deuteride-cyclohexene-oxide",
+  "section": "18.5",
+  "source": "Problem 18-52",
+  "title": "LiAlD₄ + cyclohexene oxide",
+  "reactants": [
+   "C1CC[C@H]2O[C@H]2C1"
+  ],
+  "products": [
+   {
+    "smiles": "[2H][C@@H]1CCCC[C@H]1O",
+    "label": "+ enantiomer"
+   }
+  ],
+  "conditions": "1. LiAlD₄, ether\n2. H₃O⁺",
+  "note": "Deuteride attacks an epoxide carbon by SN2 from the face opposite the oxygen, so D and OH end up trans.",
+  "chapter": 18,
+  "section_title": "Reactions of Epoxides: Ring-Opening",
+  "openstax": "18-5-reactions-of-epoxides-ring-opening",
+  "svg": "18-52-deuteride-cyclohexene-oxide.svg",
+  "rsk": "18-52-deuteride-cyclohexene-oxide.rsk",
+  "aspect": 2.486,
+  "hash": "817e82edad066e40"
+ },
+ {
+  "id": "19-4d-methylcyclohexene-to-2-methylcyclohexanone",
+  "section": "19.2",
+  "source": "Problem 19-4",
+  "title": "1-Methylcyclohexene to 2-methylcyclohexanone",
+  "reactants": [
+   "CC1=CCCCC1"
+  ],
+  "products": [
+   "CC1CCCCC1=O"
+  ],
+  "conditions": "1. BH₃, THF\n2. H₂O₂, OH⁻\n3. Dess–Martin periodinane",
+  "note": "Hydroboration–oxidation installs OH at the less substituted alkene carbon. Dess–Martin oxidation of the resulting secondary alcohol gives racemic 2-methylcyclohexanone.",
+  "chapter": 19,
+  "section_title": "Preparing Aldehydes and Ketones",
+  "openstax": "19-2-preparing-aldehydes-and-ketones",
+  "svg": "19-4d-methylcyclohexene-to-2-methylcyclohexanone.svg",
+  "rsk": "19-4d-methylcyclohexene-to-2-methylcyclohexanone.rsk",
+  "aspect": 2.961,
+  "hash": "b6ebab348a06e5cf"
+ },
+ {
+  "id": "19-7-chloral-hydrate",
+  "section": "19.5",
+  "source": "Problem 19-7",
+  "title": "Hydration of trichloroacetaldehyde",
+  "reactants": [
+   "O=CC(Cl)(Cl)Cl"
+  ],
+  "products": [
+   "OC(O)C(Cl)(Cl)Cl"
+  ],
+  "conditions": "H₂O",
+  "note": "The three electron-withdrawing chlorines make the carbonyl carbon very electrophilic and destabilize the C=O, so the equilibrium lies on the side of the gem diol (chloral hydrate).",
+  "chapter": 19,
+  "section_title": "Nucleophilic Addition of H₂O: Hydration",
+  "openstax": "19-5-nucleophilic-addition-of-h2o-hydration",
+  "svg": "19-7-chloral-hydrate.svg",
+  "rsk": "19-7-chloral-hydrate.rsk",
+  "aspect": 3.781,
+  "hash": "39a80e45e0e86cd4"
+ },
+ {
+  "id": "19-57h-phenylacetaldehyde-cyanohydrin",
+  "section": "19.6",
+  "source": "Problem 19-57",
+  "title": "Cyanohydrin from phenylacetaldehyde",
+  "reactants": [
+   "O=CCc1ccccc1"
+  ],
+  "products": [
+   {
+    "smiles": "N#C[C@H](O)Cc1ccccc1",
+    "label": "+ enantiomer"
+   }
+  ],
+  "conditions": "HCN, KCN",
+  "note": "Cyanide ion adds to the aldehyde carbon and the alkoxide is protonated by HCN, giving the cyanohydrin and regenerating CN⁻; the new chirality center forms as a racemate.",
+  "chapter": 19,
+  "section_title": "Nucleophilic Addition of HCN: Cyanohydrin Formation",
+  "openstax": "19-6-nucleophilic-addition-of-hcn-cyanohydrin-formation",
+  "svg": "19-57h-phenylacetaldehyde-cyanohydrin.svg",
+  "rsk": "19-57h-phenylacetaldehyde-cyanohydrin.rsk",
+  "aspect": 3.413,
+  "hash": "ce5088fb8e515c5d"
+ },
+ {
+  "id": "19-57d-phenylacetaldehyde-methylmagnesium-bromide",
+  "section": "19.7",
+  "source": "Problem 19-57",
+  "title": "CH₃MgBr + phenylacetaldehyde",
+  "reactants": [
+   "O=CCc1ccccc1"
+  ],
+  "products": [
+   "CC(O)Cc1ccccc1"
+  ],
+  "conditions": "1. CH₃MgBr, ether\n2. H₃O⁺",
+  "note": "The Grignard methyl adds to the aldehyde carbonyl carbon, and acid protonates the resulting alkoxide. Addition to either face of the planar aldehyde gives racemic 1-phenylpropan-2-ol after workup.",
+  "chapter": 19,
+  "section_title": "Nucleophilic Addition of Hydride and Grignard Reagents: Alcohol Formation",
+  "openstax": "19-7-nucleophilic-addition-of-hydride-and-grignard-reagents-alcohol-formation",
+  "svg": "19-57d-phenylacetaldehyde-methylmagnesium-bromide.svg",
+  "rsk": "19-57d-phenylacetaldehyde-methylmagnesium-bromide.rsk",
+  "aspect": 4.526,
+  "hash": "79b6014c3dcd4830"
+ },
+ {
+  "id": "we-19-1-3-pentanone-methylamine-imine",
+  "section": "19.8",
+  "source": "Worked Example 19.1",
+  "title": "Methylamine + 3-pentanone",
+  "reactants": [
+   "CCC(=O)CC"
+  ],
+  "products": [
+   "CCC(=NC)CC"
+  ],
+  "conditions": "CH₃NH₂, H⁺ catalyst",
+  "note": "A primary amine adds to the carbonyl and the carbinolamine loses water, so the C=O becomes C=N–CH₃: an imine.",
+  "chapter": 19,
+  "section_title": "Nucleophilic Addition of Amines: Imine and Enamine Formation",
+  "openstax": "19-8-nucleophilic-addition-of-amines-imine-and-enamine-formation",
+  "svg": "we-19-1-3-pentanone-methylamine-imine.svg",
+  "rsk": "we-19-1-3-pentanone-methylamine-imine.rsk",
+  "aspect": 5.664,
+  "hash": "68b90fcec65dd9a5"
+ },
+ {
+  "id": "19-10-cyclohexanone-diethylamine-enamine",
+  "section": "19.8",
+  "source": "Problem 19-10",
+  "title": "Diethylamine + cyclohexanone",
+  "reactants": [
+   "O=C1CCCCC1"
+  ],
+  "products": [
+   "CCN(CC)C1=CCCCC1"
+  ],
+  "conditions": "(CH₃CH₂)₂NH, H⁺ catalyst",
+  "note": "A secondary amine has no second N–H to lose, so the iminium ion loses a proton from the neighboring carbon instead, giving an enamine.",
+  "chapter": 19,
+  "section_title": "Nucleophilic Addition of Amines: Imine and Enamine Formation",
+  "openstax": "19-8-nucleophilic-addition-of-amines-imine-and-enamine-formation",
+  "svg": "19-10-cyclohexanone-diethylamine-enamine.svg",
+  "rsk": "19-10-cyclohexanone-diethylamine-enamine.rsk",
+  "aspect": 4.09,
+  "hash": "ed4ae7d77c3aec98"
+ },
+ {
+  "id": "19-37a-tetralone-wolff-kishner",
+  "section": "19.9",
+  "source": "Problem 19-37",
+  "title": "Wolff–Kishner reduction of α-tetralone",
+  "reactants": [
+   "O=C1CCCc2ccccc12"
+  ],
+  "products": [
+   "c1ccc2c(c1)CCCC2"
+  ],
+  "conditions": "H₂NNH₂, KOH, diethylene glycol, heat",
+  "note": "The ketone forms a hydrazone, which base converts to a carbanion with loss of N₂; protonation leaves a CH₂ where the C=O was, giving tetralin.",
+  "chapter": 19,
+  "section_title": "Nucleophilic Addition of Hydrazine: The Wolff–Kishner Reaction",
+  "openstax": "19-9-nucleophilic-addition-of-hydrazine-the-wolff-kishner-reaction",
+  "svg": "19-37a-tetralone-wolff-kishner.svg",
+  "rsk": "19-37a-tetralone-wolff-kishner.rsk",
+  "aspect": 4.087,
+  "hash": "8ce8af2aa0206b3a"
+ },
+ {
+  "id": "we-19-2-2-pentanone-propanediol-acetal",
+  "section": "19.10",
+  "source": "Worked Example 19.2",
+  "title": "1,3-Propanediol + 2-pentanone",
+  "reactants": [
+   "CCCC(C)=O"
+  ],
+  "products": [
+   "CCCC1(C)OCCCO1"
+  ],
+  "conditions": "HOCH₂CH₂CH₂OH, H⁺ catalyst",
+  "note": "Both OH groups of the diol replace the carbonyl oxygen, so the former carbonyl carbon ends up in a six-membered cyclic acetal (a 1,3-dioxane).",
+  "chapter": 19,
+  "section_title": "Nucleophilic Addition of Alcohols: Acetal Formation",
+  "openstax": "19-10-nucleophilic-addition-of-alcohols-acetal-formation",
+  "svg": "we-19-2-2-pentanone-propanediol-acetal.svg",
+  "rsk": "we-19-2-2-pentanone-propanediol-acetal.rsk",
+  "aspect": 4.743,
+  "hash": "87f74d2e6f00e0eb"
+ },
+ {
+  "id": "19-60b-ketone-reduction-with-aldehyde-protection",
+  "section": "19.10",
+  "source": "Problem 19-60",
+  "title": "Reducing a ketone in the presence of an aldehyde",
+  "reactants": [
+   "CC(=O)CCCC=O"
+  ],
+  "products": [
+   "CC(O)CCCC=O"
+  ],
+  "conditions": "1. HOCH₂CH₂OH (1 equiv), p-TsOH (cat.), toluene, remove H₂O\n2. NaBH₄, ethanol\n3. H₃O⁺",
+  "note": "A cyclic acetal protects the more reactive aldehyde during ketone reduction, and aqueous acid then removes the acetal to restore the aldehyde. The ketone can be reduced from either face, so the hydroxy aldehyde is racemic.",
+  "chapter": 19,
+  "section_title": "Nucleophilic Addition of Alcohols: Acetal Formation",
+  "openstax": "19-10-nucleophilic-addition-of-alcohols-acetal-formation",
+  "svg": "19-60b-ketone-reduction-with-aldehyde-protection.svg",
+  "rsk": "19-60b-ketone-reduction-with-aldehyde-protection.rsk",
+  "aspect": 3.455,
+  "hash": "99faa492d2333fd0"
+ },
+ {
+  "id": "we-19-3-3-pentanone-wittig",
+  "section": "19.11",
+  "source": "Worked Example 19.3",
+  "title": "Wittig route to 3-ethyl-2-pentene",
+  "reactants": [
+   "CCC(=O)CC"
+  ],
+  "products": [
+   "CCC(CC)=CC"
+  ],
+  "conditions": "(C₆H₅)₃P=CHCH₃",
+  "note": "The ylide carbon replaces the carbonyl oxygen, so the C=C forms exactly where the C=O was; the disubstituted alkene carbon comes from the ketone and the CHCH₃ end from the ylide.",
+  "chapter": 19,
+  "section_title": "Nucleophilic Addition of Phosphorus Ylides: The Wittig Reaction",
+  "openstax": "19-11-nucleophilic-addition-of-phosphorus-ylides-the-wittig-reaction",
+  "svg": "we-19-3-3-pentanone-wittig.svg",
+  "rsk": "we-19-3-3-pentanone-wittig.rsk",
+  "aspect": 5.353,
+  "hash": "5086e5b251dd68ea"
+ },
+ {
+  "id": "19-38-methoxymethylene-wittig-aldehyde",
+  "section": "19.11",
+  "source": "Problem 19-38",
+  "title": "Cyclohexanone to cyclohexanecarbaldehyde",
+  "reactants": [
+   "O=C1CCCCC1"
+  ],
+  "products": [
+   "O=CC1CCCCC1"
+  ],
+  "conditions": "1. (C₆H₅)₃P=CHOCH₃\n2. H₃O⁺",
+  "note": "The Wittig reaction forms an exocyclic enol ether. Aqueous acid hydrolyzes it to cyclohexanecarbaldehyde, whose formyl carbon comes from the ylide.",
+  "chapter": 19,
+  "section_title": "Nucleophilic Addition of Phosphorus Ylides: The Wittig Reaction",
+  "openstax": "19-11-nucleophilic-addition-of-phosphorus-ylides-the-wittig-reaction",
+  "svg": "19-38-methoxymethylene-wittig-aldehyde.svg",
+  "rsk": "19-38-methoxymethylene-wittig-aldehyde.rsk",
+  "aspect": 4.198,
+  "hash": "d26703950e56931b"
+ },
+ {
+  "id": "19-18-phthalaldehyde-cannizzaro",
+  "section": "19.12",
+  "source": "Problem 19-18",
+  "title": "Intramolecular Cannizzaro reaction",
+  "reactants": [
+   "O=Cc1ccccc1C=O"
+  ],
+  "products": [
+   "O=C(O)c1ccccc1CO"
+  ],
+  "conditions": "1. NaOH, H₂O\n2. H₃O⁺",
+  "note": "Hydroxide adds to one aldehyde, and the resulting tetrahedral intermediate transfers hydride to the neighboring aldehyde. Proton transfer gives 2-(hydroxymethyl)benzoate, which is protonated during the acid workup.",
+  "chapter": 19,
+  "section_title": "Biological Reductions",
+  "openstax": "19-12-biological-reductions",
+  "svg": "19-18-phthalaldehyde-cannizzaro.svg",
+  "rsk": "19-18-phthalaldehyde-cannizzaro.rsk",
+  "aspect": 2.791,
+  "hash": "39173783d7b340e1"
+ },
+ {
+  "id": "we-19-4-methylcyclopentenone-dipropylcuprate",
+  "section": "19.13",
+  "source": "Worked Example 19.4",
+  "title": "Lithium dipropylcopper + 2-methyl-2-cyclopentenone",
+  "reactants": [
+   "CC1=CCCC1=O"
+  ],
+  "products": [
+   "CCCC1CCC(=O)C1C"
+  ],
+  "conditions": "1. (CH₃CH₂CH₂)₂CuLi, ether\n2. H₃O⁺",
+  "note": "Diorganocopper reagents add 1,4: the propyl group goes to the β carbon, and protonating the enolate puts H on the α carbon, giving the saturated ketone.",
+  "chapter": 19,
+  "section_title": "Conjugate Nucleophilic Addition to α,β‑Unsaturated Aldehydes and Ketones",
+  "openstax": "19-13-conjugate-nucleophilic-addition-to-unsaturated-aldehydes-and-ketones",
+  "svg": "we-19-4-methylcyclopentenone-dipropylcuprate.svg",
+  "rsk": "we-19-4-methylcyclopentenone-dipropylcuprate.rsk",
+  "aspect": 3.888,
+  "hash": "0d0eaa8f8e4aae09"
+ },
+ {
+  "id": "19-21-cyclohexenone-conjugate-cyanide",
+  "section": "19.13",
+  "source": "Problem 19-21",
+  "title": "HCN conjugate addition to 2-cyclohexenone",
+  "reactants": [
+   "O=C1C=CCCC1"
+  ],
+  "products": [
+   "N#CC1CCCC(=O)C1"
+  ],
+  "conditions": "HCN, KCN",
+  "note": "Cyanide attacks the β carbon to give an enolate, and net protonation at the α carbon restores the saturated ketone. Attack from either face of the enone gives racemic 3-cyanocyclohexanone.",
+  "chapter": 19,
+  "section_title": "Conjugate Nucleophilic Addition to α,β‑Unsaturated Aldehydes and Ketones",
+  "openstax": "19-13-conjugate-nucleophilic-addition-to-unsaturated-aldehydes-and-ketones",
+  "svg": "19-21-cyclohexenone-conjugate-cyanide.svg",
+  "rsk": "19-21-cyclohexenone-conjugate-cyanide.rsk",
+  "aspect": 2.68,
+  "hash": "53b33ea7dc2d63a5"
+ },
+ {
+  "id": "we-20-2-benzyl-bromide-to-phenylacetic-acid",
+  "section": "20.5",
+  "source": "Worked Example 20.2",
+  "title": "Benzyl bromide to phenylacetic acid",
+  "reactants": [
+   "BrCc1ccccc1"
+  ],
+  "products": [
+   "OC(=O)Cc1ccccc1"
+  ],
+  "conditions": "1. NaCN\n2. H₃O⁺, heat",
+  "note": "Cyanide displaces bromide by SN2 at the primary benzylic carbon, and hydrolysis turns the nitrile carbon into the CO₂H carbon, so the chain grows by one carbon.",
+  "chapter": 20,
+  "section_title": "Preparing Carboxylic Acids",
+  "openstax": "20-5-preparing-carboxylic-acids",
+  "svg": "we-20-2-benzyl-bromide-to-phenylacetic-acid.svg",
+  "rsk": "we-20-2-benzyl-bromide-to-phenylacetic-acid.rsk",
+  "aspect": 4.114,
+  "hash": "0045c5a74fc93802"
+ },
+ {
+  "id": "20-10a-tert-butyl-chloride-grignard-carboxylation",
+  "section": "20.5",
+  "source": "Problem 20-10",
+  "title": "Carboxylation of tert-butylmagnesium chloride",
+  "reactants": [
+   "CC(C)(C)Cl"
+  ],
+  "products": [
+   "CC(C)(C)C(=O)O"
+  ],
+  "conditions": "1. Mg, ether\n2. CO₂\n3. H₃O⁺",
+  "note": "A tertiary halide would eliminate rather than undergo SN2 with cyanide, so the Grignard route is used: the carbanion carbon adds to CO₂ and protonation gives the acid.",
+  "chapter": 20,
+  "section_title": "Preparing Carboxylic Acids",
+  "openstax": "20-5-preparing-carboxylic-acids",
+  "svg": "20-10a-tert-butyl-chloride-grignard-carboxylation.svg",
+  "rsk": "20-10a-tert-butyl-chloride-grignard-carboxylation.rsk",
+  "aspect": 2.438,
+  "hash": "d973269e27ef4e05"
+ },
+ {
+  "id": "20-47a-p-toluic-acid-lialh4",
+  "section": "20.6",
+  "source": "Problem 20-47",
+  "title": "LiAlH₄ reduction of p-methylbenzoic acid",
+  "reactants": [
+   "Cc1ccc(cc1)C(=O)O"
+  ],
+  "products": [
+   "Cc1ccc(CO)cc1"
+  ],
+  "conditions": "1. LiAlH₄, THF\n2. H₃O⁺",
+  "note": "LiAlH₄ reduces the carboxylic acid all the way to the primary alcohol; the aromatic ring and the methyl group are untouched.",
+  "chapter": 20,
+  "section_title": "Reactions of Carboxylic Acids: An Overview",
+  "openstax": "20-6-reactions-of-carboxylic-acids-an-overview",
+  "svg": "20-47a-p-toluic-acid-lialh4.svg",
+  "rsk": "20-47a-p-toluic-acid-lialh4.rsk",
+  "aspect": 4.014,
+  "hash": "f28d530f638ac96d"
+ },
+ {
+  "id": "20-22a-cyclopentanecarboxamide-dehydration",
+  "section": "20.7",
+  "source": "Problem 20-22",
+  "title": "SOCl₂ dehydration of a primary amide",
+  "reactants": [
+   "NC(=O)C1CCCC1"
+  ],
+  "products": [
+   "N#CC1CCCC1"
+  ],
+  "conditions": "SOCl₂",
+  "note": "The amide oxygen attacks SOCl₂ and becomes a leaving group; loss of the two N–H protons then forms the C≡N, so the primary amide loses water to become a nitrile.",
+  "chapter": 20,
+  "section_title": "Chemistry of Nitriles",
+  "openstax": "20-7-chemistry-of-nitriles",
+  "svg": "20-22a-cyclopentanecarboxamide-dehydration.svg",
+  "rsk": "20-22a-cyclopentanecarboxamide-dehydration.rsk",
+  "aspect": 4.346,
+  "hash": "b905215dfe14ad5a"
+ },
+ {
+  "id": "20-24a-methoxybenzonitrile-methylmagnesium-bromide",
+  "section": "20.7",
+  "source": "Problem 20-24",
+  "title": "CH₃MgBr + 2-methoxybenzonitrile",
+  "reactants": [
+   "COc1ccccc1C#N"
+  ],
+  "products": [
+   "COc1ccccc1C(C)=O"
+  ],
+  "conditions": "1. CH₃MgBr, ether\n2. H₃O⁺",
+  "note": "Methylmagnesium bromide adds once to the nitrile carbon, and the resulting imine anion does not undergo a second Grignard addition. Aqueous acid hydrolyzes the intermediate to the ketone.",
+  "chapter": 20,
+  "section_title": "Chemistry of Nitriles",
+  "openstax": "20-7-chemistry-of-nitriles",
+  "svg": "20-24a-methoxybenzonitrile-methylmagnesium-bromide.svg",
+  "rsk": "20-24a-methoxybenzonitrile-methylmagnesium-bromide.rsk",
+  "aspect": 3.562,
+  "hash": "131aeb3f926fea98"
+ },
+ {
+  "id": "20-25b-p-tolunitrile-acid-hydrolysis",
+  "section": "20.7",
+  "source": "Problem 20-25",
+  "title": "Acid hydrolysis of p-methylbenzonitrile",
+  "reactants": [
+   "Cc1ccc(cc1)C#N"
+  ],
+  "products": [
+   "Cc1ccc(cc1)C(=O)O"
+  ],
+  "conditions": "HCl, H₂O",
+  "note": "Protonating the nitrile nitrogen lets water add to the carbon; the amide formed is hydrolyzed in turn, giving the carboxylic acid and ammonium ion.",
+  "chapter": 20,
+  "section_title": "Chemistry of Nitriles",
+  "openstax": "20-7-chemistry-of-nitriles",
+  "svg": "20-25b-p-tolunitrile-acid-hydrolysis.svg",
+  "rsk": "20-25b-p-tolunitrile-acid-hydrolysis.rsk",
+  "aspect": 3.916,
+  "hash": "b52f8c867bf0cca6"
+ },
+ {
+  "id": "20-45b-butanenitrile-to-butylamine",
+  "section": "20.7",
+  "source": "Problem 20-45",
+  "title": "LiAlH₄ reduction of butanenitrile",
+  "reactants": [
+   "CCCC#N"
+  ],
+  "products": [
+   "CCCCN"
+  ],
+  "conditions": "1. LiAlH₄, ether\n2. H₂O",
+  "note": "Two hydride additions to the C≡N carbon give a dianion that water protonates, so the nitrile becomes a primary amine with the same carbon count.",
+  "chapter": 20,
+  "section_title": "Chemistry of Nitriles",
+  "openstax": "20-7-chemistry-of-nitriles",
+  "svg": "20-45b-butanenitrile-to-butylamine.svg",
+  "rsk": "20-45b-butanenitrile-to-butylamine.rsk",
+  "aspect": 4.677,
+  "hash": "545f3e017335f44a"
+ },
+ {
+  "id": "20-14-benzyl-bromide-to-1-phenyl-2-butanone",
+  "section": "20.7",
+  "source": "Problem 20-14",
+  "title": "Benzyl bromide to 1-phenyl-2-butanone",
+  "reactants": [
+   "BrCc1ccccc1"
+  ],
+  "products": [
+   "CCC(=O)Cc1ccccc1"
+  ],
+  "conditions": "1. NaCN\n2. CH₃CH₂MgBr, ether\n3. H₃O⁺",
+  "note": "SN2 with cyanide gives phenylacetonitrile; the ethyl Grignard then adds to the nitrile carbon, and hydrolysis of the imine gives the ketone.",
+  "chapter": 20,
+  "section_title": "Chemistry of Nitriles",
+  "openstax": "20-7-chemistry-of-nitriles",
+  "svg": "20-14-benzyl-bromide-to-1-phenyl-2-butanone.svg",
+  "rsk": "20-14-benzyl-bromide-to-1-phenyl-2-butanone.rsk",
+  "aspect": 4.182,
+  "hash": "1b38905ed5d5cfcd"
+ },
+ {
+  "id": "we-21-1-benzoyl-chloride-2-propanol",
+  "section": "21.2",
+  "source": "Worked Example 21.1",
+  "title": "2-Propanol + benzoyl chloride",
+  "reactants": [
+   "O=C(Cl)c1ccccc1"
+  ],
+  "products": [
+   "CC(C)OC(=O)c1ccccc1"
+  ],
+  "conditions": "(CH₃)₂CHOH",
+  "note": "The alcohol oxygen adds to the acyl carbon and chloride leaves from the tetrahedral intermediate: the nucleophile simply replaces the leaving group, giving isopropyl benzoate.",
+  "chapter": 21,
+  "section_title": "Nucleophilic Acyl Substitution Reactions",
+  "openstax": "21-2-nucleophilic-acyl-substitution-reactions",
+  "svg": "we-21-1-benzoyl-chloride-2-propanol.svg",
+  "rsk": "we-21-1-benzoyl-chloride-2-propanol.rsk",
+  "aspect": 4.02,
+  "hash": "221714e855e9d774"
+ },
+ {
+  "id": "we-21-2-fischer-propyl-o-bromobenzoate",
+  "section": "21.3",
+  "source": "Worked Example 21.2",
+  "title": "Fischer esterification of o-bromobenzoic acid",
+  "reactants": [
+   "OC(=O)c1ccccc1Br",
+   "CCCO"
+  ],
+  "products": [
+   "CCCOC(=O)c1ccccc1Br"
+  ],
+  "conditions": "HCl catalyst",
+  "note": "Acid protonates the carbonyl so the weakly nucleophilic alcohol can add; water is then lost, and the acyl part of the ester comes from the acid while the OR comes from 1-propanol.",
+  "chapter": 21,
+  "section_title": "Reactions of Carboxylic Acids",
+  "openstax": "21-3-reactions-of-carboxylic-acids",
+  "svg": "we-21-2-fischer-propyl-o-bromobenzoate.svg",
+  "rsk": "we-21-2-fischer-propyl-o-bromobenzoate.rsk",
+  "aspect": 4.991,
+  "hash": "cc2a10e4b027dac3"
+ },
+ {
+  "id": "21-8-hydroxypentanoic-acid-lactone",
+  "section": "21.3",
+  "source": "Problem 21-8",
+  "title": "Intramolecular esterification of 5-hydroxypentanoic acid",
+  "reactants": [
+   "OCCCCC(=O)O"
+  ],
+  "products": [
+   "O=C1CCCCO1"
+  ],
+  "conditions": "H⁺ catalyst",
+  "note": "The chain's own OH adds to the protonated carboxyl group, so Fischer esterification closes a six-membered ring: a lactone.",
+  "chapter": 21,
+  "section_title": "Reactions of Carboxylic Acids",
+  "openstax": "21-3-reactions-of-carboxylic-acids",
+  "svg": "21-8-hydroxypentanoic-acid-lactone.svg",
+  "rsk": "21-8-hydroxypentanoic-acid-lactone.rsk",
+  "aspect": 5.222,
+  "hash": "7da8e3468571c6f6"
+ },
+ {
+  "id": "21-57-aminopentanoic-acid-dcc-lactam",
+  "section": "21.3",
+  "source": "Problem 21-57",
+  "title": "DCC lactam formation from 5-aminopentanoic acid",
+  "reactants": [
+   "NCCCCC(=O)O"
+  ],
+  "products": [
+   "O=C1CCCCN1"
+  ],
+  "conditions": "DCC",
+  "note": "DCC turns the carboxyl OH into a good leaving group; the chain's amine then attacks the activated acyl carbon, closing a six-membered cyclic amide (a lactam).",
+  "chapter": 21,
+  "section_title": "Reactions of Carboxylic Acids",
+  "openstax": "21-3-reactions-of-carboxylic-acids",
+  "svg": "21-57-aminopentanoic-acid-dcc-lactam.svg",
+  "rsk": "21-57-aminopentanoic-acid-dcc-lactam.rsk",
+  "aspect": 5.114,
+  "hash": "68542e4afec2005a"
+ },
+ {
+  "id": "we-21-3-propanoyl-chloride-methylamine",
+  "section": "21.4",
+  "source": "Worked Example 21.3",
+  "title": "Methylamine + propanoyl chloride",
+  "reactants": [
+   "CCC(=O)Cl"
+  ],
+  "products": [
+   "CCC(=O)NC"
+  ],
+  "conditions": "2 CH₃NH₂",
+  "note": "One equivalent of amine replaces chloride on the acyl carbon; the second equivalent takes up the HCl formed, which would otherwise protonate the amine.",
+  "chapter": 21,
+  "section_title": "Chemistry of Acid Halides",
+  "openstax": "21-4-chemistry-of-acid-halides",
+  "svg": "we-21-3-propanoyl-chloride-methylamine.svg",
+  "rsk": "we-21-3-propanoyl-chloride-methylamine.rsk",
+  "aspect": 3.658,
+  "hash": "f33eca22d641c03e"
+ },
+ {
+  "id": "21-48a-propanoyl-chloride-diphenylcuprate",
+  "section": "21.4",
+  "source": "Problem 21-48",
+  "title": "Lithium diphenylcopper + propanoyl chloride",
+  "reactants": [
+   "CCC(=O)Cl"
+  ],
+  "products": [
+   "CCC(=O)c1ccccc1"
+  ],
+  "conditions": "(C₆H₅)₂CuLi, ether",
+  "note": "A diorganocopper reagent substitutes one phenyl group for chloride and, unlike a Grignard reagent, does not add again to the ketone, so propiophenone is isolated.",
+  "chapter": 21,
+  "section_title": "Chemistry of Acid Halides",
+  "openstax": "21-4-chemistry-of-acid-halides",
+  "svg": "21-48a-propanoyl-chloride-diphenylcuprate.svg",
+  "rsk": "21-48a-propanoyl-chloride-diphenylcuprate.rsk",
+  "aspect": 4.003,
+  "hash": "53624e88156b4b8a"
+ },
+ {
+  "id": "21-14-acetaminophen-from-p-hydroxyaniline",
+  "section": "21.5",
+  "source": "Problem 21-14",
+  "title": "Acetic anhydride + p-hydroxyaniline",
+  "reactants": [
+   "Nc1ccc(O)cc1"
+  ],
+  "products": [
+   "CC(=O)Nc1ccc(O)cc1"
+  ],
+  "conditions": "(CH₃CO)₂O",
+  "note": "The amino group is more nucleophilic than the phenolic oxygen, so N-acetylation predominates and gives acetaminophen.",
+  "chapter": 21,
+  "section_title": "Chemistry of Acid Anhydrides",
+  "openstax": "21-5-chemistry-of-acid-anhydrides",
+  "svg": "21-14-acetaminophen-from-p-hydroxyaniline.svg",
+  "rsk": "21-14-acetaminophen-from-p-hydroxyaniline.rsk",
+  "aspect": 4.559,
+  "hash": "573b9669aee5305e"
+ },
+ {
+  "id": "21-17-butyrolactone-lialh4",
+  "section": "21.6",
+  "source": "Problem 21-17",
+  "title": "LiAlH₄ reduction of butyrolactone",
+  "reactants": [
+   "O=C1CCCO1"
+  ],
+  "products": [
+   "OCCCCO"
+  ],
+  "conditions": "1. LiAlH₄, ether\n2. H₃O⁺",
+  "note": "Hydride opens the lactone by acyl substitution to an aldehyde, which is reduced again; the ring oxygen ends up as the second OH, giving 1,4-butanediol.",
+  "chapter": 21,
+  "section_title": "Chemistry of Esters",
+  "openstax": "21-6-chemistry-of-esters",
+  "svg": "21-17-butyrolactone-lialh4.svg",
+  "rsk": "21-17-butyrolactone-lialh4.rsk",
+  "aspect": 4.404,
+  "hash": "80ca7c464d973c1b"
+ },
+ {
+  "id": "21-34a-ester-two-phenylmagnesium-bromide",
+  "section": "21.6",
+  "source": "Problem 21-34",
+  "title": "2 PhMgBr + ethyl 3-methylbutanoate",
+  "reactants": [
+   "CC(C)CC(=O)OCC"
+  ],
+  "products": [
+   "CC(C)CC(O)(c1ccccc1)c1ccccc1"
+  ],
+  "conditions": "1. 2 C₆H₅MgBr, ether\n2. H₃O⁺",
+  "note": "The first phenyl replaces the ethoxy group to give a ketone, which reacts faster than the ester with a second phenyl; the product is a tertiary alcohol with two phenyls.",
+  "chapter": 21,
+  "section_title": "Chemistry of Esters",
+  "openstax": "21-6-chemistry-of-esters",
+  "svg": "21-34a-ester-two-phenylmagnesium-bromide.svg",
+  "rsk": "21-34a-ester-two-phenylmagnesium-bromide.rsk",
+  "aspect": 3.826,
+  "hash": "61ea049d97324695"
+ },
+ {
+  "id": "21-53b-ester-dibah-aldehyde",
+  "section": "21.6",
+  "source": "Problem 21-53",
+  "title": "DIBAH reduction of methyl 4-methylpentanoate",
+  "reactants": [
+   "CC(C)CCC(=O)OC"
+  ],
+  "products": [
+   "CC(C)CCC=O"
+  ],
+  "conditions": "1. DIBAH (1 equiv), toluene, −78 °C\n2. H₃O⁺",
+  "note": "At low temperature the tetrahedral intermediate from one hydride addition survives until workup, so the ester stops at the aldehyde instead of going on to the alcohol.",
+  "chapter": 21,
+  "section_title": "Chemistry of Esters",
+  "openstax": "21-6-chemistry-of-esters",
+  "svg": "21-53b-ester-dibah-aldehyde.svg",
+  "rsk": "21-53b-ester-dibah-aldehyde.rsk",
+  "aspect": 4.198,
+  "hash": "69cdad1b0696d9f8"
+ },
+ {
+  "id": "we-21-4-n-phenylacetamide-lialh4",
+  "section": "21.7",
+  "source": "Worked Example 21.4",
+  "title": "LiAlH₄ reduction of N-phenylacetamide",
+  "reactants": [
+   "CC(=O)Nc1ccccc1"
+  ],
+  "products": [
+   "CCNc1ccccc1"
+  ],
+  "conditions": "1. LiAlH₄, ether\n2. H₂O",
+  "note": "LiAlH₄ turns the amide C=O into CH₂ (the oxygen leaves as an aluminate and an iminium ion is reduced), so the acetyl group becomes the N-ethyl group.",
+  "chapter": 21,
+  "section_title": "Chemistry of Amides",
+  "openstax": "21-7-chemistry-of-amides",
+  "svg": "we-21-4-n-phenylacetamide-lialh4.svg",
+  "rsk": "we-21-4-n-phenylacetamide-lialh4.rsk",
+  "aspect": 3.895,
+  "hash": "ba994986f920832f"
+ },
+ {
+  "id": "21-20a-n-ethylbenzamide-hydrolysis",
+  "section": "21.7",
+  "source": "Problem 21-20",
+  "title": "Acid hydrolysis of N-ethylbenzamide",
+  "reactants": [
+   "CCNC(=O)c1ccccc1"
+  ],
+  "products": [
+   "OC(=O)c1ccccc1"
+  ],
+  "conditions": "H₃O⁺, heat",
+  "note": "Water adds to the protonated amide carbonyl, and proton transfer to nitrogen allows neutral ethylamine to leave as the tetrahedral intermediate collapses. The products in acid are benzoic acid and ethylammonium.",
+  "chapter": 21,
+  "section_title": "Chemistry of Amides",
+  "openstax": "21-7-chemistry-of-amides",
+  "svg": "21-20a-n-ethylbenzamide-hydrolysis.svg",
+  "rsk": "21-20a-n-ethylbenzamide-hydrolysis.rsk",
+  "aspect": 3.987,
+  "hash": "275263fa3a41862c"
+ },
+ {
+  "id": "22-20-butenol-tautomerization",
+  "section": "22.1",
+  "source": "Problem 22-20",
+  "title": "Enol → keto tautomerization",
+  "reactants": [
+   "C/C=C(/C)O"
+  ],
+  "products": [
+   "CCC(C)=O"
+  ],
+  "conditions": "H₃O⁺ catalyst, H₂O",
+  "note": "Acid protonates the alkene carbon that does not bear OH. The resulting oxonium ion loses its O–H proton to give the favored keto tautomer, 2-butanone.",
+  "chapter": 22,
+  "section_title": "Keto–Enol Tautomerism",
+  "openstax": "22-1-keto-enol-tautomerism",
+  "svg": "22-20-butenol-tautomerization.svg",
+  "rsk": "22-20-butenol-tautomerization.rsk",
+  "aspect": 4.993,
+  "hash": "36a24e6a8b479cb6"
+ },
+ {
+  "id": "22-5-pentanone-to-pentenone",
+  "section": "22.3",
+  "source": "Problem 22-5",
+  "title": "3-Pentanone → 1-penten-3-one",
+  "reactants": [
+   "CCC(=O)CC"
+  ],
+  "products": [
+   "C=CC(=O)CC"
+  ],
+  "conditions": "1. Br₂, CH₃CO₂H\n2. Pyridine, heat",
+  "note": "Acid-catalyzed bromination through the enol puts one Br on an α carbon; pyridine then removes HBr by E2, leaving a C=C conjugated with the carbonyl.",
+  "chapter": 22,
+  "section_title": "Alpha Halogenation of Aldehydes and Ketones",
+  "openstax": "22-3-alpha-halogenation-of-aldehydes-and-ketones",
+  "svg": "22-5-pentanone-to-pentenone.svg",
+  "rsk": "22-5-pentanone-to-pentenone.rsk",
+  "aspect": 4.157,
+  "hash": "254a3837f2dbf656"
+ },
+ {
+  "id": "22-21-pinacolone-alpha-bromination",
+  "section": "22.3",
+  "source": "Problem 22-21",
+  "title": "α Bromination of 3,3-dimethyl-2-butanone",
+  "reactants": [
+   "CC(=O)C(C)(C)C"
+  ],
+  "products": [
+   "BrCC(=O)C(C)(C)C"
+  ],
+  "conditions": "Br₂, CH₃CO₂H",
+  "note": "Only the methyl side has α hydrogens (the tert-butyl carbon has none), so the enol can form only toward CH₃ and bromine ends up there.",
+  "chapter": 22,
+  "section_title": "Alpha Halogenation of Aldehydes and Ketones",
+  "openstax": "22-3-alpha-halogenation-of-aldehydes-and-ketones",
+  "svg": "22-21-pinacolone-alpha-bromination.svg",
+  "rsk": "22-21-pinacolone-alpha-bromination.rsk",
+  "aspect": 4.219,
+  "hash": "333b321d5fdb280b"
+ },
+ {
+  "id": "22-6-hvz-methyl-ester",
+  "section": "22.4",
+  "source": "Problem 22-6",
+  "title": "Hell–Volhard–Zelinskii, methanol workup",
+  "reactants": [
+   "CCC(C)CC(=O)O"
+  ],
+  "products": [
+   "COC(=O)C(Br)C(C)CC"
+  ],
+  "conditions": "1. Br₂, PBr₃\n2. CH₃OH",
+  "note": "PBr₃ makes the acid bromide, whose enol is brominated at the α carbon; methanol then attacks the reactive acyl bromide, giving the α-bromo methyl ester instead of the acid.",
+  "chapter": 22,
+  "section_title": "Alpha Bromination of Carboxylic Acids",
+  "openstax": "22-4-alpha-bromination-of-carboxylic-acids",
+  "svg": "22-6-hvz-methyl-ester.svg",
+  "rsk": "22-6-hvz-methyl-ester.rsk",
+  "aspect": 3.441,
+  "hash": "3aa7cfd3e0de1b13"
+ },
+ {
+  "id": "22-42-acetophenone-iodoform",
+  "section": "22.6",
+  "source": "Problem 22-42",
+  "title": "Haloform reaction of acetophenone",
+  "reactants": [
+   "CC(=O)c1ccccc1"
+  ],
+  "products": [
+   "O=C([O-])c1ccccc1",
+   "IC(I)I"
+  ],
+  "conditions": "I₂, NaOH, H₂O",
+  "note": "In base each iodination makes the remaining methyl hydrogens more acidic, so CH₃ becomes CI₃; hydroxide then adds to the carbonyl and expels ⁻CI₃, giving benzoate and iodoform.",
+  "chapter": 22,
+  "section_title": "Reactivity of Enolate Ions",
+  "openstax": "22-6-reactivity-of-enolate-ions",
+  "svg": "22-42-acetophenone-iodoform.svg",
+  "rsk": "22-42-acetophenone-iodoform.rsk",
+  "aspect": 4.561,
+  "hash": "8238d7606f2e437c"
+ },
+ {
+  "id": "we-22-2-malonic-heptanoic-acid",
+  "section": "22.7",
+  "source": "Worked Example 22.2",
+  "title": "Malonic ester synthesis of heptanoic acid",
+  "reactants": [
+   "CCCCCBr",
+   "CCOC(=O)CC(=O)OCC"
+  ],
+  "products": [
+   "CCCCCCC(=O)O"
+  ],
+  "conditions": "1. Na⁺ ⁻OEt\n2. H₃O⁺, heat",
+  "note": "The malonate enolate displaces bromide by SN2; hydrolysis and decarboxylation then leave CH₂CO₂H on the alkyl group, so the acid has two more carbons than the halide.",
+  "chapter": 22,
+  "section_title": "Alkylation of Enolate Ions",
+  "openstax": "22-7-alkylation-of-enolate-ions",
+  "svg": "we-22-2-malonic-heptanoic-acid.svg",
+  "rsk": "we-22-2-malonic-heptanoic-acid.rsk",
+  "aspect": 6.97,
+  "hash": "a3b032a7c0c27f03"
+ },
+ {
+  "id": "we-22-3-acetoacetic-2-pentanone",
+  "section": "22.7",
+  "source": "Worked Example 22.3",
+  "title": "Acetoacetic ester synthesis of 2-pentanone",
+  "reactants": [
+   "CCBr",
+   "CCOC(=O)CC(C)=O"
+  ],
+  "products": [
+   "CCCC(C)=O"
+  ],
+  "conditions": "1. Na⁺ ⁻OEt\n2. H₃O⁺, heat",
+  "note": "The doubly stabilized enolate is ethylated by SN2; hydrolysis gives a β-keto acid that loses CO₂, so the ethyl group gains a CH₂COCH₃ unit: a methyl ketone.",
+  "chapter": 22,
+  "section_title": "Alkylation of Enolate Ions",
+  "openstax": "22-7-alkylation-of-enolate-ions",
+  "svg": "we-22-3-acetoacetic-2-pentanone.svg",
+  "rsk": "we-22-3-acetoacetic-2-pentanone.rsk",
+  "aspect": 4.967,
+  "hash": "ec46d1500832585e"
+ },
+ {
+  "id": "we-22-4-lda-methylation-ester",
+  "section": "22.7",
+  "source": "Worked Example 22.4",
+  "title": "LDA alkylation of ethyl cyclohexanecarboxylate",
+  "reactants": [
+   "CCOC(=O)C1CCCCC1"
+  ],
+  "products": [
+   "CCOC(=O)C1(C)CCCCC1"
+  ],
+  "conditions": "1. LDA, THF\n2. CH₃I",
+  "note": "LDA, a strong hindered base, converts the ester completely to its enolate without adding to C=O; the enolate then attacks iodomethane, placing CH₃ on the α carbon.",
+  "chapter": 22,
+  "section_title": "Alkylation of Enolate Ions",
+  "openstax": "22-7-alkylation-of-enolate-ions",
+  "svg": "we-22-4-lda-methylation-ester.svg",
+  "rsk": "we-22-4-lda-methylation-ester.rsk",
+  "aspect": 3.747,
+  "hash": "5aba3c6b23ac1250"
+ },
+ {
+  "id": "22-10-malonic-2-methylpentanoic-acid",
+  "section": "22.7",
+  "source": "Problem 22-10",
+  "title": "Dialkylation: 2-methylpentanoic acid",
+  "reactants": [
+   "CCOC(=O)CC(=O)OCC"
+  ],
+  "products": [
+   {
+    "smiles": "CCCC(C)C(=O)O",
+    "label": "racemic"
+   }
+  ],
+  "conditions": "1. Na⁺ ⁻OEt; CH₃CH₂CH₂Br\n2. Na⁺ ⁻OEt; CH₃I\n3. H₃O⁺, heat",
+  "note": "Malonic ester has two acidic α hydrogens, so it can be alkylated twice (propyl, then methyl) before hydrolysis and decarboxylation give the α-branched acid.",
+  "chapter": 22,
+  "section_title": "Alkylation of Enolate Ions",
+  "openstax": "22-7-alkylation-of-enolate-ions",
+  "svg": "22-10-malonic-2-methylpentanoic-acid.svg",
+  "rsk": "22-10-malonic-2-methylpentanoic-acid.rsk",
+  "aspect": 3.152,
+  "hash": "0b65d47c789de0ed"
+ },
+ {
+  "id": "22-22-pentanone-lda-benzylation",
+  "section": "22.7",
+  "source": "Problem 22-22",
+  "title": "LDA benzylation of 3-pentanone",
+  "reactants": [
+   "CCC(=O)CC"
+  ],
+  "products": [
+   "CCC(=O)C(C)Cc1ccccc1"
+  ],
+  "conditions": "1. LDA\n2. C₆H₅CH₂Br",
+  "note": "The two α positions of 3-pentanone are equivalent, so benzylation gives one constitutional product. The enolate displaces bromide from benzyl bromide by SN2, and alkylation at either face of the planar enolate gives a racemate.",
+  "chapter": 22,
+  "section_title": "Alkylation of Enolate Ions",
+  "openstax": "22-7-alkylation-of-enolate-ions",
+  "svg": "22-22-pentanone-lda-benzylation.svg",
+  "rsk": "22-22-pentanone-lda-benzylation.rsk",
+  "aspect": 3.59,
+  "hash": "692cd827bcf43d37"
+ },
+ {
+  "id": "22-42-cyclopentanedione-methylation",
+  "section": "22.7",
+  "source": "Problem 22-42",
+  "title": "Methylation of 1,3-cyclopentanedione",
+  "reactants": [
+   "O=C1CCC(=O)C1"
+  ],
+  "products": [
+   "CC1C(=O)CCC1=O"
+  ],
+  "conditions": "1. Na⁺ ⁻OEt\n2. CH₃I",
+  "note": "The CH₂ between the two carbonyls is far more acidic than the others, so ethoxide forms that doubly stabilized enolate and methylation occurs at C2.",
+  "chapter": 22,
+  "section_title": "Alkylation of Enolate Ions",
+  "openstax": "22-7-alkylation-of-enolate-ions",
+  "svg": "22-42-cyclopentanedione-methylation.svg",
+  "rsk": "22-42-cyclopentanedione-methylation.rsk",
+  "aspect": 3.731,
+  "hash": "748290ec080e418b"
+ },
+ {
+  "id": "we-23-1-propanal-aldol",
+  "section": "23.1",
+  "source": "Worked Example 23.1",
+  "title": "Aldol reaction of propanal",
+  "reactants": [
+   "CCC=O"
+  ],
+  "products": [
+   "CCC(O)C(C)C=O"
+  ],
+  "conditions": "NaOH, ethanol",
+  "note": "The α carbon of the propanal enolate attacks the carbonyl carbon of a second propanal molecule, and protonation gives 3-hydroxy-2-methylpentanal. The two new stereocenters allow syn and anti diastereomers, each with an enantiomeric partner.",
+  "chapter": 23,
+  "section_title": "Carbonyl Condensations: The Aldol Reaction",
+  "openstax": "23-1-carbonyl-condensations-the-aldol-reaction",
+  "svg": "we-23-1-propanal-aldol.svg",
+  "rsk": "we-23-1-propanal-aldol.rsk",
+  "aspect": 4.708,
+  "hash": "0cdf676699696993"
+ },
+ {
+  "id": "we-23-2-acetaldehyde-crotonaldehyde",
+  "section": "23.3",
+  "source": "Worked Example 23.2",
+  "title": "Aldol condensation of acetaldehyde",
+  "reactants": [
+   "CC=O"
+  ],
+  "products": [
+   "C/C=C/C=O"
+  ],
+  "conditions": "NaOH, heat",
+  "note": "Base removes one α proton from the aldol adduct. The resulting enolate expels β-hydroxide by E1cB elimination, giving predominantly (E)-but-2-enal.",
+  "chapter": 23,
+  "section_title": "Dehydration of Aldol Products: Synthesis of Enones",
+  "openstax": "23-3-dehydration-of-aldol-products-synthesis-of-enones",
+  "svg": "we-23-2-acetaldehyde-crotonaldehyde.svg",
+  "rsk": "we-23-2-acetaldehyde-crotonaldehyde.rsk",
+  "aspect": 5.244,
+  "hash": "77ed3ffc92687725"
+ },
+ {
+  "id": "23-3-cyclopentanone-aldol-condensation",
+  "section": "23.3",
+  "source": "Problem 23-3",
+  "title": "Aldol condensation of cyclopentanone",
+  "reactants": [
+   "O=C1CCCC1"
+  ],
+  "products": [
+   "O=C1CCCC1=C2CCCC2"
+  ],
+  "conditions": "NaOH, ethanol, heat",
+  "note": "The enolate of one ketone adds to the C=O of another; dehydration then joins the two rings by a C=C conjugated with the remaining carbonyl.",
+  "chapter": 23,
+  "section_title": "Dehydration of Aldol Products: Synthesis of Enones",
+  "openstax": "23-3-dehydration-of-aldol-products-synthesis-of-enones",
+  "svg": "23-3-cyclopentanone-aldol-condensation.svg",
+  "rsk": "23-3-cyclopentanone-aldol-condensation.rsk",
+  "aspect": 4.593,
+  "hash": "bb8764441690b68f"
+ },
+ {
+  "id": "23-56-cinnamaldehyde-mixed-aldol",
+  "section": "23.5",
+  "source": "Problem 23-56",
+  "title": "Mixed aldol: cinnamaldehyde",
+  "reactants": [
+   "O=Cc1ccccc1",
+   "CC=O"
+  ],
+  "products": [
+   "O=C/C=C/c1ccccc1"
+  ],
+  "conditions": "NaOH, ethanol",
+  "note": "Benzaldehyde has no α hydrogens, so it can only accept; acetaldehyde's enolate adds to it, and dehydration gives a C=C conjugated with both the ring and the CHO.",
+  "chapter": 23,
+  "section_title": "Mixed Aldol Reactions",
+  "openstax": "23-5-mixed-aldol-reactions",
+  "svg": "23-56-cinnamaldehyde-mixed-aldol.svg",
+  "rsk": "23-56-cinnamaldehyde-mixed-aldol.rsk",
+  "aspect": 6.847,
+  "hash": "2525b1db4b47800a"
+ },
+ {
+  "id": "23-10-cyclodecanedione-intramolecular-aldol",
+  "section": "23.6",
+  "source": "Problem 23-10",
+  "title": "Intramolecular aldol of 1,6-cyclodecanedione",
+  "reactants": [
+   "O=C1CCCCC(=O)CCCC1"
+  ],
+  "products": [
+   "O=C1CCCCC2=C1CCC2"
+  ],
+  "conditions": "NaOH, ethanol, heat",
+  "note": "An enolate α to one carbonyl reaches across the ring to the other carbonyl, closing a five-membered ring; dehydration gives a fused 5/7 bicyclic enone.",
+  "chapter": 23,
+  "section_title": "Intramolecular Aldol Reactions",
+  "openstax": "23-6-intramolecular-aldol-reactions",
+  "svg": "23-10-cyclodecanedione-intramolecular-aldol.svg",
+  "rsk": "23-10-cyclodecanedione-intramolecular-aldol.rsk",
+  "aspect": 4.514,
+  "hash": "b8fe1ec94ace1e99"
+ },
+ {
+  "id": "we-23-3-ethyl-propanoate-claisen",
+  "section": "23.7",
+  "source": "Worked Example 23.3",
+  "title": "Claisen condensation of ethyl propanoate",
+  "reactants": [
+   "CCC(=O)OCC"
+  ],
+  "products": [
+   {
+    "smiles": "CCC(=O)C(C)C(=O)OCC",
+    "label": "racemic"
+   }
+  ],
+  "conditions": "1. Na⁺ ⁻OEt, ethanol\n2. H₃O⁺",
+  "note": "The ester enolate adds to a second ester and ethoxide is expelled (nucleophilic acyl substitution); the product is a β-keto ester with the new bond at the α carbon.",
+  "chapter": 23,
+  "section_title": "The Claisen Condensation Reaction",
+  "openstax": "23-7-the-claisen-condensation-reaction",
+  "svg": "we-23-3-ethyl-propanoate-claisen.svg",
+  "rsk": "we-23-3-ethyl-propanoate-claisen.rsk",
+  "aspect": 3.456,
+  "hash": "196b053ffae963a3"
+ },
+ {
+  "id": "23-11-ethyl-phenylacetate-claisen",
+  "section": "23.7",
+  "source": "Problem 23-11",
+  "title": "Claisen condensation of ethyl phenylacetate",
+  "reactants": [
+   "CCOC(=O)Cc1ccccc1"
+  ],
+  "products": [
+   {
+    "smiles": "CCOC(=O)C(C(=O)Cc1ccccc1)c1ccccc1",
+    "label": "racemic"
+   }
+  ],
+  "conditions": "1. Na⁺ ⁻OEt, ethanol\n2. H₃O⁺",
+  "note": "The benzylic α carbon of one ester attacks the carbonyl of another, giving a β-keto ester; deprotonation of its doubly activated C–H drives the equilibrium.",
+  "chapter": 23,
+  "section_title": "The Claisen Condensation Reaction",
+  "openstax": "23-7-the-claisen-condensation-reaction",
+  "svg": "23-11-ethyl-phenylacetate-claisen.svg",
+  "rsk": "23-11-ethyl-phenylacetate-claisen.rsk",
+  "aspect": 3.223,
+  "hash": "14561d27488fac81"
+ },
+ {
+  "id": "we-23-4-oxalate-mixed-claisen",
+  "section": "23.8",
+  "source": "Worked Example 23.4",
+  "title": "Mixed Claisen: diethyl oxalate + ethyl acetate",
+  "reactants": [
+   "CCOC(=O)C(=O)OCC",
+   "CCOC(=O)C"
+  ],
+  "products": [
+   "CCOC(=O)CC(=O)C(=O)OCC"
+  ],
+  "conditions": "1. Na⁺ ⁻OEt, ethanol\n2. H₃O⁺",
+  "note": "Diethyl oxalate has no α hydrogens and is a reactive acceptor, so only ethyl acetate forms an enolate; it adds to one oxalate carbonyl, which loses ethoxide.",
+  "chapter": 23,
+  "section_title": "Mixed Claisen Condensations",
+  "openstax": "23-8-mixed-claisen-condensations",
+  "svg": "we-23-4-oxalate-mixed-claisen.svg",
+  "rsk": "we-23-4-oxalate-mixed-claisen.rsk",
+  "aspect": 6.423,
+  "hash": "9e1957522d31925a"
+ },
+ {
+  "id": "23-14-dieckmann-methylheptanedioate",
+  "section": "23.9",
+  "source": "Problem 23-14",
+  "title": "Dieckmann cyclization of a 1,7-diester",
+  "reactants": [
+   "CCOC(=O)CCC(C)CCC(=O)OCC"
+  ],
+  "products": [
+   "CCOC(=O)C1CC(C)CCC1=O"
+  ],
+  "conditions": "1. Na⁺ ⁻OEt\n2. H₃O⁺",
+  "note": "An enolate at one end attacks the ester at the other end, closing a six-membered ring; the diester is symmetric, so either enolate gives the same cyclic β-keto ester.",
+  "chapter": 23,
+  "section_title": "Intramolecular Claisen Condensations: The Dieckmann Cyclization",
+  "openstax": "23-9-intramolecular-claisen-condensations-the-dieckmann-cyclization",
+  "svg": "23-14-dieckmann-methylheptanedioate.svg",
+  "rsk": "23-14-dieckmann-methylheptanedioate.rsk",
+  "aspect": 4.721,
+  "hash": "3ab90239dc5ef7f5"
+ },
+ {
+  "id": "23-16-pentanedione-cyclohexenone-michael",
+  "section": "23.10",
+  "source": "Problem 23-16",
+  "title": "Michael: 2,4-pentanedione + 2-cyclohexenone",
+  "reactants": [
+   "CC(=O)CC(C)=O",
+   "O=C1CCCC=C1"
+  ],
+  "products": [
+   {
+    "smiles": "CC(=O)C(C(C)=O)C1CCCC(=O)C1",
+    "label": "racemic"
+   }
+  ],
+  "conditions": "Na⁺ ⁻OEt, ethanol",
+  "note": "The stable β-diketone enolate adds to the β carbon of the enone (conjugate addition), not to its C=O, giving a 1,5-dicarbonyl product.",
+  "chapter": 23,
+  "section_title": "Conjugate Carbonyl Additions: The Michael Reaction",
+  "openstax": "23-10-conjugate-carbonyl-additions-the-michael-reaction",
+  "svg": "23-16-pentanedione-cyclohexenone-michael.svg",
+  "rsk": "23-16-pentanedione-cyclohexenone-michael.rsk",
+  "aspect": 2.873,
+  "hash": "73c7d8297ff7c4e6"
+ },
+ {
+  "id": "23-31-stork-enamine-methyl-acrylate",
+  "section": "23.11",
+  "source": "Problem 23-31",
+  "title": "Stork enamine reaction with methyl acrylate",
+  "reactants": [
+   "C1CCC(=CC1)N1CCCC1",
+   "C=CC(=O)OC"
+  ],
+  "products": [
+   "COC(=O)CCC1CCCCC1=O"
+  ],
+  "conditions": "1. THF\n2. H₃O⁺",
+  "note": "The enamine carbon farthest from nitrogen, which was the ketone’s α carbon, adds to the β carbon of methyl acrylate. Aqueous acid hydrolyzes the iminium ion to give the racemic ketone.",
+  "chapter": 23,
+  "section_title": "Carbonyl Condensations with Enamines: The Stork Enamine Reaction",
+  "openstax": "23-11-carbonyl-condensations-with-enamines-the-stork-enamine-reaction",
+  "svg": "23-31-stork-enamine-methyl-acrylate.svg",
+  "rsk": "23-31-stork-enamine-methyl-acrylate.rsk",
+  "aspect": 4.51,
+  "hash": "efff5a36df44986e"
+ },
+ {
+  "id": "23-21-robinson-hajos-dione",
+  "section": "23.12",
+  "source": "Problem 23-21",
+  "title": "Robinson annulation with 3-buten-2-one",
+  "reactants": [
+   "CC1C(=O)CCC1=O",
+   "C=CC(C)=O"
+  ],
+  "products": [
+   "CC12CCC(=O)C=C1CCC2=O"
+  ],
+  "conditions": "Na⁺ ⁻OEt, ethanol",
+  "note": "Michael addition at C2 of the cyclic diketone gives a triketone containing a 1,5-dicarbonyl unit. Intramolecular aldol condensation closes a six-membered ring and gives the fused enone as a racemate.",
+  "chapter": 23,
+  "section_title": "The Robinson Annulation Reaction",
+  "openstax": "23-12-the-robinson-annulation-reaction",
+  "svg": "23-21-robinson-hajos-dione.svg",
+  "rsk": "23-21-robinson-hajos-dione.rsk",
+  "aspect": 5.104,
+  "hash": "0501784ca58114d7"
+ },
+ {
+  "id": "we-24-1-reductive-amination-phenylethylamine",
+  "section": "24.6",
+  "source": "Worked Example 24.1",
+  "title": "Reductive amination: phenylacetaldehyde + methylamine",
+  "reactants": [
+   "O=CCc1ccccc1",
+   "CN"
+  ],
+  "products": [
+   "CNCCc1ccccc1"
+  ],
+  "conditions": "NaBH₄",
+  "note": "Methylamine and the aldehyde form an imine, which NaBH₄ reduces as it forms; the aldehyde carbon becomes the CH₂ bonded to nitrogen, giving a secondary amine.",
+  "chapter": 24,
+  "section_title": "Synthesis of Amines",
+  "openstax": "24-6-synthesis-of-amines",
+  "svg": "we-24-1-reductive-amination-phenylethylamine.svg",
+  "rsk": "we-24-1-reductive-amination-phenylethylamine.rsk",
+  "aspect": 5.312,
+  "hash": "f743a4f3fa0ec49e"
+ },
+ {
+  "id": "we-24-2-hofmann-methylbenzylamine",
+  "section": "24.6",
+  "source": "Worked Example 24.2",
+  "title": "Hofmann rearrangement route to o-methylbenzylamine",
+  "reactants": [
+   "Cc1ccccc1CC(=O)O"
+  ],
+  "products": [
+   "Cc1ccccc1CN"
+  ],
+  "conditions": "1. SOCl₂\n2. NH₃\n3. Br₂, NaOH, H₂O",
+  "note": "The acid is converted to a primary amide, and in the Hofmann rearrangement the o-methylbenzyl group migrates to nitrogen to form an isocyanate. Water adds to give a carbamic acid, which loses CO₂ to yield the primary amine.",
+  "chapter": 24,
+  "section_title": "Synthesis of Amines",
+  "openstax": "24-6-synthesis-of-amines",
+  "svg": "we-24-2-hofmann-methylbenzylamine.svg",
+  "rsk": "we-24-2-hofmann-methylbenzylamine.rsk",
+  "aspect": 3.641,
+  "hash": "933aec15518e06b6"
+ },
+ {
+  "id": "24-30-gabriel-isopentylamine",
+  "section": "24.6",
+  "source": "Problem 24-30",
+  "title": "Gabriel synthesis from 1-chloro-3-methylbutane",
+  "reactants": [
+   "CC(C)CCCl"
+  ],
+  "products": [
+   "CC(C)CCN"
+  ],
+  "conditions": "1. Sodium phthalimide\n2. OH⁻, H₂O",
+  "note": "The phthalimide anion alkylates once by SN2 and cannot react again, so overalkylation is avoided; basic hydrolysis then frees the primary amine.",
+  "chapter": 24,
+  "section_title": "Synthesis of Amines",
+  "openstax": "24-6-synthesis-of-amines",
+  "svg": "24-30-gabriel-isopentylamine.svg",
+  "rsk": "24-30-gabriel-isopentylamine.rsk",
+  "aspect": 5.015,
+  "hash": "07a2d97dca325527"
+ },
+ {
+  "id": "24-33-curtius-allylamine",
+  "section": "24.6",
+  "source": "Problem 24-33",
+  "title": "Curtius rearrangement of 3-butenoyl chloride",
+  "reactants": [
+   "ClC(=O)CC=C"
+  ],
+  "products": [
+   "NCC=C"
+  ],
+  "conditions": "1. NaN₃\n2. H₂O, heat",
+  "note": "Azide replaces chloride to give an acyl azide; on heating, N₂ is lost as the allyl group shifts to nitrogen, and water converts the isocyanate to the amine plus CO₂.",
+  "chapter": 24,
+  "section_title": "Synthesis of Amines",
+  "openstax": "24-6-synthesis-of-amines",
+  "svg": "24-33-curtius-allylamine.svg",
+  "rsk": "24-33-curtius-allylamine.rsk",
+  "aspect": 3.684,
+  "hash": "2198927c504aff08"
+ },
+ {
+  "id": "24-64-dibromobutane-methylpyrrolidine",
+  "section": "24.6",
+  "source": "Problem 24-64",
+  "title": "1,4-Dibromobutane + methylamine",
+  "reactants": [
+   "BrCCCCBr",
+   {
+    "smiles": "CN",
+    "label": "1 equiv"
+   }
+  ],
+  "products": [
+   "CN1CCCC1"
+  ],
+  "conditions": "NaOH, H₂O",
+  "note": "Methylamine displaces one bromide by SN2; the secondary amine formed then attacks the other end of the chain, closing a five-membered ring.",
+  "chapter": 24,
+  "section_title": "Synthesis of Amines",
+  "openstax": "24-6-synthesis-of-amines",
+  "svg": "24-64-dibromobutane-methylpyrrolidine.svg",
+  "rsk": "24-64-dibromobutane-methylpyrrolidine.rsk",
+  "aspect": 4.383,
+  "hash": "b790a0627c73005c"
+ },
+ {
+  "id": "we-24-3-hofmann-elimination-ethylene",
+  "section": "24.7",
+  "source": "Worked Example 24.3",
+  "title": "Hofmann elimination: loss of ethylene",
+  "reactants": [
+   "CCNC(CC)C1CCCCC1"
+  ],
+  "products": [
+   "CCC(N(C)C)C1CCCCC1",
+   "C=C"
+  ],
+  "conditions": "1. Excess CH₃I\n2. Ag₂O, H₂O, heat",
+  "note": "Excess CH₃I installs two methyl groups on nitrogen, forming a quaternary ammonium salt. Hydroxide abstracts a β hydrogen from the terminal CH₃ of the N-ethyl group, giving ethylene and a tertiary amine bearing two N-methyl groups.",
+  "chapter": 24,
+  "section_title": "Reactions of Amines",
+  "openstax": "24-7-reactions-of-amines",
+  "svg": "we-24-3-hofmann-elimination-ethylene.svg",
+  "rsk": "we-24-3-hofmann-elimination-ethylene.rsk",
+  "aspect": 3.879,
+  "hash": "2ecb6a6109dd4e29"
+ },
+ {
+  "id": "24-39-choline-from-ethylene-oxide",
+  "section": "24.7",
+  "source": "Problem 24-39",
+  "title": "Trimethylamine + ethylene oxide: choline",
+  "reactants": [
+   "CN(C)C",
+   "C1CO1"
+  ],
+  "products": [
+   "C[N+](C)(C)CCO"
+  ],
+  "conditions": "H₂O",
+  "note": "The amine's lone pair opens the strained epoxide by SN2 at carbon; the alkoxide is protonated, leaving a quaternary ammonium ion with a 2-hydroxyethyl group.",
+  "chapter": 24,
+  "section_title": "Reactions of Amines",
+  "openstax": "24-7-reactions-of-amines",
+  "svg": "24-39-choline-from-ethylene-oxide.svg",
+  "rsk": "24-39-choline-from-ethylene-oxide.rsk",
+  "aspect": 5.149,
+  "hash": "3b8efc9e771db1bd"
+ },
+ {
+  "id": "24-62-hofmann-elimination-hexene",
+  "section": "24.7",
+  "source": "Problem 24-62",
+  "title": "Hofmann elimination of N-(2-hexyl)aniline",
+  "reactants": [
+   "CCCCC(C)Nc1ccccc1"
+  ],
+  "products": [
+   {
+    "smiles": "C=CCCCC",
+    "label": "major"
+   },
+   "CN(C)c1ccccc1"
+  ],
+  "conditions": "1. Excess CH₃I\n2. Ag₂O, H₂O, heat",
+  "note": "Hofmann elimination occurs on the hexan-2-yl group. Hydroxide abstracts a β hydrogen from its less hindered terminal CH₃, giving 1-hexene as the major alkene and releasing N,N-dimethylaniline.",
+  "chapter": 24,
+  "section_title": "Reactions of Amines",
+  "openstax": "24-7-reactions-of-amines",
+  "svg": "24-62-hofmann-elimination-hexene.svg",
+  "rsk": "24-62-hofmann-elimination-hexene.rsk",
+  "aspect": 3.588,
+  "hash": "41a67bd0ee210ad0"
+ },
+ {
+  "id": "we-24-4-m-hydroxyacetophenone",
+  "section": "24.8",
+  "source": "Worked Example 24.4",
+  "title": "Benzene → m-hydroxyacetophenone",
+  "reactants": [
+   "c1ccccc1"
+  ],
+  "products": [
+   "CC(=O)c1cccc(O)c1"
+  ],
+  "conditions": "1. CH₃COCl, AlCl₃\n2. HNO₃, H₂SO₄\n3. SnCl₂, H₃O⁺\n4. HNO₂, H₂SO₄\n5. Cu₂O, Cu(NO₃)₂, H₂O",
+  "note": "The acetyl group directs nitration to the meta position. The resulting nitro group is reduced to an aryl amine, which is diazotized before the diazonium group is replaced with OH to give m-hydroxyacetophenone.",
+  "chapter": 24,
+  "section_title": "Reactions of Arylamines",
+  "openstax": "24-8-reactions-of-arylamines",
+  "svg": "we-24-4-m-hydroxyacetophenone.svg",
+  "rsk": "we-24-4-m-hydroxyacetophenone.rsk",
+  "aspect": 2.065,
+  "hash": "cc177354f79dc892"
+ },
+ {
+  "id": "24-61-sandmeyer-bromochlorobenzene",
+  "section": "24.8",
+  "source": "Problem 24-61",
+  "title": "Sandmeyer reaction of p-bromoaniline",
+  "reactants": [
+   "Nc1ccc(Br)cc1"
+  ],
+  "products": [
+   "Clc1ccc(Br)cc1"
+  ],
+  "conditions": "1. HNO₂, H₂SO₄\n2. CuCl, HCl",
+  "note": "Nitrous acid turns the NH₂ into a diazonium group, an excellent leaving group; CuCl replaces it with Cl at the same ring position, releasing N₂.",
+  "chapter": 24,
+  "section_title": "Reactions of Arylamines",
+  "openstax": "24-8-reactions-of-arylamines",
+  "svg": "24-61-sandmeyer-bromochlorobenzene.svg",
+  "rsk": "24-61-sandmeyer-bromochlorobenzene.rsk",
+  "aspect": 4.144,
+  "hash": "cd16769af3501b69"
+ },
+ {
+  "id": "24-36-dimethylisoxazole",
+  "section": "24.9",
+  "source": "Problem 24-36",
+  "title": "2,4-Pentanedione + hydroxylamine",
+  "reactants": [
+   "CC(=O)CC(C)=O"
+  ],
+  "products": [
+   "Cc1cc(C)on1"
+  ],
+  "conditions": "H₂NOH",
+  "note": "Hydroxylamine's nitrogen condenses with one carbonyl to form an oxime, whose OH then adds to the other carbonyl; loss of water gives the aromatic isoxazole ring.",
+  "chapter": 24,
+  "section_title": "Heterocyclic Amines",
+  "openstax": "24-9-heterocyclic-amines",
+  "svg": "24-36-dimethylisoxazole.svg",
+  "rsk": "24-36-dimethylisoxazole.rsk",
+  "aspect": 4.5,
+  "hash": "37a553637a7f46ad"
+ },
+ {
+  "id": "25-16-ribofuranose-methylation",
+  "section": "25.6",
+  "source": "Problem 25-16",
+  "title": "CH₃I, Ag₂O + β-D-ribofuranose",
+  "reactants": [
+   "O[C@@H]1O[C@H](CO)[C@@H](O)[C@H]1O"
+  ],
+  "products": [
+   "CO[C@@H]1O[C@H](COC)[C@@H](OC)[C@H]1OC"
+  ],
+  "conditions": "CH₃I, Ag₂O",
+  "note": "Silver oxide is a base mild enough for a Williamson ether synthesis on a sugar, so every –OH, the anomeric one included, becomes –OCH₃. No bond to the anomeric carbon is broken, so it stays β: the product is a methyl β-glycoside.",
+  "chapter": 25,
+  "section_title": "Reactions of Monosaccharides",
+  "openstax": "25-6-reactions-of-monosaccharides",
+  "svg": "25-16-ribofuranose-methylation.svg",
+  "rsk": "25-16-ribofuranose-methylation.rsk",
+  "aspect": 3.403,
+  "hash": "6d71cf4cf0e75eec"
+ },
+ {
+  "id": "25-17-galactose-nabh4-galactitol",
+  "section": "25.6",
+  "source": "Problem 25-17",
+  "title": "NaBH₄ + D-galactose",
+  "reactants": [
+   "O=C[C@H](O)[C@@H](O)[C@@H](O)[C@H](O)CO"
+  ],
+  "products": [
+   "OC[C@H](O)[C@@H](O)[C@@H](O)[C@H](O)CO"
+  ],
+  "conditions": "NaBH₄, H₂O",
+  "note": "NaBH₄ reduces the aldehyde of the small amount of open-chain sugar to –CH₂OH. Both ends of galactitol are now –CH₂OH, and the chain has a mirror plane between C3 and C4, so the alditol is meso and optically inactive.",
+  "chapter": 25,
+  "section_title": "Reactions of Monosaccharides",
+  "openstax": "25-6-reactions-of-monosaccharides",
+  "svg": "25-17-galactose-nabh4-galactitol.svg",
+  "rsk": "25-17-galactose-nabh4-galactitol.rsk",
+  "aspect": 5.625,
+  "hash": "3db9c7e27ec22d38"
+ },
+ {
+  "id": "25-19-allose-hno3-allaric-acid",
+  "section": "25.6",
+  "source": "Problem 25-19",
+  "title": "HNO₃ + D-allose",
+  "reactants": [
+   "O=C[C@H](O)[C@H](O)[C@H](O)[C@H](O)CO"
+  ],
+  "products": [
+   "O=C(O)[C@H](O)[C@H](O)[C@H](O)[C@H](O)C(=O)O"
+  ],
+  "conditions": "HNO₃, H₂O, warm",
+  "note": "Warm dilute nitric acid oxidizes both the aldehyde and the terminal –CH₂OH to –CO₂H. In D-allose all four –OH groups sit on the same side of the Fischer projection, so the aldaric acid, with identical ends, has a mirror plane and is meso.",
+  "chapter": 25,
+  "section_title": "Reactions of Monosaccharides",
+  "openstax": "25-6-reactions-of-monosaccharides",
+  "svg": "25-19-allose-hno3-allaric-acid.svg",
+  "rsk": "25-19-allose-hno3-allaric-acid.rsk",
+  "aspect": 6.09,
+  "hash": "4f49b4af9cc4d140"
+ },
+ {
+  "id": "25-21-ribose-kiliani-fischer",
+  "section": "25.6",
+  "source": "Problem 25-21",
+  "title": "Kiliani–Fischer synthesis from D-ribose",
+  "reactants": [
+   "O=C[C@H](O)[C@H](O)[C@H](O)CO"
+  ],
+  "products": [
+   "O=C[C@H](O)[C@H](O)[C@H](O)[C@H](O)CO",
+   "O=C[C@@H](O)[C@H](O)[C@H](O)[C@H](O)CO"
+  ],
+  "conditions": "1. HCN\n2. H₂, Pd/BaSO₄\n3. H₃O⁺",
+  "note": "Cyanide adds to either face of the aldehyde, so the new C2 chirality center forms both ways. Reducing the nitrile to an imine and hydrolyzing it gives two aldohexoses that differ only at C2: D-allose and D-altrose.",
+  "chapter": 25,
+  "section_title": "Reactions of Monosaccharides",
+  "openstax": "25-6-reactions-of-monosaccharides",
+  "svg": "25-21-ribose-kiliani-fischer.svg",
+  "rsk": "25-21-ribose-kiliani-fischer.rsk",
+  "aspect": 5.742,
+  "hash": "537bc38874fa2914"
+ },
+ {
+  "id": "25-23-xylose-wohl-threose",
+  "section": "25.6",
+  "source": "Problem 25-23",
+  "title": "Wohl degradation of D-xylose",
+  "reactants": [
+   "O=C[C@H](O)[C@@H](O)[C@H](O)CO"
+  ],
+  "products": [
+   "O=C[C@@H](O)[C@H](O)CO"
+  ],
+  "conditions": "1. NH₂OH\n2. (CH₃CO)₂O, CH₃CO₂Na\n3. NaOCH₃",
+  "note": "The aldehyde becomes an oxime, then a nitrile; base then expels cyanide from the cyanohydrin and C1 is lost. Old C2 becomes the new aldehyde, and the remaining centers are untouched, so D-xylose gives D-threose (D-lyxose, its C2 epimer, gives the same tetrose).",
+  "chapter": 25,
+  "section_title": "Reactions of Monosaccharides",
+  "openstax": "25-6-reactions-of-monosaccharides",
+  "svg": "25-23-xylose-wohl-threose.svg",
+  "rsk": "25-23-xylose-wohl-threose.rsk",
+  "aspect": 3.757,
+  "hash": "9f485961c0f06c49"
+ },
+ {
+  "id": "25-25-cellobiose-bromine-water",
+  "section": "25.8",
+  "source": "Problem 25-25",
+  "title": "Br₂, H₂O + cellobiose",
+  "reactants": [
+   "OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)[C@H](O)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O"
+  ],
+  "products": [
+   "O=C(O)[C@H](O)[C@@H](O)[C@H](O[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O)[C@H](O)CO"
+  ],
+  "conditions": "Br₂, H₂O",
+  "note": "Only the right-hand glucose is a hemiacetal in equilibrium with an open-chain aldehyde, and bromine water oxidizes that aldehyde to an aldonic acid. The β-1→4 glycoside is an acetal and survives.",
+  "chapter": 25,
+  "section_title": "Disaccharides",
+  "openstax": "25-8-disaccharides",
+  "svg": "25-25-cellobiose-bromine-water.svg",
+  "rsk": "25-25-cellobiose-bromine-water.rsk",
+  "aspect": 3.592,
+  "hash": "40e7de67146d4809"
+ },
+ {
+  "id": "26-5-valine-from-3-methylbutanoic-acid",
+  "section": "26.3",
+  "source": "Problem 26-5",
+  "title": "Valine by α-bromination and amination",
+  "reactants": [
+   "CC(C)CC(=O)O"
+  ],
+  "products": [
+   "CC(C)C(N)C(=O)O"
+  ],
+  "conditions": "1. Br₂, PBr₃\n2. H₂O\n3. NH₃ (excess)",
+  "note": "The Hell–Volhard–Zelinskii reaction brominates the α carbon, and ammonia displaces bromide by SN2. The achiral starting material and reagents provide no enantiomeric bias, so the valine is racemic.",
+  "chapter": 26,
+  "section_title": "Synthesis of Amino Acids",
+  "openstax": "26-3-synthesis-of-amino-acids",
+  "svg": "26-5-valine-from-3-methylbutanoic-acid.svg",
+  "rsk": "26-5-valine-from-3-methylbutanoic-acid.rsk",
+  "aspect": 3.143,
+  "hash": "8683886171e0f5f7"
+ },
+ {
+  "id": "26-6-leucine-amidomalonate",
+  "section": "26.3",
+  "source": "Problem 26-6",
+  "title": "Amidomalonate synthesis of leucine",
+  "reactants": [
+   "CCOC(=O)C(NC(C)=O)C(=O)OCC"
+  ],
+  "products": [
+   "CC(C)CC(N)C(=O)O"
+  ],
+  "conditions": "1. NaOCH₂CH₃, ethanol\n2. (CH₃)₂CHCH₂Br\n3. H₃O⁺, heat",
+  "note": "The enolate of diethyl acetamidomalonate is alkylated by SN2 on 1-bromo-2-methylpropane, which supplies leucine's side chain. Hot acid then hydrolyzes the amide and both esters, and the malonic acid loses CO₂, giving racemic leucine.",
+  "chapter": 26,
+  "section_title": "Synthesis of Amino Acids",
+  "openstax": "26-3-synthesis-of-amino-acids",
+  "svg": "26-6-leucine-amidomalonate.svg",
+  "rsk": "26-6-leucine-amidomalonate.rsk",
+  "aspect": 3.934,
+  "hash": "144341e7d25df1e7"
+ },
+ {
+  "id": "26-7-leucine-enantioselective-hydrogenation",
+  "section": "26.3",
+  "source": "Problem 26-7",
+  "title": "Enantioselective synthesis of (S)-leucine",
+  "reactants": [
+   "CC(C)/C=C(\\NC(C)=O)C(=O)O"
+  ],
+  "products": [
+   "CC(C)C[C@H](N)C(=O)O"
+  ],
+  "conditions": "1. H₂, [Rh((R,R)-DiPAMP)(COD)]⁺ BF₄⁻\n2. NaOH, H₂O",
+  "note": "The chiral rhodium–DiPAMP catalyst delivers H₂ to one face of the Z enamido acid, so almost only the S α carbon forms. Hydrolysis of the acetamide then frees the amino group.",
+  "chapter": 26,
+  "section_title": "Synthesis of Amino Acids",
+  "openstax": "26-3-synthesis-of-amino-acids",
+  "svg": "26-7-leucine-enantioselective-hydrogenation.svg",
+  "rsk": "26-7-leucine-enantioselective-hydrogenation.rsk",
+  "aspect": 3.445,
+  "hash": "8094557e505f449e"
+ },
+ {
+  "id": "26-10-cysteine-iodoacetic-acid",
+  "section": "26.5",
+  "source": "Problem 26-10",
+  "title": "Iodoacetic acid + cysteine",
+  "reactants": [
+   "N[C@@H](CS)C(=O)O"
+  ],
+  "products": [
+   "N[C@@H](CSCC(=O)O)C(=O)O"
+  ],
+  "conditions": "ICH₂CO₂H",
+  "note": "The thiol sulfur is the best nucleophile in cysteine and displaces iodide by SN2, capping the side chain as an S-carboxymethyl thioether. The same reaction protects cysteine residues in a peptide before hydrolysis.",
+  "chapter": 26,
+  "section_title": "Amino Acid Analysis of Peptides",
+  "openstax": "26-5-amino-acid-analysis-of-peptides",
+  "svg": "26-10-cysteine-iodoacetic-acid.svg",
+  "rsk": "26-10-cysteine-iodoacetic-acid.rsk",
+  "aspect": 4.863,
+  "hash": "ccfd300f7bf25283"
+ },
+ {
+  "id": "26-45-edman-ile-leu-pro-phe",
+  "section": "26.6",
+  "source": "Problem 26-45",
+  "title": "Edman degradation of Ile-Leu-Pro-Phe",
+  "reactants": [
+   "CC[C@H](C)[C@H](N)C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1ccccc1)C(=O)O"
+  ],
+  "products": [
+   "CC[C@H](C)[C@@H]1NC(=S)N(c2ccccc2)C1=O",
+   "CC(C)C[C@H](N)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1ccccc1)C(=O)O"
+  ],
+  "conditions": "1. C₆H₅N=C=S\n2. CF₃CO₂H\n3. H₃O⁺",
+  "note": "Phenyl isothiocyanate reacts only with the free N-terminal –NH₂, and acid then cuts off that one residue. The released piece rearranges to the phenylthiohydantoin of isoleucine, leaving the tripeptide Leu-Pro-Phe for the next cycle.",
+  "chapter": 26,
+  "section_title": "Peptide Sequencing: The Edman Degradation",
+  "openstax": "26-6-peptide-sequencing-the-edman-degradation",
+  "svg": "26-45-edman-ile-leu-pro-phe.svg",
+  "rsk": "26-45-edman-ile-leu-pro-phe.rsk",
+  "aspect": 4.477,
+  "hash": "88a7a414f96c2b4c"
+ },
+ {
+  "id": "26-40-valine-boc-protection",
+  "section": "26.7",
+  "source": "Problem 26-40",
+  "title": "Di-tert-butyl dicarbonate + valine",
+  "reactants": [
+   "CC(C)[C@H](N)C(=O)O"
+  ],
+  "products": [
+   "CC(C)[C@H](NC(=O)OC(C)(C)C)C(=O)O"
+  ],
+  "conditions": "[(CH₃)₃COCO]₂O, (CH₃CH₂)₃N",
+  "note": "The amino group attacks one carbonyl of the dicarbonate in a nucleophilic acyl substitution, giving the Boc carbamate. The –NH₂ is now protected for peptide coupling and can be freed later with CF₃CO₂H.",
+  "chapter": 26,
+  "section_title": "Peptide Synthesis",
+  "openstax": "26-7-peptide-synthesis",
+  "svg": "26-40-valine-boc-protection.svg",
+  "rsk": "26-40-valine-boc-protection.rsk",
+  "aspect": 4.568,
+  "hash": "a2735eef17231adb"
+ },
+ {
+  "id": "27-20-glyceryl-trioleate-hydrogenation",
+  "section": "27.1",
+  "source": "Problem 27-20",
+  "title": "H₂/Pd + glyceryl trioleate",
+  "reactants": [
+   "CCCCCCCC/C=C\\CCCCCCCC(=O)OCC(OC(=O)CCCCCCC/C=C\\CCCCCCCC)COC(=O)CCCCCCC/C=C\\CCCCCCCC"
+  ],
+  "products": [
+   "CCCCCCCCCCCCCCCCCC(=O)OCC(OC(=O)CCCCCCCCCCCCCCCCC)COC(=O)CCCCCCCCCCCCCCCCC"
+  ],
+  "conditions": "H₂, Pd",
+  "note": "Catalytic hydrogenation saturates the cis C=C bond in each of the three oleate chains, while the ester groups are not reduced. The liquid oil becomes glyceryl tristearate, a solid fat: this is how vegetable oils are hardened.",
+  "chapter": 27,
+  "section_title": "Waxes, Fats, and Oils",
+  "openstax": "27-1-waxes-fats-and-oils",
+  "svg": "27-20-glyceryl-trioleate-hydrogenation.svg",
+  "rsk": "27-20-glyceryl-trioleate-hydrogenation.rsk",
+  "aspect": 4.023,
+  "hash": "65a69217dd558663"
+ },
+ {
+  "id": "27-20-glyceryl-trioleate-saponification",
+  "section": "27.2",
+  "source": "Problem 27-20",
+  "title": "Saponification of glyceryl trioleate",
+  "reactants": [
+   "CCCCCCCC/C=C\\CCCCCCCC(=O)OCC(OC(=O)CCCCCCC/C=C\\CCCCCCCC)COC(=O)CCCCCCC/C=C\\CCCCCCCC"
+  ],
+  "products": [
+   "OCC(O)CO",
+   {
+    "smiles": "CCCCCCCC/C=C\\CCCCCCCC(=O)[O-].[Na+]",
+    "label": "3 equiv"
+   }
+  ],
+  "conditions": "NaOH, H₂O",
+  "note": "Hydroxide attacks each ester carbonyl in a nucleophilic acyl substitution, releasing glycerol and the carboxylate. Three equivalents of sodium oleate, a soap, form; the cis double bonds are untouched.",
+  "chapter": 27,
+  "section_title": "Soap",
+  "openstax": "27-2-soap",
+  "svg": "27-20-glyceryl-trioleate-saponification.svg",
+  "rsk": "27-20-glyceryl-trioleate-saponification.rsk",
+  "aspect": 3.09,
+  "hash": "f8146cbad0fcb30c"
+ },
+ {
+  "id": "27-15-psi-ionone-to-beta-ionone",
+  "section": "27.5",
+  "source": "Problem 27-15",
+  "title": "Acid cyclization of ψ-ionone",
+  "reactants": [
+   "CC(C)=CCC/C(C)=C/C=C/C(C)=O"
+  ],
+  "products": [
+   "CC(=O)/C=C/C1=C(C)CCCC1(C)C"
+  ],
+  "conditions": "Concentrated H₂SO₄",
+  "note": "Acid protonates the isolated trisubstituted C=C at the chain end, giving a tertiary carbocation, and the C5=C6 double bond attacks it to close a six-membered ring. The new tertiary cation loses the proton next to it, leaving a tetrasubstituted ring alkene conjugated with the enone side chain.",
+  "chapter": 27,
+  "section_title": "Terpenoids",
+  "openstax": "27-5-terpenoids",
+  "svg": "27-15-psi-ionone-to-beta-ionone.svg",
+  "rsk": "27-15-psi-ionone-to-beta-ionone.rsk",
+  "aspect": 5.87,
+  "hash": "db7de2954dacdcaa"
+ },
+ {
+  "id": "27-16-isoborneol-to-camphene",
+  "section": "27.5",
+  "source": "Problem 27-16",
+  "title": "Isoborneol to camphene",
+  "reactants": [
+   "CC1(C)[C@H]2CC[C@]1(C)[C@@H](O)C2"
+  ],
+  "products": [
+   "C=C1[C@@H]2CC[C@@H](C2)C1(C)C"
+  ],
+  "conditions": "Dilute H₂SO₄",
+  "note": "Loss of water gives a secondary carbocation, and the ring C–C bond anti to the departing exo –OH shifts to it (a Wagner–Meerwein rearrangement). The new tertiary cation sits next to the gem-dimethyl carbon and loses a proton from its methyl to form the exocyclic C=CH₂.",
+  "chapter": 27,
+  "section_title": "Terpenoids",
+  "openstax": "27-5-terpenoids",
+  "svg": "27-16-isoborneol-to-camphene.svg",
+  "rsk": "27-16-isoborneol-to-camphene.rsk",
+  "aspect": 4.515,
+  "hash": "44cd01e256003fcf"
+ },
+ {
+  "id": "28-19-guanine-hydrolysis-xanthine",
+  "section": "28.1",
+  "source": "Problem 28-19",
+  "title": "Hydrolysis of guanine to xanthine",
+  "reactants": [
+   "Nc1nc2[nH]cnc2c(=O)[nH]1"
+  ],
+  "products": [
+   "O=c1[nH]c(=O)c2nc[nH]c2[nH]1"
+  ],
+  "conditions": "H₂O, guanine deaminase",
+  "note": "The C2 amino group sits on a C=N carbon, so water can add there and ammonia can leave, much as in amide hydrolysis. The 2-hydroxy group left on the C=N then tautomerizes to the second C=O of xanthine.",
+  "chapter": 28,
+  "section_title": "Nucleotides and Nucleic Acids",
+  "openstax": "28-1-nucleotides-and-nucleic-acids",
+  "svg": "28-19-guanine-hydrolysis-xanthine.svg",
+  "rsk": "28-19-guanine-hydrolysis-xanthine.rsk",
+  "aspect": 4.145,
+  "hash": "cd2a4f504eec7266"
+ },
+ {
+  "id": "28-38-valganciclovir-hydrolysis",
+  "section": "28.1",
+  "source": "Problem 28-38",
+  "title": "Hydrolysis of valganciclovir",
+  "reactants": [
+   "CC(C)[C@H](N)C(=O)OCC(CO)OCn1cnc2c(=O)[nH]c(N)nc21"
+  ],
+  "products": [
+   "Nc1nc2n(COC(CO)CO)cnc2c(=O)[nH]1",
+   "CC(C)[C@H](N)C(=O)O"
+  ],
+  "conditions": "H₂O, esterases",
+  "note": "Valganciclovir is the L-valine ester of ganciclovir. Intestinal esterases hydrolyze the ester by nucleophilic acyl substitution, releasing the active nucleoside analog ganciclovir and the amino acid (S)-valine.",
+  "chapter": 28,
+  "section_title": "Nucleotides and Nucleic Acids",
+  "openstax": "28-1-nucleotides-and-nucleic-acids",
+  "svg": "28-38-valganciclovir-hydrolysis.svg",
+  "rsk": "28-38-valganciclovir-hydrolysis.rsk",
+  "aspect": 5.864,
+  "hash": "3d46b6c2e16a5f93"
+ },
+ {
+  "id": "29-1-glycerol-phosphorylation",
+  "section": "29.2",
+  "source": "Problem 29-1",
+  "title": "Phosphorylation of glycerol by ATP",
+  "reactants": [
+   "OCC(O)CO"
+  ],
+  "products": [
+   "OC[C@@H](O)COP(=O)([O-])[O-]"
+  ],
+  "conditions": "Glycerol kinase\nATP → ADP",
+  "note": "A primary –OH of glycerol attacks the terminal phosphorus of ATP, transferring a phosphate group and leaving ADP. The enzyme picks one of the two identical-looking –CH₂OH groups, so a single enantiomer, sn-glycerol 3-phosphate (R), forms.",
+  "chapter": 29,
+  "section_title": "Catabolism of Triacylglycerols: The Fate of Glycerol",
+  "openstax": "29-2-catabolism-of-triacylglycerols-the-fate-of-glycerol",
+  "svg": "29-1-glycerol-phosphorylation.svg",
+  "rsk": "29-1-glycerol-phosphorylation.rsk",
+  "aspect": 4.412,
+  "hash": "210c5608b20d92a0"
+ },
+ {
+  "id": "29-41-lactate-oxidation-pyruvate",
+  "section": "29.6",
+  "source": "Problem 29-41",
+  "title": "NAD⁺ oxidation of lactate",
+  "reactants": [
+   "C[C@H](O)C(=O)[O-]"
+  ],
+  "products": [
+   "CC(=O)C(=O)[O-]"
+  ],
+  "conditions": "Lactate dehydrogenase\nNAD⁺ → NADH + H⁺",
+  "note": "This is the reverse of the reduction of pyruvate in oxygen-starved muscle. NAD⁺ accepts a hydride from the alcohol carbon of (S)-lactate while a base removes the O–H proton, giving the ketone pyruvate and NADH.",
+  "chapter": 29,
+  "section_title": "Conversion of Pyruvate to Acetyl CoA",
+  "openstax": "29-6-conversion-of-pyruvate-to-acetyl-coa",
+  "svg": "29-41-lactate-oxidation-pyruvate.svg",
+  "rsk": "29-41-lactate-oxidation-pyruvate.rsk",
+  "aspect": 4.138,
+  "hash": "05cda7bc274a15aa"
+ },
+ {
+  "id": "29-15-leucine-transamination",
+  "section": "29.9",
+  "source": "Problem 29-15",
+  "title": "Transamination of leucine",
+  "reactants": [
+   "CC(C)C[C@H]([NH3+])C(=O)[O-]"
+  ],
+  "products": [
+   "CC(C)CC(=O)C(=O)[O-]"
+  ],
+  "conditions": "α-ketoglutarate, PLP, aminotransferase",
+  "note": "The amino group is passed through PLP to α-ketoglutarate, which becomes glutamate. The carbon skeleton is unchanged; the α carbon of leucine simply becomes a ketone, giving α-ketoisocaproate (4-methyl-2-oxopentanoate).",
+  "chapter": 29,
+  "section_title": "Catabolism of Proteins: Deamination",
+  "openstax": "29-9-catabolism-of-proteins-deamination",
+  "svg": "29-15-leucine-transamination.svg",
+  "rsk": "29-15-leucine-transamination.rsk",
+  "aspect": 4.764,
+  "hash": "a44817d4e8035948"
+ },
+ {
+  "id": "30-3-trans-dimethylcyclobutene-ring-opening",
+  "section": "30.3",
+  "source": "Problem 30-3",
+  "title": "Ring opening of trans-3,4-dimethylcyclobutene",
+  "reactants": [
+   {
+    "smiles": "C[C@@H]1C=C[C@H]1C",
+    "label": "+ enantiomer"
+   }
+  ],
+  "products": [
+   "C/C=C/C=C/C"
+  ],
+  "conditions": "Heat",
+  "note": "A thermal 4π electrocyclic reaction is conrotatory. Of the two conrotatory directions, one swings both methyls outward to give the E,E diene; the other would push both methyls into each other inside the forming diene, so only (2E,4E)-2,4-hexadiene forms.",
+  "chapter": 30,
+  "section_title": "Stereochemistry of Thermal Electrocyclic Reactions",
+  "openstax": "30-3-stereochemistry-of-thermal-electrocyclic-reactions",
+  "svg": "30-3-trans-dimethylcyclobutene-ring-opening.svg",
+  "rsk": "30-3-trans-dimethylcyclobutene-ring-opening.rsk",
+  "aspect": 3.335,
+  "hash": "f20f6183da1f8e30"
+ },
+ {
+  "id": "30-23-cyclononatriene-electrocyclization",
+  "section": "30.3",
+  "source": "Problem 30-23",
+  "title": "Thermal cyclization of (1Z,3Z,5Z)-1,3,5-cyclononatriene",
+  "reactants": [
+   "C1C/C=C\\C=C/C=C\\C1"
+  ],
+  "products": [
+   "C1C[C@H]2C=CC=C[C@H]2C1"
+  ],
+  "conditions": "100 °C",
+  "note": "Three π bonds take part, so the thermal ring closure is disrotatory. At both ends of the triene the ring CH₂ is in the inside (Z) position, and disrotatory closure swings both toward the same face, so the two ring-fusion hydrogens end up cis.",
+  "chapter": 30,
+  "section_title": "Stereochemistry of Thermal Electrocyclic Reactions",
+  "openstax": "30-3-stereochemistry-of-thermal-electrocyclic-reactions",
+  "svg": "30-23-cyclononatriene-electrocyclization.svg",
+  "rsk": "30-23-cyclononatriene-electrocyclization.rsk",
+  "aspect": 2.763,
+  "hash": "382552647cad807f"
+ },
+ {
+  "id": "30-24-decatetraene-thermal-conrotatory",
+  "section": "30.3",
+  "source": "Problem 30-24",
+  "title": "Thermal cyclization of (2E,4Z,6Z,8E)-2,4,6,8-decatetraene",
+  "reactants": [
+   "C/C=C/C=C\\C=C/C=C/C"
+  ],
+  "products": [
+   {
+    "smiles": "C[C@@H]1C=CC=CC=C[C@H]1C",
+    "label": "+ enantiomer"
+   }
+  ],
+  "conditions": "Heat",
+  "note": "Four π bonds means eight electrons, so the thermal ring closure is conrotatory. Both terminal methyls start on the outside (E), and rotating the ends the same way places them on opposite faces: trans-7,8-dimethyl-1,3,5-cyclooctatriene.",
+  "chapter": 30,
+  "section_title": "Stereochemistry of Thermal Electrocyclic Reactions",
+  "openstax": "30-3-stereochemistry-of-thermal-electrocyclic-reactions",
+  "svg": "30-24-decatetraene-thermal-conrotatory.svg",
+  "rsk": "30-24-decatetraene-thermal-conrotatory.rsk",
+  "aspect": 3.61,
+  "hash": "ec02041312fc35ec"
+ },
+ {
+  "id": "30-4-octatriene-photochemical-conrotatory",
+  "section": "30.4",
+  "source": "Problem 30-4",
+  "title": "Photochemical cyclization of (2E,4Z,6E)-2,4,6-octatriene",
+  "reactants": [
+   "C/C=C/C=C\\C=C\\C"
+  ],
+  "products": [
+   {
+    "smiles": "C[C@@H]1C=CC=C[C@H]1C",
+    "label": "+ enantiomer"
+   }
+  ],
+  "conditions": "hν",
+  "note": "Light promotes an electron so that the excited-state HOMO of the triene has the opposite end-lobe symmetry, and the 6π ring closure becomes conrotatory. The two methyls end up trans, the reverse of the thermal (disrotatory) result.",
+  "chapter": 30,
+  "section_title": "Photochemical Electrocyclic Reactions",
+  "openstax": "30-4-photochemical-electrocyclic-reactions",
+  "svg": "30-4-octatriene-photochemical-conrotatory.svg",
+  "rsk": "30-4-octatriene-photochemical-conrotatory.rsk",
+  "aspect": 3.533,
+  "hash": "9f273e1e4c9d8272"
+ },
+ {
+  "id": "30-5-hexadiene-ethylene-diels-alder",
+  "section": "30.6",
+  "source": "Problem 30-5",
+  "title": "Diels–Alder: (2E,4E)-2,4-hexadiene + ethylene",
+  "reactants": [
+   "C/C=C/C=C/C",
+   "C=C"
+  ],
+  "products": [
+   "C[C@@H]1C=C[C@H](C)CC1"
+  ],
+  "conditions": "Heat",
+  "note": "The [4 + 2] cycloaddition is suprafacial on the diene, so both outside (E) methyl groups end up on the same face of the new ring. The product is cis-3,6-dimethylcyclohexene, a meso compound.",
+  "chapter": 30,
+  "section_title": "Stereochemistry of Cycloadditions",
+  "openstax": "30-6-stereochemistry-of-cycloadditions",
+  "svg": "30-5-hexadiene-ethylene-diels-alder.svg",
+  "rsk": "30-5-hexadiene-ethylene-diels-alder.rsk",
+  "aspect": 5.448,
+  "hash": "8bd6424dd3f8dee9"
+ },
+ {
+  "id": "30-32-vinylcyclopropane-rearrangement",
+  "section": "30.7",
+  "source": "Problem 30-32",
+  "title": "Vinylcyclopropane to cyclopentene",
+  "reactants": [
+   "C=CC1CC1"
+  ],
+  "products": [
+   "C1=CCCC1"
+  ],
+  "conditions": "Heat",
+  "note": "In the ring expansion, formally a [1,3] carbon shift, a cyclopropane C–C bond breaks, a new bond forms to the terminal vinyl carbon, and the π bond shifts to give cyclopentene. The thermal pathway has substantial diradical character.",
+  "chapter": 30,
+  "section_title": "Sigmatropic Rearrangements",
+  "openstax": "30-7-sigmatropic-rearrangements",
+  "svg": "30-32-vinylcyclopropane-rearrangement.svg",
+  "rsk": "30-32-vinylcyclopropane-rearrangement.rsk",
+  "aspect": 3.775,
+  "hash": "e685717e0283239b"
+ },
+ {
+  "id": "30-15-allyl-anilinium-rearrangement",
+  "section": "30.8",
+  "source": "Problem 30-15",
+  "title": "Rearrangement of N-allyl-N,N-dimethylanilinium ion",
+  "reactants": [
+   "C=CC[N+](C)(C)c1ccccc1"
+  ],
+  "products": [
+   "C=CCc1ccccc1[NH+](C)C"
+  ],
+  "conditions": "Heat",
+  "note": "A [3,3] shift breaks the N–allyl bond and bonds the terminal allyl carbon to an ortho ring carbon. Net proton transfer from that ortho carbon to nitrogen restores aromaticity and gives the ortho-allylanilinium ion.",
+  "chapter": 30,
+  "section_title": "Some Examples of Sigmatropic Rearrangements",
+  "openstax": "30-8-some-examples-of-sigmatropic-rearrangements",
+  "svg": "30-15-allyl-anilinium-rearrangement.svg",
+  "rsk": "30-15-allyl-anilinium-rearrangement.rsk",
+  "aspect": 3.142,
+  "hash": "eaded4f4f22da370"
+ },
+ {
+  "id": "30-33-propargyl-vinyl-ether-dienone",
+  "section": "30.8",
+  "source": "Problem 30-33",
+  "title": "Propargyl Claisen route to a dienone",
+  "reactants": [
+   "C#CC(C)(C)OC(C)=C"
+  ],
+  "products": [
+   "CC(C)=C/C=C/C(C)=O"
+  ],
+  "conditions": "Heat, acid catalyst",
+  "note": "A Claisen [3,3] shift of the propargyl vinyl ether gives an allenyl ketone. Acid then moves the allene double bond into conjugation through enol intermediates, giving the conjugated dienone.",
+  "chapter": 30,
+  "section_title": "Some Examples of Sigmatropic Rearrangements",
+  "openstax": "30-8-some-examples-of-sigmatropic-rearrangements",
+  "svg": "30-33-propargyl-vinyl-ether-dienone.svg",
+  "rsk": "30-33-propargyl-vinyl-ether-dienone.rsk",
+  "aspect": 6.513,
+  "hash": "921a82ebb364d1ec"
+ },
+ {
+  "id": "30-34-karahanaenone-claisen",
+  "section": "30.8",
+  "source": "Problem 30-34",
+  "title": "Karahanaenone by Claisen rearrangement",
+  "reactants": [
+   "CC(C)=C1CCC(C)(C=C)O1"
+  ],
+  "products": [
+   "O=C1CCC(C)=CCC1(C)C"
+  ],
+  "conditions": "Heat",
+  "note": "The ring oxygen sits between a vinyl ether (the isopropylidene C=C) and an allylic carbon, so a [3,3] Claisen shift can occur. Breaking the ring C–O bond and joining the two alkene ends enlarges the five-membered ring to the seven-membered ketone.",
+  "chapter": 30,
+  "section_title": "Some Examples of Sigmatropic Rearrangements",
+  "openstax": "30-8-some-examples-of-sigmatropic-rearrangements",
+  "svg": "30-34-karahanaenone-claisen.svg",
+  "rsk": "30-34-karahanaenone-claisen.rsk",
+  "aspect": 4.401,
+  "hash": "0329ffcea51fa421"
+ },
+ {
+  "id": "30-45-claisen-deuterium-label",
+  "section": "30.8",
+  "source": "Problem 30-45",
+  "title": "Claisen rearrangement with a deuterium label",
+  "reactants": [
+   "[2H]C([2H])(Oc1ccccc1C)C=C"
+  ],
+  "products": [
+   "[2H]C([2H])=CCc1cccc(C)c1O"
+  ],
+  "conditions": "Heat",
+  "note": "In the [3,3] shift the allyl group bonds to the free ortho carbon through its far (=CH₂) end, so the CD₂ that was bonded to oxygen becomes the terminal =CD₂. Tautomerization of the dienone restores the phenol.",
+  "chapter": 30,
+  "section_title": "Some Examples of Sigmatropic Rearrangements",
+  "openstax": "30-8-some-examples-of-sigmatropic-rearrangements",
+  "svg": "30-45-claisen-deuterium-label.svg",
+  "rsk": "30-45-claisen-deuterium-label.rsk",
+  "aspect": 3.151,
+  "hash": "09db950a999a45e0"
+ },
+ {
+  "id": "31-16-aniline-to-mdi",
+  "section": "31.4",
+  "source": "Problem 31-16",
+  "title": "MDI from aniline",
+  "reactants": [
+   "Nc1ccccc1"
+  ],
+  "products": [
+   "O=C=Nc1ccc(Cc2ccc(N=C=O)cc2)cc1"
+  ],
+  "conditions": "1. CH₂O, H₃O⁺\n2. COCl₂",
+  "note": "In an established pathway, aniline and formaldehyde form an aminal that undergoes acid-catalyzed rearrangement through an aminobenzylaniline intermediate to give 4,4′-methylenedianiline. Phosgene converts each amino group to a carbamoyl chloride, which loses HCl to give the isocyanate.",
+  "chapter": 31,
+  "section_title": "Step-Growth Polymers",
+  "openstax": "31-4-step-growth-polymers",
+  "svg": "31-16-aniline-to-mdi.svg",
+  "rsk": "31-16-aniline-to-mdi.rsk",
+  "aspect": 4.115,
+  "hash": "bfe656dba48be995"
+ },
+ {
+  "id": "31-33-bisphenol-a-epichlorohydrin",
+  "section": "31.4",
+  "source": "Problem 31-33",
+  "title": "Bisphenol A + epichlorohydrin",
+  "reactants": [
+   "CC(C)(c1ccc(O)cc1)c1ccc(O)cc1",
+   "ClCC1CO1"
+  ],
+  "products": [
+   "CC(C)(c1ccc(OCC2CO2)cc1)c1ccc(OCC2CO2)cc1"
+  ],
+  "conditions": "NaOH",
+  "note": "Each phenoxide ion displaces chloride from epichlorohydrin by SN2, leaving the epoxide ring in place. The bis-epoxide shown is the shortest member of the epoxy prepolymer; the epoxide ends are what a triamine later opens to cross-link the resin.",
+  "chapter": 31,
+  "section_title": "Step-Growth Polymers",
+  "openstax": "31-4-step-growth-polymers",
+  "svg": "31-33-bisphenol-a-epichlorohydrin.svg",
+  "rsk": "31-33-bisphenol-a-epichlorohydrin.rsk",
+  "aspect": 4.384,
+  "hash": "491913c0f0c9f9b4"
+ },
+ {
+  "id": "31-19-cyclopentadiene-dimerization",
+  "section": "31.5",
+  "source": "Problem 31-19",
+  "title": "Dimerization of 1,3-cyclopentadiene",
+  "reactants": [
+   "C1=CCC=C1",
+   "C1=CCC=C1"
+  ],
+  "products": [
+   {
+    "smiles": "C1=C[C@H]2[C@@H](C1)[C@H]1C=C[C@@H]2C1",
+    "label": "+ enantiomer"
+   }
+  ],
+  "conditions": "Heat",
+  "note": "One cyclopentadiene acts as the diene and one double bond of the other as the dienophile in a Diels–Alder reaction. The endo transition state is preferred, so the cyclopentene ring of the product points away from the CH₂ bridge: endo-dicyclopentadiene.",
+  "chapter": 31,
+  "section_title": "Olefin Metathesis Polymerization",
+  "openstax": "31-5-olefin-metathesis-polymerization",
+  "svg": "31-19-cyclopentadiene-dimerization.svg",
+  "rsk": "31-19-cyclopentadiene-dimerization.rsk",
+  "aspect": 2.516,
+  "hash": "c9c1fd318d8b6a3d"
+ },
+ {
+  "id": "31-35-butanal-to-2-ethylhexanol",
+  "section": "31.7",
+  "source": "Problem 31-35",
+  "title": "2-Ethyl-1-hexanol from butanal",
+  "reactants": [
+   "CCCC=O"
+  ],
+  "products": [
+   {
+    "smiles": "CCCC[C@H](CC)CO",
+    "label": "+ enantiomer"
+   }
+  ],
+  "conditions": "1. NaOH, heat\n2. H₂ (2 equiv), Ni",
+  "note": "Base-catalyzed aldol condensation of two butanal molecules joins the α carbon of one to the carbonyl of the other and dehydrates the adduct to 2-ethyl-2-hexenal. Catalytic hydrogenation then reduces both the C=C and the C=O bonds.",
+  "chapter": 31,
+  "section_title": "Polymer Structure and Physical Properties",
+  "openstax": "31-7-polymer-structure-and-physical-properties",
+  "svg": "31-35-butanal-to-2-ethylhexanol.svg",
+  "rsk": "31-35-butanal-to-2-ethylhexanol.rsk",
+  "aspect": 3.327,
+  "hash": "bb8786f63eb9c79e"
+ }
+]

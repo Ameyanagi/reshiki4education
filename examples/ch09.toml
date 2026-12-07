@@ -1,0 +1,99 @@
+[[example]]
+id = "9-37-1-hexene-to-1-hexyne"
+section = "9.2"
+source = "Problem 9-37"
+title = "1-Hexene → 1-hexyne"
+reactants = ["C=CCCCC"]
+products = ["C#CCCCC"]
+conditions = "1. Br₂, CH₂Cl₂\n2. 3 NaNH₂, NH₃\n3. H₃O⁺"
+note = "Br₂ adds to give the vicinal dibromide 1,2-dibromohexane; strong base then removes HBr twice to form the triple bond. With a terminal alkyne a third equivalent of NaNH₂ is used up deprotonating it, so an aqueous acid workup returns the neutral alkyne."
+
+[[example]]
+id = "9-3-2cl2-1-pentyne"
+section = "9.3"
+source = "Problem 9-3"
+title = "2 Cl₂ + 1-pentyne"
+reactants = ["C#CCCC"]
+products = ["ClC(Cl)C(Cl)(Cl)CCC"]
+conditions = "2 Cl₂"
+note = "The first equivalent of Cl₂ adds across the triple bond to give a dichloroalkene; the second adds across that double bond, leaving two Cl atoms on each former sp carbon: 1,1,2,2-tetrachloropentane."
+
+[[example]]
+id = "9-3-hbr-ethynylcyclopentane"
+section = "9.3"
+source = "Problem 9-3"
+title = "HBr + ethynylcyclopentane"
+reactants = ["C#CC1CCCC1"]
+products = ["C=C(Br)C1CCCC1"]
+conditions = "1 equiv HBr"
+note = "One equivalent of HBr adds with Markovnikov orientation. Hydrogen goes to the terminal carbon and bromine to the carbon bonded to the ring, giving (1-bromovinyl)cyclopentane."
+
+[[example]]
+id = "9-4-hydration-4-octyne"
+section = "9.4"
+source = "Problem 9-4"
+title = "Hg²⁺-catalyzed hydration of 4-octyne"
+reactants = ["CCCC#CCCC"]
+products = ["CCCC(=O)CCCC"]
+conditions = "H₂O, H₂SO₄, HgSO₄"
+note = "Water adds to the triple bond to give an enol, which tautomerizes to the ketone. Because 4-octyne is symmetric, either orientation gives the same product, 4-octanone, instead of the mixture an unsymmetric internal alkyne would give."
+
+[[example]]
+id = "9-6-hydroboration-phenylacetylene"
+section = "9.4"
+source = "Problem 9-6"
+title = "Hydroboration–oxidation of phenylacetylene"
+reactants = ["C#Cc1ccccc1"]
+products = ["O=CCc1ccccc1"]
+conditions = "1. Sia₂BH, THF\n2. H₂O₂, NaOH"
+note = "Boron adds to the terminal carbon (the bulky disiamylborane, Sia₂BH, stops a second addition); oxidation gives an enol with OH on that terminal carbon, which tautomerizes to the aldehyde phenylacetaldehyde rather than the methyl ketone from Hg²⁺ hydration."
+
+[[example]]
+id = "9-32-lindlar-5-decyne"
+section = "9.5"
+source = "Problem 9-32"
+title = "H₂, Lindlar catalyst + 5-decyne"
+reactants = ["CCCCC#CCCCC"]
+products = ["CCCC/C=C\\CCCC"]
+conditions = "H₂, Lindlar catalyst"
+note = "The deactivated palladium catalyst stops after one equivalent of H₂, and both H atoms are delivered to the same face of the triple bond (syn), so the product is the cis alkene, (Z)-5-decene."
+
+[[example]]
+id = "9-32-li-nh3-5-decyne"
+section = "9.5"
+source = "Problem 9-32"
+title = "Li, NH₃ + 5-decyne"
+reactants = ["CCCCC#CCCCC"]
+products = ["CCCC/C=C/CCCC"]
+conditions = "Li, NH₃"
+note = "Dissolving-metal reduction adds electrons and protons one at a time; the vinylic radical and anion intermediates take the less crowded trans geometry, so the product is (E)-5-decene."
+
+[[example]]
+id = "9-31-alkylation-1-hexyne"
+section = "9.8"
+source = "Problem 9-31"
+title = "Alkylation of 1-hexyne with CH₃Br"
+reactants = ["C#CCCCC"]
+products = ["CC#CCCCC"]
+conditions = "1. NaNH₂, NH₃\n2. CH₃Br"
+note = "Amide ion removes the terminal alkyne H to make an acetylide anion, which displaces bromide from the methyl halide CH₃Br in an SN2 step, forming a new C–C bond: 2-heptyne."
+
+[[example]]
+id = "9-1-synthesis-cis-2-hexene"
+section = "9.9"
+source = "Worked Example 9.1"
+title = "Synthesis of cis-2-hexene from 1-pentyne"
+reactants = ["C#CCCC"]
+products = ["C/C=C\\CCC"]
+conditions = "1. NaNH₂, NH₃\n2. CH₃I, THF\n3. H₂, Lindlar catalyst"
+note = "Work backward: a cis alkene comes from Lindlar reduction of an internal alkyne, and 2-hexyne comes from alkylating the 1-pentyne anion with iodomethane."
+
+[[example]]
+id = "9-3-synthesis-5-methyl-1-hexanol"
+section = "9.9"
+source = "Worked Example 9.3"
+title = "Synthesis of 5-methyl-1-hexanol from acetylene"
+reactants = ["C#C"]
+products = ["CC(C)CCCCO"]
+conditions = "1. NaNH₂\n2. (CH₃)₂CHCH₂CH₂Br\n3. H₂, Lindlar catalyst\n4. BH₃\n5. H₂O₂, NaOH"
+note = "Work backward: a primary alcohol comes from non-Markovnikov hydroboration of a terminal alkene, the alkene from Lindlar reduction of 5-methyl-1-hexyne, and that alkyne from acetylide plus 1-bromo-3-methylbutane."

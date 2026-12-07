@@ -1,0 +1,109 @@
+[[example]]
+id = "22-20-butenol-tautomerization"
+section = "22.1"
+source = "Problem 22-20"
+title = "Enol → keto tautomerization"
+reactants = ["C/C=C(/C)O"]
+products = ["CCC(C)=O"]
+conditions = "H₃O⁺ catalyst, H₂O"
+note = "Acid protonates the alkene carbon that does not bear OH. The resulting oxonium ion loses its O–H proton to give the favored keto tautomer, 2-butanone."
+
+[[example]]
+id = "22-5-pentanone-to-pentenone"
+section = "22.3"
+source = "Problem 22-5"
+title = "3-Pentanone → 1-penten-3-one"
+reactants = ["CCC(=O)CC"]
+products = ["C=CC(=O)CC"]
+conditions = "1. Br₂, CH₃CO₂H\n2. Pyridine, heat"
+note = "Acid-catalyzed bromination through the enol puts one Br on an α carbon; pyridine then removes HBr by E2, leaving a C=C conjugated with the carbonyl."
+
+[[example]]
+id = "22-21-pinacolone-alpha-bromination"
+section = "22.3"
+source = "Problem 22-21"
+title = "α Bromination of 3,3-dimethyl-2-butanone"
+reactants = ["CC(=O)C(C)(C)C"]
+products = ["BrCC(=O)C(C)(C)C"]
+conditions = "Br₂, CH₃CO₂H"
+note = "Only the methyl side has α hydrogens (the tert-butyl carbon has none), so the enol can form only toward CH₃ and bromine ends up there."
+
+[[example]]
+id = "22-6-hvz-methyl-ester"
+section = "22.4"
+source = "Problem 22-6"
+title = "Hell–Volhard–Zelinskii, methanol workup"
+reactants = ["CCC(C)CC(=O)O"]
+products = ["COC(=O)C(Br)C(C)CC"]
+conditions = "1. Br₂, PBr₃\n2. CH₃OH"
+note = "PBr₃ makes the acid bromide, whose enol is brominated at the α carbon; methanol then attacks the reactive acyl bromide, giving the α-bromo methyl ester instead of the acid."
+
+[[example]]
+id = "22-42-acetophenone-iodoform"
+section = "22.6"
+source = "Problem 22-42"
+title = "Haloform reaction of acetophenone"
+reactants = ["CC(=O)c1ccccc1"]
+products = ["O=C([O-])c1ccccc1", "IC(I)I"]
+conditions = "I₂, NaOH, H₂O"
+note = "In base each iodination makes the remaining methyl hydrogens more acidic, so CH₃ becomes CI₃; hydroxide then adds to the carbonyl and expels ⁻CI₃, giving benzoate and iodoform."
+
+[[example]]
+id = "we-22-2-malonic-heptanoic-acid"
+section = "22.7"
+source = "Worked Example 22.2"
+title = "Malonic ester synthesis of heptanoic acid"
+reactants = ["CCCCCBr", "CCOC(=O)CC(=O)OCC"]
+products = ["CCCCCCC(=O)O"]
+conditions = "1. Na⁺ ⁻OEt\n2. H₃O⁺, heat"
+note = "The malonate enolate displaces bromide by SN2; hydrolysis and decarboxylation then leave CH₂CO₂H on the alkyl group, so the acid has two more carbons than the halide."
+
+[[example]]
+id = "we-22-3-acetoacetic-2-pentanone"
+section = "22.7"
+source = "Worked Example 22.3"
+title = "Acetoacetic ester synthesis of 2-pentanone"
+reactants = ["CCBr", "CCOC(=O)CC(C)=O"]
+products = ["CCCC(C)=O"]
+conditions = "1. Na⁺ ⁻OEt\n2. H₃O⁺, heat"
+note = "The doubly stabilized enolate is ethylated by SN2; hydrolysis gives a β-keto acid that loses CO₂, so the ethyl group gains a CH₂COCH₃ unit: a methyl ketone."
+
+[[example]]
+id = "we-22-4-lda-methylation-ester"
+section = "22.7"
+source = "Worked Example 22.4"
+title = "LDA alkylation of ethyl cyclohexanecarboxylate"
+reactants = ["CCOC(=O)C1CCCCC1"]
+products = ["CCOC(=O)C1(C)CCCCC1"]
+conditions = "1. LDA, THF\n2. CH₃I"
+note = "LDA, a strong hindered base, converts the ester completely to its enolate without adding to C=O; the enolate then attacks iodomethane, placing CH₃ on the α carbon."
+
+[[example]]
+id = "22-10-malonic-2-methylpentanoic-acid"
+section = "22.7"
+source = "Problem 22-10"
+title = "Dialkylation: 2-methylpentanoic acid"
+reactants = ["CCOC(=O)CC(=O)OCC"]
+products = [{ smiles = "CCCC(C)C(=O)O", label = "racemic" }]
+conditions = "1. Na⁺ ⁻OEt; CH₃CH₂CH₂Br\n2. Na⁺ ⁻OEt; CH₃I\n3. H₃O⁺, heat"
+note = "Malonic ester has two acidic α hydrogens, so it can be alkylated twice (propyl, then methyl) before hydrolysis and decarboxylation give the α-branched acid."
+
+[[example]]
+id = "22-22-pentanone-lda-benzylation"
+section = "22.7"
+source = "Problem 22-22"
+title = "LDA benzylation of 3-pentanone"
+reactants = ["CCC(=O)CC"]
+products = ["CCC(=O)C(C)Cc1ccccc1"]
+conditions = "1. LDA\n2. C₆H₅CH₂Br"
+note = "The two α positions of 3-pentanone are equivalent, so benzylation gives one constitutional product. The enolate displaces bromide from benzyl bromide by SN2, and alkylation at either face of the planar enolate gives a racemate."
+
+[[example]]
+id = "22-42-cyclopentanedione-methylation"
+section = "22.7"
+source = "Problem 22-42"
+title = "Methylation of 1,3-cyclopentanedione"
+reactants = ["O=C1CCC(=O)C1"]
+products = ["CC1C(=O)CCC1=O"]
+conditions = "1. Na⁺ ⁻OEt\n2. CH₃I"
+note = "The CH₂ between the two carbonyls is far more acidic than the others, so ethoxide forms that doubly stabilized enolate and methylation occurs at C2."

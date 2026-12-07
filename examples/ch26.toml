@@ -1,0 +1,59 @@
+[[example]]
+id = "26-5-valine-from-3-methylbutanoic-acid"
+section = "26.3"
+source = "Problem 26-5"
+title = "Valine by α-bromination and amination"
+reactants = ["CC(C)CC(=O)O"]
+products = ["CC(C)C(N)C(=O)O"]
+conditions = "1. Br₂, PBr₃\n2. H₂O\n3. NH₃ (excess)"
+note = "The Hell–Volhard–Zelinskii reaction brominates the α carbon, and ammonia displaces bromide by SN2. The achiral starting material and reagents provide no enantiomeric bias, so the valine is racemic."
+
+[[example]]
+id = "26-6-leucine-amidomalonate"
+section = "26.3"
+source = "Problem 26-6"
+title = "Amidomalonate synthesis of leucine"
+reactants = ["CCOC(=O)C(NC(C)=O)C(=O)OCC"]
+products = ["CC(C)CC(N)C(=O)O"]
+conditions = "1. NaOCH₂CH₃, ethanol\n2. (CH₃)₂CHCH₂Br\n3. H₃O⁺, heat"
+note = "The enolate of diethyl acetamidomalonate is alkylated by SN2 on 1-bromo-2-methylpropane, which supplies leucine's side chain. Hot acid then hydrolyzes the amide and both esters, and the malonic acid loses CO₂, giving racemic leucine."
+
+[[example]]
+id = "26-7-leucine-enantioselective-hydrogenation"
+section = "26.3"
+source = "Problem 26-7"
+title = "Enantioselective synthesis of (S)-leucine"
+reactants = ["CC(C)/C=C(\\NC(C)=O)C(=O)O"]
+products = ["CC(C)C[C@H](N)C(=O)O"]
+conditions = "1. H₂, [Rh((R,R)-DiPAMP)(COD)]⁺ BF₄⁻\n2. NaOH, H₂O"
+note = "The chiral rhodium–DiPAMP catalyst delivers H₂ to one face of the Z enamido acid, so almost only the S α carbon forms. Hydrolysis of the acetamide then frees the amino group."
+
+[[example]]
+id = "26-10-cysteine-iodoacetic-acid"
+section = "26.5"
+source = "Problem 26-10"
+title = "Iodoacetic acid + cysteine"
+reactants = ["N[C@@H](CS)C(=O)O"]
+products = ["N[C@@H](CSCC(=O)O)C(=O)O"]
+conditions = "ICH₂CO₂H"
+note = "The thiol sulfur is the best nucleophile in cysteine and displaces iodide by SN2, capping the side chain as an S-carboxymethyl thioether. The same reaction protects cysteine residues in a peptide before hydrolysis."
+
+[[example]]
+id = "26-45-edman-ile-leu-pro-phe"
+section = "26.6"
+source = "Problem 26-45"
+title = "Edman degradation of Ile-Leu-Pro-Phe"
+reactants = ["CC[C@H](C)[C@H](N)C(=O)N[C@@H](CC(C)C)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1ccccc1)C(=O)O"]
+products = ["CC[C@H](C)[C@@H]1NC(=S)N(c2ccccc2)C1=O", "CC(C)C[C@H](N)C(=O)N1CCC[C@H]1C(=O)N[C@@H](Cc1ccccc1)C(=O)O"]
+conditions = "1. C₆H₅N=C=S\n2. CF₃CO₂H\n3. H₃O⁺"
+note = "Phenyl isothiocyanate reacts only with the free N-terminal –NH₂, and acid then cuts off that one residue. The released piece rearranges to the phenylthiohydantoin of isoleucine, leaving the tripeptide Leu-Pro-Phe for the next cycle."
+
+[[example]]
+id = "26-40-valine-boc-protection"
+section = "26.7"
+source = "Problem 26-40"
+title = "Di-tert-butyl dicarbonate + valine"
+reactants = ["CC(C)[C@H](N)C(=O)O"]
+products = ["CC(C)[C@H](NC(=O)OC(C)(C)C)C(=O)O"]
+conditions = "[(CH₃)₃COCO]₂O, (CH₃CH₂)₃N"
+note = "The amino group attacks one carbonyl of the dicarbonate in a nucleophilic acyl substitution, giving the Boc carbamate. The –NH₂ is now protected for peptide coupling and can be freed later with CF₃CO₂H."

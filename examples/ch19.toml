@@ -1,0 +1,139 @@
+[[example]]
+id = "19-4d-methylcyclohexene-to-2-methylcyclohexanone"
+section = "19.2"
+source = "Problem 19-4"
+title = "1-Methylcyclohexene to 2-methylcyclohexanone"
+reactants = ["CC1=CCCCC1"]
+products = ["CC1CCCCC1=O"]
+conditions = "1. BH₃, THF\n2. H₂O₂, OH⁻\n3. Dess–Martin periodinane"
+note = "Hydroboration–oxidation installs OH at the less substituted alkene carbon. Dess–Martin oxidation of the resulting secondary alcohol gives racemic 2-methylcyclohexanone."
+
+[[example]]
+id = "19-7-chloral-hydrate"
+section = "19.5"
+source = "Problem 19-7"
+title = "Hydration of trichloroacetaldehyde"
+reactants = ["O=CC(Cl)(Cl)Cl"]
+products = ["OC(O)C(Cl)(Cl)Cl"]
+conditions = "H₂O"
+note = "The three electron-withdrawing chlorines make the carbonyl carbon very electrophilic and destabilize the C=O, so the equilibrium lies on the side of the gem diol (chloral hydrate)."
+
+[[example]]
+id = "19-57h-phenylacetaldehyde-cyanohydrin"
+section = "19.6"
+source = "Problem 19-57"
+title = "Cyanohydrin from phenylacetaldehyde"
+reactants = ["O=CCc1ccccc1"]
+products = [{ smiles = "N#C[C@H](O)Cc1ccccc1", label = "+ enantiomer" }]
+conditions = "HCN, KCN"
+note = "Cyanide ion adds to the aldehyde carbon and the alkoxide is protonated by HCN, giving the cyanohydrin and regenerating CN⁻; the new chirality center forms as a racemate."
+
+[[example]]
+id = "19-57d-phenylacetaldehyde-methylmagnesium-bromide"
+section = "19.7"
+source = "Problem 19-57"
+title = "CH₃MgBr + phenylacetaldehyde"
+reactants = ["O=CCc1ccccc1"]
+products = ["CC(O)Cc1ccccc1"]
+conditions = "1. CH₃MgBr, ether\n2. H₃O⁺"
+note = "The Grignard methyl adds to the aldehyde carbonyl carbon, and acid protonates the resulting alkoxide. Addition to either face of the planar aldehyde gives racemic 1-phenylpropan-2-ol after workup."
+
+[[example]]
+id = "we-19-1-3-pentanone-methylamine-imine"
+section = "19.8"
+source = "Worked Example 19.1"
+title = "Methylamine + 3-pentanone"
+reactants = ["CCC(=O)CC"]
+products = ["CCC(=NC)CC"]
+conditions = "CH₃NH₂, H⁺ catalyst"
+note = "A primary amine adds to the carbonyl and the carbinolamine loses water, so the C=O becomes C=N–CH₃: an imine."
+
+[[example]]
+id = "19-10-cyclohexanone-diethylamine-enamine"
+section = "19.8"
+source = "Problem 19-10"
+title = "Diethylamine + cyclohexanone"
+reactants = ["O=C1CCCCC1"]
+products = ["CCN(CC)C1=CCCCC1"]
+conditions = "(CH₃CH₂)₂NH, H⁺ catalyst"
+note = "A secondary amine has no second N–H to lose, so the iminium ion loses a proton from the neighboring carbon instead, giving an enamine."
+
+[[example]]
+id = "19-37a-tetralone-wolff-kishner"
+section = "19.9"
+source = "Problem 19-37"
+title = "Wolff–Kishner reduction of α-tetralone"
+reactants = ["O=C1CCCc2ccccc12"]
+products = ["c1ccc2c(c1)CCCC2"]
+conditions = "H₂NNH₂, KOH, diethylene glycol, heat"
+note = "The ketone forms a hydrazone, which base converts to a carbanion with loss of N₂; protonation leaves a CH₂ where the C=O was, giving tetralin."
+
+[[example]]
+id = "we-19-2-2-pentanone-propanediol-acetal"
+section = "19.10"
+source = "Worked Example 19.2"
+title = "1,3-Propanediol + 2-pentanone"
+reactants = ["CCCC(C)=O"]
+products = ["CCCC1(C)OCCCO1"]
+conditions = "HOCH₂CH₂CH₂OH, H⁺ catalyst"
+note = "Both OH groups of the diol replace the carbonyl oxygen, so the former carbonyl carbon ends up in a six-membered cyclic acetal (a 1,3-dioxane)."
+
+[[example]]
+id = "19-60b-ketone-reduction-with-aldehyde-protection"
+section = "19.10"
+source = "Problem 19-60"
+title = "Reducing a ketone in the presence of an aldehyde"
+reactants = ["CC(=O)CCCC=O"]
+products = ["CC(O)CCCC=O"]
+conditions = "1. HOCH₂CH₂OH (1 equiv), p-TsOH (cat.), toluene, remove H₂O\n2. NaBH₄, ethanol\n3. H₃O⁺"
+note = "A cyclic acetal protects the more reactive aldehyde during ketone reduction, and aqueous acid then removes the acetal to restore the aldehyde. The ketone can be reduced from either face, so the hydroxy aldehyde is racemic."
+
+[[example]]
+id = "we-19-3-3-pentanone-wittig"
+section = "19.11"
+source = "Worked Example 19.3"
+title = "Wittig route to 3-ethyl-2-pentene"
+reactants = ["CCC(=O)CC"]
+products = ["CCC(CC)=CC"]
+conditions = "(C₆H₅)₃P=CHCH₃"
+note = "The ylide carbon replaces the carbonyl oxygen, so the C=C forms exactly where the C=O was; the disubstituted alkene carbon comes from the ketone and the CHCH₃ end from the ylide."
+
+[[example]]
+id = "19-38-methoxymethylene-wittig-aldehyde"
+section = "19.11"
+source = "Problem 19-38"
+title = "Cyclohexanone to cyclohexanecarbaldehyde"
+reactants = ["O=C1CCCCC1"]
+products = ["O=CC1CCCCC1"]
+conditions = "1. (C₆H₅)₃P=CHOCH₃\n2. H₃O⁺"
+note = "The Wittig reaction forms an exocyclic enol ether. Aqueous acid hydrolyzes it to cyclohexanecarbaldehyde, whose formyl carbon comes from the ylide."
+
+[[example]]
+id = "19-18-phthalaldehyde-cannizzaro"
+section = "19.12"
+source = "Problem 19-18"
+title = "Intramolecular Cannizzaro reaction"
+reactants = ["O=Cc1ccccc1C=O"]
+products = ["O=C(O)c1ccccc1CO"]
+conditions = "1. NaOH, H₂O\n2. H₃O⁺"
+note = "Hydroxide adds to one aldehyde, and the resulting tetrahedral intermediate transfers hydride to the neighboring aldehyde. Proton transfer gives 2-(hydroxymethyl)benzoate, which is protonated during the acid workup."
+
+[[example]]
+id = "we-19-4-methylcyclopentenone-dipropylcuprate"
+section = "19.13"
+source = "Worked Example 19.4"
+title = "Lithium dipropylcopper + 2-methyl-2-cyclopentenone"
+reactants = ["CC1=CCCC1=O"]
+products = ["CCCC1CCC(=O)C1C"]
+conditions = "1. (CH₃CH₂CH₂)₂CuLi, ether\n2. H₃O⁺"
+note = "Diorganocopper reagents add 1,4: the propyl group goes to the β carbon, and protonating the enolate puts H on the α carbon, giving the saturated ketone."
+
+[[example]]
+id = "19-21-cyclohexenone-conjugate-cyanide"
+section = "19.13"
+source = "Problem 19-21"
+title = "HCN conjugate addition to 2-cyclohexenone"
+reactants = ["O=C1C=CCCC1"]
+products = ["N#CC1CCCC(=O)C1"]
+conditions = "HCN, KCN"
+note = "Cyanide attacks the β carbon to give an enolate, and net protonation at the α carbon restores the saturated ketone. Attack from either face of the enone gives racemic 3-cyanocyclohexanone."

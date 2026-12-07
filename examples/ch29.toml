@@ -1,0 +1,29 @@
+[[example]]
+id = "29-1-glycerol-phosphorylation"
+section = "29.2"
+source = "Problem 29-1"
+title = "Phosphorylation of glycerol by ATP"
+reactants = ["OCC(O)CO"]
+products = ["OC[C@@H](O)COP(=O)([O-])[O-]"]
+conditions = "Glycerol kinase\nATP → ADP"
+note = "A primary –OH of glycerol attacks the terminal phosphorus of ATP, transferring a phosphate group and leaving ADP. The enzyme picks one of the two identical-looking –CH₂OH groups, so a single enantiomer, sn-glycerol 3-phosphate (R), forms."
+
+[[example]]
+id = "29-41-lactate-oxidation-pyruvate"
+section = "29.6"
+source = "Problem 29-41"
+title = "NAD⁺ oxidation of lactate"
+reactants = ["C[C@H](O)C(=O)[O-]"]
+products = ["CC(=O)C(=O)[O-]"]
+conditions = "Lactate dehydrogenase\nNAD⁺ → NADH + H⁺"
+note = "This is the reverse of the reduction of pyruvate in oxygen-starved muscle. NAD⁺ accepts a hydride from the alcohol carbon of (S)-lactate while a base removes the O–H proton, giving the ketone pyruvate and NADH."
+
+[[example]]
+id = "29-15-leucine-transamination"
+section = "29.9"
+source = "Problem 29-15"
+title = "Transamination of leucine"
+reactants = ["CC(C)C[C@H]([NH3+])C(=O)[O-]"]
+products = ["CC(C)CC(=O)C(=O)[O-]"]
+conditions = "α-ketoglutarate, PLP, aminotransferase"
+note = "The amino group is passed through PLP to α-ketoglutarate, which becomes glutamate. The carbon skeleton is unchanged; the α carbon of leucine simply becomes a ketone, giving α-ketoisocaproate (4-methyl-2-oxopentanoate)."

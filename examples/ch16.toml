@@ -1,0 +1,129 @@
+[[example]]
+id = "16-4-benzene-d2so4"
+section = "16.2"
+source = "Problem 16-4"
+title = "D₂SO₄ + benzene"
+reactants = ["c1ccccc1"]
+products = ["[2H]c1c([2H])c([2H])c([2H])c([2H])c1[2H]"]
+conditions = "D₂SO₄"
+note = "D⁺ is the electrophile: it adds to the ring, and the carbocation intermediate can lose either H⁺ or D⁺. Repeating the exchange many times with a large excess of D₂SO₄ replaces all six ring hydrogens."
+
+[[example]]
+id = "we16-1-friedel-crafts-rearrangement"
+section = "16.3"
+source = "Worked Example 16.1"
+title = "Friedel–Crafts alkylation with 2-chloro-3-methylbutane"
+reactants = ["c1ccccc1", "CC(C)C(C)Cl"]
+products = ["CCC(C)(C)c1ccccc1"]
+conditions = "AlCl₃"
+note = "AlCl₃ gives a secondary carbocation, which shifts a hydride from the neighboring carbon to become tertiary. Benzene is alkylated by the rearranged tertiary cation, giving (2-methylbutan-2-yl)benzene."
+
+[[example]]
+id = "16-40-intramolecular-friedel-crafts"
+section = "16.3"
+source = "Problem 16-40"
+title = "Intramolecular Friedel–Crafts alkylation"
+reactants = ["CC(=O)c1ccc(CCCCCl)cc1"]
+products = [{ smiles = "CC(=O)c1ccc2CC[C@H](C)c2c1", label = "+ enantiomer" }]
+conditions = "AlCl₃"
+note = "AlCl₃ activates the terminal C–Cl bond, and a 1,2-hydride shift generates a secondary carbocation. Attack by the ring ortho to the tether closes a five-membered ring, and deprotonation restores aromaticity, giving the methyl-substituted indane as a racemate."
+
+[[example]]
+id = "16-41-gattermann-koch-toluene"
+section = "16.3"
+source = "Problem 16-41"
+title = "Gattermann–Koch formylation of toluene"
+reactants = ["Cc1ccccc1"]
+products = ["Cc1ccc(C=O)cc1"]
+conditions = "CO, HCl, CuCl/AlCl₃"
+note = "CO and HCl with the Lewis acid generate the formyl cation (HC≡O⁺), which substitutes like an acylium ion. The methyl group directs it ortho/para, and the para product dominates."
+
+[[example]]
+id = "we16-2-sulfonation-toluene"
+section = "16.4"
+source = "Worked Example 16.2"
+title = "Sulfonation of toluene"
+reactants = ["Cc1ccccc1"]
+products = ["Cc1ccc(S(=O)(=O)O)cc1", "Cc1ccccc1S(=O)(=O)O"]
+conditions = "SO₃, H₂SO₄"
+note = "The methyl group activates the ortho and para positions, so sulfonation gives mainly o- and p-toluenesulfonic acids. Their relative amounts depend on the reaction conditions."
+
+[[example]]
+id = "16-54-nitration-benzoic-acid"
+section = "16.4"
+source = "Problem 16-54(c)"
+title = "Nitration of benzoic acid"
+reactants = ["OC(=O)c1ccccc1"]
+products = ["OC(=O)c1cccc([N+](=O)[O-])c1"]
+conditions = "HNO₃, H₂SO₄"
+note = "The carboxyl group withdraws electrons by resonance, deactivating the ring and directing to the meta position, where the carbocation intermediate avoids a positive charge next to the carbonyl carbon."
+
+[[example]]
+id = "we16-3-bromination-p-methylbenzoic-acid"
+section = "16.5"
+source = "Worked Example 16.3"
+title = "Bromination of p-methylbenzoic acid"
+reactants = ["Cc1ccc(C(=O)O)cc1"]
+products = ["Cc1ccc(C(=O)O)cc1Br"]
+conditions = "Br₂, FeBr₃"
+note = "Methyl directs bromination ortho to itself, and carboxyl directs it meta to itself. Both groups favor the same two symmetry-equivalent sites, giving 3-bromo-4-methylbenzoic acid as the major product."
+
+[[example]]
+id = "16-51-sulfonation-2-4-dibromophenol"
+section = "16.5"
+source = "Problem 16-51(d)"
+title = "Sulfonation of 2,4-dibromophenol"
+reactants = ["Oc1ccc(Br)cc1Br"]
+products = ["Oc1c(Br)cc(Br)cc1S(=O)(=O)O"]
+conditions = "SO₃, H₂SO₄"
+note = "The strongly activating OH group controls the orientation. Its para position and one ortho position already carry bromine, so sulfonation goes to the remaining ortho carbon."
+
+[[example]]
+id = "16-39-4-chloropyridine-dimethylamine"
+section = "16.6"
+source = "Problem 16-39"
+title = "Dimethylamine + 4-chloropyridine"
+reactants = ["Clc1ccncc1"]
+products = ["CN(C)c1ccncc1"]
+conditions = "HN(CH₃)₂"
+note = "Dimethylamine attacks C4, forming a zwitterionic intermediate whose negative charge can delocalize onto the pyridine nitrogen. Chloride elimination restores aromaticity, and deprotonation of the incoming nitrogen gives neutral 4-(dimethylamino)pyridine."
+
+[[example]]
+id = "16-38-benzyne-furan"
+section = "16.7"
+source = "Problem 16-38"
+title = "Benzyne trapped by furan"
+reactants = ["O=C([O-])c1ccccc1[N+]#N", "c1ccoc1"]
+products = ["C1=C[C@H]2O[C@@H]1c1ccccc12"]
+conditions = "heat"
+note = "Heating benzenediazonium-2-carboxylate expels N₂ and CO₂ to form benzyne. Furan traps benzyne in a Diels–Alder reaction to give the oxygen-bridged tricyclic adduct."
+
+[[example]]
+id = "16-18-kmno4-4-tert-butyltoluene"
+section = "16.8"
+source = "Problem 16-18(b)"
+title = "KMnO₄ + 4-tert-butyltoluene"
+reactants = ["Cc1ccc(C(C)(C)C)cc1"]
+products = ["CC(C)(C)c1ccc(C(=O)O)cc1"]
+conditions = "KMnO₄, H₂O"
+note = "Side-chain oxidation needs a benzylic C–H. The methyl group has three and is oxidized to CO₂H; the tert-butyl group has none and survives untouched."
+
+[[example]]
+id = "16-53-h2-pd-2-nitroacetophenone"
+section = "16.9"
+source = "Problem 16-53(a)"
+title = "H₂/Pd + o-nitroacetophenone"
+reactants = ["CC(=O)c1ccccc1[N+](=O)[O-]"]
+products = ["CCc1ccccc1N"]
+conditions = "H₂, Pd"
+note = "Catalytic hydrogenation reduces the aryl ketone (a benzylic carbonyl) all the way to CH₂, and under the same conditions the nitro group is reduced to an amino group. The ring itself is not hydrogenated."
+
+[[example]]
+id = "we16-4-synthesis-4-bromo-2-nitrotoluene"
+section = "16.10"
+source = "Worked Example 16.4"
+title = "Synthesis of 4-bromo-2-nitrotoluene"
+reactants = ["c1ccccc1"]
+products = ["Cc1ccc(Br)cc1[N+](=O)[O-]"]
+conditions = "1. CH₃Cl, AlCl₃\n2. Br₂, FeBr₃ (separate para)\n3. HNO₃, H₂SO₄"
+note = "Methylate benzene first, then brominate toluene and isolate p-bromotoluene. Nitration favors substitution ortho to methyl, giving 4-bromo-2-nitrotoluene as the major regioisomer alongside 4-bromo-3-nitrotoluene."
