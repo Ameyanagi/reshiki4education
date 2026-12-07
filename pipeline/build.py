@@ -58,23 +58,25 @@ def transition_state(rid: str, spec: dict, rxn_dir: Path, work: Path, force: boo
     charge = ["--charge", str(spec.get("charge", 0)), *(["--alpb", spec["solvent"]] if "solvent" in spec else [])]
     bonds = [a for b in spec.get("form", []) for a in ("--form", b)]
     bonds += [a for b in spec.get("break", []) for a in ("--break", b)]
+    # `images`: NEB images for a search that needs a finer band; searches only, a refinement has no band.
+    search = [*bonds, *(["--images", str(spec["images"])] if "images" in spec else [])]
     commands = [
-        "reshiki --cli ts --reactant reactant.xyz " + " ".join(bonds + charge) + " --out-dir gfn2",
+        "reshiki --cli ts --reactant reactant.xyz " + " ".join(search + charge) + " --out-dir gfn2",
         "reshiki --cli ts --refine gxtb --from gfn2 " + " ".join(charge) + " --out-dir gxtb",
     ]
     if force:
         shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True, exist_ok=True)
     if spec.get("search") == "gxtb":  # the GFN2-xTB search fails or finds another path: search with g-xTB throughout
-        ends = ["--product", str(rxn_dir / "product.xyz")] if (rxn_dir / "product.xyz").exists() else bonds
+        ends = ["--product", str(rxn_dir / "product.xyz"), *search[len(bonds) :]] if (rxn_dir / "product.xyz").exists() else search
         if not (gxtb / "report.json").exists():
             shutil.rmtree(gxtb, ignore_errors=True)
             run(cli("ts", "--method", "gxtb", "--reactant", str(rxn_dir / "reactant.xyz"), *ends, *charge, "--out-dir", str(gxtb)))
-        shown = ["--product product.xyz"] if ends[0] == "--product" else bonds
+        shown = ["--product", "product.xyz", *ends[2:]] if ends[0] == "--product" else search
         return gxtb, ["reshiki --cli ts --method gxtb --reactant reactant.xyz " + " ".join(shown + charge) + " --out-dir gxtb"]
     if not (gfn2 / "report.json").exists():
         shutil.rmtree(gfn2, ignore_errors=True)
-        run(cli("ts", "--reactant", str(rxn_dir / "reactant.xyz"), *bonds, *charge, "--out-dir", str(gfn2)))
+        run(cli("ts", "--reactant", str(rxn_dir / "reactant.xyz"), *search, *charge, "--out-dir", str(gfn2)))
     if not (gxtb / "report.json").exists():
         shutil.rmtree(gxtb, ignore_errors=True)
         try:
@@ -192,7 +194,8 @@ def names(spec: dict) -> dict:
     def name(smiles: str) -> str:
         return json.loads(run(cli("name", "--smiles", smiles, "--json")))["value"]["name"]
 
-    return {side: [name(m["smiles"]) for m in spec["scheme"][f"{side}s"]] for side in ("reactant", "product")}
+    # A scheme entry may give its own `name` where ReShiki has none (ozone).
+    return {side: [m.get("name") or name(m["smiles"]) for m in spec["scheme"][f"{side}s"]] for side in ("reactant", "product")}
 
 
 def build(rid: str, mcp: Mcp, version: str, force: bool) -> dict:
@@ -264,7 +267,7 @@ def build(rid: str, mcp: Mcp, version: str, force: bool) -> dict:
     path = path_orbitals.build(irc, ts_frame, manifest["key_orbitals"], work / "path", lambda xyz: orbitals(xyz, charge, solvent))
     (out / "path-orbitals.json").write_text(json.dumps(path, separators=(",", ":"), ensure_ascii=False))
     ibo_path.write(out, work / "ibo", charge, lambda *args: run(cli(*args)), solvent)
-    manifest["commands"] += ibo_path.COMMANDS
+    manifest["commands"] += ibo_path.commands(charge, solvent)
     manifest |= {
         "mechanism": three("mechanism") if "mechanism" in drawn else None,
         "structures": structures,

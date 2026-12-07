@@ -20,10 +20,15 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-COMMANDS = [
-    "reshiki --cli ts --refine gxtb --ts ts.xyz --reactant reactant.xyz --product product.xyz --out-dir ibo",
-    "reshiki --cli path-orbitals --from ibo --json path-orbitals-ibo.json --coefficients",
-]
+
+
+def commands(charge: int, solvent: str | None) -> list[str]:
+    """The commands this module runs, as the page lists them."""
+    level = f"--charge {charge}" + (f" --alpb {solvent}" if solvent else "")
+    return [
+        f"reshiki --cli ts --refine gxtb --ts ts.xyz --reactant reactant.xyz --product product.xyz {level} --out-dir ibo",
+        "reshiki --cli path-orbitals --from ibo --json path-orbitals-ibo.json --coefficients",
+    ]
 
 
 def read_xyz(path: Path) -> list[tuple[list[str], np.ndarray]]:
@@ -120,5 +125,6 @@ if __name__ == "__main__":
         write(out, ROOT / "work" / rid / "ibo", spec.get("charge", 0), lambda *a: build.run(build.cli(*a)), spec.get("solvent"))
         manifest = json.loads((out / "manifest.json").read_text())
         manifest["ibo_path"] = "ibo-path.json"
-        manifest["commands"] = [c for c in manifest["commands"] if c not in COMMANDS] + COMMANDS
+        mine = commands(spec.get("charge", 0), spec.get("solvent"))
+        manifest["commands"] = [c for c in manifest["commands"] if "--out-dir ibo" not in c and "--from ibo" not in c] + mine
         (out / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False))

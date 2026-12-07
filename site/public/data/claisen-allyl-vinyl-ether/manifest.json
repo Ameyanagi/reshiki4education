@@ -363,7 +363,7 @@
  "commands": [
   "reshiki --cli ts --reactant reactant.xyz --form 1-6 --break 3-4 --charge 0 --out-dir gfn2",
   "reshiki --cli ts --refine gxtb --from gfn2 --charge 0 --out-dir gxtb",
-  "reshiki --cli ts --refine gxtb --ts ts.xyz --reactant reactant.xyz --product product.xyz --out-dir ibo",
+  "reshiki --cli ts --refine gxtb --ts ts.xyz --reactant reactant.xyz --product product.xyz --charge 0 --out-dir ibo",
   "reshiki --cli path-orbitals --from ibo --json path-orbitals-ibo.json --coefficients"
  ],
  "mechanism": {
