@@ -5,7 +5,7 @@ import { atomShare, orbitalLabel } from "./orbitals.js";
 import { cached, cancelBackground, orbitalMesh } from "./orbital-client.js";
 import { GEOMS, GEOM_NAMES, GEOM_TITLES, byCharacter, dataUrl, esc, letter, minus, niceTicks, num, shortName } from "./chem.js";
 import { onThemeChange, reducedMotion } from "./dom.js";
-import { createStage, createView, PAIRS } from "./stage.js";
+import { bindLook, createStage, createView, PAIRS } from "./stage.js";
 import { figures as setupFigures } from "./figures.js";
 
 const $ = (id) => document.getElementById(id);
@@ -519,6 +519,7 @@ function explorer(root, mode) {
 
   el("grid").hidden = false;
   const stage = createStage(el("viewer"), view);
+  bindLook(root, view);
   renderStations();
   if (mode === "ibo") {
     // Start with the localized orbitals that move electrons (at least 0.1 e; up to three).

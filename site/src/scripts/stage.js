@@ -36,12 +36,13 @@ void main() {
 const FRAGMENT = `
 uniform vec3 base;
 uniform vec2 ramp;
+uniform float alpha;
 varying vec3 vNormal;
 void main() {
   float u = clamp(dot(normalize(vNormal), normalize(vec3(-0.38, 0.42, 0.82))), 0.0, 1.0);
   float l = 0.35 + 0.65 * u;
   vec3 c = l < 0.6 ? mix(base, vec3(0.0), (0.6 - l) / 0.6 * ramp.x) : mix(base, vec3(1.0), (l - 0.6) / 0.4 * ramp.y);
-  gl_FragColor = vec4(c, 1.0);
+  gl_FragColor = vec4(c, alpha);
 }`;
 // The outline is the shape's back faces pushed out along their normals by a fixed width on screen.
 const OUTLINE_VERTEX = `
@@ -57,9 +58,27 @@ const OUTLINE_FRAGMENT = `uniform vec3 color; void main() { gl_FragColor = vec4(
 
 const unit = (rgb) => new THREE.Vector3(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255);
 
-// What several stages share so they turn and zoom together: rotation, zoom and framing.
+// What several stages share so they turn and zoom together: rotation, zoom and framing, and how the
+// orbital is drawn (`look`: a solid surface, a mesh or none, at an opacity from 0 to 1).
 export function createView() {
-  return { quaternion: new THREE.Quaternion(), zoom: 1, radius: 5, centre: new THREE.Vector3(), stages: new Set() };
+  return { quaternion: new THREE.Quaternion(), zoom: 1, radius: 5, centre: new THREE.Vector3(), stages: new Set(), look: { style: "surface", alpha: 1 } };
+}
+
+// The explorer's "Show" buttons and opacity slider (Explorer.astro) set the look of every stage in `view`.
+export function bindLook(section, view) {
+  const el = (name) => section.querySelector(`[data-el="${name}"]`);
+  const buttons = el("look")?.querySelectorAll("button[data-style]") ?? [];
+  const alpha = el("alpha");
+  const sync = () => {
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.style === view.look.style)));
+    alpha.disabled = view.look.style === "none";
+    el("iso").disabled = view.look.style === "none";
+    el("alphaValue").textContent = `${Math.round(view.look.alpha * 100)}%`;
+    view.stages.forEach((s) => s.restyle());
+  };
+  buttons.forEach((b) => b.addEventListener("click", () => { view.look.style = b.dataset.style; sync(); }));
+  alpha?.addEventListener("input", () => { view.look.alpha = Number(alpha.value); sync(); });
+  if (alpha) sync();
 }
 
 export function createStage(element, view = createView()) {
@@ -84,7 +103,7 @@ export function createStage(element, view = createView()) {
     const key = rgb.join() + ramp.join();
     if (!materials.has(key))
       materials.set(key, new THREE.ShaderMaterial({ vertexShader: VERTEX, fragmentShader: FRAGMENT,
-        uniforms: { base: { value: unit(rgb) }, ramp: { value: new THREE.Vector2(...ramp) } } }));
+        uniforms: { base: { value: unit(rgb) }, ramp: { value: new THREE.Vector2(...ramp) }, alpha: { value: 1 } } }));
     return materials.get(key);
   };
   const outline = (width) => new THREE.ShaderMaterial({ vertexShader: OUTLINE_VERTEX, fragmentShader: OUTLINE_FRAGMENT,
@@ -137,9 +156,22 @@ export function createStage(element, view = createView()) {
     mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), axis.normalize());
   }
 
-  function drawSurface() {
-    for (const child of lobes.children) child.geometry.dispose();
+  // A lobe's material for the current look: see-through below full opacity (no outline then, as it would
+  // show through), a mesh as the surface's triangle edges.
+  const lobeMaterial = (rgb) => {
+    const { style, alpha } = view.look;
+    return new THREE.ShaderMaterial({ vertexShader: VERTEX, fragmentShader: FRAGMENT, wireframe: style === "mesh",
+      transparent: alpha < 1, depthWrite: alpha >= 1,
+      uniforms: { base: { value: unit(rgb) }, ramp: { value: new THREE.Vector2(0.28, 0.5) }, alpha: { value: alpha } } });
+  };
+  function clearLobes() {
+    for (const child of lobes.children) { child.geometry.dispose(); child.material.dispose(); }
     lobes.clear();
+  }
+  function drawSurface() {
+    clearLobes();
+    lobes.visible = view.look.style !== "none";
+    const edge = view.look.style === "surface" && view.look.alpha >= 1 ? lobeOutline : undefined;
     const phases = PHASES[theme()];
     for (const { mesh, pair } of surfaces) [mesh.pos, mesh.neg].forEach((part, k) => {
       if (!part.faces.length) return;
@@ -148,7 +180,7 @@ export function createStage(element, view = createView()) {
       geometry.setAttribute("position", new THREE.BufferAttribute(part.vertices, 3));
       geometry.setAttribute("normal", new THREE.BufferAttribute(part.normals, 3));
       geometry.setIndex(new THREE.BufferAttribute(part.faces, 1));
-      add(lobes, geometry, shaded(colors[k], [0.28, 0.5]), lobeOutline);
+      add(lobes, geometry, lobeMaterial(colors[k]), edge);
     });
   }
 
@@ -269,13 +301,15 @@ export function createStage(element, view = createView()) {
       requestAnimationFrame(step);
     },
     retheme() { drawAtoms(); drawSurface(); },
+    restyle() { drawSurface(); render(); },
+    view,
     render,
     draw,
     refresh() { frame(); render(); },
     dispose() {
       view.stages.delete(api);
       resized.disconnect();
-      for (const child of lobes.children) child.geometry.dispose();
+      clearLobes();
       renderer.dispose();
       canvas.remove();
     },

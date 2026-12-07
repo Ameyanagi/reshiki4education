@@ -4,7 +4,7 @@ import { orbitalLabel } from "./orbitals.js";
 import { orbitalMesh } from "./orbital-client.js";
 import { dataUrl, esc, letter, num } from "./chem.js";
 import { onThemeChange, reducedMotion } from "./dom.js";
-import { createStage } from "./stage.js";
+import { bindLook, createStage } from "./stage.js";
 import { figures } from "./figures.js";
 
 const root = document.getElementById("page");
@@ -27,6 +27,7 @@ async function explorer(section) {
   const stage = createStage(el("viewer"));
   stage.setAtoms(orb.atoms);
   stage.orient(orb.atoms, manifest.view);
+  bindLook(section, stage.view);
 
   // The orbitals of the energy figure, highest first, as a level diagram reads.
   const top = Math.max(orb.homo + 1, ...keys.map((k) => k.index));

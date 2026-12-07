@@ -107,7 +107,7 @@ figcaption p { margin: 0; }
   .stations { order: 1; margin-top: 0.75rem; }
   .chart { order: 2; }
   .readout { order: 3; min-height: 0; }
-  .iso { order: 4; }
+  .surface-controls { order: 4; }
   .ibos, .tracks { order: 5; }
   .chart-note { order: 6; }
 }
@@ -139,6 +139,14 @@ figcaption p { margin: 0; }
 .iso { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; margin-top: 0.75rem; font-size: 0.8125rem; color: var(--muted); }
 .iso output { font-variant-numeric: tabular-nums; color: var(--ink); }
 .iso input { flex: 0 1 11rem; accent-color: var(--select); margin: 0; }
+.iso input:disabled { opacity: 0.4; }
+.surface-controls .iso { margin-top: 0.5rem; }
+.surface-controls .iso > span { min-width: 9.5rem; }
+.look { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; margin-top: 0.75rem; font-size: 0.8125rem; color: var(--muted); }
+.look .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: var(--r-control); overflow: hidden; }
+.look .seg button { font: inherit; color: var(--ink); background: var(--surface); border: 0; padding: 0.4rem 0.65rem; min-height: 2rem; }
+.look .seg button + button { border-left: 1px solid var(--rule); }
+.look .seg button[aria-pressed="true"] { background: var(--select); color: var(--surface); }
 
 /* Stations: reactant, transition state, product */
 .stations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
