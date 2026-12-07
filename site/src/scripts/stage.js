@@ -61,7 +61,7 @@ const unit = (rgb) => new THREE.Vector3(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255
 // What several stages share so they turn and zoom together: rotation, zoom and framing, and how the
 // orbital is drawn (`look`: a solid surface, a mesh or none, at an opacity from 0 to 1).
 export function createView() {
-  return { quaternion: new THREE.Quaternion(), zoom: 1, radius: 5, centre: new THREE.Vector3(), stages: new Set(), look: { style: "surface", alpha: 1 } };
+  return { quaternion: new THREE.Quaternion(), zoom: 1, radius: 5, centre: new THREE.Vector3(), stages: new Set(), look: { style: "surface", alpha: 0.8 } };
 }
 
 // The explorer's "Show" buttons and opacity slider (Explorer.astro) set the look of every stage in `view`.
