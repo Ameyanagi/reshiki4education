@@ -1,0 +1,419 @@
+{
+ "id": "hydride-shift-3-methyl-2-butyl-cation",
+ "title": "1,2-Hydride shift: 3-methyl-2-butyl cation",
+ "order": 30,
+ "chapter": 7,
+ "section": "7.11",
+ "section_title": "Evidence for the Mechanism of Electrophilic Additions: Carbocation Rearrangements",
+ "openstax": "7-11-evidence-for-the-mechanism-of-electrophilic-additions-carbocation-rearrangements",
+ "summary": "Protonating 3-methyl-1-butene with HCl gives a secondary carbocation, which rearranges before chloride can add. A hydrogen on the neighbouring carbon moves over to the positive carbon, taking its bonding electron pair with it (a hydride shift), and the positive charge ends up on the carbon that lost the hydrogen: a secondary cation becomes the more stable tertiary 2-methyl-2-butyl cation. The shift is one step with almost no barrier, 1.6 kcal/mol, and the tertiary cation lies 11.2 kcal/mol lower.",
+ "look_for": [
+  "In the secondary cation the C3–H bond is already lined up with the empty p orbital of C2 (H–C3–C2–CH₃ dihedral 100°): the C–H bond is longer than usual (1.12 Å), and the hydrogen leans toward C2 (C2–C3–H 89°, C2···H 1.80 Å). This is hyperconjugation, and it starts the shift.",
+  "At the TS the hydrogen bridges the two carbons (C2–H 1.40 Å, C3–H 1.27 Å): two electrons hold three atoms together, and the positive charge is shared by C2 and C3.",
+  "The localized orbitals show the hydride's electron pair travelling with it: the C3–H σ bond becomes the C2–H σ bond, and at the TS that one pair spans C2, H and C3.",
+  "The cationic carbon is planar at both ends: C2 in the reactant and C3 in the product (bond angles adding to 360°), and its empty p orbital is the LUMO each time.",
+  "Play the path: the hydrogen travels 1.6 Å from C3 to C2 while none of the five carbons moves more than 0.3 Å, and C2–C3 stays a single bond throughout (1.43 Å, 1.41 Å at the TS, 1.45 Å)."
+ ],
+ "also": [],
+ "gas_phase_note": "Gas phase. In solution the cation is solvated and paired with chloride; in implicit water (ALPB) g-xTB gives nearly the same numbers (barrier 1.8 kcal/mol, the tertiary cation 10.7 kcal/mol lower). The reactant is the conformer with a C–H bond in line with the empty p orbital, the one from which the hydrogen can move.",
+ "charge": 1,
+ "changing_bonds": [
+  [
+   9,
+   1
+  ],
+  [
+   9,
+   2
+  ]
+ ],
+ "reacting_atoms": [
+  1,
+  2,
+  9
+ ],
+ "key_orbitals": [
+  {
+   "geometry": "reactant",
+   "orbital": "LUMO",
+   "caption": "The empty p orbital of the secondary cation, 67 % on C2, with 11 % on the hydrogen that will move"
+  },
+  {
+   "geometry": "ts",
+   "orbital": "LUMO",
+   "caption": "The empty orbital shared by C2 (54 %) and C3 (27 %): the positive charge is moving"
+  },
+  {
+   "geometry": "product",
+   "orbital": "LUMO",
+   "caption": "The empty p orbital of the tertiary cation, 64 % on C3"
+  }
+ ],
+ "level": "g-xTB, gas phase",
+ "solvent": null,
+ "energies_kcal": {
+  "reactant": 0,
+  "ts": 1.58,
+  "product": -11.19
+ },
+ "barrier_kcal": {
+  "forward": 1.58,
+  "reverse": 12.77
+ },
+ "imaginary_cm1": -727.6,
+ "irc_kcal": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0.001,
+  0.001,
+  0.001,
+  0.002,
+  0.002,
+  0.003,
+  0.005,
+  0.007,
+  0.008,
+  0.01,
+  0.011,
+  0.015,
+  0.018,
+  0.02,
+  0.022,
+  0.025,
+  0.03,
+  0.041,
+  0.05,
+  0.057,
+  0.061,
+  0.065,
+  0.067,
+  0.068,
+  0.07,
+  0.074,
+  0.105,
+  0.149,
+  0.202,
+  0.265,
+  0.339,
+  0.433,
+  0.556,
+  0.723,
+  0.941,
+  1.202,
+  1.452,
+  1.582,
+  1.432,
+  0.874,
+  -0.102,
+  -1.37,
+  -2.761,
+  -4.133,
+  -5.393,
+  -6.482,
+  -7.37,
+  -8.052,
+  -8.547,
+  -8.897,
+  -9.157,
+  -9.374,
+  -9.567,
+  -9.714,
+  -9.758,
+  -9.781,
+  -9.814,
+  -9.862,
+  -9.933,
+  -10.03,
+  -10.161,
+  -10.295,
+  -10.428,
+  -10.542,
+  -10.592,
+  -10.649,
+  -10.727,
+  -10.818,
+  -10.881,
+  -10.904,
+  -10.914,
+  -10.928,
+  -10.947,
+  -10.971,
+  -11.005,
+  -11.031,
+  -11.052,
+  -11.06,
+  -11.065,
+  -11.071,
+  -11.08,
+  -11.09,
+  -11.094,
+  -11.097,
+  -11.1,
+  -11.105,
+  -11.113,
+  -11.122,
+  -11.126,
+  -11.13,
+  -11.135,
+  -11.143,
+  -11.153,
+  -11.166,
+  -11.175,
+  -11.185,
+  -11.197,
+  -11.211,
+  -11.22,
+  -11.224,
+  -11.225,
+  -11.227,
+  -11.229,
+  -11.232,
+  -11.235,
+  -11.237,
+  -11.238,
+  -11.24,
+  -11.243,
+  -11.246,
+  -11.249,
+  -11.251,
+  -11.252,
+  -11.252,
+  -11.253,
+  -11.254,
+  -11.255,
+  -11.257,
+  -11.258,
+  -11.259,
+  -11.259,
+  -11.259,
+  -11.259,
+  -11.26,
+  -11.26,
+  -11.26,
+  -11.26,
+  -11.26,
+  -11.26,
+  -11.26,
+  -11.26,
+  -11.26,
+  -11.26,
+  -11.26,
+  -11.26,
+  -11.26,
+  -11.26,
+  -11.26,
+  -11.261,
+  -11.261,
+  -11.261,
+  -11.261,
+  -11.261,
+  -11.261,
+  -11.261,
+  -11.261,
+  -11.261,
+  -11.261,
+  -11.261,
+  -11.261,
+  -11.261
+ ],
+ "reshiki_version": "0.17.1-nightly.20261207.47723050465.1",
+ "engine": "axtb 0.2.0",
+ "commands": [
+  "reshiki --cli ts --reactant reactant.xyz --form 10-2 --break 10-3 --charge 1 --out-dir gfn2",
+  "reshiki --cli ts --refine gxtb --from gfn2 --charge 1 --out-dir gxtb",
+  "reshiki --cli ts --refine gxtb --ts ts.xyz --reactant reactant.xyz --product product.xyz --charge 1 --out-dir ibo",
+  "reshiki --cli path-orbitals --from ibo --json path-orbitals-ibo.json --coefficients"
+ ],
+ "mechanism": {
+  "svg": "mechanism.svg",
+  "png": "mechanism.png",
+  "rsk": "mechanism.rsk"
+ },
+ "structures": {
+  "reactant": "reactant-2d.svg",
+  "ts": "ts-2d.svg",
+  "product": "product-2d.svg"
+ },
+ "names": {
+  "reactant": [
+   "3-methylbutan-2-ylium"
+  ],
+  "product": [
+   "2-methylbutan-2-ylium"
+  ]
+ },
+ "path_orbitals": "path-orbitals.json",
+ "ibo_path": "ibo-path.json",
+ "figures": {
+  "profile": {
+   "svg": "profile.svg",
+   "png": "profile.png",
+   "rsk": "profile.rsk"
+  },
+  "mo": {
+   "reactant": {
+    "svg": "mo-reactant.svg",
+    "png": "mo-reactant.png",
+    "rsk": "mo-reactant.rsk"
+   },
+   "ts": {
+    "svg": "mo-ts.svg",
+    "png": "mo-ts.png",
+    "rsk": "mo-ts.rsk"
+   },
+   "product": {
+    "svg": "mo-product.svg",
+    "png": "mo-product.png",
+    "rsk": "mo-product.rsk"
+   },
+   "status": "axis-unverified"
+  },
+  "orbitals": [
+   {
+    "geometry": "reactant",
+    "orbital": "LUMO",
+    "caption": "The empty p orbital of the secondary cation, 67 % on C2, with 11 % on the hydrogen that will move",
+    "svg": "orbital-reactant-lumo.svg",
+    "png": "orbital-reactant-lumo.png",
+    "aspect": 1.18
+   },
+   {
+    "geometry": "ts",
+    "orbital": "LUMO",
+    "caption": "The empty orbital shared by C2 (54 %) and C3 (27 %): the positive charge is moving",
+    "svg": "orbital-ts-lumo.svg",
+    "png": "orbital-ts-lumo.png",
+    "aspect": 1.18
+   },
+   {
+    "geometry": "product",
+    "orbital": "LUMO",
+    "caption": "The empty p orbital of the tertiary cation, 64 % on C3",
+    "svg": "orbital-product-lumo.svg",
+    "png": "orbital-product-lumo.png",
+    "aspect": 1.18
+   }
+  ],
+  "ibo": {
+   "pictures": [
+    {
+     "caption": "σ C3–H10 → σ C2–H10, reactant",
+     "svg": "ibo-0-reactant.svg",
+     "png": "ibo-0-reactant.png",
+     "aspect": 1.322
+    },
+    {
+     "caption": "σ C3–H10 → σ C2–H10, transition state",
+     "svg": "ibo-0-ts.svg",
+     "png": "ibo-0-ts.png",
+     "aspect": 1.322
+    },
+    {
+     "caption": "σ C3–H10 → σ C2–H10, product",
+     "svg": "ibo-0-product.svg",
+     "png": "ibo-0-product.png",
+     "aspect": 1.322
+    },
+    {
+     "caption": "σ C1–H7, reactant",
+     "svg": "ibo-1-reactant.svg",
+     "png": "ibo-1-reactant.png",
+     "aspect": 1.322
+    },
+    {
+     "caption": "σ C1–H7, transition state",
+     "svg": "ibo-1-ts.svg",
+     "png": "ibo-1-ts.png",
+     "aspect": 1.322
+    },
+    {
+     "caption": "σ C1–H7, product",
+     "svg": "ibo-1-product.svg",
+     "png": "ibo-1-product.png",
+     "aspect": 1.322
+    },
+    {
+     "caption": "σ C2–C3, reactant",
+     "svg": "ibo-2-reactant.svg",
+     "png": "ibo-2-reactant.png",
+     "aspect": 1.322
+    },
+    {
+     "caption": "σ C2–C3, transition state",
+     "svg": "ibo-2-ts.svg",
+     "png": "ibo-2-ts.png",
+     "aspect": 1.322
+    },
+    {
+     "caption": "σ C2–C3, product",
+     "svg": "ibo-2-product.svg",
+     "png": "ibo-2-product.png",
+     "aspect": 1.322
+    }
+   ]
+  }
+ },
+ "files": [
+  "scheme.png",
+  "scheme.svg",
+  "scheme.rsk",
+  "mechanism.png",
+  "mechanism.svg",
+  "mechanism.rsk",
+  "profile.png",
+  "profile.svg",
+  "profile.rsk",
+  "mo-reactant.png",
+  "mo-reactant.svg",
+  "mo-reactant.rsk",
+  "mo-ts.png",
+  "mo-ts.svg",
+  "mo-ts.rsk",
+  "mo-product.png",
+  "mo-product.svg",
+  "mo-product.rsk",
+  "reactant-2d.svg",
+  "ts-2d.svg",
+  "product-2d.svg",
+  "input.xyz",
+  "reactant.xyz",
+  "ts.xyz",
+  "product.xyz",
+  "irc.xyz",
+  "path-orbitals.json",
+  "orbital-reactant-lumo.svg",
+  "orbital-reactant-lumo.png",
+  "orbital-ts-lumo.svg",
+  "orbital-ts-lumo.png",
+  "orbital-product-lumo.svg",
+  "orbital-product-lumo.png",
+  "ibo-0-reactant.svg",
+  "ibo-0-reactant.png",
+  "ibo-0-ts.svg",
+  "ibo-0-ts.png",
+  "ibo-0-product.svg",
+  "ibo-0-product.png",
+  "ibo-1-reactant.svg",
+  "ibo-1-reactant.png",
+  "ibo-1-ts.svg",
+  "ibo-1-ts.png",
+  "ibo-1-product.svg",
+  "ibo-1-product.png",
+  "ibo-2-reactant.svg",
+  "ibo-2-reactant.png",
+  "ibo-2-ts.svg",
+  "ibo-2-ts.png",
+  "ibo-2-product.svg",
+  "ibo-2-product.png"
+ ]
+}

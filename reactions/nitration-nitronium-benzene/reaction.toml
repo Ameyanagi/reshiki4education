@@ -1,0 +1,47 @@
+title = "Nitration: nitronium ion + benzene"
+order = 31
+chapter = 16
+section = "16.2"
+section_title = "Other Aromatic Substitutions"
+openstax = "16-2-other-aromatic-substitutions"
+also = [{ section = "16.1", title = "Electrophilic Aromatic Substitution Reactions: Bromination", openstax = "16-1-electrophilic-aromatic-substitution-reactions-bromination" }]
+charge = 1
+solvent = "water"
+# GFN2-xTB loses the saddle mode; g-xTB finds it between the π complex and the σ complex of product.xyz.
+search = "gxtb"
+form = ["1-13"]
+break = []
+summary = """
+The first and slow step of aromatic nitration: the nitronium ion, NO₂⁺, takes a pair of π electrons from the benzene ring \
+and bonds to one carbon. The ring loses its aromaticity, and the positive charge spreads over the three carbons ortho and para \
+to the new C–N bond in the carbocation intermediate (σ complex, or arenium ion). \
+In the second step, not computed here, a base removes the H⁺ from the sp³ carbon and restores the aromatic ring, giving nitrobenzene. \
+The calculation is in implicit water (ALPB).\
+"""
+look_for = [
+  "The reactant is a π complex: linear NO₂⁺ (O–N–O 180°) sits 3.05 Å above the centre of the ring, equally far (3.35 Å) from all six carbons.",
+  "NO₂⁺ has to bend to accept the electron pair: O–N–O closes from 180° to 148° at the TS (C1···N 2.16 Å) and to 125° in the σ complex, where the N–O bonds have lengthened from 1.09 to 1.20 Å.",
+  "In the σ complex the ring bonds alternate like a pentadienyl cation (C1–C2 1.45, C2–C3 1.36, C3–C4 1.40 Å), and its LUMO is the empty orbital on C2, C4 and C6 (25 %, 31 %, 25 %): the three resonance forms the textbook draws.",
+  "C1 is sp³ in the σ complex, and its C–H bond stands almost perpendicular to the ring (79°), lined up with the ring's π system: this is the hydrogen a base removes in the next step.",
+]
+gas_phase_note = "In the gas phase (g-xTB) the π complex is not a minimum: as it relaxes, NO₂⁺ bends and slides onto a ring carbon with no barrier. In implicit water there is a barrier, shown here, and the σ complex lies 2.3 kcal/mol below the π complex."
+
+[scheme]
+conditions = ""
+reactants = [{ smiles = "c1ccccc1", label = "" }, { smiles = "O=[N+]=O", label = "", name = "nitronium ion" }]
+products = [{ smiles = "O=[N+]([O-])C1C=CC=C[CH+]1", label = "", name = "6-nitrocyclohexa-2,4-dien-1-ylium" }]
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "HOMO−1"
+caption = "Benzene π, one of the two highest occupied orbitals, largest on C1 and C4 (33 % each): the electron donor"
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "LUMO"
+caption = "π* of NO₂⁺, 50 % on nitrogen: the electron acceptor"
+
+[[key_orbitals]]
+geometry = "product"
+orbital = "LUMO"
+caption = "The σ complex's empty orbital on C2, C4 and C6 (25 %, 31 %, 25 %), ortho and para to the new C–N bond"

@@ -1,0 +1,49 @@
+title = "1,2-Hydride shift: 3-methyl-2-butyl cation"
+order = 30
+chapter = 7
+section = "7.11"
+section_title = "Evidence for the Mechanism of Electrophilic Additions: Carbocation Rearrangements"
+openstax = "7-11-evidence-for-the-mechanism-of-electrophilic-additions-carbocation-rearrangements"
+charge = 1
+form = ["10-2"]
+break = ["10-3"]
+summary = """
+Protonating 3-methyl-1-butene with HCl gives a secondary carbocation, which rearranges before chloride can add. \
+A hydrogen on the neighbouring carbon moves over to the positive carbon, taking its bonding electron pair with it \
+(a hydride shift), and the positive charge ends up on the carbon that lost the hydrogen: a secondary cation \
+becomes the more stable tertiary 2-methyl-2-butyl cation. \
+The shift is one step with almost no barrier, 1.6 kcal/mol, and the tertiary cation lies 11.2 kcal/mol lower.\
+"""
+look_for = [
+  "In the secondary cation the C3–H bond is already lined up with the empty p orbital of C2 (H–C3–C2–CH₃ dihedral 100°): the C–H bond is longer than usual (1.12 Å), and the hydrogen leans toward C2 (C2–C3–H 89°, C2···H 1.80 Å). This is hyperconjugation, and it starts the shift.",
+  "At the TS the hydrogen bridges the two carbons (C2–H 1.40 Å, C3–H 1.27 Å): two electrons hold three atoms together, and the positive charge is shared by C2 and C3.",
+  "The localized orbitals show the hydride's electron pair travelling with it: the C3–H σ bond becomes the C2–H σ bond, and at the TS that one pair spans C2, H and C3.",
+  "The cationic carbon is planar at both ends: C2 in the reactant and C3 in the product (bond angles adding to 360°), and its empty p orbital is the LUMO each time.",
+  "Play the path: the hydrogen travels 1.6 Å from C3 to C2 while none of the five carbons moves more than 0.3 Å, and C2–C3 stays a single bond throughout (1.43 Å, 1.41 Å at the TS, 1.45 Å).",
+]
+gas_phase_note = """
+Gas phase. In solution the cation is solvated and paired with chloride; in implicit water (ALPB) g-xTB gives nearly the same \
+numbers (barrier 1.8 kcal/mol, the tertiary cation 10.7 kcal/mol lower). The reactant is the conformer with a C–H bond in line \
+with the empty p orbital, the one from which the hydrogen can move.\
+"""
+
+# Drawn in drawings.toml: ReShiki's layout puts the product's + across a C–C bond.
+[scheme]
+conditions = "1,2-H shift"
+reactants = [{ smiles = "C[CH+]C(C)C", label = "" }]
+products = [{ smiles = "CC[C+](C)C", label = "" }]
+
+[[key_orbitals]]
+geometry = "reactant"
+orbital = "LUMO"
+caption = "The empty p orbital of the secondary cation, 67 % on C2, with 11 % on the hydrogen that will move"
+
+[[key_orbitals]]
+geometry = "ts"
+orbital = "LUMO"
+caption = "The empty orbital shared by C2 (54 %) and C3 (27 %): the positive charge is moving"
+
+[[key_orbitals]]
+geometry = "product"
+orbital = "LUMO"
+caption = "The empty p orbital of the tertiary cation, 64 % on C3"
