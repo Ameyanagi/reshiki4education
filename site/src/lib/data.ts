@@ -212,6 +212,7 @@ export interface Lesson {
   book?: string;
   answer?: string;
   schemes?: string[];
+  zero?: "each"; // each path measured from its own first level, not all from the first path's
   level: string;
   molecules: Record<string, string>; // name in the spec → molecule key
   failed: string[];

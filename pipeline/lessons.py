@@ -1,7 +1,9 @@
 """Lessons: places where the book argues from an energy it never shows (a more stable cation, a better leaving
 group, a lower barrier), calculated. Each lessons/<id>/lesson.toml names its molecules by SMILES and its paths: one
 path per option the book weighs, each a row of levels, each level a sum of molecules. Every level is an energy
-relative to the lesson's zero, the first level of the first path, so all paths share one scale.
+relative to the lesson's zero, the first level of the first path, so all paths share one scale; with
+`zero = "each"`, each path starts from its own first level (a series of separate reactions, such as acidities).
+Every level of a path must hold the same atoms and charge as the level its energy is measured from.
 
 Usage: uv run pipeline/lessons.py [lesson-id ...] [--force]
 
@@ -17,12 +19,14 @@ import json
 import shutil
 import sys
 import tomllib
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 import build
 import drawings
 import models
 import species
+from rdkit import Chem
 
 ROOT = build.ROOT
 OUT = ROOT / "site" / "public" / "data" / "lessons"
@@ -59,6 +63,26 @@ def calculated(todo: dict[str, tuple[str, str | None]], force: bool) -> dict[str
     with ThreadPoolExecutor(4) as pool:
         done.update(pool.map(one, todo.items()))
     return done
+
+
+def unbalanced(spec: dict) -> list[str]:
+    """Levels whose atoms or charge differ from their path's first level, or, with one zero for all paths
+    (the default; `zero = "each"` gives each path its own), from the first path's first level."""
+
+    def content(parts: list[str]) -> tuple:
+        atoms, charge = Counter(), 0
+        for n in parts:
+            mol = Chem.AddHs(Chem.MolFromSmiles(spec["molecules"][n]))
+            atoms += Counter(a.GetSymbol() for a in mol.GetAtoms())
+            charge += Chem.GetFormalCharge(mol)
+        return tuple(sorted(atoms.items())), charge
+
+    out = []
+    ref = content(spec["paths"][0]["levels"][0]["molecules"])
+    for path in spec["paths"]:
+        start = content(path["levels"][0]["molecules"]) if spec.get("zero") == "each" else ref
+        out += [f"{path['name']}: {lv['label']}" for lv in path["levels"] if content(lv["molecules"]) != start]
+    return out
 
 
 def side_by_side(keys: list[str]) -> list[dict]:
@@ -105,6 +129,12 @@ def main() -> None:
     specs = {f.parent.name: tomllib.loads(f.read_text()) for f in sorted(ROOT.glob("lessons/*/lesson.toml"))}
     chosen = {i: s for i, s in specs.items() if not only or i in only}
 
+    problems = [f"{lid}: {m}" for lid, spec in chosen.items() for m in unbalanced(spec)]
+    if problems:
+        sys.exit(
+            "Levels that do not hold the same atoms and charge cannot share an energy scale:\n" + "\n".join(problems)
+        )
+
     todo: dict[str, tuple[str, str | None]] = {}
     for spec in chosen.values():
         for smiles in spec["molecules"].values():
@@ -132,9 +162,10 @@ def main() -> None:
             names = {n: key(smi, solvent) for n, smi in spec["molecules"].items()}
             failed = [n for n, k in names.items() if "error" in mols[k]]
             hartree = {n: mols[k].get("energy_hartree", 0.0) for n, k in names.items()}
-            zero = sum(hartree[n] for n in spec["paths"][0]["levels"][0]["molecules"])
             paths: list[dict] = []
             for n, path in enumerate(spec["paths"], 1):
+                first = (path if spec.get("zero") == "each" else spec["paths"][0])["levels"][0]["molecules"]
+                zero = sum(hartree[m] for m in first)
                 levels: list[dict] = [
                     {**lv, "keys": [names[m] for m in lv["molecules"]],
                      "kcal": None if failed else round((sum(hartree[m] for m in lv["molecules"]) - zero) * build.HARTREE_KCAL, 1)}
@@ -173,6 +204,8 @@ def main() -> None:
         for i in specs if (OUT / i / "lesson.json").exists()
     ]  # fmt: skip
     (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n")
+    if only:  # a partial run leaves other lessons' molecules alone
+        return
     used = {
         k
         for i in specs
