@@ -296,7 +296,9 @@ def main(mcp: Mcp) -> None:
         else:
             g["sn2"] = {
                 "verified": search.get("verified"), "failure_reason": search.get("failure_reason"),
-                "saddle_xyz": keep(WORK / f"{group}-search" / "ts.xyz", "tert-butyl-backside-saddle.xyz"),
+                # An unverified result is candidate.xyz since ReShiki #1666; earlier nightlies wrote ts.xyz.
+                "saddle_xyz": keep(next(p for p in (WORK / f"{group}-search" / n for n in ("candidate.xyz", "ts.xyz")) if p.exists()),
+                                   "tert-butyl-backside-saddle.xyz"),
             }  # fmt: skip
             g["ion_pair_tests"] = [ion_pair_test(group, rbr["atoms"], w) for w in (0, 3)]
             s1 = g["sn1"]
