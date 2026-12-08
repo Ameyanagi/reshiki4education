@@ -20,21 +20,21 @@ const [prev, next] = [chapters[near - 1], chapters[near + 1]];
 
 <StarlightPage frontmatter={{ title: c.title, description: `Chapter ${c.chapter} of OpenStax Organic Chemistry (McMurry): ${counts}, calculated and drawn with ReShiki.`, tableOfContents: false }}>
   <div class="not-content ro chapter-page" id="chapter" data-id="examples">
-    <p class="crumb"><a href="/">All chapters</a> <span aria-hidden="true">/</span> Chapter {c.chapter}</p>
+    <p class="crumb"><a href="/" data-keep-filter>All chapters</a> <span aria-hidden="true">/</span> Chapter {c.chapter}</p>
     <p class="lede">{counts}{c.examples.length > 0 && <>. The schemes are reactions from the book’s worked examples and problems, drawn by ReShiki; open one for its molecules’ orbitals in 3D, or a scheme’s menu for its SVG or the editable ReShiki file.</>}</p>
-    <p class="kinds-legend"><Badges legend /></p>
+    <Badges filter />
     {c.sections.length > 3 && (
       <nav class="section-nav" aria-label="Sections">{c.sections.map((s) => <a href={`#s${s.section.replace(".", "-")}`}>{s.section}</a>)}</nav>
     )}
     {c.sections.map((s) => (
-      <section class="book-section" id={`s${s.section.replace(".", "-")}`}>
+      <section class="book-section" data-filter-group id={`s${s.section.replace(".", "-")}`}>
         <h2><span class="sec-num">{s.section}</span> <span set:html={chemTitle(s.title)} /></h2>
         <a class="sec-book" href={BOOK + s.openstax}>Read {s.section} in the book</a>
-        {s.pages.length > 0 && <ul class="reactions">{s.pages.map((p) => <PageRow item={p} />)}</ul>}
+        {s.pages.length > 0 && <ul class="reactions" data-filter-group>{s.pages.map((p) => <PageRow item={p} />)}</ul>}
         {s.examples.length > 0 && (
-          <ul class="schemes">
+          <ul class="schemes" data-filter-group>
             {s.examples.map((e) => (
-              <li class="scheme-card" id={e.id}>
+              <li class="scheme-card" id={e.id} data-item="scheme" data-kinds={schemeKinds(e).join(" ")}>
                 <p class="scheme-head"><span class="scheme-src">{e.source}</span> <a href={`/schemes/${e.id}/`} set:html={chemTitle(e.title)} /></p>
                 <Drawing id="examples" scale={1.5} files={{ svg: e.svg, rsk: e.rsk, aspect: e.aspect }} alt={`${e.title} (${e.source})`} />
                 <p class="scheme-note" set:html={chemTitle(e.note)} />
@@ -49,8 +49,8 @@ const [prev, next] = [chapters[near - 1], chapters[near + 1]];
       <p class="scheme-credit">Problem and example numbers are those of OpenStax <i>Organic Chemistry: A Tenth Edition</i>; the products and notes are this site’s own answers, not the book’s, and were not calculated. Work the problem first, then check.</p>
     )}
     <nav class="chapter-steps" aria-label="Other chapters">
-      {prev ? <a href={`/chapters/${prev.chapter}/`}>← Chapter {prev.chapter}</a> : <span />}
-      {next && <a href={`/chapters/${next.chapter}/`}>Chapter {next.chapter} →</a>}
+      {prev ? <a href={`/chapters/${prev.chapter}/`} data-keep-filter>← Chapter {prev.chapter}</a> : <span />}
+      {next && <a href={`/chapters/${next.chapter}/`} data-keep-filter>Chapter {next.chapter} →</a>}
     </nav>
   </div>
 </StarlightPage>
@@ -58,9 +58,11 @@ const [prev, next] = [chapters[near - 1], chapters[near + 1]];
 <script>
   import { figures } from "../../scripts/figures.js";
   import { sizeDrawing } from "../../scripts/dom.js";
+  import { kindFilter } from "../../scripts/kind-filter.js";
 
   const root = document.getElementById("chapter")!;
   figures(root);
+  kindFilter(root);
   // Schemes of the calculated pages keep the home list's scale, so bond lengths match from row to row.
   for (const el of root.querySelectorAll<HTMLElement>(".row-scheme.plate")) sizeDrawing(el, 1.5);
 </script>

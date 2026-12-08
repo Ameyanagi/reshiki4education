@@ -1,8 +1,9 @@
 ---
-// Small icons for what a page or scheme contains (lib/kinds.ts). `legend`: every kind, with its full name.
+// Small icons for what a page or scheme contains (lib/kinds.ts). `filter`: every kind as a toggle button with its
+// full name, filtering the page's [data-kinds] items (scripts/kind-filter.js).
 import { KINDS, type Kind } from "../lib/kinds";
-interface Props { kinds?: Kind[]; legend?: boolean }
-const { kinds = Object.keys(KINDS) as Kind[], legend } = Astro.props;
+interface Props { kinds?: Kind[]; filter?: boolean }
+const { kinds = Object.keys(KINDS) as Kind[], filter } = Astro.props;
 const ICONS: Record<Kind, string> = {
   scheme: '<path d="M1.5 8h11M9.5 4.8 12.7 8l-3.2 3.2"/>',
   mechanism: '<path d="M2.5 12.5C2.5 5 11 3 13 9.5"/><path d="M10 8.7l3 1.1 1.2-2.9"/>',
@@ -12,11 +13,26 @@ const ICONS: Record<Kind, string> = {
 };
 ---
 
-<span class:list={["badges", { legend }]} role={legend ? undefined : "list"} aria-label={legend ? undefined : "Contains"}>
-  {kinds.map((k) => (
-    <span class:list={["badge", `badge-${k}`]} role={legend ? undefined : "listitem"} title={KINDS[k].long}>
-      <svg viewBox="0 0 16 16" aria-hidden="true" set:html={ICONS[k]} />
-      <span class:list={{ "sr-only": !legend }}>{legend ? KINDS[k].long : KINDS[k].label}</span>
-    </span>
-  ))}
-</span>
+{filter ? (
+  <div class="kind-filter">
+    <p class="filter-label" id="kindFilterLabel">Show only:</p>
+    <div class="badges filter" role="group" aria-labelledby="kindFilterLabel">
+      {kinds.map((k) => (
+        <button type="button" class:list={["badge", `badge-${k}`]} data-kind={k} aria-pressed="false">
+          <svg viewBox="0 0 16 16" aria-hidden="true" set:html={ICONS[k]} />
+          <span>{KINDS[k].long}</span>
+        </button>
+      ))}
+    </div>
+    <p class="filter-status" aria-live="polite"><span data-el="status" /> <button type="button" class="filter-clear" data-el="clear" hidden>Show all</button></p>
+  </div>
+) : (
+  <span class="badges" role="list" aria-label="Contains">
+    {kinds.map((k) => (
+      <span class:list={["badge", `badge-${k}`]} role="listitem" title={KINDS[k].long}>
+        <svg viewBox="0 0 16 16" aria-hidden="true" set:html={ICONS[k]} />
+        <span class="sr-only">{KINDS[k].label}</span>
+      </span>
+    ))}
+  </span>
+)}

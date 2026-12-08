@@ -24,7 +24,7 @@ const href = "link" in r ? r.link : pageUrl(r);
 const picture = "kind" in r && r.kind === "molecule" ? r.figures.orbitals.find((o) => o.orbital === (r.featured ?? "HOMO")) ?? r.figures.orbitals[0] : undefined;
 ---
 
-<li><a class="row" href={href}>
+<li data-item="page" data-kinds={kindsOf(r).join(" ")}><a class="row" href={href}>
   <span><span class="row-title" set:html={chemTitle(r.title)} /><span class="row-sub">{r.section} {r.section_title}</span><span class="row-badges"><Badges kinds={kindsOf(r)} /></span></span>
   {!("kind" in r) ? (
     <>
