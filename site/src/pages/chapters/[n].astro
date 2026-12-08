@@ -2,9 +2,11 @@
 // One chapter of the book, section by section: the calculated pages, then schemes from the book's worked
 // examples and problems (pipeline/examples.py), each drawn by ReShiki from SMILES.
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import Badges from "../../components/Badges.astro";
 import Drawing from "../../components/Drawing.astro";
 import PageRow from "../../components/PageRow.astro";
 import { BOOK, chapters, type Chapter } from "../../lib/chapters";
+import { schemeKinds } from "../../lib/kinds";
 import { chemTitle } from "../../scripts/chem.js";
 
 export const getStaticPaths = () => chapters.map((c) => ({ params: { n: String(c.chapter) }, props: { c } }));
@@ -19,7 +21,8 @@ const [prev, next] = [chapters[near - 1], chapters[near + 1]];
 <StarlightPage frontmatter={{ title: c.title, description: `Chapter ${c.chapter} of OpenStax Organic Chemistry (McMurry): ${counts}, calculated and drawn with ReShiki.`, tableOfContents: false }}>
   <div class="not-content ro chapter-page" id="chapter" data-id="examples">
     <p class="crumb"><a href="/">All chapters</a> <span aria-hidden="true">/</span> Chapter {c.chapter}</p>
-    <p class="lede">{counts}{c.examples.length > 0 && <>. The schemes are reactions from the book’s worked examples and problems, drawn by ReShiki; open a scheme’s menu for its SVG or the editable ReShiki file.</>}</p>
+    <p class="lede">{counts}{c.examples.length > 0 && <>. The schemes are reactions from the book’s worked examples and problems, drawn by ReShiki; open one for its molecules’ orbitals in 3D, or a scheme’s menu for its SVG or the editable ReShiki file.</>}</p>
+    <p class="kinds-legend"><Badges legend /></p>
     {c.sections.length > 3 && (
       <nav class="section-nav" aria-label="Sections">{c.sections.map((s) => <a href={`#s${s.section.replace(".", "-")}`}>{s.section}</a>)}</nav>
     )}
@@ -32,9 +35,10 @@ const [prev, next] = [chapters[near - 1], chapters[near + 1]];
           <ul class="schemes">
             {s.examples.map((e) => (
               <li class="scheme-card" id={e.id}>
-                <p class="scheme-head"><span class="scheme-src">{e.source}</span> <b set:html={chemTitle(e.title)} /></p>
+                <p class="scheme-head"><span class="scheme-src">{e.source}</span> <a href={`/schemes/${e.id}/`} set:html={chemTitle(e.title)} /></p>
                 <Drawing id="examples" scale={1.5} files={{ svg: e.svg, rsk: e.rsk, aspect: e.aspect }} alt={`${e.title} (${e.source})`} />
                 <p class="scheme-note" set:html={chemTitle(e.note)} />
+                <p class="scheme-foot"><Badges kinds={schemeKinds(e)} /> <a href={`/schemes/${e.id}/`}>Molecules and orbitals →</a></p>
               </li>
             ))}
           </ul>

@@ -1,0 +1,22 @@
+---
+// Small icons for what a page or scheme contains (lib/kinds.ts). `legend`: every kind, with its full name.
+import { KINDS, type Kind } from "../lib/kinds";
+interface Props { kinds?: Kind[]; legend?: boolean }
+const { kinds = Object.keys(KINDS) as Kind[], legend } = Astro.props;
+const ICONS: Record<Kind, string> = {
+  scheme: '<path d="M1.5 8h11M9.5 4.8 12.7 8l-3.2 3.2"/>',
+  mechanism: '<path d="M2.5 12.5C2.5 5 11 3 13 9.5"/><path d="M10 8.7l3 1.1 1.2-2.9"/>',
+  path: '<path d="M1 13.5h2.5C6 13.5 6 3 8 3s2 7.5 4.5 7.5H15"/>',
+  orbitals: '<ellipse class="pos" cx="8" cy="4.6" rx="3.1" ry="3.4"/><ellipse class="neg" cx="8" cy="11.4" rx="3.1" ry="3.4"/>',
+  energy: '<path d="M1.5 4h5M9.5 12h5"/><path class="thin" d="M7 4.6 9 11.4"/>',
+};
+---
+
+<span class:list={["badges", { legend }]} role={legend ? undefined : "list"} aria-label={legend ? undefined : "Contains"}>
+  {kinds.map((k) => (
+    <span class:list={["badge", `badge-${k}`]} role={legend ? undefined : "listitem"} title={KINDS[k].long}>
+      <svg viewBox="0 0 16 16" aria-hidden="true" set:html={ICONS[k]} />
+      <span>{legend ? KINDS[k].long : KINDS[k].label}</span>
+    </span>
+  ))}
+</span>

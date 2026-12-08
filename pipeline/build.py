@@ -18,6 +18,7 @@ from pathlib import Path
 import conformers
 import drawings
 import ibo_path
+import models
 import path_orbitals
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -290,6 +291,7 @@ def build(rid: str, mcp: Mcp, version: str, force: bool) -> dict:
     ]  # fmt: skip
     conformers.apply(rxn_dir, out, manifest, spec)
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False))
+    models.reaction(mcp, rid)  # each structure's ReShiki file: its drawing with the 3D model
     # The orbital pictures, drawn by ReShiki's headless scene; the script adds them to manifest.json.
     subprocess.run(["bun", str(ROOT / "pipeline" / "orbital_pictures.ts"), rid], check=True)
     print(f"  barrier {manifest['barrier_kcal']['forward']} kcal/mol ({manifest['level']}), {len(irc)} IRC frames", flush=True)

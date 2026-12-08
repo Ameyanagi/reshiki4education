@@ -28,6 +28,7 @@ export interface Manifest {
   engine: string;
   commands?: string[];
   mechanism: Drawing | null;
+  rsk_of?: Record<string, string>;
   names?: { reactant?: string[]; product?: string[] };
   // A lower form of the product than the one the path ends at; the reaction energy uses it.
   product_lowest?: { kcal: number; xyz: string; name?: string; path_end_name?: string; source: string };
@@ -61,6 +62,7 @@ interface Page {
   engine: string;
   commands?: string[];
   files?: string[];
+  rsk_of?: Record<string, string>; // each XYZ's ReShiki file: its drawing with the structure as a 3D model
 }
 
 // One molecule at its g-xTB minimum (pipeline/molecules.py).
@@ -81,7 +83,7 @@ export interface MoleculeManifest extends Page {
   pi_character: number[] | null;
   view: number[];
   orbitals: string;
-  figures: { orbitals: (Drawing & { orbital: string })[] };
+  figures: { orbitals: (Drawing & { orbital: string })[]; structure?: Drawing; mo?: Drawing };
 }
 
 // A conformational change: a relaxed dihedral scan, or transition-state paths joined (pipeline/molecules.py).
@@ -98,6 +100,7 @@ export interface ConformationManifest extends Page {
   points: { name: string; frame: number; kcal: number }[];
   book: { label: string; kj: number; kcal: number; compare: string }[];
   views: { side: number[]; newman?: number[] };
+  figures?: { profile?: Drawing };
 }
 
 // A card of a page's Files band: a preview (an image, or a curve's SVG path in a 120 × 80 box) and its links.
@@ -150,3 +153,45 @@ export interface Example {
 }
 const examplesFile = join(root, "examples", "examples.json");
 export const examples: Example[] = existsSync(examplesFile) ? JSON.parse(readFileSync(examplesFile, "utf8")) : [];
+
+// Every molecule of the schemes, calculated (pipeline/species.py): public/data/species/<key>/ and species.json.
+export interface Molecule {
+  smiles: string;
+  input_smiles: string;
+  fragment: boolean; // a salt, calculated without its counter-ion
+  formula: string;
+  charge: number;
+  atoms: number;
+  level: string;
+  energy_hartree: number;
+  dipole_debye: number | null;
+  homo_ev: number;
+  lumo_ev: number | null;
+  gap_ev: number;
+  view: number[];
+  commands: string[];
+  name?: string | null;
+}
+export interface SchemeCalc { reactants: string[]; products: string[]; reaction_kcal?: number }
+const speciesFile = join(root, "species", "species.json");
+const speciesData: { species: Record<string, Molecule | { input_smiles: string; error: string }>; schemes: Record<string, SchemeCalc> } =
+  existsSync(speciesFile) ? JSON.parse(readFileSync(speciesFile, "utf8")) : { species: {}, schemes: {} };
+// Only the molecules that were calculated; a failed one has an error instead.
+export const species: Record<string, Molecule> = Object.fromEntries(
+  Object.entries(speciesData.species).filter((e): e is [string, Molecule] => !("error" in e[1])));
+export const schemeCalc = (id: string): SchemeCalc | undefined => speciesData.schemes[id];
+
+// A Files card's links with what goes beside them: before each XYZ, its ReShiki file (the drawing with the structure
+// as a 3D model, pipeline/models.py); after each ReShiki file, its ChemDraw copy when ReShiki could write one
+// (pipeline/cdxml.py).
+export function fileLinks(id: string, links: [file: string, label: string][], rskOf: Record<string, string> = {}): [string, string][] {
+  return links.flatMap(([file, label]): [string, string][] => {
+    const rsk = file.endsWith(".xyz") ? rskOf[file] : file.endsWith(".rsk") ? file : undefined;
+    const cdxml = rsk?.replace(/\.rsk$/, ".cdxml");
+    return [
+      ...(file.endsWith(".xyz") && rsk ? [[rsk, "ReShiki file"] as [string, string]] : []),
+      [file, label],
+      ...(cdxml && existsSync(join(root, id, cdxml)) ? [[cdxml, "CDXML (not fully supported)"] as [string, string]] : []),
+    ];
+  });
+}

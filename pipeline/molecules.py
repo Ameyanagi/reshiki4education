@@ -7,6 +7,8 @@
 
 site/public/data/README.md describes the output. Usage: uv run pipeline/molecules.py [id ...]
 Then `bun pipeline/molecule_pictures.ts` draws the key orbitals of the molecule pages.
+Every page also gets ReShiki drawings (.rsk, .svg): a molecule its 2D structure and MO diagram, a conformation
+its energy profile with a 3D model at each level. `--drawings` redraws only these, from the data already built.
 """
 
 import json
@@ -19,6 +21,8 @@ from pathlib import Path
 
 import build
 import conformers
+import drawings
+import models
 import numpy as np
 
 ROOT = build.ROOT
@@ -448,6 +452,40 @@ def conformation(rid: str, version: str) -> dict:
     return manifest
 
 
+def rsk_drawings(rid: str) -> None:
+    """The page's ReShiki drawings, added to its manifest's figures and files."""
+    out = DATA / rid
+    manifest = json.loads((out / "manifest.json").read_text())
+    mcp = build.Mcp(out)
+    try:
+        spec = tomllib.loads(next(ROOT.glob(f"*/{rid}/*.toml")).read_text())
+        if manifest["kind"] == "molecule":
+            mol = {"smiles": spec["smiles"], "label": "", "coefficient": 1, "rotation": 0, "compact": False}
+            proposal = {"explanation": "", "replace_ids": [], "molecules": [mol], "reactions": [], "sketch": None,
+                        "composition": {"arrangement": "rows", "columns": 1, "width_pt": 540, "preserve_details": True}}
+            handle = mcp.tool("compose", {"proposal": proposal, "style_document": None})["value"]["document"]
+            drawings.save(mcp, handle, out, "structure", ("rsk", "svg"))
+            drawings.mo_diagram(mcp, json.loads((out / manifest["orbitals"]).read_text()), out, "mo")
+            (out / "mo.png").unlink()
+            manifest["figures"] |= {"structure": {"svg": "structure.svg", "rsk": "structure.rsk"}, "mo": {"svg": "mo.svg", "rsk": "mo.rsk"}}
+            added = ["structure.rsk", "mo.rsk"]
+        else:
+            frames = [[{"el": a[0], "xyz": [float(v) for v in a[1:4]]} for a in f["atoms"]] for f in build.read_xyz_frames(out / manifest["frames"])]
+            drawings.conformation_profile(mcp, manifest, frames, out)
+            (out / "profile.png").unlink()
+            manifest["figures"] = {"profile": {"svg": "profile.svg", "rsk": "profile.rsk"}}
+            added = ["profile.rsk"]
+    finally:
+        mcp.close()
+    manifest["files"] = list(dict.fromkeys([*manifest["files"], *added]))
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False))
+    mcp = build.Mcp(out)
+    try:  # each structure's ReShiki file: the drawing with the 3D model
+        models.molecule(mcp, rid, spec["smiles"])
+    finally:
+        mcp.close()
+
+
 def main() -> None:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     every = {p.parent.name: p for p in [*ROOT.glob("molecules/*/molecule.toml"), *ROOT.glob("conformations/*/conformation.toml")]}
@@ -455,7 +493,9 @@ def main() -> None:
     failed = []
     for rid in args or sorted(every):
         try:
-            (molecule if every[rid].name == "molecule.toml" else conformation)(rid, version)
+            if "--drawings" not in sys.argv:
+                (molecule if every[rid].name == "molecule.toml" else conformation)(rid, version)
+            rsk_drawings(rid)
         except RuntimeError as err:
             print(f"  ! {rid} failed: {err}", flush=True)
             failed.append(rid)

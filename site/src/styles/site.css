@@ -105,7 +105,7 @@ figcaption p { margin: 0; }
   .explorer-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .specimen, .pathpanel { display: contents; }
   .stations { order: 1; margin-top: 0.75rem; }
-  .chart { order: 2; }
+  .chart, .play-opts { order: 2; }
   .readout { order: 3; min-height: 0; }
   .surface-controls { order: 4; }
   .ibos, .tracks { order: 5; }
@@ -401,3 +401,41 @@ pre { margin: 0; padding: 0.8rem 0.9rem; background: var(--wash); border-radius:
 .dev-banner b { font-weight: 700; }
 /* Starlight centres the phone menu button in the header's height; keep it below the bar. */
 .sl-menu-button { top: calc(var(--banner-h) + (var(--sl-nav-height) - var(--banner-h) - var(--sl-menu-button-size)) / 2); }
+
+/* What a page or scheme contains (Badges.astro) */
+.badges { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; vertical-align: middle; }
+.badge { display: inline-flex; align-items: center; gap: 0.28rem; font-size: 0.6875rem; line-height: 1; font-weight: 500; letter-spacing: 0.01em; color: var(--muted); padding: 0.22rem 0.42rem 0.22rem 0.32rem; border: 1px solid var(--rule); border-radius: 999px; white-space: nowrap; }
+.badge svg { width: 0.95rem; height: 0.95rem; flex: none; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.badge svg .thin { stroke-width: 1; stroke-dasharray: 1.5 1.5; }
+.badge-orbitals svg .pos { fill: #3a78bd; stroke: none; }
+.badge-orbitals svg .neg { fill: #e08a2c; stroke: none; }
+.badge-path svg, .badge-energy svg { stroke: var(--select); }
+.badge-mechanism svg { stroke: #c0504d; }
+.badges.legend { gap: 0.4rem 1rem; }
+.badges.legend .badge { border: 0; padding: 0; font-size: 0.8125rem; }
+.row-badges { display: block; margin-top: 0.5rem; }
+.kinds-legend { margin: 0.4rem 0 1.4rem; }
+.ch-page { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; min-width: 0; }
+.ch-page .badge { font-size: 0.625rem; padding-block: 0.16rem; }
+.scheme-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin: auto 0 0; font-size: 0.8125rem; }
+.scheme-head a { font-weight: 600; color: var(--ink); text-decoration: none; }
+.scheme-head a:hover { text-decoration: underline; }
+.scheme-kinds { margin: 0.9rem 0 0; }
+/* Scheme page: the molecule picker */
+.species-pick { display: flex; gap: 0.6rem; overflow-x: auto; padding: 1.1rem 0 0.4rem; scroll-snap-type: x proximity; }
+.species-pick button { flex: none; display: flex; flex-direction: column; gap: 0.3rem; width: 10.5rem; padding: 0.5rem; text-align: left; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-card); scroll-snap-align: start; }
+.species-pick button[aria-pressed="true"] { border-color: var(--select); box-shadow: inset 0 0 0 1px var(--select); }
+.species-pick .plate { display: flex; align-items: center; justify-content: center; height: 5.5rem; border-radius: calc(var(--r-card) - 0.2rem); }
+.species-pick img { max-height: 100%; width: auto; object-fit: contain; }
+.species-pick b { font-size: 0.8125rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.sp-side { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.species-detail { margin-top: 1.2rem; }
+.species-detail .card-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.875rem; }
+/* How a path plays (playback.js) */
+.play-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.1rem; margin-top: 0.6rem; font-size: 0.8125rem; color: var(--muted); }
+.play-opts .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: var(--r-control); overflow: hidden; }
+.play-opts .seg button { font: inherit; color: var(--ink); background: var(--surface); border: 0; padding: 0.4rem 0.65rem; min-height: 2rem; }
+.play-opts .seg button + button { border-left: 1px solid var(--rule); }
+.play-opts .seg button[aria-pressed="true"] { background: var(--select); color: var(--surface); }
+.play-opts .speed { margin: 0; }
+.play-opts .speed > span { min-width: 5.5rem; }

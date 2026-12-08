@@ -166,3 +166,29 @@ Schemes from the book's worked examples and problems, written by `pipeline/examp
 `conditions`, `note`) plus `chapter`, `section_title`, `openstax`, the file names `svg` and `rsk`, `aspect` (the
 drawing's width over height) and `hash` (of the drawn content, so unchanged schemes are not redrawn). `<id>.svg` and
 `<id>.rsk` are ReShiki's layout of the scheme from SMILES (MCP `compose`).
+
+## `species/`
+
+Every molecule of the schemes, calculated by `pipeline/species.py`. ReShiki's CLI has no SMILES-to-3D step, so RDKit
+embeds conformers (ETKDG, MMFF) and g-xTB optimizes the lowest three; the lowest that keeps its bonds is kept. Ions
+and zwitterions are in water (ALPB), other molecules in the gas phase; a salt is calculated without its counter-ion.
+`species.json`: `species` maps a key (a hash of the canonical SMILES) to `smiles`, `input_smiles`, `name` (ReShiki),
+`formula`, `charge`, `level`, `energy_hartree`, `homo_ev`, `lumo_ev`, `gap_ev`, `dipole_debye`, `view` and
+`commands`; `schemes` maps each scheme id to its `reactants` and `products` keys and, for a balanced scheme of
+uncharged gas-phase molecules, `reaction_kcal` (electronic energies, an estimate). Per key: `input.xyz`,
+`structure.xyz`, `orbitals.json` (as a molecule page's), `structure.svg` (2D), `mo.rsk`/`mo.svg` (ReShiki's MO
+diagram, text kept as text), and `structure.rsk`/`input.rsk` (below).
+
+## ReShiki files beside every XYZ
+
+`pipeline/models.py` gives each single-structure XYZ a `.rsk`: ReShiki's 2D drawing with that geometry linked as a
+3D model, so the file opens in ReShiki with the structure ready to turn or calculate on. Reactions use their
+mechanism's reactant, TS and product drawings (`reactant.rsk`, `ts.rsk`, `product.rsk`, `input.rsk`,
+`product-lowest.rsk`); molecules and conformations a drawing from the `smiles` in their TOML. A page's manifest maps
+each XYZ to its file in `rsk_of`; a multi-frame XYZ (an IRC or a scan) maps to `profile.rsk`, whose energy profile
+holds a 3D model at each level. For conformations, `profile.rsk` follows the path through every minimum and maximum.
+Molecule pages also have `mo.rsk`/`mo.svg`.
+
+`pipeline/cdxml.py` writes a ChemDraw copy (`.cdxml`) beside every `.rsk`. CDXML drops 3D models and turns placed
+profiles and MO diagrams into lines and text; ReShiki refuses drawings with hidden charge labels (most TS drawings),
+which then have no copy.

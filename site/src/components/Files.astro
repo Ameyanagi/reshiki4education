@@ -1,10 +1,10 @@
 ---
 // The Files band of a molecule or conformation page: cards with a preview, the zip of everything
 // (wired by src/scripts/figures.js) and every file by name. The reaction pages keep their own version.
-import type { Card } from "../lib/data";
+import { fileLinks, type Card } from "../lib/data";
 import { dataUrl } from "../scripts/chem.js";
-interface Props { id: string; groups: [name: string, cards: Card[]][]; files: string[] }
-const { id, groups, files } = Astro.props;
+interface Props { id: string; groups: [name: string, cards: Card[]][]; files: string[]; rskOf?: Record<string, string> }
+const { id, groups, files, rskOf } = Astro.props;
 const url = (file: string) => dataUrl(id, file);
 ---
 
@@ -25,7 +25,7 @@ const url = (file: string) => dataUrl(id, file);
                 : <span class="glyph" aria-hidden="true">{"{ }"}</span>}
             </div>
             <p><b>{card.title}</b><span>{card.text}</span>
-              <span class="card-links">{card.links.map(([file, label]) => <a href={url(file)} download={file}>{label}</a>)}</span></p>
+              <span class="card-links">{fileLinks(id, card.links, rskOf).map(([file, label]) => <a href={url(file)} download={file}>{label}</a>)}</span></p>
           </li>
         ))}
       </ul>

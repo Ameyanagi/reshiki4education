@@ -7,6 +7,7 @@ import { GEOMS, GEOM_NAMES, GEOM_TITLES, byCharacter, dataUrl, esc, letter, minu
 import { onThemeChange, reducedMotion } from "./dom.js";
 import { bindLook, createPanels, createStage, createView, PAIRS } from "./stage.js";
 import { figures as setupFigures } from "./figures.js";
+import { animate, playbackSettings } from "./playback.js";
 
 const $ = (id) => document.getElementById(id);
 const GEOM_SHORT = { reactant: "R", ts: "TS‡", product: "P" };
@@ -102,7 +103,8 @@ function explorer(root, mode) {
   const el = (name) => root.querySelector(`[data-el="${name}"]`);
   const state = { frame: 0, ibos: new Set(), track: -1, iso: 0.04, playing: false, waiting: false };
   const view = createView();
-  let prep = null, geo = null, wanted = "", raf = 0, timer = 0, pausedAt = -1;
+  let prep = null, geo = null, wanted = "", cancel = () => {}, pausedAt = -1;
+  const playback = playbackSettings(root);
 
   // IRC frame index of each structure the orbitals were computed at.
   const samples = () => (mode === "ibo" ? ibo.frames.map((f) => f.frame) : path?.frames ?? []);
@@ -401,34 +403,18 @@ function explorer(root, mode) {
     state.playing = true;
     updatePlay();
     const n = energies.length;
-    // Play the whole path from the reactant, unless resuming where it was paused.
-    if (state.frame !== pausedAt || state.frame >= n - 1) state.frame = 0;
+    // Play from the reactant, unless resuming where it was paused.
+    if (state.frame !== pausedAt) state.frame = 0;
     pausedAt = -1;
-    if (reducedMotion()) {
-      // No continuous motion: step through a few structures instead.
-      const stops = [...new Set(Array.from({ length: 7 }, (_, i) => Math.round((i * (n - 1)) / 6)).concat(stationFrame.ts))].sort((a, b) => a - b);
-      timer = setInterval(() => {
-        const next = stops.find((f) => f > state.frame);
-        if (next === undefined) return stop();
-        state.frame = next;
-        render();
-        if (next === n - 1) stop();
-      }, 900);
-      return;
-    }
-    const from = state.frame, began = performance.now(), duration = 6500;
-    const tick = (now) => {
-      const frame = Math.min(n - 1, Math.round(from + ((now - began) / duration) * (n - 1)));
-      if (frame !== state.frame) { state.frame = frame; render(); }
-      if (frame >= n - 1) stop();
-      else raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
+    // Without motion (reduced motion), step through a few structures instead.
+    const stops = reducedMotion() ? [...new Set(Array.from({ length: 7 }, (_, i) => Math.round((i * (n - 1)) / 6)).concat(stationFrame.ts))].sort((a, b) => a - b) : null;
+    cancel = animate(playback, { n, at: state.frame, duration: 6500, stops,
+      onFrame: (pos) => { const frame = Math.round(pos); if (frame !== state.frame) { state.frame = frame; render(); } },
+      onEnd: stop });
   }
 
   function stop() {
-    cancelAnimationFrame(raf);
-    clearInterval(timer);
+    cancel();
     state.playing = state.waiting = false;
     updatePlay();
   }

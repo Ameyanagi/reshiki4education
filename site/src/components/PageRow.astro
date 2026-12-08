@@ -2,6 +2,8 @@
 // One calculated page in a chapter's list: its title, its scheme or picture, and an energy sketch.
 import { molecules, pageUrl, reactionKcal, reactions } from "../lib/data";
 import type { Listed } from "../lib/chapters";
+import { kindsOf } from "../lib/kinds";
+import Badges from "./Badges.astro";
 import { chemTitle, dataUrl, num } from "../scripts/chem.js";
 
 interface Props { item: Listed }
@@ -23,7 +25,7 @@ const picture = "kind" in r && r.kind === "molecule" ? r.figures.orbitals.find((
 ---
 
 <li><a class="row" href={href}>
-  <span><span class="row-title" set:html={chemTitle(r.title)} /><span class="row-sub">{r.section} {r.section_title}</span></span>
+  <span><span class="row-title" set:html={chemTitle(r.title)} /><span class="row-sub">{r.section} {r.section_title}</span><span class="row-badges"><Badges kinds={kindsOf(r)} /></span></span>
   {!("kind" in r) ? (
     <>
       <span class="row-scheme plate"><img src={dataUrl(r.id, "scheme.svg")} alt="" /></span>

@@ -1,0 +1,451 @@
+{
+  "drawing_style": {
+    "name": "JACS / ACS",
+    "font_family": "Arial",
+    "bond_length_world": 42.0,
+    "bond_length_pt": 14.4,
+    "font_size_pt": 10.0,
+    "line_width_pt": 0.6,
+    "bold_width_pt": 2.0,
+    "margin_width_pt": 1.6,
+    "hash_spacing_pt": 2.5,
+    "bond_spacing_ratio": 0.18,
+    "crossing_clearance_pt": 0.8,
+    "png_dpi": 1200
+  },
+  "atom_labels": {
+    "carbons": "skeletal",
+    "hydrogens": true,
+    "stereo": false
+  },
+  "version": 35,
+  "atoms": [
+    {
+      "id": 1,
+      "element": "N",
+      "position": {
+        "x": 306.6,
+        "y": 0.0
+      },
+      "charge": 0,
+      "radical_electrons": 0,
+      "isotope": 0,
+      "explicit_h": 0,
+      "no_implicit": true,
+      "aromatic": false,
+      "stereo": null,
+      "map_num": 0,
+      "label_h": 0,
+      "text_style": {
+        "family": "Arial",
+        "size_pt": 10.0,
+        "bold": false,
+        "italic": false,
+        "underline": false,
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "script": "normal",
+        "formula": false
+      }
+    },
+    {
+      "display": {
+        "carbons": "all",
+        "hydrogens": null,
+        "hydrogen_position": "auto",
+        "number": null,
+        "stereo": {
+          "show": null,
+          "offset": null,
+          "style": {
+            "family": "Arial",
+            "size_pt": 7.5,
+            "bold": false,
+            "italic": true,
+            "underline": false,
+            "color": [
+              0,
+              0,
+              0
+            ],
+            "script": "normal",
+            "formula": false
+          }
+        }
+      },
+      "id": 2,
+      "element": "C",
+      "position": {
+        "x": 268.80002,
+        "y": -21.84
+      },
+      "charge": 0,
+      "radical_electrons": 0,
+      "isotope": 0,
+      "explicit_h": 3,
+      "no_implicit": true,
+      "aromatic": false,
+      "stereo": null,
+      "map_num": 0,
+      "label_h": 3,
+      "text_style": {
+        "family": "Arial",
+        "size_pt": 10.0,
+        "bold": false,
+        "italic": false,
+        "underline": false,
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "script": "normal",
+        "formula": false
+      }
+    },
+    {
+      "id": 3,
+      "element": "C",
+      "position": {
+        "x": 344.4,
+        "y": -21.84
+      },
+      "charge": 0,
+      "radical_electrons": 0,
+      "isotope": 0,
+      "explicit_h": 2,
+      "no_implicit": true,
+      "aromatic": false,
+      "stereo": null,
+      "map_num": 0,
+      "label_h": 2,
+      "text_style": {
+        "family": "Arial",
+        "size_pt": 10.0,
+        "bold": false,
+        "italic": false,
+        "underline": false,
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "script": "normal",
+        "formula": false
+      }
+    },
+    {
+      "id": 4,
+      "element": "C",
+      "position": {
+        "x": 380.94,
+        "y": -0.84
+      },
+      "charge": 0,
+      "radical_electrons": 0,
+      "isotope": 0,
+      "explicit_h": 3,
+      "no_implicit": true,
+      "aromatic": false,
+      "stereo": null,
+      "map_num": 0,
+      "label_h": 3,
+      "text_style": {
+        "family": "Arial",
+        "size_pt": 10.0,
+        "bold": false,
+        "italic": false,
+        "underline": false,
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "script": "normal",
+        "formula": false
+      }
+    },
+    {
+      "id": 5,
+      "element": "H",
+      "position": {
+        "x": 306.6,
+        "y": 54.6
+      },
+      "charge": 0,
+      "radical_electrons": 0,
+      "isotope": 0,
+      "explicit_h": 0,
+      "no_implicit": true,
+      "aromatic": false,
+      "stereo": null,
+      "map_num": 0,
+      "label_h": 0,
+      "text_style": {
+        "family": "Arial",
+        "size_pt": 10.0,
+        "bold": false,
+        "italic": false,
+        "underline": false,
+        "color": [
+          0,
+          0,
+          0
+        ],
+        "script": "normal",
+        "formula": false
+      }
+    }
+  ],
+  "bonds": [
+    {
+      "z_order": 0,
+      "a": 1,
+      "b": 2,
+      "order": 1,
+      "display": "plain",
+      "stereo": null,
+      "stereo_atoms": [],
+      "double_position": "auto",
+      "color": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "z_order": 0,
+      "a": 1,
+      "b": 3,
+      "order": 1,
+      "display": "plain",
+      "stereo": null,
+      "stereo_atoms": [],
+      "double_position": "auto",
+      "color": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "z_order": 0,
+      "a": 3,
+      "b": 4,
+      "order": 1,
+      "display": "plain",
+      "stereo": null,
+      "stereo_atoms": [],
+      "double_position": "auto",
+      "color": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "z_order": 0,
+      "a": 1,
+      "b": 5,
+      "order": 1,
+      "display": "plain",
+      "stereo": null,
+      "stereo_atoms": [],
+      "double_position": "auto",
+      "color": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "annotations": [],
+  "arrows": [],
+  "graphics": [
+    {
+      "id": 7,
+      "kind": "brackets",
+      "origin": {
+        "x": 201.6,
+        "y": -58.8
+      },
+      "axis_x": {
+        "x": 214.2,
+        "y": 0.0
+      },
+      "axis_y": {
+        "x": 0.0,
+        "y": 117.6
+      },
+      "style": {
+        "stroke": [
+          0,
+          0,
+          0
+        ],
+        "fill": null,
+        "width_pt": 0.6,
+        "pattern": "solid"
+      },
+      "sides": "both",
+      "superscript": "‡",
+      "phase": "solid",
+      "phase_flipped": false,
+      "layer": -32767
+    }
+  ],
+  "groups": [
+    {
+      "id": 6,
+      "members": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "integral": true
+    }
+  ],
+  "models": [
+    {
+      "display": "both",
+      "atoms": [
+        {
+          "id": 1,
+          "xyz": [
+            0.821742,
+            -0.5114957,
+            -0.12735589
+          ]
+        },
+        {
+          "id": 2,
+          "xyz": [
+            1.429356,
+            0.78129935,
+            -0.092882395
+          ]
+        },
+        {
+          "id": 3,
+          "xyz": [
+            -0.36081105,
+            -0.7756895,
+            0.63348126
+          ]
+        },
+        {
+          "id": 4,
+          "xyz": [
+            -0.81283116,
+            -2.2081423,
+            0.43475255
+          ]
+        },
+        {
+          "id": 5,
+          "xyz": [
+            1.2153579,
+            -1.2385259,
+            -0.68023616
+          ]
+        }
+      ],
+      "hydrogens": [
+        {
+          "parent": 2,
+          "xyz": [
+            1.749092,
+            1.0644647,
+            0.9227556
+          ]
+        },
+        {
+          "parent": 2,
+          "xyz": [
+            0.75043666,
+            1.5705271,
+            -0.45361552
+          ]
+        },
+        {
+          "parent": 2,
+          "xyz": [
+            2.314899,
+            0.7835563,
+            -0.73457354
+          ]
+        },
+        {
+          "parent": 3,
+          "xyz": [
+            -0.18574654,
+            -0.5996835,
+            1.7072768
+          ]
+        },
+        {
+          "parent": 3,
+          "xyz": [
+            -1.1778978,
+            -0.09688338,
+            0.3397864
+          ]
+        },
+        {
+          "parent": 4,
+          "xyz": [
+            -1.7133667,
+            -2.4082818,
+            1.0145272
+          ]
+        },
+        {
+          "parent": 4,
+          "xyz": [
+            -0.03570539,
+            -2.9018335,
+            0.75597566
+          ]
+        },
+        {
+          "parent": 4,
+          "xyz": [
+            -1.0313562,
+            -2.3972666,
+            -0.61633855
+          ]
+        }
+      ],
+      "linked_atoms": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rotation": [
+        0.85982734,
+        -0.26028726,
+        -0.21061441,
+        -0.38547257
+      ],
+      "offset": {
+        "x": 0.0,
+        "y": 186.25581
+      },
+      "size": 212.07162,
+      "style": "ball_stick",
+      "look": "flat",
+      "depth_fade": 0.35,
+      "perspective": 0.2,
+      "show_hydrogens": "all",
+      "background": "none",
+      "force_field": "mmff94s"
+    }
+  ]
+}

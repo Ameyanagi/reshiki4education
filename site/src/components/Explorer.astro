@@ -58,6 +58,17 @@ const reaction = mode === "mo" || mode === "ibo";
             </button>
             <input type="range" data-el="frame" min="0" value="0" step="1" aria-label={reaction ? "Position along the reaction path" : "Computed structure"} />
           </div>
+          <div class="play-opts">
+            <span class="seg" role="group" aria-label="How the path plays">
+              <button type="button" data-play-mode="bounce" aria-pressed="true">Back and forth</button>
+              <button type="button" data-play-mode="loop" aria-pressed="false">Loop</button>
+              <button type="button" data-play-mode="once" aria-pressed="false">Once</button>
+            </span>
+            <label class="iso speed">
+              <span>Speed <output data-el="speedValue">1×</output></span>
+              <input type="range" data-el="speed" min="0.25" max="3" step="0.25" value="1" />
+            </label>
+          </div>
         </>
       )}
       {mode === "ibo" && <div class="ibos" data-el="ibos" role="group" aria-label="Localized orbitals to show" hidden></div>}

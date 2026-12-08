@@ -5,6 +5,7 @@ import { dataUrl, esc, isScan, niceTicks, num } from "./chem.js";
 import { onThemeChange, reducedMotion } from "./dom.js";
 import { createStage } from "./stage.js";
 import { figures } from "./figures.js";
+import { animate, playbackSettings } from "./playback.js";
 
 const root = document.getElementById("page");
 const id = root.dataset.id;
@@ -31,7 +32,7 @@ async function explorer(section) {
   const scan = isScan(manifest), unit = scan ? "°" : "";
   figures(root, (name) => (name === "energy" ? [{ label: "Structures (XYZ)", href: file(manifest.frames), download: manifest.frames }] : []));
   const state = { at: 0, playing: false, view: "side" };
-  let raf = 0, timer = 0, geo = null;
+  let geo = null;
 
   el("grid").hidden = false;
   const stage = createStage(el("viewer"));
@@ -121,34 +122,18 @@ async function explorer(section) {
     label.setAttribute("text-anchor", left ? "end" : "start");
   }
 
-  /* Playback: the whole sequence in about seven seconds, or a few named stops without motion */
+  /* Playback: the whole sequence in about seven seconds at 1×, or the named stops without motion */
 
+  const playback = playbackSettings(section);
+  let cancel = () => {};
   function play() {
     state.playing = true;
     updatePlay();
-    if (Math.round(state.at) >= n - 1) state.at = 0;
-    if (reducedMotion()) {
-      const stops = manifest.points.map((p) => p.frame).sort((a, b) => a - b);
-      timer = setInterval(() => {
-        const next = stops.find((f) => f > state.at);
-        if (next === undefined) return stop();
-        state.at = next;
-        render();
-      }, 1200);
-      return;
-    }
-    const from = state.at, began = performance.now(), duration = scan ? 7000 : 9000;
-    const tick = (now) => {
-      state.at = Math.min(n - 1, from + ((now - began) / duration) * (n - 1));
-      render();
-      if (state.at >= n - 1) stop();
-      else raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
+    const stops = reducedMotion() ? manifest.points.map((p) => p.frame).sort((a, b) => a - b) : null;
+    cancel = animate(playback, { n, at: state.at, duration: scan ? 7000 : 9000, stops, onFrame: (pos) => { state.at = pos; render(); }, onEnd: stop });
   }
   function stop() {
-    cancelAnimationFrame(raf);
-    clearInterval(timer);
+    cancel();
     state.playing = false;
     updatePlay();
   }

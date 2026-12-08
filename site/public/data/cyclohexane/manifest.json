@@ -623,6 +623,28 @@
   "twist-boat.xyz",
   "ts-half-chair-1.xyz",
   "ts-half-chair-2.xyz",
-  "flipped.xyz"
- ]
+  "flipped.xyz",
+  "profile.rsk",
+  "input.rsk",
+  "chair.rsk",
+  "twist-boat.rsk",
+  "ts-half-chair-1.rsk",
+  "ts-half-chair-2.rsk",
+  "flipped.rsk"
+ ],
+ "figures": {
+  "profile": {
+   "svg": "profile.svg",
+   "rsk": "profile.rsk"
+  }
+ },
+ "rsk_of": {
+  "input.xyz": "input.rsk",
+  "chair.xyz": "chair.rsk",
+  "twist-boat.xyz": "twist-boat.rsk",
+  "ts-half-chair-1.xyz": "ts-half-chair-1.rsk",
+  "ts-half-chair-2.xyz": "ts-half-chair-2.rsk",
+  "flipped.xyz": "flipped.rsk",
+  "scan.xyz": "profile.rsk"
+ }
 }

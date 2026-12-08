@@ -46,6 +46,9 @@ const cards: [string, Card[]][] = [
     { title: "Optimized structure", text: "g-xTB minimum, Cartesian coordinates", links: [["structure.xyz", "XYZ"]] },
     { title: "Starting structure", text: "Given to the optimization", links: [["input.xyz", "XYZ"]] },
   ]],
+  ["Drawings", [
+    ...(m.figures.mo?.rsk ? [{ image: m.figures.mo.svg, title: "MO diagram", text: "ReShiki’s orbital energy levels, HOMO−3 to LUMO+2", links: [[m.figures.mo.rsk, "ReShiki file"], [m.figures.mo.svg!, "SVG"]] } satisfies Card] : []),
+  ]],
   ["Orbital pictures", m.figures.orbitals.map((p, i): Card => ({ image: p.png, title: m.key_orbitals[i].caption, text: minus(p.orbital),
     links: [[p.png!, "PNG"], [p.svg!, "SVG"]] }))],
   ["Data", [
@@ -106,7 +109,7 @@ const zipFiles = [...new Set([...files, "manifest.json"])];
       </div>
     </section>
 
-    <Files id={id} groups={cards} files={files} />
+    <Files id={id} groups={cards} files={files} rskOf={m.rsk_of} />
   </div>
 </StarlightPage>
 

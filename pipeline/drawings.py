@@ -283,25 +283,22 @@ def flat_view(atoms: list[dict]) -> list[float]:
     return [0.0, qx, math.copysign(qy, r[0][1]), math.copysign(qz, r[0][2])]
 
 
+def model(atoms: list[dict], charge: int, forming: list[list[int]], breaking: list[list[int]], is_ts: bool) -> dict:
+    """One level's 3D model in a placed energy profile: bonds by distance; at a TS, the changing bonds as forming
+    and breaking; away from it, a changing bond either made or absent by the same distance test."""
+    bonded = lambda i, j: math.dist(atoms[i]["xyz"], atoms[j]["xyz"]) < 1.25 * (RADII[atoms[i]["el"]] + RADII[atoms[j]["el"]])
+    changing = [sorted(b) for b in forming + breaking]
+    bonds = [[i, j] for i in range(len(atoms)) for j in range(i + 1, len(atoms)) if [i, j] not in changing and bonded(i, j)]
+    made = [b for b in changing if bonded(*b)]
+    return {
+        "frame": {"numbers": [NUMBERS[a["el"]] for a in atoms], "positions_angstrom": [a["xyz"] for a in atoms], "charge": charge, "multiplicity": 1},
+        "bonds": bonds if is_ts else bonds + made,
+        **({"forming": [sorted(b) for b in forming], "breaking": [sorted(b) for b in breaking]} if is_ts else {}),
+    }
+
+
 def energy_profile(mcp, manifest: dict, geometries: dict[str, list[dict]], forming: list[list[int]], breaking: list[list[int]], out: Path) -> None:
     """ReShiki's placed energy profile: R, TS and P levels, the IRC curve and a 3D model at each level."""
-
-    def geometry(atoms: list[dict], is_ts: bool) -> dict:
-        changing = [sorted(b) for b in forming + breaking]
-        bonds = [
-            [i, j]
-            for i in range(len(atoms))
-            for j in range(i + 1, len(atoms))
-            if [i, j] not in changing and math.dist(atoms[i]["xyz"], atoms[j]["xyz"]) < 1.25 * (RADII[atoms[i]["el"]] + RADII[atoms[j]["el"]])
-        ]
-        # Away from the TS a changing bond is either made or absent, by the same distance test.
-        made = [b for b in changing if math.dist(atoms[b[0]]["xyz"], atoms[b[1]]["xyz"]) < 1.25 * (RADII[atoms[b[0]]["el"]] + RADII[atoms[b[1]]["el"]])]
-        return {
-            "frame": {"numbers": [NUMBERS[a["el"]] for a in atoms], "positions_angstrom": [a["xyz"] for a in atoms], "charge": manifest["charge"], "multiplicity": 1},
-            "bonds": bonds if is_ts else bonds + made,
-            **({"forming": [sorted(b) for b in forming], "breaking": [sorted(b) for b in breaking]} if is_ts else {}),
-        }
-
     irc = manifest["irc_kcal"]
     ts, last = irc.index(max(irc)), len(irc) - 1
     e = manifest["energies_kcal"]
@@ -314,7 +311,7 @@ def energy_profile(mcp, manifest: dict, geometries: dict[str, list[dict]], formi
         "method": manifest["level"].split(",")[0],
         "energy_kind": "electronic",
         "unit": "kcal_per_mol",
-        "states": [{"kind": kind, "label": label, "energy_kcal": e[names[kind]], "geometry": geometry(geometries[names[kind]], kind == "transition_state")} for kind, label in states],
+        "states": [{"kind": kind, "label": label, "energy_kcal": e[names[kind]], "geometry": model(geometries[names[kind]], manifest["charge"], forming, breaking, kind == "transition_state")} for kind, label in states],
         "steps": [
             {
                 "from": 0,
@@ -334,3 +331,43 @@ def mo_diagram(mcp, orb: dict, out: Path, stem: str) -> None:
     column = {"spin": "alpha", "label": "", "energies_ev": orb["energies_ev"], "occupations": orb["occupations"], "occupied": orb["homo"] + 1}
     content = {"molecule": None, "result": stem, "linked": False, "columns": [column], "below": 3, "above": 2, "pictures": []}
     placed_figure(mcp, "mo_diagram", "mo", content, (360.0, 260.0), out, stem)
+
+
+def conformation_profile(mcp, manifest: dict, frames: list[list[dict]], out: Path) -> None:
+    """ReShiki's placed energy profile of a conformational change, saved as profile.rsk/.svg/.png, with a 3D model at
+    each level. A scan (periodic, 0° = 360°) is followed from its lowest point round to the next point as low, through
+    each turning point; joined transition-state paths keep their stationary points and their IRCs. Levels are named
+    after the page's points of the same energy."""
+    e = manifest["kcal"]
+    scan = bool(manifest["coordinate"].get("atoms"))
+    low = lambda i: e[i] <= e[i - 1] and e[i] <= e[(i + 1) % len(e)] if scan else (i == 0 or e[i] <= e[i - 1]) and (i == len(e) - 1 or e[i] <= e[i + 1])
+    if scan:
+        g = e.index(min(e))
+        seq = [*range(g, len(e)), *range(1, g + 1)]  # frame 0 is frame len - 1 again
+        turns = [0]
+        for k in range(1, len(seq) - 1):
+            a, b, c = e[seq[k - 1]], e[seq[k]], e[seq[k + 1]]
+            if (b < a and b <= c) or (b > a and b >= c):
+                turns.append(k)
+                if b < a and abs(b - e[g]) < 0.05:
+                    break
+        else:
+            turns.append(len(seq) - 1)
+    else:
+        seq = list(range(len(e)))
+        turns = [p["frame"] for p in manifest["points"]]
+    # A scan point is named at its grid frame, which can sit one step off the turning point: match by energy.
+    name = lambda i: next((p["name"] for p in sorted(manifest["points"], key=lambda p: abs(p["kcal"] - e[i])) if abs(p["kcal"] - e[i]) < 0.1), "")
+    kind = lambda k, i: "reactant" if k == 0 else "product" if k == len(turns) - 1 else "intermediate" if low(i) else "transition_state"
+    base = e[seq[turns[0]]]
+    states = [{"kind": kind(k, seq[i]), "label": name(seq[i]), "energy_kcal": round(e[seq[i]] - base, 3), "geometry": model(frames[seq[i]], 0, [], [], False)}
+              for k, i in enumerate(turns)]
+    steps = []
+    for k in range(0, len(turns) - 2, 2):
+        a, t, b = turns[k : k + 3]
+        # A scan's points are held structures, not a reaction path: ReShiki draws its own curve between the levels.
+        irc = [] if scan else [{"x": 0.5 * (i - a) / (t - a) if i <= t else 0.5 + 0.5 * (i - t) / (b - t), "energy_kcal": e[seq[i]] - base} for i in range(a, b + 1)]
+        steps.append({"from": k, "to": k + 2, "transition": k + 1, "irc": irc})
+    profile = {"source": None, "source_key": "0" * 64, "linked": False, "method": manifest["level"].split(",")[0], "energy_kind": "electronic",
+               "unit": "kcal_per_mol", "states": states, "steps": steps, "models": "at_levels", "rotation": manifest["views"]["side"]}
+    placed_figure(mcp, "energy_profile", "energy_profile", profile, (150.0 + 110.0 * len(steps), 240.0), out, "profile")

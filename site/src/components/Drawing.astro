@@ -1,13 +1,18 @@
 ---
 // A ReShiki drawing: its exported image. The page script adds the menu (files, live zoom).
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Drawing } from "../lib/data";
 import { dataUrl } from "../scripts/chem.js";
 // `raster`: a 3D picture, whose SVG is megabytes of mesh: show the PNG and offer the SVG in the menu.
 interface Props { id: string; files: Drawing; alt: string; scale?: number; raster?: boolean }
 const { id, files, alt, scale, raster } = Astro.props;
 const shown = raster ? files.png ?? files.svg : files.svg ?? files.png;
+// The ChemDraw copy of the ReShiki file, when ReShiki could write one (pipeline/cdxml.py).
+const cdxml = files.rsk?.replace(/\.rsk$/, ".cdxml");
+const menu = cdxml && existsSync(join(process.cwd(), "public/data", id, cdxml)) ? { ...files, cdxml } : files;
 ---
 
-<div class="drawing-frame" data-drawing={JSON.stringify(files)} data-alt={alt} data-scale={files.svg ? scale : 0.5}>
+<div class="drawing-frame" data-id={id} data-drawing={JSON.stringify(menu)} data-alt={alt} data-scale={files.svg ? scale : 0.5}>
   <div class:list={["drawing plate", { raster }]} style={raster && files.aspect ? `aspect-ratio: ${files.aspect}` : undefined}><img src={dataUrl(id, shown ?? "")} alt={alt} decoding="async" loading={raster ? "lazy" : undefined} /></div>
 </div>

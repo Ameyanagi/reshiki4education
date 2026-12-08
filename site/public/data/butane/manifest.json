@@ -219,6 +219,26 @@
   "anti.xyz",
   "gauche.xyz",
   "ts-eclipsed-ch3-h.xyz",
-  "ts-eclipsed-ch3-ch3.xyz"
- ]
+  "ts-eclipsed-ch3-ch3.xyz",
+  "profile.rsk",
+  "input.rsk",
+  "anti.rsk",
+  "gauche.rsk",
+  "ts-eclipsed-ch3-h.rsk",
+  "ts-eclipsed-ch3-ch3.rsk"
+ ],
+ "figures": {
+  "profile": {
+   "svg": "profile.svg",
+   "rsk": "profile.rsk"
+  }
+ },
+ "rsk_of": {
+  "input.xyz": "input.rsk",
+  "anti.xyz": "anti.rsk",
+  "gauche.xyz": "gauche.rsk",
+  "ts-eclipsed-ch3-h.xyz": "ts-eclipsed-ch3-h.rsk",
+  "ts-eclipsed-ch3-ch3.xyz": "ts-eclipsed-ch3-ch3.rsk",
+  "scan.xyz": "profile.rsk"
+ }
 }

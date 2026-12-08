@@ -1,0 +1,113 @@
+---
+// One scheme from the book's worked examples and problems: ReShiki's drawing (pipeline/examples.py) and each of its
+// molecules at a g-xTB minimum with its orbitals in 3D and ReShiki's MO diagram (pipeline/species.py).
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import Badges from "../../components/Badges.astro";
+import Drawing from "../../components/Drawing.astro";
+import Explorer from "../../components/Explorer.astro";
+import { BOOK } from "../../lib/chapters";
+import { examples, fileLinks, schemeCalc, species, type Example } from "../../lib/data";
+import { schemeKinds } from "../../lib/kinds";
+import { chemTitle, dataUrl, minus, num, wrapCommand } from "../../scripts/chem.js";
+
+export const getStaticPaths = () => examples.map((e) => ({ params: { id: e.id }, props: { e } }));
+interface Props { e: Example }
+const { e } = Astro.props;
+const calc = schemeCalc(e.id);
+const label = (m: Example["reactants"][number]) => (typeof m === "string" ? "" : m.label ?? "");
+// The scheme's molecules, each once, in scheme order.
+type Listed = { key: string; side: "reactant" | "product"; label: string };
+const listed: Listed[] = [];
+for (const [side, mols, keys] of [["reactant", e.reactants, calc?.reactants ?? []], ["product", e.products, calc?.products ?? []]] as const)
+  mols.forEach((m, i) => { if (species[keys[i]] && !listed.some((l) => l.key === keys[i])) listed.push({ key: keys[i], side, label: label(m) }); });
+const molecules = listed.map((m) => {
+  const s = species[m.key];
+  const title = m.label || s.name || s.formula;
+  const charge = s.charge ? ` (${s.charge > 0 ? "+" : "−"}${Math.abs(s.charge) > 1 ? Math.abs(s.charge) : ""})` : "";
+  return { ...m, s, title, facts: [
+    ["Formula", `${s.formula}${charge}`],
+    ...(m.label && s.name ? [["Name (ReShiki)", s.name]] : []),
+    ["HOMO / LUMO", `${minus(num(s.homo_ev, 2))} / ${s.lumo_ev == null ? "–" : minus(num(s.lumo_ev, 2))} eV`],
+    ["HOMO–LUMO gap", `${num(s.gap_ev, 2)} eV`],
+    ...(s.dipole_debye != null ? [["Dipole moment", `${num(s.dipole_debye, 2)} D`]] : []),
+    ["Energy", `${s.energy_hartree.toFixed(6)} hartree`],
+    ["Method", s.level + (s.fragment ? ", without the counter-ion" : "")],
+  ] as [string, string][] };
+});
+// The ReShiki files first: the structure (its drawing with the g-xTB geometry as a 3D model) and the MO diagram.
+const files = (k: string) => fileLinks("species", [[`${k}/structure.rsk`, "Structure (.rsk, 2D + 3D)"], [`${k}/structure.xyz`, "XYZ"],
+  [`${k}/mo.rsk`, "MO diagram (.rsk)"], [`${k}/orbitals.json`, "Orbitals (JSON)"]]);
+const zip = [`examples/${e.rsk}`, `examples/${e.svg}`, ...molecules.flatMap((m) => ["input.xyz", "input.rsk", "structure.xyz", "structure.rsk", "structure.svg", "orbitals.json", "mo.rsk", "mo.svg"].map((f) => `species/${m.key}/${f}`))];
+const chapter = Number(e.section.split(".")[0]);
+const missing = [...(calc?.reactants ?? []), ...(calc?.products ?? [])].filter((k) => !species[k]).length;
+---
+
+<StarlightPage frontmatter={{ title: e.title, description: `${e.source}, ${e.section} ${e.section_title}: ${e.note}`, tableOfContents: false }}>
+  <div class="not-content ro reaction scheme-page" id="page" data-id="species" data-zip={JSON.stringify(zip)} data-zip-from="data" data-zip-name={e.id}>
+    <p class="crumb"><a href={`/chapters/${chapter}/#${e.id}`}>Chapter {chapter}</a> <span aria-hidden="true">/</span>
+      <a href={BOOK + e.openstax}>{e.section} {e.section_title}</a> <span aria-hidden="true">/</span> {e.source}</p>
+    <p class="lead" set:html={chemTitle(e.note)} />
+    <p class="scheme-kinds"><Badges kinds={schemeKinds(e)} /></p>
+
+    <div class="figures">
+      <figure class="fig" id="figure-1">
+        <div class="fig-body"><Drawing id="examples" scale={1.5} files={{ svg: e.svg, rsk: e.rsk, aspect: e.aspect }} alt={`${e.title} (${e.source})`} /></div>
+        <figcaption><p><b>Figure 1.</b> {e.source} of OpenStax <i>Organic Chemistry</i>, laid out by ReShiki from the structures. The products are this site’s answer, not the book’s; work the problem first, then check.
+          {calc?.reaction_kcal != null && <> The reaction energy is <b>{minus(num(calc.reaction_kcal, 1, true))} kcal/mol</b> (g-xTB electronic energies of the lowest conformers found, gas phase): an estimate, not a free energy.</>}</p></figcaption>
+      </figure>
+    </div>
+
+    {molecules.length > 0 && (
+      <section class="band" aria-labelledby="molTitle">
+        <header class="band-head">
+          <h2 id="molTitle">The molecules, calculated</h2>
+          <p>Each molecule at a g-xTB minimum: RDKit makes starting structures, g-xTB optimizes the lowest and keeps the lowest result. Pick one to see its orbitals.{missing > 0 && ` ${missing} of the scheme’s molecules could not be calculated.`}</p>
+        </header>
+        <div class="species-pick" role="group" aria-label="Molecule">
+          {molecules.map((m, i) => (
+            <button type="button" data-species={m.key} aria-pressed={i === 0 ? "true" : "false"}>
+              <span class="plate"><img src={dataUrl("species", `${m.key}/structure.svg`)} alt="" loading="lazy" /></span>
+              <span class="sp-side">{m.side}</span>
+              <b set:html={chemTitle(m.title)} />
+            </button>
+          ))}
+        </div>
+        {molecules.map((m, i) => (
+          <div class="species-detail" data-detail={m.key} data-view={JSON.stringify(m.s.view)} hidden={i > 0}>
+            <div class="calc-grid">
+              <figure class="fig">
+                <div class="fig-body"><Drawing id="species" files={{ svg: `${m.key}/mo.svg`, rsk: `${m.key}/mo.rsk` }} alt={`MO diagram of ${m.title}`} /></div>
+                <figcaption><p>Orbital energies of <span set:html={chemTitle(m.title)} />, HOMO−3 to LUMO+2: ReShiki’s MO diagram.</p></figcaption>
+              </figure>
+              <div>
+                <dl class="facts">{m.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+                <h3>Run it yourself</h3>
+                <pre tabindex="0">{m.s.commands.map(wrapCommand).join("\n")}</pre>
+                <p class="card-links">{files(m.key).map(([f, l]) => <a href={dataUrl("species", f)} download={f.replace("/", "-")}>{l}</a>)}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </section>
+    )}
+
+    {molecules.length > 0 && (
+      <Explorer id="explore" mode="orbitals" title="Orbitals in 3D">
+        The chosen molecule’s orbitals, computed on the fly from ReShiki’s coefficients: tick orbitals in the list, drag to turn, pinch or Ctrl-scroll to zoom.
+      </Explorer>
+    )}
+
+    <section class="band" aria-labelledby="filesTitle">
+      <header class="band-head">
+        <h2 id="filesTitle">Files</h2>
+        <p><button type="button" class="btn" id="zipAll">Download everything (.zip)</button> <span id="zipNote" role="status"></span></p>
+      </header>
+      <p class="card-links">{fileLinks("examples", [[e.rsk, "Scheme (.rsk)"], [e.svg, "Scheme (SVG)"]]).map(([f, l]) => <a href={dataUrl("examples", f)} download={f}>{l}</a>)}</p>
+      <p class="aside">Every .rsk opens in ReShiki for editing; each molecule’s files are listed with it above.</p>
+    </section>
+  </div>
+</StarlightPage>
+
+<script>
+  import "../../scripts/scheme.js";
+</script>

@@ -1,0 +1,93 @@
+// The 3D view of one structure's canonical orbitals (Explorer.astro, mode "orbitals"): a list of orbitals to tick,
+// each drawn in its own panel, the panels turned together. A molecule page shows one structure; a scheme page
+// switches between its molecules with show().
+import { orbitalLabel } from "./orbitals.js";
+import { orbitalMesh } from "./orbital-client.js";
+import { esc, letter, num } from "./chem.js";
+import { onThemeChange } from "./dom.js";
+import { bindLook, createPanels, createStage, createView } from "./stage.js";
+
+// Orbitals shown at once, each in its own panel: browsers allow only so many 3D views on a page.
+const MAX_SHOWN = 6;
+const NOTE = "Tap orbitals to add or remove them; each gets its own panel, and the panels turn together.";
+
+export function orbitalExplorer(section) {
+  const el = (name) => section.querySelector(`[data-el="${name}"]`);
+  el("grid").hidden = false;
+  const view = createView();
+  const stage = createStage(el("viewer"), view); // the structure alone, when no orbital is ticked
+  const panels = createPanels(el("iboGrid"), el("viewer"), view);
+  bindLook(section, view);
+  // What show() was last given: url, orb (the orbitals JSON), keys (pictured orbitals, lettered), pi, view, levels.
+  let mol = null, picked = new Set(), iso = 0.04, wanted = null;
+
+  const key = (i) => mol.keys.findIndex((k) => k.index === i);
+  const kind = (i) => (mol.pi ? (mol.pi[i] >= 0.8 ? "π" : "σ") : "");
+  const name = (i) => `<b>${orbitalLabel(i, mol.orb.homo)}</b>${key(i) >= 0 ? ` (${letter(key(i))})` : ""}`;
+  const note = () => NOTE + (mol.keys.length ? " Lettered ones are pictured above." : "");
+  const meta = (i) => `${num(mol.orb.energies_ev[i], 2)} eV, ${i <= mol.orb.homo ? "filled" : "empty"}${kind(i) ? `, ${kind(i)}` : ""}`;
+
+  async function render() {
+    const { orb, keys, url } = mol;
+    const list = [...picked].sort((a, b) => b - a); // highest first, as in the list
+    const jobs = list.map((orbital) => ({ url, orbital, iso }));
+    const stages = panels(list.map((i) => ({ key: `${url}#${i}`, label: `${orbitalLabel(i, orb.homo)} <span>${num(orb.energies_ev[i], 2)} eV</span>` })));
+    stages.forEach((s) => { s.setAtoms(orb.atoms); s.render(); });
+    el("readout").innerHTML = list.length === 1
+      ? `<p class="ro-name">${name(list[0])}</p><p class="ro-meta">${meta(list[0])}</p>
+        ${key(list[0]) >= 0 ? `<p class="ro-caption">${esc(keys[key(list[0])].caption)}</p>` : ""}`
+      : list.length
+        ? list.map((i) => `<p class="ro-caption">${name(i)}: ${meta(i)}${key(i) >= 0 ? `. ${esc(keys[key(i)].caption)}` : ""}</p>`).join("")
+        : `<p class="ro-name"><b>Structure only</b></p><p class="ro-meta">Pick an orbital to draw it.</p>`;
+    el("tracks").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(picked.has(Number(b.dataset.orbital)))));
+    el("isoControl").hidden = !jobs.length;
+    wanted = jobs;
+    if (!jobs.length) { stage.render(); el("status").textContent = ""; return; }
+    el("status").textContent = jobs.length > 1 ? "Drawing the orbitals…" : "Drawing the orbital…";
+    try {
+      const meshes = await Promise.all(jobs.map((job) => orbitalMesh(job, { urgent: true })));
+      if (wanted !== jobs || meshes.includes(null)) return;
+      meshes.forEach((mesh, k) => { stages[k].setSurface(mesh); stages[k].render(); });
+      el("status").textContent = "";
+    } catch (err) {
+      if (wanted === jobs) el("status").textContent = `The orbital could not be drawn (${err.message}).`;
+    }
+  }
+  function toggle(i) {
+    if (picked.has(i)) picked.delete(i);
+    else if (picked.size < MAX_SHOWN) picked.add(i);
+    else { el("chartNote").textContent = `Up to ${MAX_SHOWN} orbitals at once: untick one first.`; return; }
+    el("chartNote").textContent = note();
+    render();
+  }
+
+  el("iso").addEventListener("input", (e) => {
+    iso = Number(e.target.value);
+    el("isoValue").textContent = iso.toFixed(3);
+    render();
+  });
+  el("resetView").addEventListener("click", () => { stage.orient(mol.orb.atoms, mol.view); view.stages.forEach((s) => s.render()); });
+  onThemeChange(() => view.stages.forEach((s) => { s.retheme(); s.render(); }));
+
+  return {
+    // Show a structure and its orbitals, with `start` ticked (the HOMO when absent). `levels`: the orbitals listed,
+    // highest first (default: every filled one and the empty ones up to the highest pictured).
+    show(next, start) {
+      mol = { keys: [], pi: null, ...next };
+      const { orb, keys } = mol;
+      stage.setAtoms(orb.atoms);
+      stage.orient(orb.atoms, mol.view);
+      const top = Math.max(orb.homo + 1, ...keys.map((k) => k.index));
+      const levels = mol.levels ?? orb.energies_ev.slice(0, top + 1).map((_, i) => i).reverse();
+      el("tracks").innerHTML = levels.map((i) => `<button type="button" data-orbital="${i}" aria-pressed="false">
+        <span class="lvl">${num(orb.energies_ev[i], 2)} eV</span>
+        <span><b>${key(i) >= 0 ? `<i>${letter(key(i))}</i> ` : ""}${orbitalLabel(i, orb.homo)}</b>
+        <span>${[kind(i), i <= orb.homo ? "filled" : "empty", key(i) >= 0 ? esc(keys[key(i)].caption) : ""].filter(Boolean).join(" · ")}</span></span></button>`).join("");
+      el("tracks").hidden = false;
+      el("tracks").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => toggle(Number(b.dataset.orbital))));
+      picked = new Set([start ?? orb.homo]);
+      el("chartNote").textContent = note();
+      render();
+    },
+  };
+}

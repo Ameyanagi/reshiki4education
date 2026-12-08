@@ -144,7 +144,15 @@
     "png": "orbital-homo7.png",
     "aspect": 1.376
    }
-  ]
+  ],
+  "structure": {
+   "svg": "structure.svg",
+   "rsk": "structure.rsk"
+  },
+  "mo": {
+   "svg": "mo.svg",
+   "rsk": "mo.rsk"
+  }
  },
  "files": [
   "input.xyz",
@@ -153,7 +161,14 @@
   "orbital-lumo.svg",
   "orbital-lumo.png",
   "orbital-homo7.svg",
-  "orbital-homo7.png"
+  "orbital-homo7.png",
+  "structure.rsk",
+  "mo.rsk",
+  "input.rsk"
  ],
- "featured": "LUMO"
+ "featured": "LUMO",
+ "rsk_of": {
+  "input.xyz": "input.rsk",
+  "structure.xyz": "structure.rsk"
+ }
 }

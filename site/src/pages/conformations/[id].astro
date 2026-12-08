@@ -60,6 +60,7 @@ const cards: [string, Card[]][] = [
     ...files.filter((f) => f.endsWith(".xyz") && ![m.frames, ...minima.map((n) => n.xyz), ...m.transition_states.map((t) => t.xyz)].includes(f))
       .map((f): Card => ({ title: f === "input.xyz" ? "Starting structure" : f.replace(".xyz", ""), text: f === "input.xyz" ? "Given to the first optimization" : "Search endpoint", links: [[f, "XYZ"]] })),
   ]],
+  ["Drawings", m.figures?.profile?.rsk ? [{ image: m.figures.profile.svg, title: "Energy profile", text: "ReShiki’s energy profile with a 3D model at each level", links: [[m.figures.profile.rsk, "ReShiki file"], [m.figures.profile.svg!, "SVG"]] }] : []],
   ["Data", [{ title: "Numbers of this page", text: "Energies, angles and commands (JSON)", links: [["manifest.json", "JSON"]] }]],
 ];
 const zipFiles = [...new Set([...files, "manifest.json"])];
@@ -108,7 +109,7 @@ const zipFiles = [...new Set([...files, "manifest.json"])];
       </div>
     </section>
 
-    <Files id={id} groups={cards} files={files} />
+    <Files id={id} groups={cards} files={files} rskOf={m.rsk_of} />
   </div>
 </StarlightPage>
 

@@ -2,7 +2,7 @@
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import Drawing from "../../components/Drawing.astro";
 import Explorer from "../../components/Explorer.astro";
-import { pathOrbitals, reactionKcal, reactions, reverseKcal, type Drawing as Files, type Manifest } from "../../lib/data";
+import { fileLinks, pathOrbitals, reactionKcal, reactions, reverseKcal, type Drawing as Files, type Manifest } from "../../lib/data";
 import { GEOMS, GEOM_NAMES, GEOM_TITLES, byCharacter, dataUrl, ircSvg, letter, minus, num, orbitalEnergySvg, shortName, wrapCommand } from "../../scripts/chem.js";
 
 export const getStaticPaths = () => reactions.map((manifest) => ({ params: { id: manifest.id }, props: { manifest } }));
@@ -206,7 +206,7 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
                     : <span class="glyph" aria-hidden="true">{"{ }"}</span>}
                 </div>
                 <p><b>{card.title}</b><span>{card.text}</span>
-                  <span class="card-links">{card.links.map(([file, label]) => <a href={url(file)} download={file}>{label}</a>)}</span></p>
+                  <span class="card-links">{fileLinks(id, card.links, m.rsk_of).map(([file, label]) => <a href={url(file)} download={file}>{label}</a>)}</span></p>
               </li>
             ))}
           </ul>

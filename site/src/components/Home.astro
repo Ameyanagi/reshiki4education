@@ -4,6 +4,8 @@
 import { chapters, type Chapter } from "../lib/chapters";
 import { examples, pageUrl, reactions, type MoleculeManifest } from "../lib/data";
 import { chemTitle, dataUrl } from "../scripts/chem.js";
+import { kindsOf } from "../lib/kinds";
+import Badges from "./Badges.astro";
 
 // A card's picture: the chapter's first reaction scheme, else a molecule's orbital, else a problem scheme.
 const thumb = (c: Chapter) => {
@@ -22,6 +24,7 @@ const feature = reactions.findLast((r) => r.key_orbitals?.some((k) => k.geometry
 
 <div class="not-content ro" id="home" data-feature={feature?.id}>
   <p class="home-count"><b>{pageCount}</b> calculated pages and <b>{examples.length}</b> schemes from the book’s problems, in {chapters.length} chapters.</p>
+  <p class="kinds-legend"><Badges legend /></p>
   <ul class="ch-grid">
     {chapters.map((c) => {
       const t = thumb(c);
@@ -33,9 +36,9 @@ const feature = reactions.findLast((r) => r.key_orbitals?.some((k) => k.geometry
             <span class="ch-title">{c.title}</span>
           </a>
           {c.pages.length > 0 && (
-            <ul class="ch-pages">{c.pages.map((p) => <li><a href={"link" in p ? p.link : pageUrl(p)} set:html={chemTitle(p.title)} /><span>{p.section}</span></li>)}</ul>
+            <ul class="ch-pages">{c.pages.map((p) => <li><span class="ch-page"><a href={"link" in p ? p.link : pageUrl(p)} set:html={chemTitle(p.title)} /><Badges kinds={kindsOf(p)} /></span><span>{p.section}</span></li>)}</ul>
           )}
-          {c.examples.length > 0 && <a class="ch-more" href={`/chapters/${c.chapter}/`}>{c.examples.length} scheme{c.examples.length === 1 ? "" : "s"} from the problems →</a>}
+          {c.examples.length > 0 && <a class="ch-more" href={`/chapters/${c.chapter}/`}>{c.examples.length} scheme{c.examples.length === 1 ? "" : "s"} from the problems, with their molecules’ orbitals →</a>}
         </li>
       );
     })}
@@ -44,7 +47,8 @@ const feature = reactions.findLast((r) => r.key_orbitals?.some((k) => k.geometry
   <section class="method">
     <h2>How these pages are made</h2>
     <p>Every structure, energy, orbital and drawing comes from <a href="https://reshiki.com/">ReShiki</a> with g-xTB, a fast semiempirical method, in the gas phase or in implicit water (ALPB), as each page says: transition-state searches for the reactions, optimizations for the molecules, and constrained optimizations and transition-state searches for the conformations. Barriers are useful for comparing reactions but are not experimental values. Each page lists the ReShiki version and the commands that produced it, so you can run them yourself.</p>
-    <p>The schemes on the chapter pages are reactions from the book’s worked examples and problems, laid out by ReShiki from their structures; they are drawings, not calculations, and the products are this site’s answers.</p>
+    <p>The schemes on the chapter pages are reactions from the book’s worked examples and problems, laid out by ReShiki from their structures; the products are this site’s answers. Each scheme has its own page with every molecule in it calculated: a g-xTB minimum (from RDKit starting structures), its orbitals in 3D and ReShiki’s MO diagram, and the reaction energy where the scheme is balanced. There is no transition state or mechanism for these.</p>
+    <p>Every page offers its drawings as ReShiki files (.rsk), to open and edit in ReShiki.</p>
   </section>
 </div>
 

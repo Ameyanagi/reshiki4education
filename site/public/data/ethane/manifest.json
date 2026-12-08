@@ -164,6 +164,22 @@
   "input.xyz",
   "scan.xyz",
   "staggered.xyz",
-  "ts-eclipsed.xyz"
- ]
+  "ts-eclipsed.xyz",
+  "profile.rsk",
+  "input.rsk",
+  "staggered.rsk",
+  "ts-eclipsed.rsk"
+ ],
+ "figures": {
+  "profile": {
+   "svg": "profile.svg",
+   "rsk": "profile.rsk"
+  }
+ },
+ "rsk_of": {
+  "input.xyz": "input.rsk",
+  "staggered.xyz": "staggered.rsk",
+  "ts-eclipsed.xyz": "ts-eclipsed.rsk",
+  "scan.xyz": "profile.rsk"
+ }
 }
