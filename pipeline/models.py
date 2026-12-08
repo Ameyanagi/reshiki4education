@@ -139,8 +139,8 @@ def molecule(mcp: build.Mcp, rid: str, smiles: str) -> None:
     add_files(out / "manifest.json", pairs)
 
 
-def species(mcp: build.Mcp, key: str, s: dict) -> None:
-    out = DATA / "species" / key
+def species(mcp: build.Mcp, key: str, s: dict, root: Path = DATA / "species") -> None:
+    out = root / key
     doc = composed(mcp, s["smiles"], out)
     for stem in ("structure", "input"):
         attach(mcp, doc, out / f"{stem}.xyz", out / f"{stem}.rsk", s["view"])

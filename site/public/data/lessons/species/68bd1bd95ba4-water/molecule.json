@@ -1,0 +1,25 @@
+{
+ "smiles": "Cl",
+ "input_smiles": "Cl",
+ "fragment": false,
+ "formula": "HCl",
+ "charge": 0,
+ "atoms": 2,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -460.8020387406654,
+ "dipole_debye": 1.13,
+ "homo_ev": -12.421,
+ "lumo_ev": 1.389,
+ "gap_ev": 13.81,
+ "view": [
+  0.0,
+  0.0,
+  0.5373,
+  0.843391
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "hydrogen chloride"
+}

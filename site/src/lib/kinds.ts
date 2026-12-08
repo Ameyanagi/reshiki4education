@@ -1,8 +1,9 @@
 // What a page or a scheme contains, shown as small icons (Badges.astro) so a list can be read at a glance.
-import { schemeCalc, species, type Example } from "./data";
+import { lessons, schemeCalc, species, type Example } from "./data";
 import type { Listed } from "./chapters";
 
 export const KINDS = {
+  compare: { label: "Comparison", long: "Competing products or paths compared, calculated" },
   scheme: { label: "Scheme", long: "Reaction scheme, drawn by ReShiki" },
   mechanism: { label: "Mechanism", long: "Curved-arrow mechanism" },
   path: { label: "Energy profile", long: "Transition state and energy profile, calculated" },
@@ -14,10 +15,13 @@ export type Kind = keyof typeof KINDS;
 export const kindsOf = (item: Listed): Kind[] =>
   !("kind" in item) ? ["scheme", ...(item.mechanism ? ["mechanism" as const] : []), "path", "orbitals"]
     : item.kind === "molecule" ? ["orbitals"]
+    : item.kind === "lesson" ? ["compare", "energy", "orbitals"]
     : ["path"]; // a conformation, or the SN1/SN2 comparison
 
 export const schemeKinds = (e: Example): Kind[] => {
   const calc = schemeCalc(e.id);
   const calculated = calc && [...calc.reactants, ...calc.products].some((k) => species[k]);
-  return ["scheme", ...(calculated ? ["orbitals" as const] : []), ...(calc?.reaction_kcal != null ? ["energy" as const] : [])];
+  return [...(lessonsOf(e.id).length ? ["compare" as const] : []), "scheme", ...(calculated ? ["orbitals" as const] : []), ...(calc?.reaction_kcal != null ? ["energy" as const] : [])];
 };
+// The lessons that explain a scheme.
+export const lessonsOf = (scheme: string) => lessons.filter((l) => l.schemes?.includes(scheme));

@@ -1,6 +1,6 @@
 ---
 // One calculated page in a chapter's list: its title, its scheme or picture, and an energy sketch.
-import { molecules, pageUrl, reactionKcal, reactions } from "../lib/data";
+import { molecules, pageUrl, reactionKcal, reactions, type Lesson } from "../lib/data";
 import type { Listed } from "../lib/chapters";
 import { kindsOf } from "../lib/kinds";
 import Badges from "./Badges.astro";
@@ -19,6 +19,17 @@ const gapScale = 44 / Math.max(...molecules.map((m) => m.homo_lumo_gap_ev));
 const sketch = (e: number[]) => {
   const top = Math.max(...e), low = Math.min(...e);
   return e.map((v, i) => `${i ? "L" : "M"}${(2 + (i / (e.length - 1)) * 72).toFixed(1)},${(52 - ((v - low) / (top - low || 1)) * 46).toFixed(1)}`).join("");
+};
+// A lesson's paths as small level diagrams on one scale: the first path solid, the others dashed.
+const lessonSketch = (l: Lesson) => {
+  const all = l.paths.flatMap((p) => p.levels.map((v) => v.kcal ?? 0));
+  const top = Math.max(...all), low = Math.min(...all);
+  const yy = (v: number | null) => 52 - (((v ?? 0) - low) / (top - low || 1)) * 46;
+  return l.paths.map((p, k) => {
+    const w = 72 / p.levels.length;
+    const d = p.levels.map((v, i) => `${i ? "L" : "M"}${(2 + i * w).toFixed(1)},${yy(v.kcal).toFixed(1)}h${(w * 0.6).toFixed(1)}`).join("");
+    return { d, alt: k > 0 };
+  });
 };
 const href = "link" in r ? r.link : pageUrl(r);
 const picture = "kind" in r && r.kind === "molecule" ? r.figures.orbitals.find((o) => o.orbital === (r.featured ?? "HOMO")) ?? r.figures.orbitals[0] : undefined;
@@ -46,6 +57,14 @@ const picture = "kind" in r && r.kind === "molecule" ? r.figures.orbitals.find((
           return <><line x1={x} x2={x + 26} y1="52" y2="52" /><line x1={x} x2={x + 26} y1={top} y2={top} /></>;
         })}</svg>
         <span><b>{num(r.sn2)} / {num(r.sn1)} kcal/mol</b>S<sub>N</sub>2 methyl TS / <i>tert</i>-butyl ions (S<sub>N</sub>1), {r.level}</span>
+      </span>
+    </>
+  ) : r.kind === "lesson" ? (
+    <>
+      <span class="row-scheme" />
+      <span class="row-energy">
+        <svg viewBox="0 0 76 56" aria-hidden="true">{lessonSketch(r).map((p) => <path d={p.d} class={p.alt ? "alt" : undefined} />)}</svg>
+        <span><b>{r.paths.length} paths</b>compared, {r.level}</span>
       </span>
     </>
   ) : r.kind === "molecule" ? (

@@ -195,3 +195,34 @@ export function fileLinks(id: string, links: [file: string, label: string][], rs
     ];
   });
 }
+
+// The book's arguments from energy, calculated (pipeline/lessons.py): public/data/lessons/<id>/lesson.json, and
+// each molecule at public/data/lessons/species/<key>/ with its numbers in molecule.json.
+export interface LessonLevel { label: string; molecules: string[]; keys: string[]; kcal: number | null }
+export interface LessonPath { name: string; note?: string; levels: LessonLevel[]; profile: string | null }
+export interface Lesson {
+  id: string;
+  title: string;
+  chapter: number;
+  section: string;
+  section_title: string;
+  openstax: string;
+  order: number;
+  question: string;
+  book?: string;
+  answer?: string;
+  schemes?: string[];
+  level: string;
+  molecules: Record<string, string>; // name in the spec → molecule key
+  failed: string[];
+  paths: LessonPath[];
+  orbitals?: { molecule: string; orbital: string; caption: string }[];
+  reshiki_version: string;
+}
+const lessonsDir = join(root, "lessons");
+const lessonIndex: { id: string }[] = existsSync(join(lessonsDir, "index.json")) ? JSON.parse(readFileSync(join(lessonsDir, "index.json"), "utf8")) : [];
+export const lessons: Lesson[] = lessonIndex
+  .map((l) => JSON.parse(readFileSync(join(lessonsDir, l.id, "lesson.json"), "utf8")) as Lesson)
+  .sort((a, b) => a.chapter - b.chapter || a.order - b.order);
+export const lessonMolecule = (key: string): Molecule & { unpaired?: number } =>
+  JSON.parse(readFileSync(join(lessonsDir, "species", key, "molecule.json"), "utf8"));

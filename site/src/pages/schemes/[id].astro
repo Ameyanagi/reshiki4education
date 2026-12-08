@@ -7,7 +7,7 @@ import Drawing from "../../components/Drawing.astro";
 import Explorer from "../../components/Explorer.astro";
 import { BOOK } from "../../lib/chapters";
 import { examples, fileLinks, schemeCalc, species, type Example } from "../../lib/data";
-import { schemeKinds } from "../../lib/kinds";
+import { lessonsOf, schemeKinds } from "../../lib/kinds";
 import { chemTitle, dataUrl, minus, num, wrapCommand } from "../../scripts/chem.js";
 
 export const getStaticPaths = () => examples.map((e) => ({ params: { id: e.id }, props: { e } }));
@@ -48,6 +48,7 @@ const missing = [...(calc?.reactants ?? []), ...(calc?.products ?? [])].filter((
       <a href={BOOK + e.openstax}>{e.section} {e.section_title}</a> <span aria-hidden="true">/</span> {e.source}</p>
     <p class="lead" set:html={chemTitle(e.note)} />
     <p class="scheme-kinds"><Badges kinds={schemeKinds(e)} /></p>
+    {lessonsOf(e.id).map((l) => <p class="scheme-lessons"><b>Why this product?</b> <a href={`/lessons/${l.id}/`} set:html={chemTitle(l.title)} /> compares the options the book weighs, calculated.</p>)}
 
     <div class="figures">
       <figure class="fig" id="figure-1">

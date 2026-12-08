@@ -5,6 +5,7 @@ import { KINDS, type Kind } from "../lib/kinds";
 interface Props { kinds?: Kind[]; filter?: boolean }
 const { kinds = Object.keys(KINDS) as Kind[], filter } = Astro.props;
 const ICONS: Record<Kind, string> = {
+  compare: '<path d="M8 2.5v10.5M5 13.5h6M2.5 4.5h11"/><path d="M2.5 4.5 1 8.5a1.6 1.6 0 0 0 3 0zM13.5 4.5 12 8.5a1.6 1.6 0 0 0 3 0z"/>',
   scheme: '<path d="M1.5 8h11M9.5 4.8 12.7 8l-3.2 3.2"/>',
   mechanism: '<path d="M2.5 12.5C2.5 5 11 3 13 9.5"/><path d="M10 8.7l3 1.1 1.2-2.9"/>',
   path: '<path d="M1 13.5h2.5C6 13.5 6 3 8 3s2 7.5 4.5 7.5H15"/>',

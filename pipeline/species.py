@@ -22,12 +22,13 @@ import shutil
 import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import build
 import drawings
 import models
 from rdkit import Chem, rdBase
-from rdkit.Chem import rdDistGeom, rdForceFieldHelpers, rdMolDescriptors
+from rdkit.Chem import Descriptors, rdDistGeom, rdForceFieldHelpers, rdMolDescriptors
 
 import molecules
 
@@ -50,7 +51,8 @@ def key(smiles: str) -> str:
 def charged(mol: Chem.Mol) -> bool:
     """An ion, or a zwitterion: a charged atom with no opposite charge next to it (a nitro group is neither)."""
     return Chem.GetFormalCharge(mol) != 0 or any(
-        a.GetFormalCharge() and not any(n.GetFormalCharge() * a.GetFormalCharge() < 0 for n in a.GetNeighbors()) for a in mol.GetAtoms()
+        a.GetFormalCharge() and not any(n.GetFormalCharge() * a.GetFormalCharge() < 0 for n in a.GetNeighbors())
+        for a in mol.GetAtoms()
     )
 
 
@@ -58,45 +60,50 @@ def xyz_text(mol: Chem.Mol, conf: int) -> str:
     return Chem.MolToXYZBlock(mol, confId=conf)
 
 
-def calculate(k: str, smiles: str) -> dict:
-    """The lowest g-xTB minimum of the largest fragment, its orbitals and its numbers; raises if it fails."""
-    work = WORK / k
+def calculate(
+    k: str, smiles: str, solvent: str | None | bool = True, out_root: Path = OUT, work_root: Path = WORK
+) -> dict:
+    """The lowest g-xTB minimum of the largest fragment, its orbitals and its numbers; raises if it fails.
+    `solvent`: True picks water for ions and zwitterions and the gas phase otherwise; a name or None fixes it.
+    A radical is calculated with its unpaired electrons; a single atom gets a single-point energy."""
+    work = work_root / k
     work.mkdir(parents=True, exist_ok=True)
     frags = Chem.GetMolFrags(Chem.MolFromSmiles(smiles), asMols=True)
     mol = Chem.AddHs(max(frags, key=lambda f: f.GetNumHeavyAtoms()))
     charge = Chem.GetFormalCharge(mol)
     ionic = charged(mol)
-    ids = list(rdDistGeom.EmbedMultipleConfs(mol, 12, randomSeed=7))
-    if not ids:
-        ids = list(rdDistGeom.EmbedMultipleConfs(mol, 4, randomSeed=7, useRandomCoords=True))
+    water = ("water" if ionic else None) if solvent is True else solvent or None
+    uhf = Descriptors.NumRadicalElectrons(mol)
+    single = mol.GetNumAtoms() == 1
+    if single:
+        conf = Chem.Conformer(1)
+        ids = [mol.AddConformer(conf, assignId=True)]
+    else:
+        ids = list(rdDistGeom.EmbedMultipleConfs(mol, 12, randomSeed=7))
+        if not ids:
+            ids = list(rdDistGeom.EmbedMultipleConfs(mol, 4, randomSeed=7, useRandomCoords=True))
     if not ids:
         raise RuntimeError("RDKit could not embed it")
     energies = (
         [e for _, e in rdForceFieldHelpers.MMFFOptimizeMoleculeConfs(mol, maxIters=2000)]
-        if rdForceFieldHelpers.MMFFHasAllMoleculeParams(mol)
+        if not single and rdForceFieldHelpers.MMFFHasAllMoleculeParams(mol)
         else [0.0] * len(ids)
     )
     order = sorted(range(len(ids)), key=lambda i: energies[i])[:TRIED]
     bonded = {tuple(sorted((b.GetBeginAtomIdx(), b.GetEndAtomIdx()))) for b in mol.GetBonds()}
-    solvent = ["--solvent", "water"] if ionic else []
+    options = [
+        "--method", "gxtb", "--charge", str(charge),
+        *(["--uhf", str(uhf)] if uhf else []), *(["--solvent", water] if water else []), "--threads", "2",
+    ]  # fmt: skip
     best = None
     for n, i in enumerate(order):
         start = work / f"start-{n}.xyz"
         start.write_text(xyz_text(mol, ids[i]))
-        args = [
-            "calculate",
-            "--task",
-            "optimize",
-            "--method",
-            "gxtb",
-            "--charge",
-            str(charge),
-            *solvent,
-            "--threads",
-            "2",
-            str(start),
-        ]
-        value = json.loads(build.run(build.cli(*args)))["value"]
+        if single:
+            value = json.loads(build.run(build.cli("calculate", "--task", "energy", *options, str(start))))["value"]
+            value["optimization"] = {"converged": True, "xyz": start.read_text()}
+        else:
+            value = json.loads(build.run(build.cli("calculate", "--task", "optimize", *options, str(start))))["value"]
         if not value["optimization"]["converged"]:
             continue
         atoms = [line.split()[:4] for line in value["optimization"]["xyz"].strip().splitlines()[2:]]
@@ -107,13 +114,13 @@ def calculate(k: str, smiles: str) -> dict:
     if best is None:
         raise RuntimeError("no start kept its bonds on optimization")
     value, start = best
-    out = OUT / k
+    out = out_root / k
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     shutil.copy(start, out / "input.xyz")
     atoms = molecules.parse(value["optimization"]["xyz"])
     molecules.write_xyz(out / "structure.xyz", atoms, value["energy_hartree"], "g-xTB minimum")
-    orb = build.orbitals(out / "structure.xyz", charge, "water" if ionic else None)
+    orb = build.orbitals(out / "structure.xyz", charge, water, uhf)
     (out / "orbitals.json").write_text(json.dumps(orb, separators=(",", ":")))
     homo = orb["homo"]
     return {
@@ -123,16 +130,17 @@ def calculate(k: str, smiles: str) -> dict:
         "formula": rdMolDescriptors.CalcMolFormula(mol),
         "charge": charge,
         "atoms": mol.GetNumAtoms(),
-        "level": f"g-xTB, {'water (ALPB)' if ionic else 'gas phase'}",
+        "level": f"g-xTB, {'water (ALPB)' if water else 'gas phase'}",
+        **({"unpaired": uhf} if uhf else {}),
         "energy_hartree": value["energy_hartree"],
-        "dipole_debye": None if charge else round(value["dipole_debye"], 2),
+        "dipole_debye": None if charge or single else round(value["dipole_debye"], 2),
         "homo_ev": orb["energies_ev"][homo],
         "lumo_ev": orb["energies_ev"][homo + 1] if homo + 1 < len(orb["energies_ev"]) else None,
-        "gap_ev": round(value["homo_lumo_gap_ev"], 2),
-        "view": molecules.view(atoms),
+        "gap_ev": round(value["homo_lumo_gap_ev"], 2) if value.get("homo_lumo_gap_ev") is not None else None,
+        "view": [1.0, 0.0, 0.0, 0.0] if single else molecules.view(atoms),
         "commands": [
-            f"reshiki --cli calculate --task optimize --method gxtb{f' --charge {charge}' if charge else ''}{' --solvent water' if ionic else ''} input.xyz",
-            f"reshiki --cli calc --task orbitals --method gxtb{f' --charge {charge}' if charge else ''}{' --alpb water --solvent-correction gfn2' if ionic else ''} structure.xyz",
+            f"reshiki --cli calculate --task {'energy' if single else 'optimize'} --method gxtb{f' --charge {charge}' if charge else ''}{f' --uhf {uhf}' if uhf else ''}{f' --solvent {water}' if water else ''} input.xyz",
+            f"reshiki --cli calc --task orbitals --method gxtb{f' --charge {charge}' if charge else ''}{f' --uhf {uhf}' if uhf else ''}{f' --alpb {water} --solvent-correction gfn2' if water else ''} structure.xyz",
         ],
     }
 
@@ -141,7 +149,9 @@ def bonds(atoms: list[list[str]]) -> set[tuple[int, int]]:
     """Pairs of atoms closer than 1.25 times the sum of their covalent radii."""
     xyz = [[float(v) for v in a[1:4]] for a in atoms]
     reach = lambda i, j: 1.25 * (drawings.RADII[atoms[i][0]] + drawings.RADII[atoms[j][0]])
-    return {(i, j) for i in range(len(atoms)) for j in range(i + 1, len(atoms)) if math.dist(xyz[i], xyz[j]) < reach(i, j)}
+    return {
+        (i, j) for i in range(len(atoms)) for j in range(i + 1, len(atoms)) if math.dist(xyz[i], xyz[j]) < reach(i, j)
+    }
 
 
 def name(smiles: str) -> str | None:
@@ -151,9 +161,9 @@ def name(smiles: str) -> str | None:
         return None
 
 
-def drawings_of(mcp: build.Mcp, k: str, smiles: str) -> None:
+def drawings_of(mcp: build.Mcp, k: str, smiles: str, out_root: Path = OUT) -> None:
     """structure.rsk/.svg: the molecule as ReShiki draws it from SMILES; mo.rsk/.svg: its MO diagram."""
-    out = OUT / k
+    out = out_root / k
     mol = {"smiles": smiles, "label": "", "coefficient": 1, "rotation": 0, "compact": False}
     proposal = {
         "explanation": "",

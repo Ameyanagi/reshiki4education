@@ -1,0 +1,25 @@
+{
+ "smiles": "CC[C+]1CCCC1",
+ "input_smiles": "CC[C+]1CCCC1",
+ "fragment": false,
+ "formula": "C7H13+",
+ "charge": 1,
+ "atoms": 20,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -274.3237296827908,
+ "dipole_debye": null,
+ "homo_ev": -14.892,
+ "lumo_ev": -7.4989,
+ "gap_ev": 7.39,
+ "view": [
+  0.018753,
+  -0.097697,
+  -0.11451,
+  0.988429
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-ethylcyclopentylium"
+}

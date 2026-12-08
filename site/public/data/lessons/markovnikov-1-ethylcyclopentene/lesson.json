@@ -1,0 +1,124 @@
+{
+ "title": "Markovnikov’s rule: which carbocation forms?",
+ "chapter": 7,
+ "section": "7.8",
+ "section_title": "Orientation of Electrophilic Additions: Markovnikov’s Rule",
+ "openstax": "7-8-orientation-of-electrophilic-additions-markovnikov-s-rule",
+ "order": 1,
+ "schemes": [
+  "7-2-hcl-1-ethylcyclopentene"
+ ],
+ "question": "HCl adds to 1-ethylcyclopentene with the Cl on the ring carbon that carries the ethyl group. Is that because that product is more stable, or because its carbocation forms more easily?",
+ "answer": "The two cations are far apart. Putting H⁺ on the ring CH gives the tertiary cation, 12.0 kcal/mol above alkene + HCl; putting it on the other alkene carbon gives a secondary cation at 21.9 kcal/mol, almost 10 kcal/mol higher. Every step that has to pass through the secondary cation starts that much further uphill, so by the Hammond postulate its barrier is higher too, and the reaction goes through the tertiary cation.\n\nThe products are not far apart at all. 1-Chloro-1-ethylcyclopentane (−13.9 kcal/mol) and the anti-Markovnikov trans-1-chloro-2-ethylcyclopentane (−14.3) differ by less than half a kcal/mol, which at this level means “about equal”. So Markovnikov’s rule here is not about which product is more stable: it is about which cation forms more easily. The product is decided in the first step, by the intermediate, and the second step only completes it.\n\nCompare the two cations’ LUMOs below: the empty p orbital on the cationic carbon leaks onto the C–H and C–C bonds next to it. That is the hyperconjugation of Section 7.9, and a tertiary carbon has more such neighbours than a secondary one.\n",
+ "book": "Section 7.8 explains the rule through the intermediate: H⁺ adds so that the more substituted, more stable carbocation forms (Section 7.9), and the Hammond postulate (7.10) ties that stability to a lower barrier.",
+ "orbitals": [
+  {
+   "molecule": "cation_3",
+   "orbital": "LUMO",
+   "caption": "The empty p orbital of the tertiary cation, spread onto the C–H and C–C bonds next to it (hyperconjugation)"
+  },
+  {
+   "molecule": "cation_2",
+   "orbital": "LUMO",
+   "caption": "The secondary cation’s empty p orbital: fewer neighbouring bonds to share the charge with"
+  }
+ ],
+ "id": "markovnikov-1-ethylcyclopentene",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "alkene": "4529525c308f-water",
+  "HCl": "68bd1bd95ba4-water",
+  "chloride": "21c8d3368677-water",
+  "cation_3": "ec986eb6a180-water",
+  "cation_2": "29be94beb0bc-water",
+  "product_M": "5c39b5204549-water",
+  "product_anti_trans": "a60ed5fed63f-water",
+  "product_anti_cis": "bad77c9e3bf8-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "Markovnikov",
+   "note": "H⁺ to the ring CH: a tertiary cation",
+   "levels": [
+    {
+     "label": "alkene + HCl",
+     "molecules": [
+      "alkene",
+      "HCl"
+     ],
+     "keys": [
+      "4529525c308f-water",
+      "68bd1bd95ba4-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "3° cation + Cl⁻",
+     "molecules": [
+      "cation_3",
+      "chloride"
+     ],
+     "keys": [
+      "ec986eb6a180-water",
+      "21c8d3368677-water"
+     ],
+     "kcal": 12.0
+    },
+    {
+     "label": "1-chloro-1-ethylcyclopentane",
+     "molecules": [
+      "product_M"
+     ],
+     "keys": [
+      "5c39b5204549-water"
+     ],
+     "kcal": -13.9
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "anti-Markovnikov",
+   "note": "H⁺ to the ethyl-bearing carbon: a secondary cation",
+   "levels": [
+    {
+     "label": "alkene + HCl",
+     "molecules": [
+      "alkene",
+      "HCl"
+     ],
+     "keys": [
+      "4529525c308f-water",
+      "68bd1bd95ba4-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "2° cation + Cl⁻",
+     "molecules": [
+      "cation_2",
+      "chloride"
+     ],
+     "keys": [
+      "29be94beb0bc-water",
+      "21c8d3368677-water"
+     ],
+     "kcal": 21.9
+    },
+    {
+     "label": "trans-1-chloro-2-ethylcyclopentane",
+     "molecules": [
+      "product_anti_trans"
+     ],
+     "keys": [
+      "a60ed5fed63f-water"
+     ],
+     "kcal": -14.3
+    }
+   ],
+   "profile": "profile-2"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

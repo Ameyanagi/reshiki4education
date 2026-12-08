@@ -1,0 +1,25 @@
+{
+ "smiles": "CCC1=CCCC1",
+ "input_smiles": "CCC1=CCCC1",
+ "fragment": false,
+ "formula": "C7H12",
+ "charge": 0,
+ "atoms": 19,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -273.9147073216436,
+ "dipole_debye": 0.36,
+ "homo_ev": -8.9084,
+ "lumo_ev": 1.6296,
+ "gap_ev": 10.54,
+ "view": [
+  0.060744,
+  0.054107,
+  0.514259,
+  -0.853768
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-ethylcyclopent-1-ene"
+}

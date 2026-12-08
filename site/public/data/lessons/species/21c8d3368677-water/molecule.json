@@ -1,0 +1,25 @@
+{
+ "smiles": "[Cl-]",
+ "input_smiles": "[Cl-]",
+ "fragment": false,
+ "formula": "Cl-",
+ "charge": -1,
+ "atoms": 1,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -460.37390597566235,
+ "dipole_debye": null,
+ "homo_ev": -3.9873,
+ "lumo_ev": 13.3386,
+ "gap_ev": 17.33,
+ "view": [
+  1.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "commands": [
+  "reshiki --cli calculate --task energy --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "chloride"
+}
