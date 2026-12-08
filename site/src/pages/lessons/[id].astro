@@ -38,7 +38,7 @@ const file = (key: string, f: string) => `species/${key}/${f}`;
 // named under the axis.
 const series = l.zero === "each" || l.paths.every((p) => p.levels.length === 1);
 const columns = series ? l.paths.length : Math.max(...l.paths.map((p) => p.levels.length));
-const W = 76 + (series ? 96 : 130) * columns, H = series ? 320 : 300, L = 62, R = 14, T = 26, B = series ? 44 : 26;
+const W = 76 + (series ? 96 : 130) * columns, H = series ? 340 : 300, L = 62, R = 14, T = 26, B = series ? 62 : 26;
 const all = l.paths.flatMap((p) => p.levels.map((v) => v.kcal ?? 0));
 const ticks = niceTicks(Math.min(0, ...all), Math.max(0, ...all), 5);
 const [lo, hi] = [Math.min(...ticks), Math.max(...ticks)];
