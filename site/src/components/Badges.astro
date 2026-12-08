@@ -16,7 +16,7 @@ const ICONS: Record<Kind, string> = {
   {kinds.map((k) => (
     <span class:list={["badge", `badge-${k}`]} role={legend ? undefined : "listitem"} title={KINDS[k].long}>
       <svg viewBox="0 0 16 16" aria-hidden="true" set:html={ICONS[k]} />
-      <span>{legend ? KINDS[k].long : KINDS[k].label}</span>
+      <span class:list={{ "sr-only": !legend }}>{legend ? KINDS[k].long : KINDS[k].label}</span>
     </span>
   ))}
 </span>
