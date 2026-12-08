@@ -1,0 +1,25 @@
+{
+ "smiles": "O=C(O)C(Cl)Cl",
+ "input_smiles": "OC(=O)C(Cl)Cl",
+ "fragment": false,
+ "formula": "C2H2Cl2O2",
+ "charge": 0,
+ "atoms": 8,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -1148.3076882586256,
+ "dipole_debye": 2.62,
+ "homo_ev": -11.0219,
+ "lumo_ev": -0.7627,
+ "gap_ev": 10.26,
+ "view": [
+  0.215803,
+  -0.143473,
+  -0.66611,
+  -0.699387
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "dichloroacetic acid"
+}

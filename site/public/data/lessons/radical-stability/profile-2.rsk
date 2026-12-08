@@ -1,0 +1,265 @@
+{
+  "drawing_style": {
+    "name": "JACS / ACS",
+    "font_family": "Arial",
+    "bond_length_world": 42.0,
+    "bond_length_pt": 14.4,
+    "font_size_pt": 10.0,
+    "line_width_pt": 0.6,
+    "bold_width_pt": 2.0,
+    "margin_width_pt": 1.6,
+    "hash_spacing_pt": 2.5,
+    "bond_spacing_ratio": 0.18,
+    "crossing_clearance_pt": 0.8,
+    "png_dpi": 1200
+  },
+  "atom_labels": {
+    "carbons": "skeletal",
+    "hydrogens": true,
+    "stereo": false
+  },
+  "version": 43,
+  "atoms": [],
+  "bonds": [],
+  "annotations": [],
+  "arrows": [],
+  "graphics": [
+    {
+      "energy_profile": {
+        "source": null,
+        "source_key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "linked": false,
+        "method": "g-xTB",
+        "energy_kind": "electronic",
+        "unit": "kcal_per_mol",
+        "states": [
+          {
+            "kind": "reactant",
+            "label": "ethane",
+            "energy_kcal": 0.0,
+            "geometry": {
+              "frame": {
+                "numbers": [
+                  6,
+                  6,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "positions_angstrom": [
+                  [
+                    0.75506332,
+                    0.05078636,
+                    0.04431477
+                  ],
+                  [
+                    -0.75506357,
+                    -0.0507866,
+                    -0.04431477
+                  ],
+                  [
+                    1.22952468,
+                    -0.85474355,
+                    -0.33119459
+                  ],
+                  [
+                    1.1245198,
+                    0.89067238,
+                    -0.54236968
+                  ],
+                  [
+                    1.07640689,
+                    0.19480712,
+                    1.0748979
+                  ],
+                  [
+                    -1.12452005,
+                    -0.89067266,
+                    0.54236964
+                  ],
+                  [
+                    -1.07640715,
+                    -0.19480731,
+                    -1.0748979
+                  ],
+                  [
+                    -1.22952493,
+                    0.85474328,
+                    0.33119464
+                  ]
+                ],
+                "charge": 0,
+                "multiplicity": 1
+              },
+              "bonds": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ],
+                [
+                  1,
+                  7
+                ]
+              ]
+            }
+          },
+          {
+            "kind": "product",
+            "label": "ethyl radical + H•",
+            "energy_kcal": 108.7,
+            "geometry": {
+              "frame": {
+                "numbers": [
+                  6,
+                  6,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "positions_angstrom": [
+                  [
+                    -0.61551964,
+                    0.02297627,
+                    -0.05316918
+                  ],
+                  [
+                    0.8565896,
+                    -0.04826183,
+                    0.11306705
+                  ],
+                  [
+                    -1.07196562,
+                    0.66711091,
+                    0.70168826
+                  ],
+                  [
+                    -0.91121967,
+                    0.43004837,
+                    -1.02882376
+                  ],
+                  [
+                    -1.0741239,
+                    -0.96556936,
+                    0.0211396
+                  ],
+                  [
+                    1.40924119,
+                    0.79493917,
+                    0.47655819
+                  ],
+                  [
+                    1.40699903,
+                    -0.90124252,
+                    -0.23046016
+                  ],
+                  [
+                    3.90924119,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "charge": 0,
+                "multiplicity": 3
+              },
+              "bonds": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ]
+              ]
+            }
+          }
+        ],
+        "steps": [
+          {
+            "from": 0,
+            "to": 1,
+            "transition": null
+          }
+        ],
+        "models": "at_levels",
+        "rotation": [
+          0.9687109,
+          -0.24416968,
+          0.020175193,
+          -0.039664645
+        ]
+      },
+      "id": 1,
+      "kind": "energy_profile",
+      "origin": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "axis_x": {
+        "x": 260.0,
+        "y": 0.0
+      },
+      "axis_y": {
+        "x": 0.0,
+        "y": 240.0
+      },
+      "style": {
+        "stroke": [
+          0,
+          0,
+          0
+        ],
+        "fill": null,
+        "width_pt": 0.6,
+        "pattern": "solid"
+      },
+      "sides": "both",
+      "phase": "solid",
+      "phase_flipped": false,
+      "layer": -1
+    }
+  ],
+  "groups": []
+}

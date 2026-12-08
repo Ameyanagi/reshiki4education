@@ -1,0 +1,25 @@
+{
+ "smiles": "COC(C)([O-])O",
+ "input_smiles": "COC(C)([O-])O",
+ "fragment": false,
+ "formula": "C3H7O3-",
+ "charge": -1,
+ "atoms": 13,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -344.3725587179494,
+ "dipole_debye": null,
+ "homo_ev": -3.4097,
+ "lumo_ev": 10.4817,
+ "gap_ev": 13.89,
+ "view": [
+  0.964249,
+  -0.234955,
+  0.066154,
+  -0.103166
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-hydroxy-1-methoxyethan-1-olate"
+}

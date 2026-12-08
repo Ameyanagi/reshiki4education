@@ -1,0 +1,25 @@
+{
+ "smiles": "c1cc[nH]c1",
+ "input_smiles": "c1cc[nH]c1",
+ "fragment": false,
+ "formula": "C4H5N",
+ "charge": 0,
+ "atoms": 10,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -210.16950045851036,
+ "dipole_debye": 2.44,
+ "homo_ev": -9.0027,
+ "lumo_ev": 2.2286,
+ "gap_ev": 11.23,
+ "view": [
+  0.286457,
+  0.413841,
+  0.709771,
+  -0.492852
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1H-pyrrole"
+}

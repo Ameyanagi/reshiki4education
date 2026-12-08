@@ -1,0 +1,25 @@
+{
+ "smiles": "N",
+ "input_smiles": "N",
+ "fragment": false,
+ "formula": "H3N",
+ "charge": 0,
+ "atoms": 4,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -56.558274461735905,
+ "dipole_debye": 1.99,
+ "homo_ev": -10.3884,
+ "lumo_ev": 10.6761,
+ "gap_ev": 21.06,
+ "view": [
+  0.815863,
+  -0.523607,
+  -0.131084,
+  -0.207411
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "ammonia"
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "C=CC(=O)OCC",
+ "input_smiles": "C=CC(=O)OCC",
+ "fragment": false,
+ "formula": "C5H8O2",
+ "charge": 0,
+ "atoms": 15,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -345.7974298005889,
+ "dipole_debye": 1.99,
+ "homo_ev": -10.1988,
+ "lumo_ev": -0.3677,
+ "gap_ev": 9.83,
+ "view": [
+  0.997777,
+  -0.054586,
+  -0.038072,
+  0.003581
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "ethyl prop-2-enoate"
+}

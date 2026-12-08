@@ -1,0 +1,25 @@
+{
+ "smiles": "[I-]",
+ "input_smiles": "[I-]",
+ "fragment": false,
+ "formula": "I-",
+ "charge": -1,
+ "atoms": 1,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -297.8865591530905,
+ "dipole_debye": null,
+ "homo_ev": -3.3294,
+ "lumo_ev": 14.2679,
+ "gap_ev": 17.6,
+ "view": [
+  1.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "commands": [
+  "reshiki --cli calculate --task energy --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "iodide"
+}

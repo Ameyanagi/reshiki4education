@@ -1,0 +1,25 @@
+{
+ "smiles": "C[C+]1CCCCC1(C)C",
+ "input_smiles": "CC1(C)CCCC[C+]1C",
+ "fragment": false,
+ "formula": "C9H17+",
+ "charge": 1,
+ "atoms": 26,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -352.94488408711504,
+ "dipole_debye": null,
+ "homo_ev": -14.4695,
+ "lumo_ev": -7.2202,
+ "gap_ev": 7.25,
+ "view": [
+  0.286936,
+  0.567393,
+  -0.695207,
+  0.335291
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1,2,2-trimethylcyclohexylium"
+}

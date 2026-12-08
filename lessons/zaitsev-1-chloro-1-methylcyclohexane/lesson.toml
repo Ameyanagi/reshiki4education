@@ -1,0 +1,50 @@
+title = "Zaitsev’s rule: which alkene is more stable?"
+chapter = 11
+section = "11.7"
+section_title = "Elimination Reactions: Zaitsev’s Rule"
+openstax = "11-7-elimination-reactions-zaitsev-s-rule"
+order = 1
+schemes = ["11-3-koh-1-chloro-1-methylcyclohexane"]
+question = "KOH removes HCl from 1-chloro-1-methylcyclohexane in two ways. Is 1-methylcyclohexene, the major product, really the more stable alkene, and by how much?"
+answer = """
+Zaitsev’s rule says the more substituted alkene is the more stable one, and here it is, but only just. Losing HCl toward the ring gives 1-methylcyclohexene + H₂O + Cl⁻ at −33.6 kcal/mol; losing it toward the methyl gives methylenecyclohexane at −32.7. The trisubstituted alkene is 0.9 kcal/mol lower, which at this level means “about equal”.
+
+So the calculation agrees with the direction of the rule but does not show a large stability gap. Two things make the real preference stronger than this number. These are electronic energies, not free energies, and the product ratio of an E2 reaction is set by its transition states; product stability is only partly felt there (the Hammond postulate). Also, the ring offers four hydrogens next to the C–Cl carbon and the methyl only three.
+
+The HOMOs show the extra alkyl group at work: the π orbital of 1-methylcyclohexene has 59 % on its two alkene carbons and spreads the rest onto the neighbouring C–H and C–C bonds, while that of methylenecyclohexane keeps 66 % on its alkene carbons. A more substituted double bond is a more delocalized one, the same hyperconjugation that stabilizes a more substituted carbocation.
+"""
+book = "Section 11.7 (Zaitsev’s rule, Worked Example 11.3) predicts the more highly substituted alkene as the major product because it is the more stable one."
+
+[molecules]
+substrate = "CC1(Cl)CCCCC1"
+hydroxide = "[OH-]"
+water = "O"
+chloride = "[Cl-]"
+zaitsev = "CC1=CCCCC1"
+exo = "C=C1CCCCC1"
+
+[[paths]]
+name = "ring H"
+note = "H lost from a ring CH₂: a trisubstituted alkene"
+levels = [
+  { label = "substrate + HO⁻", molecules = ["substrate", "hydroxide"] },
+  { label = "1-methylcyclohexene + H₂O + Cl⁻", molecules = ["zaitsev", "water", "chloride"] },
+]
+
+[[paths]]
+name = "methyl H"
+note = "H lost from the CH₃: a disubstituted alkene"
+levels = [
+  { label = "substrate + HO⁻", molecules = ["substrate", "hydroxide"] },
+  { label = "methylenecyclohexane + H₂O + Cl⁻", molecules = ["exo", "water", "chloride"] },
+]
+
+[[orbitals]]
+molecule = "zaitsev"
+orbital = "HOMO"
+caption = "The C=C π orbital of 1-methylcyclohexene: 59 % on the two alkene carbons, the rest spread onto the bonds of its three alkyl neighbours"
+
+[[orbitals]]
+molecule = "exo"
+orbital = "HOMO"
+caption = "The C=C π orbital of methylenecyclohexane: 66 % on the two alkene carbons, with two alkyl neighbours instead of three"

@@ -1,0 +1,25 @@
+{
+ "smiles": "Cl[C]Cl",
+ "input_smiles": "Cl[C]Cl",
+ "fragment": false,
+ "formula": "CCl2",
+ "charge": 0,
+ "atoms": 3,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -958.3956546316464,
+ "dipole_debye": 1.79,
+ "homo_ev": -10.1948,
+ "lumo_ev": -2.3065,
+ "gap_ev": 7.89,
+ "view": [
+  0.706426,
+  -0.707664,
+  -0.005931,
+  -0.01179
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": null
+}

@@ -1,0 +1,148 @@
+{
+  "drawing_style": {
+    "name": "JACS / ACS",
+    "font_family": "Arial",
+    "bond_length_world": 42.0,
+    "bond_length_pt": 14.4,
+    "font_size_pt": 10.0,
+    "line_width_pt": 0.6,
+    "bold_width_pt": 2.0,
+    "margin_width_pt": 1.6,
+    "hash_spacing_pt": 2.5,
+    "bond_spacing_ratio": 0.18,
+    "crossing_clearance_pt": 0.8,
+    "png_dpi": 1200
+  },
+  "atom_labels": {
+    "carbons": "skeletal",
+    "hydrogens": true,
+    "stereo": false
+  },
+  "version": 50,
+  "atoms": [],
+  "bonds": [],
+  "annotations": [],
+  "arrows": [],
+  "graphics": [
+    {
+      "mo": {
+        "molecule": null,
+        "result": "mo",
+        "linked": false,
+        "columns": [
+          {
+            "spin": "alpha",
+            "label": "",
+            "energies_ev": [
+              -29.7164,
+              -24.1062,
+              -22.5898,
+              -19.1119,
+              -16.3645,
+              -15.6897,
+              -14.7912,
+              -14.0599,
+              -13.0002,
+              -12.9361,
+              -12.425,
+              -12.3966,
+              -11.9673,
+              -11.2767,
+              -11.0753,
+              -10.7561,
+              -10.1874,
+              -8.105,
+              0.9161,
+              1.5202,
+              5.6366,
+              6.8756,
+              8.8869,
+              9.1078,
+              9.5231,
+              9.8676,
+              9.8834,
+              12.2397,
+              12.4777,
+              16.7264,
+              17.172,
+              18.0353,
+              18.2111,
+              24.0764,
+              24.274
+            ],
+            "occupations": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "occupied": 18
+          }
+        ],
+        "below": 3,
+        "above": 2,
+        "pictures": []
+      },
+      "id": 1,
+      "kind": "mo_diagram",
+      "origin": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "axis_x": {
+        "x": 446.53793,
+        "y": 0.0
+      },
+      "axis_y": {
+        "x": 0.0,
+        "y": 260.0
+      },
+      "style": {
+        "stroke": [
+          0,
+          0,
+          0
+        ],
+        "fill": null,
+        "width_pt": 0.6,
+        "pattern": "solid"
+      },
+      "sides": "both",
+      "phase": "solid",
+      "phase_flipped": false,
+      "layer": -1
+    }
+  ],
+  "groups": []
+}

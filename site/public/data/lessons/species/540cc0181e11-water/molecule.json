@@ -1,0 +1,25 @@
+{
+ "smiles": "CC=O",
+ "input_smiles": "CC=O",
+ "fragment": false,
+ "formula": "C2H4O",
+ "charge": 0,
+ "atoms": 7,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -153.8346303556183,
+ "dipole_debye": 3.42,
+ "homo_ev": -9.8349,
+ "lumo_ev": -0.1148,
+ "gap_ev": 9.72,
+ "view": [
+  0.764042,
+  -0.611199,
+  0.103035,
+  0.179052
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "acetaldehyde"
+}

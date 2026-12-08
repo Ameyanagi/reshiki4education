@@ -1,0 +1,116 @@
+{
+  "drawing_style": {
+    "name": "JACS / ACS",
+    "font_family": "Arial",
+    "bond_length_world": 42.0,
+    "bond_length_pt": 14.4,
+    "font_size_pt": 10.0,
+    "line_width_pt": 0.6,
+    "bold_width_pt": 2.0,
+    "margin_width_pt": 1.6,
+    "hash_spacing_pt": 2.5,
+    "bond_spacing_ratio": 0.18,
+    "crossing_clearance_pt": 0.8,
+    "png_dpi": 1200
+  },
+  "atom_labels": {
+    "carbons": "skeletal",
+    "hydrogens": true,
+    "stereo": false
+  },
+  "version": 50,
+  "atoms": [],
+  "bonds": [],
+  "annotations": [],
+  "arrows": [],
+  "graphics": [
+    {
+      "mo": {
+        "molecule": null,
+        "result": "mo",
+        "linked": false,
+        "columns": [
+          {
+            "spin": "alpha",
+            "label": "",
+            "energies_ev": [
+              -27.2253,
+              -20.0593,
+              -16.4973,
+              -9.3169,
+              -8.5824,
+              -8.416,
+              -8.4116,
+              -7.0254,
+              -6.6666,
+              -4.3127,
+              -3.8537,
+              -3.7381,
+              7.5349,
+              14.4172,
+              15.4861,
+              15.871,
+              16.3458,
+              20.1752,
+              23.8682
+            ],
+            "occupations": [
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "occupied": 12
+          }
+        ],
+        "below": 3,
+        "above": 2,
+        "pictures": []
+      },
+      "id": 1,
+      "kind": "mo_diagram",
+      "origin": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "axis_x": {
+        "x": 487.54544,
+        "y": 0.0
+      },
+      "axis_y": {
+        "x": 0.0,
+        "y": 260.0
+      },
+      "style": {
+        "stroke": [
+          0,
+          0,
+          0
+        ],
+        "fill": null,
+        "width_pt": 0.6,
+        "pattern": "solid"
+      },
+      "sides": "both",
+      "phase": "solid",
+      "phase_flipped": false,
+      "layer": -1
+    }
+  ],
+  "groups": []
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "[NH2-]",
+ "input_smiles": "[NH2-]",
+ "fragment": false,
+ "formula": "H2N-",
+ "charge": -1,
+ "atoms": 3,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -56.00198423285256,
+ "dipole_debye": null,
+ "homo_ev": -0.3207,
+ "lumo_ev": 20.3639,
+ "gap_ev": 20.68,
+ "view": [
+  0.843386,
+  -0.537296,
+  0.001975,
+  0.003101
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "azanide"
+}

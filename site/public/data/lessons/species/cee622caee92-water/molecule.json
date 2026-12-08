@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(Br)CO",
+ "input_smiles": "CC(Br)CO",
+ "fragment": false,
+ "formula": "C3H7BrO",
+ "charge": 0,
+ "atoms": 12,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -2767.772436078322,
+ "dipole_debye": 2.08,
+ "homo_ev": -10.3972,
+ "lumo_ev": -0.7685,
+ "gap_ev": 9.63,
+ "view": [
+  0.301298,
+  0.308645,
+  -0.791547,
+  0.43291
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "2-bromopropan-1-ol"
+}

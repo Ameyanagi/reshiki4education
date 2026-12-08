@@ -1,0 +1,25 @@
+{
+ "smiles": "C",
+ "input_smiles": "C",
+ "fragment": false,
+ "formula": "CH4",
+ "charge": 0,
+ "atoms": 5,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -40.49419988817749,
+ "dipole_debye": 0.0,
+ "homo_ev": -11.753,
+ "lumo_ev": 11.0342,
+ "gap_ev": 22.79,
+ "view": [
+  0.808651,
+  -0.490986,
+  0.143538,
+  0.290539
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "methane"
+}

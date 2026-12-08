@@ -1,0 +1,25 @@
+{
+ "smiles": "C=O",
+ "input_smiles": "C=O",
+ "fragment": false,
+ "formula": "CH2O",
+ "charge": 0,
+ "atoms": 4,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -114.51575862298212,
+ "dipole_debye": 2.78,
+ "homo_ev": -9.9393,
+ "lumo_ev": -0.3155,
+ "gap_ev": 9.62,
+ "view": [
+  0.840655,
+  -0.539331,
+  0.02716,
+  0.041036
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "formaldehyde"
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "CCCO",
+ "input_smiles": "CCCO",
+ "fragment": false,
+ "formula": "C3H8O",
+ "charge": 0,
+ "atoms": 12,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -194.34516494046073,
+ "dipole_debye": 2.0,
+ "homo_ev": -9.8874,
+ "lumo_ev": 5.9196,
+ "gap_ev": 15.81,
+ "view": [
+  0.696124,
+  -0.70239,
+  -0.099682,
+  -0.110109
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "propan-1-ol"
+}

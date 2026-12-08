@@ -1,0 +1,25 @@
+{
+ "smiles": "[C-]#C",
+ "input_smiles": "C#[C-]",
+ "fragment": false,
+ "formula": "C2H-",
+ "charge": -1,
+ "atoms": 3,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -76.81412791831814,
+ "dipole_debye": null,
+ "homo_ev": -2.1237,
+ "lumo_ev": 11.8024,
+ "gap_ev": 13.93,
+ "view": [
+  0.843033,
+  -0.537072,
+  0.015653,
+  0.02457
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "ethynide"
+}

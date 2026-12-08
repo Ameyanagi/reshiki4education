@@ -1,0 +1,25 @@
+{
+ "smiles": "CC[O-]",
+ "input_smiles": "CC[O-]",
+ "fragment": false,
+ "formula": "C2H5O-",
+ "charge": -1,
+ "atoms": 8,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -154.5397847571528,
+ "dipole_debye": null,
+ "homo_ev": -1.7957,
+ "lumo_ev": 14.5778,
+ "gap_ev": 16.37,
+ "view": [
+  0.148487,
+  0.158974,
+  0.852072,
+  -0.47608
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "ethoxide"
+}

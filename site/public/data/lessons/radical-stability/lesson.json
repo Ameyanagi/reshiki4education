@@ -1,0 +1,247 @@
+{
+ "title": "Radical stability: breaking C–H bonds",
+ "chapter": 10,
+ "section": "10.2",
+ "section_title": "Preparing Alkyl Halides from Alkanes: Radical Halogenation",
+ "openstax": "10-2-preparing-alkyl-halides-from-alkanes-radical-halogenation",
+ "order": 1,
+ "schemes": [
+  "10-31-nbs-toluene-benzylic-bromination"
+ ],
+ "question": "Radical halogenation prefers tertiary over secondary over primary hydrogens, and NBS takes allylic and benzylic ones. How much does it cost to break each kind of C–H bond?",
+ "answer": "The calculated C–H bond energies follow the book’s order. Methyl 111.1 kcal/mol, primary (ethyl) 108.7, secondary (isopropyl) 106.1 and tertiary (tert-butyl) 103.2. Each step from primary to tertiary is 2.6–2.9 kcal/mol, close to the book’s 101 → 98 → 96. A weaker bond means a more stable radical, so the tertiary radical forms most easily.\n\nThe allylic C–H in propene is the weakest at 93.1 kcal/mol, and the benzylic C–H in toluene is close at 95.6. Both are 13–16 kcal/mol below the primary C–H in ethane, which is why NBS takes allylic and benzylic hydrogens. The vinylic C–H in ethylene, at 120.5, is the strongest, as in Section 10.3.\n\nThe values all run about 6–10 kcal/mol above the book’s. Most of that is because these are electronic energies without zero-point energy: the C–H bond being broken loses its vibration, which would lower every value by several kcal/mol. The differences between bonds, which is what decides selectivity, are what to compare. The singly occupied orbitals show why allyl and benzyl are special. Allyl’s is 50 % on each end carbon and 0 % on the middle one, as in Figure 10.5. Benzyl’s is 46 % on the CH₂ carbon, 21 % on the para carbon and 16 % on each ortho carbon.\n",
+ "book": "Section 10.2 explains the 3° > 2° > 1° reactivity by bond dissociation energies (Table 6.3: 96, 98 and 101 kcal/mol), and Section 10.3 adds the weak allylic C–H (about 88 kcal/mol) and the strong vinylic one (111).",
+ "solvent": "gas",
+ "zero": "each",
+ "orbitals": [
+  {
+   "molecule": "allyl",
+   "orbital": "HOMO",
+   "caption": "The allyl radical’s singly occupied orbital: 50 % on each end carbon, 0 % on the middle one"
+  },
+  {
+   "molecule": "benzyl",
+   "orbital": "HOMO",
+   "caption": "The benzyl radical’s singly occupied orbital: 46 % on CH₂, 21 % para, 16 % on each ortho carbon"
+  }
+ ],
+ "id": "radical-stability",
+ "level": "g-xTB, gas phase",
+ "molecules": {
+  "H": "6e22bc4d0ecd-gas",
+  "methane": "6b23c0d5f35d-gas",
+  "methyl": "c702554cc4a5-gas",
+  "ethane": "a56362a10c81-gas",
+  "ethyl": "cbc84a08edac-gas",
+  "propane": "8c55ff95a660-gas",
+  "isopropyl": "31702101dbd5-gas",
+  "isobutane": "a4989e0f473e-gas",
+  "tert_butyl": "2d3519d2c1aa-gas",
+  "ethylene": "baeb1d1ab825-gas",
+  "vinyl": "abbad5bee7b5-gas",
+  "propene": "352be92276f6-gas",
+  "allyl": "b795baa77c77-gas",
+  "toluene": "5da1ba726f54-gas",
+  "benzyl": "67ee0bbdda62-gas"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "methyl",
+   "levels": [
+    {
+     "label": "methane",
+     "molecules": [
+      "methane"
+     ],
+     "keys": [
+      "6b23c0d5f35d-gas"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "methyl radical + H•",
+     "molecules": [
+      "methyl",
+      "H"
+     ],
+     "keys": [
+      "c702554cc4a5-gas",
+      "6e22bc4d0ecd-gas"
+     ],
+     "kcal": 111.1
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "1° (ethyl)",
+   "levels": [
+    {
+     "label": "ethane",
+     "molecules": [
+      "ethane"
+     ],
+     "keys": [
+      "a56362a10c81-gas"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "ethyl radical + H•",
+     "molecules": [
+      "ethyl",
+      "H"
+     ],
+     "keys": [
+      "cbc84a08edac-gas",
+      "6e22bc4d0ecd-gas"
+     ],
+     "kcal": 108.7
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "2° (isopropyl)",
+   "levels": [
+    {
+     "label": "propane",
+     "molecules": [
+      "propane"
+     ],
+     "keys": [
+      "8c55ff95a660-gas"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "isopropyl radical + H•",
+     "molecules": [
+      "isopropyl",
+      "H"
+     ],
+     "keys": [
+      "31702101dbd5-gas",
+      "6e22bc4d0ecd-gas"
+     ],
+     "kcal": 106.1
+    }
+   ],
+   "profile": "profile-3"
+  },
+  {
+   "name": "3° (tert-butyl)",
+   "levels": [
+    {
+     "label": "isobutane",
+     "molecules": [
+      "isobutane"
+     ],
+     "keys": [
+      "a4989e0f473e-gas"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "tert-butyl radical + H•",
+     "molecules": [
+      "tert_butyl",
+      "H"
+     ],
+     "keys": [
+      "2d3519d2c1aa-gas",
+      "6e22bc4d0ecd-gas"
+     ],
+     "kcal": 103.2
+    }
+   ],
+   "profile": "profile-4"
+  },
+  {
+   "name": "vinyl",
+   "levels": [
+    {
+     "label": "ethylene",
+     "molecules": [
+      "ethylene"
+     ],
+     "keys": [
+      "baeb1d1ab825-gas"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "vinyl radical + H•",
+     "molecules": [
+      "vinyl",
+      "H"
+     ],
+     "keys": [
+      "abbad5bee7b5-gas",
+      "6e22bc4d0ecd-gas"
+     ],
+     "kcal": 120.5
+    }
+   ],
+   "profile": "profile-5"
+  },
+  {
+   "name": "allyl",
+   "levels": [
+    {
+     "label": "propene",
+     "molecules": [
+      "propene"
+     ],
+     "keys": [
+      "352be92276f6-gas"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "allyl radical + H•",
+     "molecules": [
+      "allyl",
+      "H"
+     ],
+     "keys": [
+      "b795baa77c77-gas",
+      "6e22bc4d0ecd-gas"
+     ],
+     "kcal": 93.1
+    }
+   ],
+   "profile": "profile-6"
+  },
+  {
+   "name": "benzyl",
+   "levels": [
+    {
+     "label": "toluene",
+     "molecules": [
+      "toluene"
+     ],
+     "keys": [
+      "5da1ba726f54-gas"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "benzyl radical + H•",
+     "molecules": [
+      "benzyl",
+      "H"
+     ],
+     "keys": [
+      "67ee0bbdda62-gas",
+      "6e22bc4d0ecd-gas"
+     ],
+     "kcal": 95.6
+    }
+   ],
+   "profile": "profile-7"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

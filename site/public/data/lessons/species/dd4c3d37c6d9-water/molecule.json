@@ -1,0 +1,25 @@
+{
+ "smiles": "[OH-]",
+ "input_smiles": "[OH-]",
+ "fragment": false,
+ "formula": "HO-",
+ "charge": -1,
+ "atoms": 2,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -75.94476160163312,
+ "dipole_debye": null,
+ "homo_ev": -1.0838,
+ "lumo_ev": 19.4469,
+ "gap_ev": 20.53,
+ "view": [
+  0.0,
+  0.0,
+  0.5373,
+  0.843391
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "hydroxide"
+}

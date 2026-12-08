@@ -1,0 +1,76 @@
+{
+ "title": "Guanine: keto, enol or imino?",
+ "chapter": 28,
+ "section": "28.1",
+ "section_title": "Nucleotides and Nucleic Acids",
+ "openstax": "28-1-nucleotides-and-nucleic-acids",
+ "order": 1,
+ "schemes": [
+  "28-19-guanine-hydrolysis-xanthine"
+ ],
+ "question": "Guanine is always drawn with a C=O and an NH₂, but it could also be written as an enol (C–OH) or an imine (C=NH). How much less stable are those tautomers?",
+ "answer": "The keto, amino form that the book draws is the most stable tautomer. Moving the N1 hydrogen to O6 gives the enol, 6.0 kcal/mol higher. Moving an NH₂ hydrogen to N3 gives the 2-imino form, 8.6 kcal/mol higher. Tautomers are one molecule each with the same atoms, so the electronic energy is a fair guide. At 6 kcal/mol, about 1 guanine in 25,000 would be the enol at equilibrium.\n\nThat matters for base pairing. The G–C pair in Figure 28.3 uses guanine’s C=O and N1–H on one edge and its NH₂ on the other. The enol has O–H where C=O was and no H on N1, so it offers a different pattern of hydrogen-bond donors and acceptors. A rare tautomer that is present at the moment a base pairs can pair with the wrong partner.\n\nThe same preference for C=O over C–OH appears in Problem 28-19. When guanine is hydrolyzed to xanthine, the new 2-hydroxy group on the C=N tautomerizes to a second C=O. The calculation is in water. Without water, the gap between keto and enol guanine is known to shrink, because the more polar keto form benefits most from solvation.\n",
+ "book": "Section 28.1 draws guanine only as its keto, amino tautomer, and the G–C pair of Section 28.2 (Figure 28.3) uses that form’s C=O, N–H and NH₂ for its three hydrogen bonds.",
+ "id": "guanine-tautomers",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "keto": "7cf8d8c56dcd-water",
+  "enol": "fd699b84907b-water",
+  "imino": "de802765ca88-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "keto, amino",
+   "note": "the form in DNA",
+   "levels": [
+    {
+     "label": "guanine (keto)",
+     "molecules": [
+      "keto"
+     ],
+     "keys": [
+      "7cf8d8c56dcd-water"
+     ],
+     "kcal": 0.0
+    }
+   ],
+   "profile": null
+  },
+  {
+   "name": "enol",
+   "note": "H moved from N1 to O6",
+   "levels": [
+    {
+     "label": "6-hydroxy (enol)",
+     "molecules": [
+      "enol"
+     ],
+     "keys": [
+      "fd699b84907b-water"
+     ],
+     "kcal": 6.0
+    }
+   ],
+   "profile": null
+  },
+  {
+   "name": "imino",
+   "note": "H moved from NH₂ to N3",
+   "levels": [
+    {
+     "label": "2-imino",
+     "molecules": [
+      "imino"
+     ],
+     "keys": [
+      "de802765ca88-water"
+     ],
+     "kcal": 8.6
+    }
+   ],
+   "profile": null
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

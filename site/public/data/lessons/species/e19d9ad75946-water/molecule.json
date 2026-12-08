@@ -1,0 +1,25 @@
+{
+ "smiles": "C=CCCl",
+ "input_smiles": "C=CCCl",
+ "fragment": false,
+ "formula": "C3H5Cl",
+ "charge": 0,
+ "atoms": 9,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -577.4831700724866,
+ "dipole_debye": 1.87,
+ "homo_ev": -10.5749,
+ "lumo_ev": 0.3238,
+ "gap_ev": 10.9,
+ "view": [
+  0.930265,
+  -0.34374,
+  0.049552,
+  -0.118297
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "3-chloroprop-1-ene"
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "C#CC",
+ "input_smiles": "CC#C",
+ "fragment": false,
+ "formula": "C3H4",
+ "charge": 0,
+ "atoms": 7,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -116.64359062383699,
+ "dipole_debye": 0.76,
+ "homo_ev": -10.1647,
+ "lumo_ev": 3.2892,
+ "gap_ev": 13.45,
+ "view": [
+  0.97948,
+  0.195695,
+  -0.038461,
+  0.02905
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "propyne"
+}

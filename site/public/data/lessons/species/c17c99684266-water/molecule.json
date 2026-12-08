@@ -1,0 +1,25 @@
+{
+ "smiles": "[F-]",
+ "input_smiles": "[F-]",
+ "fragment": false,
+ "formula": "F-",
+ "charge": -1,
+ "atoms": 1,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -100.0410419537409,
+ "dipole_debye": null,
+ "homo_ev": -2.4563,
+ "lumo_ev": null,
+ "gap_ev": null,
+ "view": [
+  1.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "commands": [
+  "reshiki --cli calculate --task energy --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "fluoride"
+}

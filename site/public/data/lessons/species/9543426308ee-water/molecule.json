@@ -1,0 +1,25 @@
+{
+ "smiles": "COC(C)=O",
+ "input_smiles": "COC(C)=O",
+ "fragment": false,
+ "formula": "C3H6O2",
+ "charge": 0,
+ "atoms": 11,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -268.40389620080026,
+ "dipole_debye": 2.24,
+ "homo_ev": -10.3352,
+ "lumo_ev": 0.6938,
+ "gap_ev": 11.03,
+ "view": [
+  0.064968,
+  0.011538,
+  -0.136705,
+  0.988412
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "methyl acetate"
+}

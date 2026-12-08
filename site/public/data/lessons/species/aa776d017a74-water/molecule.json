@@ -1,0 +1,25 @@
+{
+ "smiles": "CCOC(C)=O",
+ "input_smiles": "CCOC(C)=O",
+ "fragment": false,
+ "formula": "C4H8O2",
+ "charge": 0,
+ "atoms": 14,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -307.71298655927916,
+ "dipole_debye": 2.42,
+ "homo_ev": -10.21,
+ "lumo_ev": 0.796,
+ "gap_ev": 11.01,
+ "view": [
+  0.854371,
+  -0.519349,
+  -0.00892,
+  0.015728
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "ethyl acetate"
+}

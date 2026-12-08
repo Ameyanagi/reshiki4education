@@ -1,0 +1,25 @@
+{
+ "smiles": "Br[C@@H](c1ccccc1)[C@@H](Br)c1ccccc1",
+ "input_smiles": "Br[C@@H](c1ccccc1)[C@@H](Br)c1ccccc1",
+ "fragment": false,
+ "formula": "C14H12Br2",
+ "charge": 0,
+ "atoms": 28,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -5688.741442237437,
+ "dipole_debye": 3.88,
+ "homo_ev": -9.8443,
+ "lumo_ev": -1.3316,
+ "gap_ev": 8.51,
+ "view": [
+  0.773353,
+  -0.496146,
+  -0.087361,
+  -0.38488
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "[(1S,2S)-1,2-dibromo-2-phenylethyl]benzene"
+}

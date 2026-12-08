@@ -1,0 +1,83 @@
+{
+ "title": "Nitration of nitrobenzene: ortho, meta or para?",
+ "chapter": 16,
+ "section": "16.4",
+ "section_title": "Substituent Effects in Electrophilic Substitutions",
+ "openstax": "16-4-substituent-effects-in-electrophilic-substitutions",
+ "order": 5,
+ "schemes": [],
+ "question": "NO₂⁺ can attack nitrobenzene ortho, meta or para to the NO₂ group. Which of the three carbocation intermediates (σ complexes) is the most stable, and does that match the book’s claim that NO₂ is a strongly deactivating meta-director?",
+ "answer": "The meta σ complex is the most stable, as the book says. Taking the ortho complex as zero, the meta complex lies at −3.6 kcal/mol and the para complex at −2.5. Meta is clearly below ortho, but only 1.1 kcal/mol below para, which is about equal; Table 16.1 gives 7 % ortho, 91 % meta and 2 % para.\n\nThe LUMO shows the reason the book gives. In the para complex it is 28 % on the carbon that carries NO₂, the carbon bonded to the positively charged nitrogen; in the meta complex it is 0 % there. Ortho and para attack place positive charge right next to the nitro group, meta attack never does.\n\nThe calculation sees the unfavourable ortho complex clearly but underestimates how much worse para is. As with benzoic acid, the cation partly escapes the bad resonance form by twisting the NO₂ group out of the ring plane (about 31° in the ortho and para complexes, 10° in the meta one), and water as a continuum screens the repulsion between the ring’s positive charge and the nitrogen. The rates are set by transition states, for which the σ complexes are only a proxy.\n",
+ "book": "Section 16.4 groups –NO₂ with the meta-directing deactivators: ortho or para attack would put the positive charge on the carbon bonded to the positively charged nitrogen, an unfavourable resonance form that meta attack avoids (Problem 16-13).",
+ "orbitals": [
+  {
+   "molecule": "para",
+   "orbital": "LUMO",
+   "caption": "The para σ complex’s LUMO, where the positive charge sits: 28 % on the carbon that carries NO₂"
+  },
+  {
+   "molecule": "meta",
+   "orbital": "LUMO",
+   "caption": "The meta σ complex’s LUMO: 0 % on the carbon that carries NO₂"
+  }
+ ],
+ "id": "nitration-nitrobenzene-sigma-complexes",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "ortho": "56c58fab65fd-water",
+  "meta": "74ad1dfa8a4e-water",
+  "para": "7b68e30ea068-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "ortho",
+   "levels": [
+    {
+     "label": "ortho σ complex",
+     "molecules": [
+      "ortho"
+     ],
+     "keys": [
+      "56c58fab65fd-water"
+     ],
+     "kcal": 0.0
+    }
+   ],
+   "profile": null
+  },
+  {
+   "name": "meta",
+   "levels": [
+    {
+     "label": "meta σ complex",
+     "molecules": [
+      "meta"
+     ],
+     "keys": [
+      "74ad1dfa8a4e-water"
+     ],
+     "kcal": -3.6
+    }
+   ],
+   "profile": null
+  },
+  {
+   "name": "para",
+   "levels": [
+    {
+     "label": "para σ complex",
+     "molecules": [
+      "para"
+     ],
+     "keys": [
+      "7b68e30ea068-water"
+     ],
+     "kcal": -2.5
+    }
+   ],
+   "profile": null
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

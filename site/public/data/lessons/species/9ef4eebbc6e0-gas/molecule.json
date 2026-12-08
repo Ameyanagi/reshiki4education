@@ -1,0 +1,25 @@
+{
+ "smiles": "C=C1CCCC(Br)C1",
+ "input_smiles": "C=C1CC(Br)CCC1",
+ "fragment": false,
+ "formula": "C7H11Br",
+ "charge": 0,
+ "atoms": 19,
+ "level": "g-xTB, gas phase",
+ "energy_hartree": -2847.3470910936658,
+ "dipole_debye": 2.22,
+ "homo_ev": -9.9436,
+ "lumo_ev": -0.6546,
+ "gap_ev": 9.29,
+ "view": [
+  0.141578,
+  -0.188049,
+  0.185043,
+  0.954124
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "1-bromo-3-methylidenecyclohexane"
+}

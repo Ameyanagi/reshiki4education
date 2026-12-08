@@ -1,0 +1,25 @@
+{
+ "smiles": "[NH4+]",
+ "input_smiles": "[NH4+]",
+ "fragment": false,
+ "formula": "H4N+",
+ "charge": 1,
+ "atoms": 5,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -57.02367285708157,
+ "dipole_debye": null,
+ "homo_ev": -22.2478,
+ "lumo_ev": 0.5888,
+ "gap_ev": 22.84,
+ "view": [
+  0.144449,
+  0.931597,
+  -0.328876,
+  0.055688
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "ammonium"
+}

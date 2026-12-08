@@ -1,0 +1,161 @@
+{
+ "title": "2-Methylcyclohexanone: which enolate, which enol?",
+ "chapter": 22,
+ "section": "22.7",
+ "section_title": "Alkylation of Enolate Ions",
+ "openstax": "22-7-alkylation-of-enolate-ions",
+ "order": 1,
+ "schemes": [],
+ "question": "2-Methylcyclohexanone can lose an α proton from C2 (toward the methyl) or from C6. Halogenation goes through the more substituted enol, but LDA alkylation happens mainly at C6. Which enolate and which enol are actually more stable?",
+ "answer": "The two enolates are close. Removing the C2 proton gives the more substituted C1=C2 enolate at −3.5 kcal/mol; removing a C6 proton gives the C1=C6 enolate at −1.8. The more substituted enolate is 1.7 kcal/mol more stable, a small preference in the direction Section 7.6 predicts for alkenes. The two enols are equal here (both +10.0 kcal/mol above ketone + OH⁻), so the more-substituted-enol preference that Section 22.3 uses for bromination is too small to show at this level. Treat it as about equal.\n\nSo the C6 selectivity of LDA alkylation in Section 22.7 is not about stability: the C6 enolate is, if anything, slightly less stable. LDA is a bulky base that removes a proton quickly and irreversibly at low temperature, so the product reflects which proton comes off fastest. One of the two hydrogens on the open C6 CH₂ is easier to reach than the single C2 hydrogen next to the methyl. That is a transition-state question, and this lesson does not calculate transition states. Only when the enolates can equilibrate (a weaker base, a protic solvent, longer times) does the small preference for the C2 enolate decide the product.\n\nBoth enolates have the same kind of HOMO: 44 % on C2 and 35 % on oxygen in one, 45 % on C6 and 40 % on oxygen in the other. Each reacts at the carbon that carries the double bond, so which enolate forms decides where the new alkyl group goes.\n",
+ "book": "Section 22.3 says bromination of 2-methylcyclohexanone occurs on the more substituted α carbon because the more substituted enol is favored (as for alkenes, Section 7.6); Section 22.7 says LDA alkylation of the same ketone occurs mainly at the less hindered, more accessible C6.",
+ "orbitals": [
+  {
+   "molecule": "enolate_C2",
+   "orbital": "HOMO",
+   "caption": "The more substituted enolate’s HOMO: the C=C–O⁻ π system"
+  },
+  {
+   "molecule": "enolate_C6",
+   "orbital": "HOMO",
+   "caption": "The less substituted enolate’s HOMO, at the unhindered C6"
+  }
+ ],
+ "id": "kinetic-thermodynamic-enolate",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "ketone": "81816c8189b9-water",
+  "hydroxide": "dd4c3d37c6d9-water",
+  "water": "c4694f2e93d5-water",
+  "enolate_C2": "2db6418eadd1-water",
+  "enolate_C6": "3f6597336fd6-water",
+  "enol_C2": "f5320a26e53e-water",
+  "enol_C6": "abf3ba469bcb-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "enolate, C2",
+   "note": "tetrasubstituted C=C (thermodynamic)",
+   "levels": [
+    {
+     "label": "ketone + OH⁻",
+     "molecules": [
+      "ketone",
+      "hydroxide"
+     ],
+     "keys": [
+      "81816c8189b9-water",
+      "dd4c3d37c6d9-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "C1=C2 enolate + H₂O",
+     "molecules": [
+      "enolate_C2",
+      "water"
+     ],
+     "keys": [
+      "2db6418eadd1-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": -3.5
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "enolate, C6",
+   "note": "trisubstituted C=C (kinetic, LDA)",
+   "levels": [
+    {
+     "label": "ketone + OH⁻",
+     "molecules": [
+      "ketone",
+      "hydroxide"
+     ],
+     "keys": [
+      "81816c8189b9-water",
+      "dd4c3d37c6d9-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "C1=C6 enolate + H₂O",
+     "molecules": [
+      "enolate_C6",
+      "water"
+     ],
+     "keys": [
+      "3f6597336fd6-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": -1.8
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "enol, C2",
+   "levels": [
+    {
+     "label": "ketone + OH⁻",
+     "molecules": [
+      "ketone",
+      "hydroxide"
+     ],
+     "keys": [
+      "81816c8189b9-water",
+      "dd4c3d37c6d9-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "C1=C2 enol + OH⁻",
+     "molecules": [
+      "enol_C2",
+      "hydroxide"
+     ],
+     "keys": [
+      "f5320a26e53e-water",
+      "dd4c3d37c6d9-water"
+     ],
+     "kcal": 10.0
+    }
+   ],
+   "profile": "profile-3"
+  },
+  {
+   "name": "enol, C6",
+   "levels": [
+    {
+     "label": "ketone + OH⁻",
+     "molecules": [
+      "ketone",
+      "hydroxide"
+     ],
+     "keys": [
+      "81816c8189b9-water",
+      "dd4c3d37c6d9-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "C1=C6 enol + OH⁻",
+     "molecules": [
+      "enol_C6",
+      "hydroxide"
+     ],
+     "keys": [
+      "abf3ba469bcb-water",
+      "dd4c3d37c6d9-water"
+     ],
+     "kcal": 10.0
+    }
+   ],
+   "profile": "profile-4"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

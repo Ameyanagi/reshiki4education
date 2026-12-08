@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(=O)O",
+ "input_smiles": "CC(=O)O",
+ "fragment": false,
+ "formula": "C2H4O2",
+ "charge": 0,
+ "atoms": 8,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -229.12188384988764,
+ "dipole_debye": 2.21,
+ "homo_ev": -10.5008,
+ "lumo_ev": 0.4972,
+ "gap_ev": 11.0,
+ "view": [
+  0.823321,
+  -0.457496,
+  -0.225878,
+  -0.248634
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "acetic acid"
+}

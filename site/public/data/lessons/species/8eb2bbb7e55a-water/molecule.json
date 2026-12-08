@@ -1,0 +1,25 @@
+{
+ "smiles": "c1cc[nH+]cc1",
+ "input_smiles": "c1cc[nH+]cc1",
+ "fragment": false,
+ "formula": "C5H6N+",
+ "charge": 1,
+ "atoms": 12,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -248.72709988615765,
+ "dipole_debye": null,
+ "homo_ev": -15.8674,
+ "lumo_ev": -5.9407,
+ "gap_ev": 9.93,
+ "view": [
+  0.120872,
+  -0.095503,
+  -0.532027,
+  -0.832596
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "pyridin-1-ium"
+}

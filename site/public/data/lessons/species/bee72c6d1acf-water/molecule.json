@@ -1,0 +1,25 @@
+{
+ "smiles": "c1cc[cH-]cc[cH-]c1",
+ "input_smiles": "[CH-]1C=CC=C[CH-]C=C1",
+ "fragment": false,
+ "formula": "C8H8-2",
+ "charge": -2,
+ "atoms": 16,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -309.7302383836597,
+ "dipole_debye": null,
+ "homo_ev": 2.759,
+ "lumo_ev": 12.7066,
+ "gap_ev": 9.95,
+ "view": [
+  0.117488,
+  0.145267,
+  0.838613,
+  -0.511685
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -2 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -2 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "cycloocta-2,5,7-triene-1,4-diide"
+}

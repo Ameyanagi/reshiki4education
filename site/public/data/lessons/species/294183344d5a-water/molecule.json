@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(=O)CCCC(C)=O",
+ "input_smiles": "CC(=O)CCCC(C)=O",
+ "fragment": false,
+ "formula": "C7H12O2",
+ "charge": 0,
+ "atoms": 21,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -424.42772743968,
+ "dipole_debye": 4.09,
+ "homo_ev": -9.5936,
+ "lumo_ev": -0.1135,
+ "gap_ev": 9.48,
+ "view": [
+  0.245761,
+  -0.964254,
+  0.070011,
+  0.070101
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "heptane-2,6-dione"
+}

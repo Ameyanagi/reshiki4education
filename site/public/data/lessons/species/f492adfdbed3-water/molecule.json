@@ -1,0 +1,25 @@
+{
+ "smiles": "OCO",
+ "input_smiles": "OCO",
+ "fragment": false,
+ "formula": "CH4O2",
+ "charge": 0,
+ "atoms": 7,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -190.9848230171464,
+ "dipole_debye": 0.12,
+ "homo_ev": -10.5682,
+ "lumo_ev": 6.4565,
+ "gap_ev": 17.02,
+ "view": [
+  0.169268,
+  0.004636,
+  0.736895,
+  -0.654456
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "methanediol"
+}

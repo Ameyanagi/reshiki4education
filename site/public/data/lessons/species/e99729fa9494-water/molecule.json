@@ -1,0 +1,25 @@
+{
+ "smiles": "C[O-]",
+ "input_smiles": "C[O-]",
+ "fragment": false,
+ "formula": "CH3O-",
+ "charge": -1,
+ "atoms": 5,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -115.23334244127328,
+ "dipole_debye": null,
+ "homo_ev": -1.724,
+ "lumo_ev": 15.7109,
+ "gap_ev": 17.43,
+ "view": [
+  0.899377,
+  -0.43139,
+  -0.065283,
+  0.027603
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "methoxide"
+}

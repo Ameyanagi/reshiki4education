@@ -1,0 +1,26 @@
+{
+ "smiles": "C=C1C[CH]CCC1",
+ "input_smiles": "C=C1C[CH]CCC1",
+ "fragment": false,
+ "formula": "C7H11",
+ "charge": 0,
+ "atoms": 18,
+ "level": "g-xTB, gas phase",
+ "unpaired": 1,
+ "energy_hartree": -273.2533084033589,
+ "dipole_debye": 0.65,
+ "homo_ev": -7.7568,
+ "lumo_ev": 1.752,
+ "gap_ev": 7.07,
+ "view": [
+  0.052488,
+  -0.087176,
+  -0.649282,
+  -0.75371
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --uhf 1 input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 structure.xyz"
+ ],
+ "name": null
+}

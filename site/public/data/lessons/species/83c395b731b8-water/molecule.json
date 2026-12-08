@@ -1,0 +1,25 @@
+{
+ "smiles": "OC[C@@H](O)[C@H]1O[C@@H](O)[C@H](O)[C@@H]1O",
+ "input_smiles": "OC[C@@H](O)[C@H]1O[C@@H](O)[C@H](O)[C@@H]1O",
+ "fragment": false,
+ "formula": "C6H12O6",
+ "charge": 0,
+ "atoms": 24,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -687.2944593855731,
+ "dipole_debye": 3.7,
+ "homo_ev": -9.7459,
+ "lumo_ev": 4.0502,
+ "gap_ev": 13.8,
+ "view": [
+  0.009171,
+  0.195945,
+  0.164034,
+  0.966754
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(2R,3R,4S,5R)-5-[(1R)-1,2-dihydroxyethyl]oxolane-2,3,4-triol"
+}

@@ -1,0 +1,93 @@
+{
+ "title": "Alkene stability: the four butenes",
+ "chapter": 7,
+ "section": "7.6",
+ "section_title": "Stability of Alkenes",
+ "openstax": "7-6-stability-of-alkenes",
+ "order": 1,
+ "schemes": [],
+ "question": "1-Butene, cis-2-butene, trans-2-butene and 2-methylpropene are all C₄H₈. Which is most stable, and does more substitution on the double bond always mean more stable?",
+ "answer": "The order the book gives holds. Taking 1-butene as zero, cis-2-butene is −1.3 kcal/mol, trans-2-butene −2.1 and 2-methylpropene −3.4. One substituent is less stable than two, and trans is lower than cis by 0.8 kcal/mol, close to the book’s 0.9 (from heats of hydrogenation) and 0.66 (from the equilibrium). That gap is under 2 kcal/mol, so this level can call it “about equal” but still gets the order right.\n\n2-Methylpropene comes out the most stable of the four. Table 7.2’s heat of hydrogenation for a 1,1-disubstituted alkene (−28.2 kcal/mol) is more negative than trans-2-butene’s (−27.4), which would suggest the opposite. But a heat of hydrogenation compares alkenes fairly only when they give the same alkane. The 2-butenes and 1-butene all give butane, but 2-methylpropene gives isobutane, which is itself lower in energy than butane. Comparing the isomers directly, as here, avoids that problem, and measured heats of formation agree that 2-methylpropene is the lowest of the four.\n\nThese are gas-phase electronic energies of single structures. Differences of 1–2 kcal/mol between the 2-butenes and 1-butene are at the edge of what g-xTB resolves; the 3.4 kcal/mol for 2-methylpropene is clearer.\n",
+ "book": "Section 7.6 ranks alkenes by heats of hydrogenation (Table 7.2): stability rises with substitution on the C=C, and a trans alkene is more stable than its cis isomer by about 1 kcal/mol, from hyperconjugation (Figure 7.7) and stronger sp²–sp³ bonds.",
+ "solvent": "gas",
+ "id": "alkene-stability-butenes",
+ "level": "g-xTB, gas phase",
+ "molecules": {
+  "butene_1": "b9a8016a4365-gas",
+  "cis_2": "8f3dc374218f-gas",
+  "trans_2": "9fc79b3c6b6b-gas",
+  "methylpropene": "cf759afe9463-gas"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "1-butene",
+   "note": "monosubstituted",
+   "levels": [
+    {
+     "label": "1-butene",
+     "molecules": [
+      "butene_1"
+     ],
+     "keys": [
+      "b9a8016a4365-gas"
+     ],
+     "kcal": 0.0
+    }
+   ],
+   "profile": null
+  },
+  {
+   "name": "cis-2-butene",
+   "note": "disubstituted, cis",
+   "levels": [
+    {
+     "label": "cis-2-butene",
+     "molecules": [
+      "cis_2"
+     ],
+     "keys": [
+      "8f3dc374218f-gas"
+     ],
+     "kcal": -1.3
+    }
+   ],
+   "profile": null
+  },
+  {
+   "name": "trans-2-butene",
+   "note": "disubstituted, trans",
+   "levels": [
+    {
+     "label": "trans-2-butene",
+     "molecules": [
+      "trans_2"
+     ],
+     "keys": [
+      "9fc79b3c6b6b-gas"
+     ],
+     "kcal": -2.1
+    }
+   ],
+   "profile": null
+  },
+  {
+   "name": "2-methylpropene",
+   "note": "disubstituted, both on one carbon",
+   "levels": [
+    {
+     "label": "2-methylpropene",
+     "molecules": [
+      "methylpropene"
+     ],
+     "keys": [
+      "cf759afe9463-gas"
+     ],
+     "kcal": -3.4
+    }
+   ],
+   "profile": null
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

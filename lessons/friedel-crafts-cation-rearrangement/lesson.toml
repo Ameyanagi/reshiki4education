@@ -1,0 +1,44 @@
+title = "Friedel–Crafts alkylation: why the cation rearranges"
+chapter = 16
+section = "16.3"
+section_title = "Alkylation and Acylation of Aromatic Rings: The Friedel–Crafts Reaction"
+openstax = "16-3-alkylation-and-acylation-of-aromatic-rings-the-friedel-crafts-reaction"
+order = 1
+schemes = ["we16-1-friedel-crafts-rearrangement"]
+question = "AlCl₃ pulls Cl⁻ off 2-chloro-3-methylbutane to give a secondary carbocation, but benzene ends up carrying the rearranged tert-pentyl group. How much lower is the tertiary cation that a hydride shift gives?"
+answer = """
+The rearranged cation is much more stable. Taking 2-chloro-3-methylbutane + benzene as zero, the secondary cation + Cl⁻ lies at 37.0 kcal/mol and the tertiary cation that a hydride shift gives at 26.9, 10.1 kcal/mol lower. A shift of H⁻ from C3 to C2 turns a secondary carbocation into a tertiary one, exactly the driving force of Section 7.11.
+
+The products are not the reason. (3-Methylbutan-2-yl)benzene, from the unrearranged cation, lies at −9.7 kcal/mol, and (2-methylbutan-2-yl)benzene, the observed product, at −8.4; the two are about equal, the observed one even slightly higher. As with Markovnikov’s rule, the product is decided by the cation, not by product stability.
+
+Two cautions. The secondary cation is still a minimum here, so g-xTB in water puts a small barrier on the hydride shift; in the real reaction the shift is fast compared with attack on benzene. And AlCl₃ could not be included, because the pipeline cannot yet check bonds to aluminium; the cations are formed here by losing Cl⁻ into water, not by giving it to AlCl₃. The comparison between the two cations, which share the same counter-ion, does not depend on that choice.
+"""
+book = "Section 16.3 (Worked Example 16.1) says the secondary carbocation from 2-chloro-3-methylbutane rearranges by a hydride shift to the more stable tertiary cation before it alkylates the ring (Section 7.11)."
+
+[molecules]
+RCl = "CC(C)C(C)Cl"
+chloride = "[Cl-]"
+benzene = "c1ccccc1"
+HCl = "Cl"
+cation_2 = "CC(C)[CH+]C"
+cation_3 = "CC[C+](C)C"
+product_2 = "CC(C)C(C)c1ccccc1"
+product_3 = "CCC(C)(C)c1ccccc1"
+
+[[paths]]
+name = "no shift"
+note = "The secondary cation alkylates the ring as it forms"
+levels = [
+  { label = "R–Cl + benzene", molecules = ["RCl", "benzene"] },
+  { label = "2° cation + Cl⁻ + benzene", molecules = ["cation_2", "chloride", "benzene"] },
+  { label = "(3-methylbutan-2-yl)benzene + HCl", molecules = ["product_2", "HCl"] },
+]
+
+[[paths]]
+name = "hydride shift"
+note = "H⁻ moves from C3 to C2: a tertiary cation"
+levels = [
+  { label = "R–Cl + benzene", molecules = ["RCl", "benzene"] },
+  { label = "3° cation + Cl⁻ + benzene", molecules = ["cation_3", "chloride", "benzene"] },
+  { label = "(2-methylbutan-2-yl)benzene + HCl", molecules = ["product_3", "HCl"] },
+]

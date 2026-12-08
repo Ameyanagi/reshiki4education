@@ -1,0 +1,25 @@
+{
+ "smiles": "O=[N+]([O-])C1C=CC=C[C+]1Cl",
+ "input_smiles": "Cl[C+]1C([N+](=O)[O-])C=CC=C1",
+ "fragment": false,
+ "formula": "C6H5ClNO2+",
+ "charge": 1,
+ "atoms": 15,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -896.7318059842816,
+ "dipole_debye": null,
+ "homo_ev": -15.4744,
+ "lumo_ev": -8.5872,
+ "gap_ev": 6.89,
+ "view": [
+  0.559097,
+  0.786662,
+  0.195173,
+  0.174589
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": null
+}

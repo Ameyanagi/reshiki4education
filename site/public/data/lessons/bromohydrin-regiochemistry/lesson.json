@@ -1,0 +1,132 @@
+{
+ "title": "Bromohydrins: which carbon gets the OH?",
+ "chapter": 8,
+ "section": "8.3",
+ "section_title": "Halohydrins from Alkenes: Addition of HO-X",
+ "openstax": "8-3-halohydrins-from-alkenes-addition-of-ho-x",
+ "order": 1,
+ "schemes": [
+  "8-5-nbs-water-cyclopentene",
+  "8-38-bromoetherification-4-penten-1-ol"
+ ],
+ "question": "Br₂ and water add to propene with OH on the more substituted carbon (1-bromo-2-propanol). Is that product lower, or does the bromonium ion steer water there?",
+ "answer": "The products do not decide it. 1-Bromo-2-propanol (OH on the CH carbon) and 2-bromo-1-propanol (OH on the CH₂ carbon), each with HBr, both lie at −19.8 kcal/mol. The difference must come from the intermediate, the bromonium ion at 2.8 kcal/mol (with Br⁻ and H₂O).\n\nThat bromonium ion is lopsided. Its C–Br bond to the CH carbon is 2.15 Å, against 1.99 Å to the CH₂ carbon. Its LUMO, the orbital a water lone pair fills when it attacks, is 46 % on the CH carbon and 45 % on Br, but under 1 % on the CH₂ carbon. Water therefore attacks the more substituted carbon, from the back, opening the longer, weaker bond: OH ends up on C2 and Br on C1, as Problem 8-6 says. The same lopsided bromonium explains Problem 8-38, where the molecule’s own OH closes on the more substituted carbon.\n\nThe open secondary cation, Br on C1 and + on C2, is not a minimum: started from three structures, the bromine always swings over and bonds to C2, giving the bromonium ion again. So at this level the bridged ion is the only intermediate, but it behaves partly like the secondary cation it nearly is. HBr is treated as a molecule, so only the comparison between the two products is meaningful, not their height below the start.\n",
+ "book": "Section 8.3 has water open the bromonium ion of Section 8.2 from the back; Problem 8-6 asks why Br ends up on the less substituted carbon, and Problem 8-38 has an OH group of the same molecule open it at the more substituted carbon.",
+ "orbitals": [
+  {
+   "molecule": "bromonium",
+   "orbital": "LUMO",
+   "caption": "The bromonium ion’s LUMO: 46 % on the CH carbon, 45 % on Br, under 1 % on the CH₂ carbon. Water attacks where it is"
+  }
+ ],
+ "id": "bromohydrin-regiochemistry",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "propene": "352be92276f6-water",
+  "Br2": "ece4250f156f-water",
+  "water": "c4694f2e93d5-water",
+  "bromide": "e6da0df46fdf-water",
+  "HBr": "753613a9a368-water",
+  "bromonium": "bd24ad597aa2-water",
+  "product_M": "0a12c59786f2-water",
+  "product_anti": "cee622caee92-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "OH on C2",
+   "note": "water opens the bromonium ion at the CH carbon",
+   "levels": [
+    {
+     "label": "propene + Br₂ + H₂O",
+     "molecules": [
+      "propene",
+      "Br2",
+      "water"
+     ],
+     "keys": [
+      "352be92276f6-water",
+      "ece4250f156f-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "bromonium ion + Br⁻ + H₂O",
+     "molecules": [
+      "bromonium",
+      "bromide",
+      "water"
+     ],
+     "keys": [
+      "bd24ad597aa2-water",
+      "e6da0df46fdf-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 2.8
+    },
+    {
+     "label": "1-bromo-2-propanol + HBr",
+     "molecules": [
+      "product_M",
+      "HBr"
+     ],
+     "keys": [
+      "0a12c59786f2-water",
+      "753613a9a368-water"
+     ],
+     "kcal": -19.8
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "OH on C1",
+   "note": "water opens it at the CH₂ carbon",
+   "levels": [
+    {
+     "label": "propene + Br₂ + H₂O",
+     "molecules": [
+      "propene",
+      "Br2",
+      "water"
+     ],
+     "keys": [
+      "352be92276f6-water",
+      "ece4250f156f-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "bromonium ion + Br⁻ + H₂O",
+     "molecules": [
+      "bromonium",
+      "bromide",
+      "water"
+     ],
+     "keys": [
+      "bd24ad597aa2-water",
+      "e6da0df46fdf-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 2.8
+    },
+    {
+     "label": "2-bromo-1-propanol + HBr",
+     "molecules": [
+      "product_anti",
+      "HBr"
+     ],
+     "keys": [
+      "cee622caee92-water",
+      "753613a9a368-water"
+     ],
+     "kcal": -19.8
+    }
+   ],
+   "profile": "profile-2"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

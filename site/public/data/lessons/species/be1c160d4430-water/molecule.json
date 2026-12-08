@@ -1,0 +1,25 @@
+{
+ "smiles": "CC/C=C(\\C)C=O",
+ "input_smiles": "CC/C=C(\\C)C=O",
+ "fragment": false,
+ "formula": "C6H10O",
+ "charge": 0,
+ "atoms": 17,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -309.8479075714504,
+ "dipole_debye": 4.23,
+ "homo_ev": -9.5904,
+ "lumo_ev": -0.8556,
+ "gap_ev": 8.73,
+ "view": [
+  0.516042,
+  0.844074,
+  0.11942,
+  0.083535
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(2E)-2-methylpent-2-enal"
+}

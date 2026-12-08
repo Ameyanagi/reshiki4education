@@ -1,0 +1,25 @@
+{
+ "smiles": "C=C(C)C(C)(C)O",
+ "input_smiles": "CC(C)(O)C(C)=C",
+ "fragment": false,
+ "formula": "C6H12O",
+ "charge": 0,
+ "atoms": 19,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -311.05035896217595,
+ "dipole_debye": 2.13,
+ "homo_ev": -9.7121,
+ "lumo_ev": 1.6038,
+ "gap_ev": 11.32,
+ "view": [
+  0.7689,
+  0.593527,
+  0.220118,
+  0.089818
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "2,3-dimethylbut-3-en-2-ol"
+}

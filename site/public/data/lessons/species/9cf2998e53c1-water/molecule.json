@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(=[OH+])C(C)(C)C",
+ "input_smiles": "CC(=[OH+])C(C)(C)C",
+ "fragment": false,
+ "formula": "C6H13O+",
+ "charge": 1,
+ "atoms": 20,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -311.49060927981935,
+ "dipole_debye": null,
+ "homo_ev": -15.2253,
+ "lumo_ev": -6.676,
+ "gap_ev": 8.55,
+ "view": [
+  0.672505,
+  -0.720625,
+  0.009308,
+  0.168374
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(3,3-dimethylbutan-2-ylidene)oxidanium"
+}

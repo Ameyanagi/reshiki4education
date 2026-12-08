@@ -1,0 +1,25 @@
+{
+ "smiles": "C=C1[C@@H]2CC[C@@H](C2)C1(C)C",
+ "input_smiles": "C=C1[C@@H]2CC[C@@H](C2)C1(C)C",
+ "fragment": false,
+ "formula": "C10H16",
+ "charge": 0,
+ "atoms": 26,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -390.63715970143494,
+ "dipole_debye": 0.48,
+ "homo_ev": -9.4585,
+ "lumo_ev": 1.8194,
+ "gap_ev": 11.28,
+ "view": [
+  0.796932,
+  -0.526406,
+  -0.294227,
+  0.035013
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(1S,4R)-2,2-dimethyl-3-methylidenebicyclo[2.2.1]heptane"
+}

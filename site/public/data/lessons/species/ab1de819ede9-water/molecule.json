@@ -1,0 +1,25 @@
+{
+ "smiles": "CCO",
+ "input_smiles": "CCO",
+ "fragment": false,
+ "formula": "C2H6O",
+ "charge": 0,
+ "atoms": 9,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -155.0394723938952,
+ "dipole_debye": 2.05,
+ "homo_ev": -9.9271,
+ "lumo_ev": 5.9705,
+ "gap_ev": 15.9,
+ "view": [
+  0.457305,
+  0.858452,
+  -0.14182,
+  0.183899
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "ethanol"
+}

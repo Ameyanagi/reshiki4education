@@ -1,0 +1,25 @@
+{
+ "smiles": "C[CH+]C",
+ "input_smiles": "C[CH+]C",
+ "fragment": false,
+ "formula": "C3H7+",
+ "charge": 1,
+ "atoms": 10,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -118.27922587139592,
+ "dipole_debye": null,
+ "homo_ev": -17.273,
+ "lumo_ev": -8.4519,
+ "gap_ev": 8.82,
+ "view": [
+  0.836554,
+  -0.525272,
+  -0.06561,
+  0.141288
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "propan-2-ylium"
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "CC#N",
+ "input_smiles": "CC#N",
+ "fragment": false,
+ "formula": "C2H3N",
+ "charge": 0,
+ "atoms": 6,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -132.7646956288429,
+ "dipole_debye": 4.03,
+ "homo_ev": -11.8702,
+ "lumo_ev": 2.2769,
+ "gap_ev": 14.15,
+ "view": [
+  0.121626,
+  -0.99252,
+  0.009383,
+  -0.0048
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "acetonitrile"
+}

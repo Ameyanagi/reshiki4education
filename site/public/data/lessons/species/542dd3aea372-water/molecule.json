@@ -1,0 +1,25 @@
+{
+ "smiles": "CC1=C(C)CCCC1",
+ "input_smiles": "CC1=C(C)CCCC1",
+ "fragment": false,
+ "formula": "C8H14",
+ "charge": 0,
+ "atoms": 22,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -313.23124101670834,
+ "dipole_debye": 0.0,
+ "homo_ev": -8.8155,
+ "lumo_ev": 1.4753,
+ "gap_ev": 10.29,
+ "view": [
+  0.469912,
+  0.819849,
+  -0.236873,
+  0.225658
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1,2-dimethylcyclohex-1-ene"
+}

@@ -1,0 +1,26 @@
+{
+ "smiles": "[CH2]C",
+ "input_smiles": "C[CH2]",
+ "fragment": false,
+ "formula": "C2H5",
+ "charge": 0,
+ "atoms": 7,
+ "level": "g-xTB, gas phase",
+ "unpaired": 1,
+ "energy_hartree": -79.1281172190151,
+ "dipole_debye": 0.34,
+ "homo_ev": -8.3364,
+ "lumo_ev": 8.7292,
+ "gap_ev": 7.75,
+ "view": [
+  0.720271,
+  -0.690999,
+  0.057172,
+  -0.021507
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --uhf 1 input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 structure.xyz"
+ ],
+ "name": "ethyl"
+}

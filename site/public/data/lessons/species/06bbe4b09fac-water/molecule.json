@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(=O)C1=C(C)CC1",
+ "input_smiles": "CC(=O)C1=C(C)CC1",
+ "fragment": false,
+ "formula": "C7H10O",
+ "charge": 0,
+ "atoms": 18,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -347.9366230688414,
+ "dipole_debye": 3.69,
+ "homo_ev": -9.3907,
+ "lumo_ev": -0.9498,
+ "gap_ev": 8.44,
+ "view": [
+  0.889737,
+  -0.430019,
+  -0.134235,
+  -0.073712
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-(2-methylcyclobut-1-en-1-yl)ethan-1-one"
+}

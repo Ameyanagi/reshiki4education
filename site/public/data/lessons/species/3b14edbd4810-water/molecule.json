@@ -1,0 +1,25 @@
+{
+ "smiles": "CN(C)C1C=NC=C[CH-]1",
+ "input_smiles": "CN(C)C1[CH-]C=CN=C1",
+ "fragment": false,
+ "formula": "C7H11N2-",
+ "charge": -1,
+ "atoms": 20,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -382.8812311969234,
+ "dipole_debye": null,
+ "homo_ev": -2.0848,
+ "lumo_ev": 6.3564,
+ "gap_ev": 8.44,
+ "view": [
+  0.886234,
+  0.372276,
+  -0.208545,
+  0.180302
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": null
+}

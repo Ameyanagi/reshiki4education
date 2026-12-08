@@ -1,0 +1,25 @@
+{
+ "smiles": "C#N",
+ "input_smiles": "C#N",
+ "fragment": false,
+ "formula": "CHN",
+ "charge": 0,
+ "atoms": 3,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -93.4424731903069,
+ "dipole_debye": 2.99,
+ "homo_ev": -12.8971,
+ "lumo_ev": 2.3356,
+ "gap_ev": 15.23,
+ "view": [
+  0.814898,
+  -0.519147,
+  -0.13848,
+  -0.217371
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "formonitrile"
+}

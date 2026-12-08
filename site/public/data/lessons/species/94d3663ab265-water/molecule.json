@@ -1,0 +1,25 @@
+{
+ "smiles": "O=C1OC(=O)[C@@H]2CC=CC[C@H]12",
+ "input_smiles": "O=C1OC(=O)[C@@H]2CC=CC[C@H]12",
+ "fragment": false,
+ "formula": "C8H8O3",
+ "charge": 0,
+ "atoms": 19,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -535.3968059111866,
+ "dipole_debye": 5.0,
+ "homo_ev": -10.1224,
+ "lumo_ev": -0.3304,
+ "gap_ev": 9.79,
+ "view": [
+  0.099241,
+  0.107694,
+  0.766588,
+  -0.625217
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(3aR,7aS)-3a,4,7,7a-tetrahydro-2-benzofuran-1,3-dione"
+}

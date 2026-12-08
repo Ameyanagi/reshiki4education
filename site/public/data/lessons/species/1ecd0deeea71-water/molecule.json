@@ -1,0 +1,25 @@
+{
+ "smiles": "C[CH+]c1ccccc1",
+ "input_smiles": "C[CH+]c1ccccc1",
+ "fragment": false,
+ "formula": "C8H9+",
+ "charge": 1,
+ "atoms": 17,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -310.0309031478474,
+ "dipole_debye": null,
+ "homo_ev": -14.9505,
+ "lumo_ev": -7.6244,
+ "gap_ev": 7.33,
+ "view": [
+  0.757714,
+  -0.652249,
+  -0.019494,
+  0.007834
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-phenylethylium"
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "O=C(O)C(Cl)(Cl)Cl",
+ "input_smiles": "OC(=O)C(Cl)(Cl)Cl",
+ "fragment": false,
+ "formula": "C2HCl3O2",
+ "charge": 0,
+ "atoms": 8,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -1607.8941155520315,
+ "dipole_debye": 2.04,
+ "homo_ev": -11.237,
+ "lumo_ev": -1.1102,
+ "gap_ev": 10.13,
+ "view": [
+  0.01159,
+  -0.327116,
+  0.595811,
+  -0.733397
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "trichloroacetic acid"
+}

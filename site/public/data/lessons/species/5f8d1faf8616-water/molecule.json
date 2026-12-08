@@ -1,0 +1,25 @@
+{
+ "smiles": "ClC1(Cl)CC12CCCCC2",
+ "input_smiles": "ClC1(Cl)CC12CCCCC2",
+ "fragment": false,
+ "formula": "C8H12Cl2",
+ "charge": 0,
+ "atoms": 22,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -1232.425552389746,
+ "dipole_debye": 2.25,
+ "homo_ev": -10.1646,
+ "lumo_ev": -0.0112,
+ "gap_ev": 10.15,
+ "view": [
+  0.096922,
+  0.11854,
+  0.603155,
+  -0.782789
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1,1-dichlorospiro[2.5]octane"
+}

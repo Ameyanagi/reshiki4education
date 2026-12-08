@@ -1,0 +1,25 @@
+{
+ "smiles": "[OH3+]",
+ "input_smiles": "[OH3+]",
+ "fragment": false,
+ "formula": "H3O+",
+ "charge": 1,
+ "atoms": 4,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -76.86830580236847,
+ "dipole_debye": null,
+ "homo_ev": -22.2327,
+ "lumo_ev": -2.4788,
+ "gap_ev": 19.75,
+ "view": [
+  0.392428,
+  0.593692,
+  0.58429,
+  -0.390045
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "oxonium"
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "CSC(C)=O",
+ "input_smiles": "CSC(C)=O",
+ "fragment": false,
+ "formula": "C3H6OS",
+ "charge": 0,
+ "atoms": 11,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -591.3522113345166,
+ "dipole_debye": 2.17,
+ "homo_ev": -9.9326,
+ "lumo_ev": -0.501,
+ "gap_ev": 9.43,
+ "view": [
+  0.046916,
+  -0.019759,
+  0.614571,
+  0.787217
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "S-methyl ethanethioate"
+}

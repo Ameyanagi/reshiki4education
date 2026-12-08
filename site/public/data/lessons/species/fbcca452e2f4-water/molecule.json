@@ -1,0 +1,25 @@
+{
+ "smiles": "CN(C)C",
+ "input_smiles": "CN(C)C",
+ "fragment": false,
+ "formula": "C3H9N",
+ "charge": 0,
+ "atoms": 13,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -174.43622870671044,
+ "dipole_debye": 1.37,
+ "homo_ev": -8.9017,
+ "lumo_ev": 6.9344,
+ "gap_ev": 15.84,
+ "view": [
+  0.147675,
+  0.093053,
+  -0.450592,
+  -0.8755
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "N,N-dimethylmethanamine"
+}

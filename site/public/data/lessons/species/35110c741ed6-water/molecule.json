@@ -1,0 +1,25 @@
+{
+ "smiles": "CC[C+](C)C",
+ "input_smiles": "CC[C+](C)C",
+ "fragment": false,
+ "formula": "C5H11+",
+ "charge": 1,
+ "atoms": 16,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -196.9065228709068,
+ "dipole_debye": null,
+ "homo_ev": -15.6416,
+ "lumo_ev": -7.8058,
+ "gap_ev": 7.84,
+ "view": [
+  0.150391,
+  0.173319,
+  -0.721723,
+  0.653038
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "2-methylbutan-2-ylium"
+}

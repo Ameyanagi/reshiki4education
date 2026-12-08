@@ -1,0 +1,25 @@
+{
+ "smiles": "[NH3+]CC(=O)[O-]",
+ "input_smiles": "[NH3+]CC(=O)[O-]",
+ "fragment": false,
+ "formula": "C2H5NO2",
+ "charge": 0,
+ "atoms": 10,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -284.4871340841403,
+ "dipole_debye": 13.1,
+ "homo_ev": -8.7229,
+ "lumo_ev": 2.313,
+ "gap_ev": 11.04,
+ "view": [
+  0.910176,
+  0.403617,
+  -0.092946,
+  -0.005865
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "azaniumylacetate"
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "C[NH2+]C",
+ "input_smiles": "C[NH2+]C",
+ "fragment": false,
+ "formula": "C2H8N+",
+ "charge": 1,
+ "atoms": 11,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -135.60160706405256,
+ "dipole_debye": null,
+ "homo_ev": -17.2787,
+ "lumo_ev": -0.4961,
+ "gap_ev": 16.78,
+ "view": [
+  0.462631,
+  -0.868716,
+  0.174779,
+  -0.027533
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "N-methylmethanaminium"
+}

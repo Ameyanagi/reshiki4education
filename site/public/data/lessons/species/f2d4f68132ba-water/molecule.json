@@ -1,0 +1,25 @@
+{
+ "smiles": "C1CCC(C2CO2)CC1",
+ "input_smiles": "C1CCC(CC1)C1CO1",
+ "fragment": false,
+ "formula": "C8H14O",
+ "charge": 0,
+ "atoms": 23,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -388.4614280152061,
+ "dipole_debye": 2.46,
+ "homo_ev": -9.8784,
+ "lumo_ev": 4.28,
+ "gap_ev": 14.16,
+ "view": [
+  0.874442,
+  -0.476298,
+  0.091974,
+  0.005678
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "cyclohexyloxirane"
+}

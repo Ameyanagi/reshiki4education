@@ -1,0 +1,25 @@
+{
+ "smiles": "C=C(C)[CH+]CBr",
+ "input_smiles": "BrC[CH+]C(C)=C",
+ "fragment": false,
+ "formula": "C5H8Br+",
+ "charge": 1,
+ "atoms": 14,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -2769.0868336753156,
+ "dipole_debye": null,
+ "homo_ev": -15.3203,
+ "lumo_ev": -8.1977,
+ "gap_ev": 7.12,
+ "view": [
+  0.28393,
+  -0.2362,
+  -0.779413,
+  -0.506072
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-bromo-3-methylbut-3-en-2-ylium"
+}

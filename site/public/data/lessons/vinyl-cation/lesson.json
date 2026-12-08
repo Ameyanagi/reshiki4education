@@ -1,0 +1,135 @@
+{
+ "title": "Vinylic cations: why alkynes add HX more slowly",
+ "chapter": 9,
+ "section": "9.3",
+ "section_title": "Reactions of Alkynes: Addition of HX and X₂",
+ "openstax": "9-3-reactions-of-alkynes-addition-of-hx-and-x2",
+ "order": 1,
+ "schemes": [
+  "9-3-hbr-ethynylcyclopentane"
+ ],
+ "question": "Propyne and propene both take H⁺ from HBr at the CH end, but propyne would have to make a vinylic cation. How much harder is that than making the secondary alkyl cation from propene?",
+ "answer": "Measured from each starting material, the two protonations cost about the same. Propyne + HBr → 2-propenyl cation + Br⁻ is 3.9 kcal/mol uphill, and propene + HBr → isopropyl cation + Br⁻ is 2.6. That is within 2 kcal/mol, “about equal” at this level.\n\nCompared directly, the cations are not equal. Handing a hydride from propane to the vinylic cation, giving propene and the isopropyl cation, releases 9.6 kcal/mol. So the vinylic cation is about 10 kcal/mol less stable than the secondary alkyl cation, as Figure 9.3 says. The reason the first comparison comes out even is that propyne itself starts higher in energy than propene: the triple bond is the less stable starting point, which offsets the less stable cation.\n\nThe LUMO shows why the vinylic cation is poor. It is 63 % on the cationic carbon and 0 % on the CH₂ carbon: the empty p orbital lies at right angles to the π bond, so the π electrons cannot reach it. What help it gets comes from the neighbouring C–H bonds.\n\nThe book’s claim is about rates. Judged from each starting material, these minima do not show a harder first step for the alkyne, so the extra cost must lie in the transition state, which is not calculated here. What the minima do confirm is the book’s structural point: the vinylic cation itself is about 10 kcal/mol less stable than an alkyl cation with the same substitution.\n",
+ "book": "Section 9.3 (Figure 9.3) says a vinylic carbocation, with an sp-hybridized cationic carbon, forms less readily than an alkyl one: a secondary vinylic cation about as readily as a primary alkyl cation.",
+ "zero": "each",
+ "orbitals": [
+  {
+   "molecule": "vinyl",
+   "orbital": "LUMO",
+   "caption": "The vinylic cation’s empty p orbital: 63 % on the cationic carbon and none on the CH₂ carbon, at right angles to the π bond"
+  },
+  {
+   "molecule": "isopropyl",
+   "orbital": "LUMO",
+   "caption": "The isopropyl cation’s empty p orbital, 68 % on the central carbon"
+  }
+ ],
+ "id": "vinyl-cation",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "propyne": "85680a509563-water",
+  "propene": "352be92276f6-water",
+  "HBr": "753613a9a368-water",
+  "bromide": "e6da0df46fdf-water",
+  "vinyl": "c18331181f30-water",
+  "isopropyl": "08781fdb8c3a-water",
+  "propane": "8c55ff95a660-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "propyne",
+   "note": "a secondary vinylic cation",
+   "levels": [
+    {
+     "label": "propyne + HBr",
+     "molecules": [
+      "propyne",
+      "HBr"
+     ],
+     "keys": [
+      "85680a509563-water",
+      "753613a9a368-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "2-propenyl cation + Br⁻",
+     "molecules": [
+      "vinyl",
+      "bromide"
+     ],
+     "keys": [
+      "c18331181f30-water",
+      "e6da0df46fdf-water"
+     ],
+     "kcal": 3.9
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "propene",
+   "note": "a secondary alkyl cation",
+   "levels": [
+    {
+     "label": "propene + HBr",
+     "molecules": [
+      "propene",
+      "HBr"
+     ],
+     "keys": [
+      "352be92276f6-water",
+      "753613a9a368-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "isopropyl cation + Br⁻",
+     "molecules": [
+      "isopropyl",
+      "bromide"
+     ],
+     "keys": [
+      "08781fdb8c3a-water",
+      "e6da0df46fdf-water"
+     ],
+     "kcal": 2.6
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "H⁻ transfer",
+   "note": "the two cations compared directly: propane hands H⁻ to the vinylic cation",
+   "levels": [
+    {
+     "label": "2-propenyl cation + propane",
+     "molecules": [
+      "vinyl",
+      "propane"
+     ],
+     "keys": [
+      "c18331181f30-water",
+      "8c55ff95a660-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "propene + isopropyl cation",
+     "molecules": [
+      "propene",
+      "isopropyl"
+     ],
+     "keys": [
+      "352be92276f6-water",
+      "08781fdb8c3a-water"
+     ],
+     "kcal": -9.6
+    }
+   ],
+   "profile": "profile-3"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

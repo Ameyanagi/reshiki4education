@@ -1,0 +1,25 @@
+{
+ "smiles": "C1=CCCCC1",
+ "input_smiles": "C1=CCCCC1",
+ "fragment": false,
+ "formula": "C6H10",
+ "charge": 0,
+ "atoms": 16,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -234.61186057212575,
+ "dipole_debye": 0.28,
+ "homo_ev": -9.314,
+ "lumo_ev": 1.7304,
+ "gap_ev": 11.04,
+ "view": [
+  0.113535,
+  0.187022,
+  0.87937,
+  -0.422897
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "cyclohexene"
+}

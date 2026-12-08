@@ -1,0 +1,25 @@
+{
+ "smiles": "C[S-]",
+ "input_smiles": "C[S-]",
+ "fragment": false,
+ "formula": "CH3S-",
+ "charge": -1,
+ "atoms": 5,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -438.20218567377214,
+ "dipole_debye": null,
+ "homo_ev": -2.5023,
+ "lumo_ev": 7.1047,
+ "gap_ev": 9.61,
+ "view": [
+  0.403885,
+  -0.914158,
+  -0.0214,
+  -0.027089
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "methanethiolate"
+}

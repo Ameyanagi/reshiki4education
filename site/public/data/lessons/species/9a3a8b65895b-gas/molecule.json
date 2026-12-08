@@ -1,0 +1,26 @@
+{
+ "smiles": "C[CH]CC",
+ "input_smiles": "CC[CH]C",
+ "fragment": false,
+ "formula": "C4H9",
+ "charge": 0,
+ "atoms": 13,
+ "level": "g-xTB, gas phase",
+ "unpaired": 1,
+ "energy_hartree": -157.7431024645026,
+ "dipole_debye": 0.35,
+ "homo_ev": -7.6883,
+ "lumo_ev": 7.792,
+ "gap_ev": 6.99,
+ "view": [
+  0.072164,
+  0.105836,
+  0.879246,
+  -0.458823
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --uhf 1 input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 structure.xyz"
+ ],
+ "name": "butan-2-yl"
+}

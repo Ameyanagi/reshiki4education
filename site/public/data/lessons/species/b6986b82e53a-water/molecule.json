@@ -1,0 +1,25 @@
+{
+ "smiles": "[CH2+]c1ccccc1",
+ "input_smiles": "[CH2+]c1ccccc1",
+ "fragment": false,
+ "formula": "C7H7+",
+ "charge": 1,
+ "atoms": 14,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -270.70985424903694,
+ "dipole_debye": null,
+ "homo_ev": -15.4084,
+ "lumo_ev": -8.0046,
+ "gap_ev": 7.4,
+ "view": [
+  0.01332,
+  -0.0014,
+  -0.895577,
+  0.444704
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "phenylmethylium"
+}

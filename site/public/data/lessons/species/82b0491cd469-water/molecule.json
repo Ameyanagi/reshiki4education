@@ -1,0 +1,25 @@
+{
+ "smiles": "Oc1ccccc1",
+ "input_smiles": "Oc1ccccc1",
+ "fragment": false,
+ "formula": "C6H6O",
+ "charge": 0,
+ "atoms": 13,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -307.4813178027258,
+ "dipole_debye": 1.58,
+ "homo_ev": -9.2819,
+ "lumo_ev": 0.8052,
+ "gap_ev": 10.09,
+ "view": [
+  0.011283,
+  0.025107,
+  0.864407,
+  -0.502039
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "phenol"
+}

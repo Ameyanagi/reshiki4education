@@ -1,0 +1,26 @@
+{
+ "smiles": "[CH3]",
+ "input_smiles": "[CH3]",
+ "fragment": false,
+ "formula": "CH3",
+ "charge": 0,
+ "atoms": 4,
+ "level": "g-xTB, gas phase",
+ "unpaired": 1,
+ "energy_hartree": -39.82115951066295,
+ "dipole_debye": 0.0,
+ "homo_ev": -9.346,
+ "lumo_ev": 9.1038,
+ "gap_ev": 8.93,
+ "view": [
+  0.412767,
+  -0.261815,
+  -0.478781,
+  -0.729277
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --uhf 1 input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 structure.xyz"
+ ],
+ "name": "methyl"
+}

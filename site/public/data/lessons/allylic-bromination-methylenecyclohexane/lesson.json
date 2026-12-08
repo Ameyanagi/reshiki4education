@@ -1,0 +1,186 @@
+{
+ "title": "NBS + methylenecyclohexane: which end gets Br?",
+ "chapter": 10,
+ "section": "10.4",
+ "section_title": "Stability of the Allyl Radical: Resonance Revisited",
+ "openstax": "10-4-stability-of-the-allyl-radical-resonance-revisited",
+ "order": 1,
+ "schemes": [
+  "10-6-nbs-methylenecyclohexane"
+ ],
+ "question": "NBS takes an allylic H from methylenecyclohexane, and the radical can bond to Br at either end. Why is 1-(bromomethyl)cyclohexene the major product, and why an allylic H at all?",
+ "answer": "The allylic H is the one to take. Removing it gives the allylic radical + HBr at 8.3 kcal/mol above alkene + Br•, while taking the next ring H instead gives a plain secondary radical at 22.5, 14.2 kcal/mol higher. That is the weak allylic C–H of Section 10.3, a little larger here than the book’s 9 kcal/mol.\n\nThe radical’s singly occupied orbital is spread over both ends: 46 % on the ring carbon and 40 % on the exocyclic CH₂, so Br₂ can bond at either end. The two products are about equal: 1-(bromomethyl)cyclohexene at −6.8 kcal/mol and 2-bromo-1-methylenecyclohexane at −7.2. Neither the products nor the orbital favours the CH₂ end. The trisubstituted ring double bond in the major product does not show up as a clear gain at this level.\n\nSo the major product is not explained by these minima. It is decided in the Br-transfer step, where the open, primary CH₂ end is easier for Br₂ to reach than the crowded ring carbon, the “less hindered end” of Section 10.4. Showing that would need transition states, which this lesson does not calculate.\n",
+ "book": "Section 10.3 credits allylic selectivity to the weak allylic C–H bond; Section 10.4 spreads the unpaired electron over both ends of the allyl radical (Figure 10.5) and says unsymmetrical radicals react mostly at the less hindered end (Problem 10-6).",
+ "solvent": "gas",
+ "orbitals": [
+  {
+   "molecule": "allylic",
+   "orbital": "HOMO",
+   "caption": "The allylic radical’s singly occupied orbital: 46 % on the ring carbon and 40 % on the CH₂ carbon"
+  }
+ ],
+ "id": "allylic-bromination-methylenecyclohexane",
+ "level": "g-xTB, gas phase",
+ "molecules": {
+  "alkene": "558414c45da1-gas",
+  "Br": "efcfe4da80cc-gas",
+  "Br2": "ece4250f156f-gas",
+  "HBr": "753613a9a368-gas",
+  "allylic": "5ea204c17a82-gas",
+  "ring_radical": "3d04495cbfc3-gas",
+  "product_exo": "a25833e50168-gas",
+  "product_ring": "971c7c426416-gas",
+  "product_other": "9ef4eebbc6e0-gas"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "Br on CH₂",
+   "note": "allylic radical, Br at the exocyclic CH₂ end",
+   "levels": [
+    {
+     "label": "alkene + Br• + Br₂",
+     "molecules": [
+      "alkene",
+      "Br",
+      "Br2"
+     ],
+     "keys": [
+      "558414c45da1-gas",
+      "efcfe4da80cc-gas",
+      "ece4250f156f-gas"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "allylic radical + HBr + Br₂",
+     "molecules": [
+      "allylic",
+      "HBr",
+      "Br2"
+     ],
+     "keys": [
+      "5ea204c17a82-gas",
+      "753613a9a368-gas",
+      "ece4250f156f-gas"
+     ],
+     "kcal": 8.3
+    },
+    {
+     "label": "1-(bromomethyl)cyclohexene + HBr + Br•",
+     "molecules": [
+      "product_exo",
+      "HBr",
+      "Br"
+     ],
+     "keys": [
+      "a25833e50168-gas",
+      "753613a9a368-gas",
+      "efcfe4da80cc-gas"
+     ],
+     "kcal": -6.8
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "Br on ring",
+   "note": "the same radical, Br at the ring end",
+   "levels": [
+    {
+     "label": "alkene + Br• + Br₂",
+     "molecules": [
+      "alkene",
+      "Br",
+      "Br2"
+     ],
+     "keys": [
+      "558414c45da1-gas",
+      "efcfe4da80cc-gas",
+      "ece4250f156f-gas"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "allylic radical + HBr + Br₂",
+     "molecules": [
+      "allylic",
+      "HBr",
+      "Br2"
+     ],
+     "keys": [
+      "5ea204c17a82-gas",
+      "753613a9a368-gas",
+      "ece4250f156f-gas"
+     ],
+     "kcal": 8.3
+    },
+    {
+     "label": "2-bromo-1-methylenecyclohexane + HBr + Br•",
+     "molecules": [
+      "product_ring",
+      "HBr",
+      "Br"
+     ],
+     "keys": [
+      "971c7c426416-gas",
+      "753613a9a368-gas",
+      "efcfe4da80cc-gas"
+     ],
+     "kcal": -7.2
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "not allylic",
+   "note": "H taken from the next ring CH₂ instead",
+   "levels": [
+    {
+     "label": "alkene + Br• + Br₂",
+     "molecules": [
+      "alkene",
+      "Br",
+      "Br2"
+     ],
+     "keys": [
+      "558414c45da1-gas",
+      "efcfe4da80cc-gas",
+      "ece4250f156f-gas"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "2° ring radical + HBr + Br₂",
+     "molecules": [
+      "ring_radical",
+      "HBr",
+      "Br2"
+     ],
+     "keys": [
+      "3d04495cbfc3-gas",
+      "753613a9a368-gas",
+      "ece4250f156f-gas"
+     ],
+     "kcal": 22.5
+    },
+    {
+     "label": "3-bromo-1-methylenecyclohexane + HBr + Br•",
+     "molecules": [
+      "product_other",
+      "HBr",
+      "Br"
+     ],
+     "keys": [
+      "9ef4eebbc6e0-gas",
+      "753613a9a368-gas",
+      "efcfe4da80cc-gas"
+     ],
+     "kcal": -7.2
+    }
+   ],
+   "profile": "profile-3"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(C)C1=CCCCC1",
+ "input_smiles": "CC(C)C1=CCCCC1",
+ "fragment": false,
+ "formula": "C9H16",
+ "charge": 0,
+ "atoms": 25,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -352.5357856877279,
+ "dipole_debye": 0.16,
+ "homo_ev": -9.069,
+ "lumo_ev": 1.7001,
+ "gap_ev": 10.77,
+ "view": [
+  0.119133,
+  -0.073737,
+  -0.594069,
+  0.792119
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-(propan-2-yl)cyclohex-1-ene"
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "CC1=CC(=O)CC1",
+ "input_smiles": "CC1=CC(=O)CC1",
+ "fragment": false,
+ "formula": "C6H8O",
+ "charge": 0,
+ "atoms": 15,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -308.67082207880384,
+ "dipole_debye": 5.03,
+ "homo_ev": -9.5023,
+ "lumo_ev": -0.8331,
+ "gap_ev": 8.67,
+ "view": [
+  0.067243,
+  0.122035,
+  0.850355,
+  -0.507427
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "3-methylcyclopent-2-en-1-one"
+}

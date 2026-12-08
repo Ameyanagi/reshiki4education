@@ -1,0 +1,57 @@
+title = "What drives the Claisen condensation?"
+chapter = 23
+section = "23.7"
+section_title = "The Claisen Condensation Reaction"
+openstax = "23-7-the-claisen-condensation-reaction"
+order = 1
+schemes = ["we-23-3-ethyl-propanoate-claisen", "23-11-ethyl-phenylacetate-claisen"]
+question = "Ethoxide barely deprotonates ethyl acetate, and an ester enolate adding to a second ester is a reversible step. What pulls the Claisen condensation to completion?"
+answer = """
+The calculation backs Section 23.7’s argument. Ethoxide taking an α proton from ethyl acetate is uphill (+2.8 kcal/mol), so only a little ester enolate is present at any time. Joining two esters into ethyl acetoacetate + ethanol is uphill too, at +9.8 kcal/mol. On its own the condensation would go backward.
+
+What saves it is the product’s acidity. Ethoxide deprotonates ethyl acetoacetate with −21.4 kcal/mol, 24.2 kcal/mol more easily than it deprotonates ethyl acetate. Adding that last step turns the whole sequence, two esters + ethoxide → β-keto ester enolate + two ethanols, into −11.7 kcal/mol. That is why a full equivalent of base is needed. An ester with only one α hydrogen gives a product with no hydrogen left between the two carbonyls, so it loses this last step.
+
+The HOMOs show the difference between the two anions. The β-keto ester enolate’s HOMO is 49 % on the central carbon and is shared by both carbonyl oxygens (25 % on the ketone O and 15 % on the ester C=O). The simple ester enolate has one carbonyl to share with: 57 % on carbon and 30 % on its oxygen. The sizes are again too large for a continuum model of water and ethoxide (experimentally ethyl acetate, pKa 25, is far less acidic than ethanol, pKa 16), but the direction and the order are clear.
+"""
+book = "Section 23.7 says that when the starting ester has more than one α hydrogen, the β-keto ester product has a highly acidic, doubly activated hydrogen; removing it takes a full equivalent of base and drives the reversible condensation completely to the product side."
+zero = "each"
+
+[molecules]
+ethoxide = "CC[O-]"
+ethanol = "CCO"
+ethyl_acetate = "CCOC(C)=O"
+ester_enolate = "C=C([O-])OCC"
+acetoacetate = "CCOC(=O)CC(C)=O"
+acetoacetate_enolate = "CCOC(=O)C=C(C)[O-]"
+
+[[paths]]
+name = "ester α-H"
+levels = [
+  { label = "ethyl acetate + EtO⁻", molecules = ["ethyl_acetate", "ethoxide"] },
+  { label = "ester enolate + EtOH", molecules = ["ester_enolate", "ethanol"] },
+]
+
+[[paths]]
+name = "β-keto ester α-H"
+levels = [
+  { label = "ethyl acetoacetate + EtO⁻", molecules = ["acetoacetate", "ethoxide"] },
+  { label = "enolate + EtOH", molecules = ["acetoacetate_enolate", "ethanol"] },
+]
+
+[[paths]]
+name = "Claisen overall"
+levels = [
+  { label = "2 ethyl acetate + EtO⁻", molecules = ["ethyl_acetate", "ethyl_acetate", "ethoxide"] },
+  { label = "ethyl acetoacetate + EtOH + EtO⁻", molecules = ["acetoacetate", "ethanol", "ethoxide"] },
+  { label = "β-keto ester enolate + 2 EtOH", molecules = ["acetoacetate_enolate", "ethanol", "ethanol"] },
+]
+
+[[orbitals]]
+molecule = "acetoacetate_enolate"
+orbital = "HOMO"
+caption = "The β-keto ester enolate’s HOMO: the charge spread over two carbonyl oxygens and the central carbon"
+
+[[orbitals]]
+molecule = "ester_enolate"
+orbital = "HOMO"
+caption = "The simple ester enolate’s HOMO: only one carbonyl to share the charge"

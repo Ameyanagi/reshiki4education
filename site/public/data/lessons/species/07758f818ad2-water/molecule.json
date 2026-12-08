@@ -1,0 +1,25 @@
+{
+ "smiles": "[O-]c1ccccc1",
+ "input_smiles": "[O-]c1ccccc1",
+ "fragment": false,
+ "formula": "C6H5O-",
+ "charge": -1,
+ "atoms": 12,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -307.00263780614426,
+ "dipole_debye": null,
+ "homo_ev": -3.1916,
+ "lumo_ev": 5.79,
+ "gap_ev": 8.98,
+ "view": [
+  0.808041,
+  -0.511198,
+  -0.164549,
+  -0.242216
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "phenoxide"
+}

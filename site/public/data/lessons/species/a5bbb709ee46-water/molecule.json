@@ -1,0 +1,25 @@
+{
+ "smiles": "O=C([O-])c1ccccc1",
+ "input_smiles": "[O-]C(=O)c1ccccc1",
+ "fragment": false,
+ "formula": "C7H5O2-",
+ "charge": -1,
+ "atoms": 14,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -420.4086428863554,
+ "dipole_debye": null,
+ "homo_ev": -4.2426,
+ "lumo_ev": 4.0314,
+ "gap_ev": 8.27,
+ "view": [
+  0.066175,
+  -0.067203,
+  0.549002,
+  0.830483
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "benzoate"
+}

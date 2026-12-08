@@ -1,0 +1,108 @@
+{
+ "title": "Glucose: α or β, pyranose or furanose?",
+ "chapter": 25,
+ "section": "25.5",
+ "section_title": "Cyclic Structures of Monosaccharides: Anomers",
+ "openstax": "25-5-cyclic-structures-of-monosaccharides-anomers",
+ "order": 1,
+ "schemes": [],
+ "question": "In water, glucose is a 37 : 63 mixture of the α and β pyranoses, with very little furanose or open-chain aldehyde. Do the calculated energies of these five forms put them in that order?",
+ "answer": "The two pyranoses come out about equal, with β slightly lower. β-D-Glucopyranose is 0.8 kcal/mol below the α anomer. The book’s 37 : 63 mixture corresponds to about 0.3 kcal/mol in favor of β, so the direction is right and the size is within what this level can resolve. Both calculated structures are the chair in which C1’s OH is axial in α and every substituent is equatorial in β, as Section 25.5 describes.\n\nThe gap is small for a reason the book does not discuss. An axial OH on an ordinary cyclohexane ring costs roughly 1 kcal/mol, but at C1 of a pyranose an axial electronegative group is partly stabilized by the neighboring ring oxygen; this is called the anomeric effect. So the α anomer is held close to β, and both are present in large amounts.\n\nThe other forms are higher, though less than experiment says. The two furanoses are at +1.5 (α) and +1.1 kcal/mol (β), and the open-chain aldehyde at +6.2. The order is right: pyranose, then furanose, with the aldehyde far behind. But glucose in water has well under 1 % furanose, which would put the furanoses at least 2–3 kcal/mol above the pyranoses. Sugars are flexible, with many ways to arrange their OH groups and their internal hydrogen bonds. Only a few starting shapes were optimized for each form here, and a continuum model of water cannot form hydrogen bonds to those OH groups, so differences of 1–2 kcal/mol between these forms are not reliable.\n",
+ "book": "Section 25.5 says five- and six-membered cyclic hemiacetals are relatively strain-free and that glucose exists in water mainly as its pyranose, as a 37 : 63 α : β mixture; it credits β-D-glucopyranose’s stability to having every ring substituent equatorial.",
+ "id": "glucose-anomers",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "alpha_pyranose": "6bbf14c0a794-water",
+  "beta_pyranose": "33544599f094-water",
+  "alpha_furanose": "c4453b748b61-water",
+  "beta_furanose": "83c395b731b8-water",
+  "open_chain": "f71f856d8d78-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "α-pyranose",
+   "note": "C1–OH axial; 37 % in water",
+   "levels": [
+    {
+     "label": "α-D-glucopyranose",
+     "molecules": [
+      "alpha_pyranose"
+     ],
+     "keys": [
+      "6bbf14c0a794-water"
+     ],
+     "kcal": 0.0
+    }
+   ],
+   "profile": null
+  },
+  {
+   "name": "β-pyranose",
+   "note": "all substituents equatorial; 63 %",
+   "levels": [
+    {
+     "label": "β-D-glucopyranose",
+     "molecules": [
+      "beta_pyranose"
+     ],
+     "keys": [
+      "33544599f094-water"
+     ],
+     "kcal": -0.8
+    }
+   ],
+   "profile": null
+  },
+  {
+   "name": "α-furanose",
+   "levels": [
+    {
+     "label": "α-D-glucofuranose",
+     "molecules": [
+      "alpha_furanose"
+     ],
+     "keys": [
+      "c4453b748b61-water"
+     ],
+     "kcal": 1.5
+    }
+   ],
+   "profile": null
+  },
+  {
+   "name": "β-furanose",
+   "levels": [
+    {
+     "label": "β-D-glucofuranose",
+     "molecules": [
+      "beta_furanose"
+     ],
+     "keys": [
+      "83c395b731b8-water"
+     ],
+     "kcal": 1.1
+    }
+   ],
+   "profile": null
+  },
+  {
+   "name": "open chain",
+   "note": "the aldehyde",
+   "levels": [
+    {
+     "label": "D-glucose (aldehyde)",
+     "molecules": [
+      "open_chain"
+     ],
+     "keys": [
+      "f71f856d8d78-water"
+     ],
+     "kcal": 6.2
+    }
+   ],
+   "profile": null
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

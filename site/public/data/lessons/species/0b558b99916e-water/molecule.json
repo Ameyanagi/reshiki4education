@@ -1,0 +1,25 @@
+{
+ "smiles": "O=C([O-])c1ccc([N+](=O)[O-])cc1",
+ "input_smiles": "[O-]C(=O)c1ccc(cc1)[N+](=O)[O-]",
+ "fragment": false,
+ "formula": "C7H4NO4-",
+ "charge": -1,
+ "atoms": 16,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -624.9680446312158,
+ "dipole_debye": null,
+ "homo_ev": -4.9562,
+ "lumo_ev": 1.0401,
+ "gap_ev": 6.0,
+ "view": [
+  0.819533,
+  0.560378,
+  0.119754,
+  0.000953
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "4-nitrobenzoate"
+}

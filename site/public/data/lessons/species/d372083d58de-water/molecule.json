@@ -1,0 +1,25 @@
+{
+ "smiles": "Br/C(=C\\c1ccccc1)c1ccccc1",
+ "input_smiles": "Br/C(c1ccccc1)=C\\c1ccccc1",
+ "fragment": false,
+ "formula": "C14H11Br",
+ "charge": 0,
+ "atoms": 26,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -3114.09770478652,
+ "dipole_debye": 1.67,
+ "homo_ev": -9.1544,
+ "lumo_ev": -0.7973,
+ "gap_ev": 8.36,
+ "view": [
+  0.361548,
+  0.929403,
+  0.035443,
+  0.06509
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "[(1Z)-1-bromo-2-phenylethenyl]benzene"
+}

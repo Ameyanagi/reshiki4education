@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(C)Cl",
+ "input_smiles": "CC(C)Cl",
+ "fragment": false,
+ "formula": "C3H7Cl",
+ "charge": 0,
+ "atoms": 11,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -578.7108783617347,
+ "dipole_debye": 2.06,
+ "homo_ev": -10.8484,
+ "lumo_ev": 0.886,
+ "gap_ev": 11.73,
+ "view": [
+  0.733737,
+  -0.450814,
+  -0.378662,
+  -0.339135
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "2-chloropropane"
+}

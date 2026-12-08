@@ -1,0 +1,25 @@
+{
+ "smiles": "[CH2+]C",
+ "input_smiles": "C[CH2+]",
+ "fragment": false,
+ "formula": "C2H5+",
+ "charge": 1,
+ "atoms": 7,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -78.95561242998917,
+ "dipole_debye": null,
+ "homo_ev": -18.033,
+ "lumo_ev": -8.0857,
+ "gap_ev": 9.95,
+ "view": [
+  0.623323,
+  0.77963,
+  0.02557,
+  0.0547
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "ethylium"
+}

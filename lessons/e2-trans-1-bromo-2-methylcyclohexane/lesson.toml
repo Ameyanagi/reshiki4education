@@ -1,0 +1,40 @@
+title = "E2 in a cyclohexane: why the less stable alkene?"
+chapter = 11
+section = "11.9"
+section_title = "The E2 Reaction and Cyclohexane Conformation"
+openstax = "11-9-the-e2-reaction-and-cyclohexane-conformation"
+order = 1
+schemes = ["11-61-e2-trans-1-bromo-2-methylcyclohexane"]
+question = "E2 elimination of trans-1-bromo-2-methylcyclohexane gives 3-methylcyclohexene, not the Zaitsev product 1-methylcyclohexene. Is 3-methylcyclohexene perhaps the more stable alkene here?"
+answer = """
+No: the product that forms is the less stable one. 1-Methylcyclohexene + H₂O + Br⁻ lies at −41.3 kcal/mol and the observed 3-methylcyclohexene at −39.2, so the Zaitsev alkene is 2.1 kcal/mol more stable, about what Zaitsev’s rule expects for a trisubstituted vs a disubstituted double bond. If product stability decided, 1-methylcyclohexene would win.
+
+What decides is geometry. The calculated substrate sits in the chair with both Br and CH₃ equatorial (Br anti to a ring C–C bond, dihedral 179°). There no hydrogen is anti periplanar to Br. Only after a ring flip are Br and CH₃ both axial, and then the H on the methyl-bearing carbon is equatorial, not anti to Br. The only trans-diaxial H is on the other neighbouring CH₂, so 3-methylcyclohexene forms, as with menthyl chloride in Figure 11.21. As Section 11.9 says, the anti-periplanar requirement overrides Zaitsev’s rule.
+
+The diaxial chair could not be calculated here, because a SMILES string fixes the configuration but not the chair; the calculation keeps the lowest conformer it finds. That the reacting chair is the higher-energy one is also why this E2 is slow, as for menthyl chloride.
+"""
+book = "Section 11.9 says the anti-periplanar requirement overrides Zaitsev’s rule: in a cyclohexane, H and Br must be trans-diaxial, and conformation decides the product (menthyl chloride, Figure 11.21)."
+
+[molecules]
+substrate = "Br[C@@H]1CCCC[C@H]1C"
+hydroxide = "[OH-]"
+water = "O"
+bromide = "[Br-]"
+alkene_3 = "C1=CCCC[C@H]1C"
+alkene_1 = "CC1=CCCCC1"
+
+[[paths]]
+name = "observed"
+note = "The only trans-diaxial H, on the ring CH₂"
+levels = [
+  { label = "substrate + HO⁻", molecules = ["substrate", "hydroxide"] },
+  { label = "3-methylcyclohexene + H₂O + Br⁻", molecules = ["alkene_3", "water", "bromide"] },
+]
+
+[[paths]]
+name = "Zaitsev"
+note = "The H on the CH₃-bearing carbon, never anti to Br"
+levels = [
+  { label = "substrate + HO⁻", molecules = ["substrate", "hydroxide"] },
+  { label = "1-methylcyclohexene + H₂O + Br⁻", molecules = ["alkene_1", "water", "bromide"] },
+]

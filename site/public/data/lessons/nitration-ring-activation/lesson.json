@@ -1,0 +1,204 @@
+{
+ "title": "Activating and deactivating groups: nitration rates",
+ "chapter": 16,
+ "section": "16.4",
+ "section_title": "Substituent Effects in Electrophilic Substitutions",
+ "openstax": "16-4-substituent-effects-in-electrophilic-substitutions",
+ "order": 6,
+ "schemes": [
+  "16-54-nitration-benzoic-acid"
+ ],
+ "question": "In nitration, an –OH group makes the ring 1000 times more reactive than benzene and an –NO₂ group more than 10 million times less reactive. How much easier or harder is the step that forms the carbocation intermediate, for each ring at its preferred position?",
+ "answer": "The calculation reproduces the book’s ranking of substituents. Forming the σ complex from the arene and NO₂⁺ releases 15.1 kcal/mol for benzene. Activating groups make it more favourable: −21.5 for toluene (para) and −31.7 for anisole (para), 6.4 and 16.6 kcal/mol beyond benzene. Deactivating groups make it less favourable: −11.3 for chlorobenzene (para), −5.8 for benzoic acid (meta) and +1.7 for nitrobenzene (meta), 3.8, 9.3 and 16.8 kcal/mol short of benzene.\n\nThe order is the one in Figure 16.12: –OCH₃ ≫ –CH₃ > H > –Cl > –CO₂H > –NO₂. Electron donors stabilize the cationic intermediate; electron withdrawers destabilize it. Chlorine comes out mildly deactivating even at its best position, para, as the book explains: its inductive withdrawal outweighs its resonance donation.\n\nThe spread is larger than the rates alone would suggest. A factor of 10 million in rate, as for nitrobenzene, corresponds to about 10 kcal/mol in the barrier at room temperature, while the σ complexes differ by 16.8. That is expected: by the Hammond postulate the transition state resembles the intermediate but feels only part of its stabilization. These are also electronic energies against a free NO₂⁺ ion in water, so read them as a ranking.\n",
+ "book": "Section 16.4 says activating groups donate electrons to the ring, stabilizing the carbocation intermediate and lowering the activation energy for its formation, while deactivating groups withdraw electrons and do the opposite (Figure 16.12).",
+ "zero": "each",
+ "id": "nitration-ring-activation",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "nitronium": "98ac9cb4e7c1-water",
+  "benzene": "13cad05ca8f4-water",
+  "benzene_sigma": "d02d6e412c27-water",
+  "toluene": "5da1ba726f54-water",
+  "toluene_sigma": "0cba37f2e678-water",
+  "anisole": "d85965b59168-water",
+  "anisole_sigma": "2c06ca09c5d2-water",
+  "chlorobenzene": "48220ac36021-water",
+  "chlorobenzene_sigma": "7b1c7490408a-water",
+  "benzoic_acid": "fb7121a40467-water",
+  "benzoic_acid_sigma": "16e14c99cbec-water",
+  "nitrobenzene": "de59df634189-water",
+  "nitrobenzene_sigma": "74ad1dfa8a4e-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "benzene",
+   "levels": [
+    {
+     "label": "benzene + NO₂⁺",
+     "molecules": [
+      "benzene",
+      "nitronium"
+     ],
+     "keys": [
+      "13cad05ca8f4-water",
+      "98ac9cb4e7c1-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "σ complex (benzene)",
+     "molecules": [
+      "benzene_sigma"
+     ],
+     "keys": [
+      "d02d6e412c27-water"
+     ],
+     "kcal": -15.1
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "toluene",
+   "levels": [
+    {
+     "label": "toluene + NO₂⁺",
+     "molecules": [
+      "toluene",
+      "nitronium"
+     ],
+     "keys": [
+      "5da1ba726f54-water",
+      "98ac9cb4e7c1-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "σ complex (toluene, para)",
+     "molecules": [
+      "toluene_sigma"
+     ],
+     "keys": [
+      "0cba37f2e678-water"
+     ],
+     "kcal": -21.5
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "anisole",
+   "levels": [
+    {
+     "label": "anisole + NO₂⁺",
+     "molecules": [
+      "anisole",
+      "nitronium"
+     ],
+     "keys": [
+      "d85965b59168-water",
+      "98ac9cb4e7c1-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "σ complex (anisole, para)",
+     "molecules": [
+      "anisole_sigma"
+     ],
+     "keys": [
+      "2c06ca09c5d2-water"
+     ],
+     "kcal": -31.7
+    }
+   ],
+   "profile": "profile-3"
+  },
+  {
+   "name": "chlorobenzene",
+   "levels": [
+    {
+     "label": "chlorobenzene + NO₂⁺",
+     "molecules": [
+      "chlorobenzene",
+      "nitronium"
+     ],
+     "keys": [
+      "48220ac36021-water",
+      "98ac9cb4e7c1-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "σ complex (chlorobenzene, para)",
+     "molecules": [
+      "chlorobenzene_sigma"
+     ],
+     "keys": [
+      "7b1c7490408a-water"
+     ],
+     "kcal": -11.3
+    }
+   ],
+   "profile": "profile-4"
+  },
+  {
+   "name": "benzoic acid",
+   "levels": [
+    {
+     "label": "benzoic acid + NO₂⁺",
+     "molecules": [
+      "benzoic_acid",
+      "nitronium"
+     ],
+     "keys": [
+      "fb7121a40467-water",
+      "98ac9cb4e7c1-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "σ complex (benzoic acid, meta)",
+     "molecules": [
+      "benzoic_acid_sigma"
+     ],
+     "keys": [
+      "16e14c99cbec-water"
+     ],
+     "kcal": -5.8
+    }
+   ],
+   "profile": "profile-5"
+  },
+  {
+   "name": "nitrobenzene",
+   "levels": [
+    {
+     "label": "nitrobenzene + NO₂⁺",
+     "molecules": [
+      "nitrobenzene",
+      "nitronium"
+     ],
+     "keys": [
+      "de59df634189-water",
+      "98ac9cb4e7c1-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "σ complex (nitrobenzene, meta)",
+     "molecules": [
+      "nitrobenzene_sigma"
+     ],
+     "keys": [
+      "74ad1dfa8a4e-water"
+     ],
+     "kcal": 1.7
+    }
+   ],
+   "profile": "profile-6"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

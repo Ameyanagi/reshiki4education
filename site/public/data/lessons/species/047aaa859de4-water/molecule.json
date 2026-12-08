@@ -1,0 +1,25 @@
+{
+ "smiles": "CNC",
+ "input_smiles": "CNC",
+ "fragment": false,
+ "formula": "C2H7N",
+ "charge": 0,
+ "atoms": 10,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -135.14031589920813,
+ "dipole_debye": 1.59,
+ "homo_ev": -9.1961,
+ "lumo_ev": 7.4942,
+ "gap_ev": 16.69,
+ "view": [
+  0.042282,
+  -0.031478,
+  0.820549,
+  0.56914
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "N-methylmethanamine"
+}

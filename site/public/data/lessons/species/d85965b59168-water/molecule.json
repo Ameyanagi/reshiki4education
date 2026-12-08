@@ -1,0 +1,25 @@
+{
+ "smiles": "COc1ccccc1",
+ "input_smiles": "COc1ccccc1",
+ "fragment": false,
+ "formula": "C7H8O",
+ "charge": 0,
+ "atoms": 16,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -346.76099917139067,
+ "dipole_debye": 1.61,
+ "homo_ev": -9.0721,
+ "lumo_ev": 0.9168,
+ "gap_ev": 9.99,
+ "view": [
+  0.011836,
+  0.080149,
+  -0.595672,
+  -0.799132
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "anisole"
+}

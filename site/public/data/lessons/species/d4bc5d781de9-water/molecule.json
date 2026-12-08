@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(=O)/C=C(\\C)O",
+ "input_smiles": "C/C(O)=C\\C(C)=O",
+ "fragment": false,
+ "formula": "C5H8O2",
+ "charge": 0,
+ "atoms": 15,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -345.8053370326282,
+ "dipole_debye": 3.5,
+ "homo_ev": -9.3547,
+ "lumo_ev": -0.6671,
+ "gap_ev": 8.69,
+ "view": [
+  0.693165,
+  0.686972,
+  -0.217079,
+  -0.021637
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(3E)-4-hydroxypent-3-en-2-one"
+}

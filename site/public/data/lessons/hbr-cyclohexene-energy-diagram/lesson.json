@@ -1,0 +1,79 @@
+{
+ "title": "HBr + cyclohexene: a two-step energy diagram",
+ "chapter": 6,
+ "section": "6.10",
+ "section_title": "Describing a Reaction: Intermediates",
+ "openstax": "6-10-describing-a-reaction-intermediates",
+ "order": 1,
+ "schemes": [
+  "6-4-hbr-cyclohexene"
+ ],
+ "question": "HBr adds to cyclohexene in two steps through a carbocation. Where does that intermediate sit between the reactants and the product?",
+ "answer": "The calculation reproduces the shape of Figure 6.8. The cyclohexyl cation + Br⁻ lies 6.0 kcal/mol above cyclohexene + HBr, and bromocyclohexane lies −25.5 kcal/mol below it. The intermediate is higher than both the reactants and the product, so it cannot pile up: it goes on to the product as fast as it forms.\n\nThe overall change, −25.5 kcal/mol, plays the part of the book’s overall ΔG°, but it is an electronic energy, without zero-point energy or entropy. Two molecules becoming one costs entropy, so the real ΔG° is less negative than this.\n\nThe transition states on either side of the cation are not calculated here; only minima are. By the Hammond postulate (Section 7.10), the first transition state looks like the cation, so the 6.0 kcal/mol uphill step is a floor for the first barrier. HBr is treated as a molecule in water, so the first step is only approximate. In the orbitals, cyclohexene’s HOMO is the π bond, 58 % on the two alkene carbons. The cation’s LUMO is 67 % on the cationic carbon, with most of the rest on the C–H bonds next to it, where Br⁻ bonds in step 2.\n",
+ "book": "Section 6.4 writes the two polar steps for HBr + ethylene, and Section 6.10 (Figure 6.8) draws the intermediate as an energy minimum above both the reactants and the product.",
+ "orbitals": [
+  {
+   "molecule": "cyclohexene",
+   "orbital": "HOMO",
+   "caption": "The C=C π bond: the electron pair that reaches for H⁺ in step 1"
+  },
+  {
+   "molecule": "cation",
+   "orbital": "LUMO",
+   "caption": "The empty p orbital of the cyclohexyl cation, where Br⁻ bonds in step 2"
+  }
+ ],
+ "id": "hbr-cyclohexene-energy-diagram",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "cyclohexene": "fe8528cff2df-water",
+  "HBr": "753613a9a368-water",
+  "cation": "fce75aae2c2d-water",
+  "bromide": "e6da0df46fdf-water",
+  "product": "c26106c76586-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "HBr addition",
+   "levels": [
+    {
+     "label": "cyclohexene + HBr",
+     "molecules": [
+      "cyclohexene",
+      "HBr"
+     ],
+     "keys": [
+      "fe8528cff2df-water",
+      "753613a9a368-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "cyclohexyl cation + Br⁻",
+     "molecules": [
+      "cation",
+      "bromide"
+     ],
+     "keys": [
+      "fce75aae2c2d-water",
+      "e6da0df46fdf-water"
+     ],
+     "kcal": 6.0
+    },
+    {
+     "label": "bromocyclohexane",
+     "molecules": [
+      "product"
+     ],
+     "keys": [
+      "c26106c76586-water"
+     ],
+     "kcal": -25.5
+    }
+   ],
+   "profile": "profile-1"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

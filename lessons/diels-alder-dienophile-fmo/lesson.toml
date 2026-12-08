@@ -1,0 +1,71 @@
+title = "Diels–Alder: why an electron-poor dienophile?"
+chapter = 14
+section = "14.5"
+section_title = "Characteristics of the Diels–Alder Reaction"
+openstax = "14-5-characteristics-of-the-diels-alder-reaction"
+order = 1
+schemes = ["14-36-isoprene-ethyl-propenoate", "14-31-cyclopentadiene-maleic-anhydride"]
+question = "Ethylene reacts sluggishly with butadiene, but propenal, ethyl propenoate and maleic anhydride react fast. Is that because their cycloadducts are more stable, or because of their orbitals?"
+answer = """
+Product stability does not explain the rates. Butadiene + ethylene → cyclohexene releases 46.2 kcal/mol; with propenal 44.1, with ethyl propenoate 44.3 and with maleic anhydride 47.1. All four cycloadditions are about equally downhill (within 3 kcal/mol), yet ethylene reacts sluggishly and the others fast.
+
+The orbitals do differ. The reaction joins the diene’s HOMO to the dienophile’s LUMO, and the smaller the gap between them, the stronger they interact in the transition state. Butadiene’s HOMO is at −9.6 eV, 32 % on each end carbon. Ethylene’s LUMO is at +1.8 eV, a gap of 11.4 eV. An electron-withdrawing group pulls the LUMO down: ethyl propenoate −0.4 eV (gap 9.2), propenal −1.1 eV (gap 8.5) and maleic anhydride, with two carbonyl groups, −2.6 eV (gap 7.0).
+
+That order, ethylene ≪ ethyl propenoate < propenal < maleic anhydride, is the order of reactivity the book’s electrostatic maps (Figure 14.9) suggest. Maleic anhydride’s LUMO is only 42 % on the two C=C carbons; the rest spreads onto both C=O groups, which is how the withdrawing groups lower it. The barrier itself is a transition state, which is out of scope here; the HOMO–LUMO gap is the proxy.
+"""
+book = "Section 14.5 says the Diels–Alder reaction is fastest when the dienophile carries an electron-withdrawing group next to the double bond, which makes the double-bond carbons less electron-rich (Figure 14.9)."
+zero = "each"
+
+[molecules]
+butadiene = "C=CC=C"
+ethylene = "C=C"
+cyclohexene = "C1=CCCCC1"
+propenal = "C=CC=O"
+propenal_adduct = "O=CC1CCC=CC1"
+ethyl_propenoate = "C=CC(=O)OCC"
+ester_adduct = "CCOC(=O)C1CCC=CC1"
+maleic_anhydride = "O=C1OC(=O)C=C1"
+anhydride_adduct = "O=C1OC(=O)[C@@H]2CC=CC[C@H]12"
+
+[[paths]]
+name = "ethylene"
+levels = [
+  { label = "butadiene + ethylene", molecules = ["butadiene", "ethylene"] },
+  { label = "cyclohexene", molecules = ["cyclohexene"] },
+]
+
+[[paths]]
+name = "propenal"
+levels = [
+  { label = "butadiene + propenal", molecules = ["butadiene", "propenal"] },
+  { label = "3-cyclohexene-1-carbaldehyde", molecules = ["propenal_adduct"] },
+]
+
+[[paths]]
+name = "ethyl propenoate"
+levels = [
+  { label = "butadiene + ethyl propenoate", molecules = ["butadiene", "ethyl_propenoate"] },
+  { label = "ethyl 3-cyclohexene-1-carboxylate", molecules = ["ester_adduct"] },
+]
+
+[[paths]]
+name = "maleic anhydride"
+levels = [
+  { label = "butadiene + maleic anhydride", molecules = ["butadiene", "maleic_anhydride"] },
+  { label = "cis-tetrahydrophthalic anhydride", molecules = ["anhydride_adduct"] },
+]
+
+[[orbitals]]
+molecule = "butadiene"
+orbital = "HOMO"
+caption = "Butadiene’s HOMO (−9.6 eV), the orbital that gives electrons: 32 % on each of C1 and C4"
+
+[[orbitals]]
+molecule = "ethylene"
+orbital = "LUMO"
+caption = "Ethylene’s LUMO (+1.8 eV), the π* orbital that accepts them"
+
+[[orbitals]]
+molecule = "maleic_anhydride"
+orbital = "LUMO"
+caption = "Maleic anhydride’s LUMO (−2.6 eV): 42 % on the C=C carbons, the rest on both C=O groups"

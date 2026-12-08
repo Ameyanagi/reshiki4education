@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(=O)c1ccccc1",
+ "input_smiles": "CC(=O)c1ccccc1",
+ "fragment": false,
+ "formula": "C8H8O",
+ "charge": 0,
+ "atoms": 17,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -384.894258533842,
+ "dipole_debye": 3.68,
+ "homo_ev": -9.7084,
+ "lumo_ev": -0.9985,
+ "gap_ev": 8.71,
+ "view": [
+  0.823286,
+  -0.564925,
+  0.029096,
+  -0.04705
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-phenylethan-1-one"
+}

@@ -1,0 +1,171 @@
+{
+ "title": "Alkyne acidity: sp, sp² and sp³ C–H",
+ "chapter": 9,
+ "section": "9.7",
+ "section_title": "Alkyne Acidity: Formation of Acetylide Anions",
+ "openstax": "9-7-alkyne-acidity-formation-of-acetylide-anions",
+ "order": 1,
+ "schemes": [
+  "9-31-alkylation-1-hexyne"
+ ],
+ "question": "Amide ion (NH₂⁻) takes H⁺ from acetylene but not from ethylene or an alkane. How much does each C–H transfer to NH₂⁻ cost?",
+ "answer": "The order the book gives holds. With amide ion as the base, acetylene → acetylide is downhill by −24.9 kcal/mol, so NH₂⁻ deprotonates it readily. The sp² case (benzene → phenyl anion) is uphill by 2.2, methane → methyl anion by 6.1 and ethane → ethyl anion by 11.0. That is sp ≪ sp² < sp³, the order of falling s character.\n\nThe lone pairs show the same thing. The acetylide’s HOMO, 83 % on the terminal carbon, lies at −2.1 eV. The phenyl anion’s, 77 % on its carbon, is at −2.0 eV, and the ethyl and methyl anions’ at −0.5 and −0.3 eV. A lone pair with more s character is held closer to the nucleus and lower in energy.\n\nThe sizes are compressed. The pKa values (25 for acetylene against 35 for ammonia, 44 for an alkene, 60 for an alkane) correspond to about −14, +12 and +34 kcal/mol, while the calculation gives −24.9, +2.2 and +6.1. Small anions with a concentrated charge, such as NH₂⁻ and CH₃⁻, are poorly described by a continuum solvent, these are electronic energies, and alkane pKa values are rough extrapolations. Ethylene’s own anion is not calculated: its starting structure comes out linear and the optimization stays on that symmetric, wrong geometry. Benzene (pKa about 43), whose ring holds the anion bent, stands in as the sp² case.\n",
+ "book": "Section 9.7 (Table 9.1) gives pKa 25 for acetylene, 44 for ethylene and 60 for methane against 35 for ammonia, and explains the order by s character: 50 % for an sp anion, 33 % for sp², 25 % for sp³ (Figure 9.6).",
+ "zero": "each",
+ "orbitals": [
+  {
+   "molecule": "acetylide",
+   "orbital": "HOMO",
+   "caption": "The acetylide lone pair, 83 % on the terminal carbon, at −2.1 eV"
+  },
+  {
+   "molecule": "phenyl_anion",
+   "orbital": "HOMO",
+   "caption": "The phenyl anion’s lone pair, 77 % on its carbon, at −2.0 eV"
+  },
+  {
+   "molecule": "ethyl_anion",
+   "orbital": "HOMO",
+   "caption": "The ethyl anion’s lone pair, 84 % on the CH₂ carbon, at −0.5 eV"
+  }
+ ],
+ "id": "alkyne-acidity",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "amide": "4542793540b6-water",
+  "ammonia": "8ce86a6ae65d-water",
+  "methane": "6b23c0d5f35d-water",
+  "methyl_anion": "c15f10058056-water",
+  "ethane": "a56362a10c81-water",
+  "ethyl_anion": "cc7f85ca6f50-water",
+  "benzene": "13cad05ca8f4-water",
+  "phenyl_anion": "644098979360-water",
+  "acetylene": "8c1ec124155f-water",
+  "acetylide": "d642f629f034-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "methane (sp³)",
+   "levels": [
+    {
+     "label": "methane + NH₂⁻",
+     "molecules": [
+      "methane",
+      "amide"
+     ],
+     "keys": [
+      "6b23c0d5f35d-water",
+      "4542793540b6-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "methyl anion + NH₃",
+     "molecules": [
+      "methyl_anion",
+      "ammonia"
+     ],
+     "keys": [
+      "c15f10058056-water",
+      "8ce86a6ae65d-water"
+     ],
+     "kcal": 6.1
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "ethane (sp³)",
+   "levels": [
+    {
+     "label": "ethane + NH₂⁻",
+     "molecules": [
+      "ethane",
+      "amide"
+     ],
+     "keys": [
+      "a56362a10c81-water",
+      "4542793540b6-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "ethyl anion + NH₃",
+     "molecules": [
+      "ethyl_anion",
+      "ammonia"
+     ],
+     "keys": [
+      "cc7f85ca6f50-water",
+      "8ce86a6ae65d-water"
+     ],
+     "kcal": 11.0
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "benzene (sp²)",
+   "note": "stands in for ethylene: the vinyl anion’s start is linear and stays there",
+   "levels": [
+    {
+     "label": "benzene + NH₂⁻",
+     "molecules": [
+      "benzene",
+      "amide"
+     ],
+     "keys": [
+      "13cad05ca8f4-water",
+      "4542793540b6-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "phenyl anion + NH₃",
+     "molecules": [
+      "phenyl_anion",
+      "ammonia"
+     ],
+     "keys": [
+      "644098979360-water",
+      "8ce86a6ae65d-water"
+     ],
+     "kcal": 2.2
+    }
+   ],
+   "profile": "profile-3"
+  },
+  {
+   "name": "acetylene (sp)",
+   "levels": [
+    {
+     "label": "acetylene + NH₂⁻",
+     "molecules": [
+      "acetylene",
+      "amide"
+     ],
+     "keys": [
+      "8c1ec124155f-water",
+      "4542793540b6-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "acetylide + NH₃",
+     "molecules": [
+      "acetylide",
+      "ammonia"
+     ],
+     "keys": [
+      "d642f629f034-water",
+      "8ce86a6ae65d-water"
+     ],
+     "kcal": -24.9
+    }
+   ],
+   "profile": "profile-4"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

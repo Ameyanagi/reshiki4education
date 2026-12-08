@@ -1,0 +1,74 @@
+title = "Activating and deactivating groups: nitration rates"
+chapter = 16
+section = "16.4"
+section_title = "Substituent Effects in Electrophilic Substitutions"
+openstax = "16-4-substituent-effects-in-electrophilic-substitutions"
+order = 6
+schemes = ["16-54-nitration-benzoic-acid"]
+question = "In nitration, an –OH group makes the ring 1000 times more reactive than benzene and an –NO₂ group more than 10 million times less reactive. How much easier or harder is the step that forms the carbocation intermediate, for each ring at its preferred position?"
+answer = """
+The calculation reproduces the book’s ranking of substituents. Forming the σ complex from the arene and NO₂⁺ releases 15.1 kcal/mol for benzene. Activating groups make it more favourable: −21.5 for toluene (para) and −31.7 for anisole (para), 6.4 and 16.6 kcal/mol beyond benzene. Deactivating groups make it less favourable: −11.3 for chlorobenzene (para), −5.8 for benzoic acid (meta) and +1.7 for nitrobenzene (meta), 3.8, 9.3 and 16.8 kcal/mol short of benzene.
+
+The order is the one in Figure 16.12: –OCH₃ ≫ –CH₃ > H > –Cl > –CO₂H > –NO₂. Electron donors stabilize the cationic intermediate; electron withdrawers destabilize it. Chlorine comes out mildly deactivating even at its best position, para, as the book explains: its inductive withdrawal outweighs its resonance donation.
+
+The spread is larger than the rates alone would suggest. A factor of 10 million in rate, as for nitrobenzene, corresponds to about 10 kcal/mol in the barrier at room temperature, while the σ complexes differ by 16.8. That is expected: by the Hammond postulate the transition state resembles the intermediate but feels only part of its stabilization. These are also electronic energies against a free NO₂⁺ ion in water, so read them as a ranking.
+"""
+book = "Section 16.4 says activating groups donate electrons to the ring, stabilizing the carbocation intermediate and lowering the activation energy for its formation, while deactivating groups withdraw electrons and do the opposite (Figure 16.12)."
+zero = "each"
+
+[molecules]
+nitronium = "O=[N+]=O"
+benzene = "c1ccccc1"
+benzene_sigma = "[CH+]1C=CC([N+](=O)[O-])C=C1"
+toluene = "Cc1ccccc1"
+toluene_sigma = "C[C+]1C=CC([N+](=O)[O-])C=C1"
+anisole = "COc1ccccc1"
+anisole_sigma = "CO[C+]1C=CC([N+](=O)[O-])C=C1"
+chlorobenzene = "Clc1ccccc1"
+chlorobenzene_sigma = "Cl[C+]1C=CC([N+](=O)[O-])C=C1"
+benzoic_acid = "OC(=O)c1ccccc1"
+benzoic_acid_sigma = "OC(=O)C1=CC([N+](=O)[O-])[CH+]C=C1"
+nitrobenzene = "[O-][N+](=O)c1ccccc1"
+nitrobenzene_sigma = "[O-][N+](=O)C1=CC([N+](=O)[O-])[CH+]C=C1"
+
+[[paths]]
+name = "benzene"
+levels = [
+  { label = "benzene + NO₂⁺", molecules = ["benzene", "nitronium"] },
+  { label = "σ complex (benzene)", molecules = ["benzene_sigma"] },
+]
+
+[[paths]]
+name = "toluene"
+levels = [
+  { label = "toluene + NO₂⁺", molecules = ["toluene", "nitronium"] },
+  { label = "σ complex (toluene, para)", molecules = ["toluene_sigma"] },
+]
+
+[[paths]]
+name = "anisole"
+levels = [
+  { label = "anisole + NO₂⁺", molecules = ["anisole", "nitronium"] },
+  { label = "σ complex (anisole, para)", molecules = ["anisole_sigma"] },
+]
+
+[[paths]]
+name = "chlorobenzene"
+levels = [
+  { label = "chlorobenzene + NO₂⁺", molecules = ["chlorobenzene", "nitronium"] },
+  { label = "σ complex (chlorobenzene, para)", molecules = ["chlorobenzene_sigma"] },
+]
+
+[[paths]]
+name = "benzoic acid"
+levels = [
+  { label = "benzoic acid + NO₂⁺", molecules = ["benzoic_acid", "nitronium"] },
+  { label = "σ complex (benzoic acid, meta)", molecules = ["benzoic_acid_sigma"] },
+]
+
+[[paths]]
+name = "nitrobenzene"
+levels = [
+  { label = "nitrobenzene + NO₂⁺", molecules = ["nitrobenzene", "nitronium"] },
+  { label = "σ complex (nitrobenzene, meta)", molecules = ["nitrobenzene_sigma"] },
+]

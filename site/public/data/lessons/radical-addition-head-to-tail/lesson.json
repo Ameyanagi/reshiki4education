@@ -1,0 +1,157 @@
+{
+ "title": "Radical polymerization: why head-to-tail?",
+ "chapter": 31,
+ "section": "31.1",
+ "section_title": "Chain-Growth Polymers",
+ "openstax": "31-1-chain-growth-polymers",
+ "order": 1,
+ "schemes": [],
+ "question": "A growing radical could add to either end of styrene or propene. Adding to the CH₂ end gives a secondary (for styrene, benzylic) radical; adding to the CH end gives a primary one. How much more stable is the radical that forms?",
+ "answer": "For styrene the choice is clear. A methyl radical adding to the CH₂ end gives the benzylic radical PhCH•CH₂CH₃ at −36.9 kcal/mol. Adding to the CH end gives a primary radical at −22.9. The benzylic radical is 14.0 kcal/mol more stable, because its unpaired electron is shared with the ring: its singly occupied orbital is 46 % on the benzylic carbon and 44 % on the ring (17 % para, 14 % and 13 % ortho). The primary radical keeps 72 % on its CH₂. Every chain step therefore puts the phenyl group on alternating carbons, head-to-tail.\n\nFor propene the difference is much smaller. Adding to CH₂ gives the secondary radical at −26.5 kcal/mol, and adding to CH gives the primary radical at −24.6. The secondary radical is 1.9 kcal/mol more stable, the direction Section 8.10 states, but close to \"about equal\" at this level. Here the real selectivity also comes from the transition state: the unsubstituted CH₂ end is easier for the radical to reach. That is a barrier this lesson does not calculate. Section 31.2 adds that radical polymerization of propylene does not work well in practice, which is why it is made with Ziegler–Natta catalysts.\n\nThese are gas-phase electronic energies, appropriate for neutral radicals. The large negative values say that adding a radical to a C=C, making a C–C σ bond from a π bond, is strongly downhill, which is why chain growth keeps going once it starts.\n",
+ "book": "Section 8.10, which Section 31.1 builds on, says that radical addition to propylene or styrene could give a primary or a secondary radical but, as in electrophilic additions, only the more substituted, secondary radical is formed, so substituents end up on alternating carbons.",
+ "solvent": "gas",
+ "zero": "each",
+ "orbitals": [
+  {
+   "molecule": "benzylic",
+   "orbital": "HOMO",
+   "caption": "The benzylic radical’s singly occupied orbital: spread into the ring"
+  },
+  {
+   "molecule": "styrene_primary",
+   "orbital": "HOMO",
+   "caption": "The primary radical’s singly occupied orbital: held on one CH₂"
+  }
+ ],
+ "id": "radical-addition-head-to-tail",
+ "level": "g-xTB, gas phase",
+ "molecules": {
+  "methyl": "c702554cc4a5-gas",
+  "styrene": "5bdf773e4226-gas",
+  "benzylic": "77849eca0963-gas",
+  "styrene_primary": "5c3c2c8ac958-gas",
+  "propene": "352be92276f6-gas",
+  "secondary": "9a3a8b65895b-gas",
+  "propene_primary": "274ba608eeb2-gas"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "styrene: to CH₂",
+   "note": "gives a secondary benzylic radical",
+   "levels": [
+    {
+     "label": "styrene + CH₃•",
+     "molecules": [
+      "styrene",
+      "methyl"
+     ],
+     "keys": [
+      "5bdf773e4226-gas",
+      "c702554cc4a5-gas"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "PhCH•CH₂CH₃",
+     "molecules": [
+      "benzylic"
+     ],
+     "keys": [
+      "77849eca0963-gas"
+     ],
+     "kcal": -36.9
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "styrene: to CH",
+   "note": "gives a primary radical",
+   "levels": [
+    {
+     "label": "styrene + CH₃•",
+     "molecules": [
+      "styrene",
+      "methyl"
+     ],
+     "keys": [
+      "5bdf773e4226-gas",
+      "c702554cc4a5-gas"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "•CH₂CH(CH₃)Ph",
+     "molecules": [
+      "styrene_primary"
+     ],
+     "keys": [
+      "5c3c2c8ac958-gas"
+     ],
+     "kcal": -22.9
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "propene: to CH₂",
+   "note": "gives a secondary radical",
+   "levels": [
+    {
+     "label": "propene + CH₃•",
+     "molecules": [
+      "propene",
+      "methyl"
+     ],
+     "keys": [
+      "352be92276f6-gas",
+      "c702554cc4a5-gas"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "CH₃CH•CH₂CH₃",
+     "molecules": [
+      "secondary"
+     ],
+     "keys": [
+      "9a3a8b65895b-gas"
+     ],
+     "kcal": -26.5
+    }
+   ],
+   "profile": "profile-3"
+  },
+  {
+   "name": "propene: to CH",
+   "note": "gives a primary radical",
+   "levels": [
+    {
+     "label": "propene + CH₃•",
+     "molecules": [
+      "propene",
+      "methyl"
+     ],
+     "keys": [
+      "352be92276f6-gas",
+      "c702554cc4a5-gas"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "•CH₂CH(CH₃)₂",
+     "molecules": [
+      "propene_primary"
+     ],
+     "keys": [
+      "274ba608eeb2-gas"
+     ],
+     "kcal": -24.6
+    }
+   ],
+   "profile": "profile-4"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

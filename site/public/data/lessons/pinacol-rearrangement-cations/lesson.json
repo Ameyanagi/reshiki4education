@@ -1,0 +1,167 @@
+{
+ "title": "Pinacol rearrangement: why the methyl moves",
+ "chapter": 17,
+ "section": "17.6",
+ "section_title": "Reactions of Alcohols",
+ "openstax": "17-6-reactions-of-alcohols",
+ "order": 1,
+ "schemes": [
+  "17-68-pinacol-rearrangement"
+ ],
+ "question": "Acid turns pinacol into a tertiary carbocation. Why does a methyl group then move to give pinacolone, instead of the cation simply losing H⁺ to give an alkene as in an ordinary E1 dehydration?",
+ "answer": "Pinacol is symmetric, so protonation and loss of water can give only one cation: the tertiary 2-hydroxy-substituted carbocation, at 16.6 kcal/mol above pinacol + H₃O⁺. (Protonation itself is about neutral, −3.3.) The second cation of the mechanism is the one after the methyl shift, protonated pinacolone, at −3.8: the shift releases 20.4 kcal/mol.\n\nThe alternative, losing H⁺ from that same tertiary cation as in an ordinary E1 dehydration, gives 2,3-dimethyl-3-buten-2-ol at +11.3, only 5.3 kcal/mol below the cation. The rearrangement ends at pinacolone at −3.3, 14.6 kcal/mol below the alkene. The reason is the oxygen next door: when a methyl moves to the cationic carbon, the positive charge lands on the carbon that carries OH, the oxygen lone pair forms a C=O bond, and every atom has an octet. A C=O bond is worth much more than the C=C bond of the elimination product.\n\nThe LUMO of the tertiary cation is 63 % on the cationic carbon, with small shares (5 % each) on two of the methyl carbons of the neighbouring carbon, the groups that can migrate. The barrier of the shift itself is a transition state and out of scope here; the energies show where the reaction is going and why it goes there instead of to an alkene.\n",
+ "book": "Problem 17-68 (Section 17.6) has one OH protonated and lost as water to give a tertiary carbocation; a neighbouring methyl then shifts as the remaining oxygen forms C=O, and the protonated ketone loses H⁺ to give pinacolone.",
+ "orbitals": [
+  {
+   "molecule": "cation",
+   "orbital": "LUMO",
+   "caption": "The tertiary cation’s empty p orbital: 63 % on the cationic carbon, 5 % on each of two methyl groups next door that can migrate"
+  }
+ ],
+ "id": "pinacol-rearrangement-cations",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "pinacol": "ae998ff7dbd4-water",
+  "hydronium": "f14f19114c80-water",
+  "water": "c4694f2e93d5-water",
+  "protonated": "fc8d84299978-water",
+  "cation": "76cf29b0183c-water",
+  "oxocarbenium": "9cf2998e53c1-water",
+  "pinacolone": "3abe1a990aa4-water",
+  "enol_alkene": "9a36b380374e-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "methyl shift",
+   "levels": [
+    {
+     "label": "pinacol + H₃O⁺",
+     "molecules": [
+      "pinacol",
+      "hydronium"
+     ],
+     "keys": [
+      "ae998ff7dbd4-water",
+      "f14f19114c80-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "protonated pinacol + H₂O",
+     "molecules": [
+      "protonated",
+      "water"
+     ],
+     "keys": [
+      "fc8d84299978-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": -3.3
+    },
+    {
+     "label": "3° cation + 2 H₂O",
+     "molecules": [
+      "cation",
+      "water",
+      "water"
+     ],
+     "keys": [
+      "76cf29b0183c-water",
+      "c4694f2e93d5-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 16.6
+    },
+    {
+     "label": "protonated pinacolone + 2 H₂O",
+     "molecules": [
+      "oxocarbenium",
+      "water",
+      "water"
+     ],
+     "keys": [
+      "9cf2998e53c1-water",
+      "c4694f2e93d5-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": -3.8
+    },
+    {
+     "label": "pinacolone + H₃O⁺ + H₂O",
+     "molecules": [
+      "pinacolone",
+      "hydronium",
+      "water"
+     ],
+     "keys": [
+      "3abe1a990aa4-water",
+      "f14f19114c80-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": -3.3
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "E1 instead",
+   "levels": [
+    {
+     "label": "pinacol + H₃O⁺",
+     "molecules": [
+      "pinacol",
+      "hydronium"
+     ],
+     "keys": [
+      "ae998ff7dbd4-water",
+      "f14f19114c80-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "protonated pinacol + H₂O",
+     "molecules": [
+      "protonated",
+      "water"
+     ],
+     "keys": [
+      "fc8d84299978-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": -3.3
+    },
+    {
+     "label": "3° cation + 2 H₂O",
+     "molecules": [
+      "cation",
+      "water",
+      "water"
+     ],
+     "keys": [
+      "76cf29b0183c-water",
+      "c4694f2e93d5-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 16.6
+    },
+    {
+     "label": "2,3-dimethyl-3-buten-2-ol + H₃O⁺ + H₂O",
+     "molecules": [
+      "enol_alkene",
+      "hydronium",
+      "water"
+     ],
+     "keys": [
+      "9a36b380374e-water",
+      "f14f19114c80-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 11.3
+    }
+   ],
+   "profile": "profile-2"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

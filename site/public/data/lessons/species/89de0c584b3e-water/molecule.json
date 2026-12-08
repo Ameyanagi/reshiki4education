@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(C)C(C)Cl",
+ "input_smiles": "CC(C)C(C)Cl",
+ "fragment": false,
+ "formula": "C5H11Cl",
+ "charge": 0,
+ "atoms": 17,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -657.323316446541,
+ "dipole_debye": 2.01,
+ "homo_ev": -10.6104,
+ "lumo_ev": 0.9761,
+ "gap_ev": 11.59,
+ "view": [
+  0.706782,
+  0.60586,
+  0.365014,
+  0.012542
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "2-chloro-3-methylbutane"
+}

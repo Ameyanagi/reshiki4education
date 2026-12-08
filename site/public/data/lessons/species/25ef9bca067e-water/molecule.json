@@ -1,0 +1,25 @@
+{
+ "smiles": "O=C1CCCC1",
+ "input_smiles": "O=C1CCCC1",
+ "fragment": false,
+ "formula": "C5H8O",
+ "charge": 0,
+ "atoms": 14,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -270.56987607788267,
+ "dipole_debye": 3.5,
+ "homo_ev": -9.5939,
+ "lumo_ev": 0.0435,
+ "gap_ev": 9.64,
+ "view": [
+  0.206536,
+  0.491831,
+  -0.66588,
+  0.521583
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "cyclopentanone"
+}

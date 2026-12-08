@@ -1,0 +1,25 @@
+{
+ "smiles": "c1ccncc1",
+ "input_smiles": "c1ccncc1",
+ "fragment": false,
+ "formula": "C5H5N",
+ "charge": 0,
+ "atoms": 11,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -248.28045113862493,
+ "dipole_debye": 2.4,
+ "homo_ev": -10.0232,
+ "lumo_ev": 0.1998,
+ "gap_ev": 10.22,
+ "view": [
+  0.436313,
+  0.659846,
+  -0.535262,
+  0.296192
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "pyridine"
+}

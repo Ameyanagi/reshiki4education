@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(C)(Cl)C1(C)CCCC1",
+ "input_smiles": "CC(C)(Cl)C1(C)CCCC1",
+ "fragment": false,
+ "formula": "C9H17Cl",
+ "charge": 0,
+ "atoms": 27,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -813.3533985112709,
+ "dipole_debye": 2.05,
+ "homo_ev": -10.0519,
+ "lumo_ev": 0.8686,
+ "gap_ev": 10.92,
+ "view": [
+  0.095815,
+  -0.939757,
+  0.104645,
+  -0.311009
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-(2-chloropropan-2-yl)-1-methylcyclopentane"
+}

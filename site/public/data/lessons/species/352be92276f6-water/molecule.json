@@ -1,0 +1,25 @@
+{
+ "smiles": "C=CC",
+ "input_smiles": "CC=C",
+ "fragment": false,
+ "formula": "C3H6",
+ "charge": 0,
+ "atoms": 9,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -117.88019597864424,
+ "dipole_debye": 0.37,
+ "homo_ev": -9.9064,
+ "lumo_ev": 1.7497,
+ "gap_ev": 11.66,
+ "view": [
+  0.561688,
+  0.81798,
+  -0.088523,
+  0.087053
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "propene"
+}

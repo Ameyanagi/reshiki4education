@@ -1,0 +1,43 @@
+title = "Nitration of toluene: ortho, meta or para?"
+chapter = 16
+section = "16.4"
+section_title = "Substituent Effects in Electrophilic Substitutions"
+openstax = "16-4-substituent-effects-in-electrophilic-substitutions"
+order = 1
+schemes = ["we16-2-sulfonation-toluene"]
+question = "NO₂⁺ can attack toluene ortho, meta or para to the CH₃ group. Which of the three carbocation intermediates (σ complexes) is the most stable, and does that match the book’s claim that CH₃ is an activating ortho- and para-director?"
+answer = """
+The book’s claim holds: the meta σ complex is the least stable. Taking the ortho complex as zero, the para complex lies at −2.0 kcal/mol and the meta complex at +3.4, so meta is 3.4–5.4 kcal/mol above the other two. All three have the same atoms, so these are direct comparisons, and by the Hammond postulate the barriers follow the same order.
+
+The LUMO shows where the positive charge sits. In the para complex it is 34 % on the methyl-bearing carbon and 22 % on each of the two carbons next to the new C–N bond; in the meta complex it is spread over three other ring carbons (24–32 %) and is 0 % on the methyl-bearing carbon. Only ortho and para attack put the charge on the carbon that carries CH₃, which then acts like a tertiary carbocation (Figure 16.14).
+
+Para comes out 2.0 kcal/mol below ortho, which is about equal. Table 16.1 gives 63 % ortho, 34 % para and 3 % meta: there are two ortho positions and one para, and a small difference in the intermediates is easily outweighed by that factor of two.
+"""
+book = "Section 16.4 explains ortho/para direction by alkyl groups through the carbocation intermediate: ortho or para attack puts the positive charge on the methyl-bearing carbon, a tertiary carbocation stabilized by the alkyl group’s inductive effect, while meta attack never does (Figure 16.14)."
+
+[molecules]
+ortho = "C[C+]1C([N+](=O)[O-])C=CC=C1"
+meta = "CC1=CC([N+](=O)[O-])[CH+]C=C1"
+para = "C[C+]1C=CC([N+](=O)[O-])C=C1"
+
+[[paths]]
+name = "ortho"
+levels = [{ label = "ortho σ complex", molecules = ["ortho"] }]
+
+[[paths]]
+name = "meta"
+levels = [{ label = "meta σ complex", molecules = ["meta"] }]
+
+[[paths]]
+name = "para"
+levels = [{ label = "para σ complex", molecules = ["para"] }]
+
+[[orbitals]]
+molecule = "para"
+orbital = "LUMO"
+caption = "The para σ complex’s LUMO, where the positive charge sits: 34 % on the methyl-bearing carbon"
+
+[[orbitals]]
+molecule = "meta"
+orbital = "LUMO"
+caption = "The meta σ complex’s LUMO: 0 % on the methyl-bearing carbon"

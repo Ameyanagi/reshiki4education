@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(N)([O-])O",
+ "input_smiles": "CC([O-])(N)O",
+ "fragment": false,
+ "formula": "C2H6NO2-",
+ "charge": -1,
+ "atoms": 11,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -285.19317922582667,
+ "dipole_debye": null,
+ "homo_ev": -3.0561,
+ "lumo_ev": 11.3484,
+ "gap_ev": 14.4,
+ "view": [
+  0.045392,
+  0.337632,
+  0.914086,
+  -0.219981
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-amino-1-hydroxyethan-1-olate"
+}

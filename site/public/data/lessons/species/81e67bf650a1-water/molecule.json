@@ -1,0 +1,25 @@
+{
+ "smiles": "C1=C[NH2+]C=C1",
+ "input_smiles": "C1=CC=C[NH2+]1",
+ "fragment": false,
+ "formula": "C4H6N+",
+ "charge": 1,
+ "atoms": 11,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -210.57754918166705,
+ "dipole_debye": null,
+ "homo_ev": -15.2921,
+ "lumo_ev": -5.652,
+ "gap_ev": 9.64,
+ "view": [
+  0.309776,
+  0.411473,
+  0.775709,
+  -0.364698
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1H-pyrrol-1-ium"
+}

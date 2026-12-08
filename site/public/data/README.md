@@ -179,6 +179,17 @@ uncharged gas-phase molecules, `reaction_kcal` (electronic energies, an estimate
 `structure.xyz`, `orbitals.json` (as a molecule page's), `structure.svg` (2D), `mo.rsk`/`mo.svg` (ReShiki's MO
 diagram, text kept as text), and `structure.rsk`/`input.rsk` (below).
 
+## `lessons/`
+
+Lessons, calculated by `pipeline/lessons.py` from `lessons/<id>/lesson.toml`. `index.json` lists each lesson's `id`,
+`title`, `chapter`, `section`, `section_title`, `openstax` and `order`. Per lesson, `<id>/lesson.json` is the spec
+(`question`, `book`, `answer`, `schemes`, `zero`, `orbitals`) with `level`, `molecules` (name → key), `failed`
+(molecules that could not be calculated) and `paths`: each with `name`, `note`, `levels` (`label`, `molecules`,
+`keys`, `kcal` from the lesson's zero, or from the path's first level with `zero = "each"`) and `profile`, the stem of
+ReShiki's placed energy profile of that path (`<stem>.rsk/.svg/.png`). `species/<key>/` holds each molecule as
+`species/<key>/` does for the schemes, plus `molecule.json` (its numbers); the key is the SMILES hash, the level
+(`water` or `gas`) and, when the spec sets the unpaired electrons, `-u<n>`.
+
 ## ReShiki files beside every XYZ
 
 `pipeline/models.py` gives each single-structure XYZ a `.rsk`: ReShiki's 2D drawing with that geometry linked as a

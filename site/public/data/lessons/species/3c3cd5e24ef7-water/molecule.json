@@ -1,0 +1,25 @@
+{
+ "smiles": "C[C+]1C=CCCC1",
+ "input_smiles": "C[C+]1CCCC=C1",
+ "fragment": false,
+ "formula": "C7H11+",
+ "charge": 1,
+ "atoms": 18,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -273.12654931344684,
+ "dipole_debye": null,
+ "homo_ev": -14.8957,
+ "lumo_ev": -7.6095,
+ "gap_ev": 7.29,
+ "view": [
+  0.059356,
+  0.041897,
+  -0.625783,
+  -0.776606
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-methylcyclohex-2-en-1-ylium"
+}

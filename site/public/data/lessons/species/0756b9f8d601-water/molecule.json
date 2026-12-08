@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(Br)c1ccccc1",
+ "input_smiles": "CC(Br)c1ccccc1",
+ "fragment": false,
+ "formula": "C8H9Br",
+ "charge": 0,
+ "atoms": 18,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -2884.270582327017,
+ "dipole_debye": 2.38,
+ "homo_ev": -9.8657,
+ "lumo_ev": -0.8985,
+ "gap_ev": 8.97,
+ "view": [
+  0.810285,
+  0.499914,
+  0.101498,
+  -0.288484
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(1-bromoethyl)benzene"
+}

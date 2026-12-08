@@ -1,0 +1,25 @@
+{
+ "smiles": "O=C([O-])C(Cl)Cl",
+ "input_smiles": "[O-]C(=O)C(Cl)Cl",
+ "fragment": false,
+ "formula": "C2HCl2O2-",
+ "charge": -1,
+ "atoms": 7,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -1147.8615310301827,
+ "dipole_debye": null,
+ "homo_ev": -4.7333,
+ "lumo_ev": 4.0724,
+ "gap_ev": 8.81,
+ "view": [
+  0.082381,
+  0.944533,
+  0.0699,
+  -0.310135
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "dichloroacetate"
+}

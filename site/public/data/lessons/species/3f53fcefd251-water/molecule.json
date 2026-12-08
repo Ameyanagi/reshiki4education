@@ -1,0 +1,25 @@
+{
+ "smiles": "O=C1C=CC(=O)O1",
+ "input_smiles": "O=C1OC(=O)C=C1",
+ "fragment": false,
+ "formula": "C4H2O3",
+ "charge": 0,
+ "atoms": 9,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -379.3543180703475,
+ "dipole_debye": 4.71,
+ "homo_ev": -11.0278,
+ "lumo_ev": -2.6217,
+ "gap_ev": 8.41,
+ "view": [
+  0.027094,
+  0.061467,
+  -0.844603,
+  0.531163
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "furan-2,5-dione"
+}

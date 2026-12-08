@@ -1,0 +1,25 @@
+{
+ "smiles": "C[C@@H](O)CC=O",
+ "input_smiles": "C[C@@H](O)CC=O",
+ "fragment": false,
+ "formula": "C4H8O2",
+ "charge": 0,
+ "atoms": 14,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -307.69328295497377,
+ "dipole_debye": 3.7,
+ "homo_ev": -9.9771,
+ "lumo_ev": -0.3233,
+ "gap_ev": 9.65,
+ "view": [
+  0.042129,
+  0.957841,
+  -0.075592,
+  0.273957
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(3R)-3-hydroxybutanal"
+}

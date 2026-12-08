@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(=O)CC(C)=O",
+ "input_smiles": "CC(=O)CC(C)=O",
+ "fragment": false,
+ "formula": "C5H8O2",
+ "charge": 0,
+ "atoms": 15,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -345.81348928944374,
+ "dipole_debye": 2.07,
+ "homo_ev": -10.0015,
+ "lumo_ev": -0.9249,
+ "gap_ev": 9.08,
+ "view": [
+  0.026419,
+  0.073139,
+  -0.994049,
+  -0.076278
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "pentane-2,4-dione"
+}

@@ -1,0 +1,50 @@
+title = "Pinacol rearrangement: why the methyl moves"
+chapter = 17
+section = "17.6"
+section_title = "Reactions of Alcohols"
+openstax = "17-6-reactions-of-alcohols"
+order = 1
+schemes = ["17-68-pinacol-rearrangement"]
+question = "Acid turns pinacol into a tertiary carbocation. Why does a methyl group then move to give pinacolone, instead of the cation simply losing H⁺ to give an alkene as in an ordinary E1 dehydration?"
+answer = """
+Pinacol is symmetric, so protonation and loss of water can give only one cation: the tertiary 2-hydroxy-substituted carbocation, at 16.6 kcal/mol above pinacol + H₃O⁺. (Protonation itself is about neutral, −3.3.) The second cation of the mechanism is the one after the methyl shift, protonated pinacolone, at −3.8: the shift releases 20.4 kcal/mol.
+
+The alternative, losing H⁺ from that same tertiary cation as in an ordinary E1 dehydration, gives 2,3-dimethyl-3-buten-2-ol at +11.3, only 5.3 kcal/mol below the cation. The rearrangement ends at pinacolone at −3.3, 14.6 kcal/mol below the alkene. The reason is the oxygen next door: when a methyl moves to the cationic carbon, the positive charge lands on the carbon that carries OH, the oxygen lone pair forms a C=O bond, and every atom has an octet. A C=O bond is worth much more than the C=C bond of the elimination product.
+
+The LUMO of the tertiary cation is 63 % on the cationic carbon, with small shares (5 % each) on two of the methyl carbons of the neighbouring carbon, the groups that can migrate. The barrier of the shift itself is a transition state and out of scope here; the energies show where the reaction is going and why it goes there instead of to an alkene.
+"""
+book = "Problem 17-68 (Section 17.6) has one OH protonated and lost as water to give a tertiary carbocation; a neighbouring methyl then shifts as the remaining oxygen forms C=O, and the protonated ketone loses H⁺ to give pinacolone."
+
+[molecules]
+pinacol = "CC(C)(O)C(C)(C)O"
+hydronium = "[OH3+]"
+water = "O"
+protonated = "CC(C)(O)C(C)(C)[OH2+]"
+cation = "CC(C)(O)[C+](C)C"
+oxocarbenium = "CC(=[OH+])C(C)(C)C"
+pinacolone = "CC(=O)C(C)(C)C"
+enol_alkene = "CC(C)(O)C(C)=C"
+
+[[paths]]
+name = "methyl shift"
+levels = [
+  { label = "pinacol + H₃O⁺", molecules = ["pinacol", "hydronium"] },
+  { label = "protonated pinacol + H₂O", molecules = ["protonated", "water"] },
+  { label = "3° cation + 2 H₂O", molecules = ["cation", "water", "water"] },
+  { label = "protonated pinacolone + 2 H₂O", molecules = ["oxocarbenium", "water", "water"] },
+  { label = "pinacolone + H₃O⁺ + H₂O", molecules = ["pinacolone", "hydronium", "water"] },
+]
+
+[[paths]]
+name = "E1 instead"
+levels = [
+  { label = "pinacol + H₃O⁺", molecules = ["pinacol", "hydronium"] },
+  { label = "protonated pinacol + H₂O", molecules = ["protonated", "water"] },
+  { label = "3° cation + 2 H₂O", molecules = ["cation", "water", "water"] },
+  { label = "2,3-dimethyl-3-buten-2-ol + H₃O⁺ + H₂O", molecules = ["enol_alkene", "hydronium", "water"] },
+]
+
+[[orbitals]]
+molecule = "cation"
+orbital = "LUMO"
+caption = "The tertiary cation’s empty p orbital: 63 % on the cationic carbon, 5 % on each of two methyl groups next door that can migrate"

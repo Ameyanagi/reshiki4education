@@ -1,0 +1,123 @@
+{
+ "title": "Hydride shift: HCl + 3-methyl-1-pentene",
+ "chapter": 7,
+ "section": "7.11",
+ "section_title": "Evidence for the Mechanism of Electrophilic Additions: Carbocation Rearrangements",
+ "openstax": "7-11-evidence-for-the-mechanism-of-electrophilic-additions-carbocation-rearrangements",
+ "order": 2,
+ "schemes": [
+  "7-27-hcl-3-methyl-1-pentene-rearrangement"
+ ],
+ "question": "HCl and 3-methyl-1-pentene give 3-chloro-3-methylpentane, with Cl on a carbon H⁺ never touched. How much lower is the tertiary cation the hydride shift makes?",
+ "answer": "The same pattern as in the book’s 3-methyl-1-butene. The secondary cation from H⁺ on C1 lies at 19.7 kcal/mol (with Cl⁻) above alkene + HCl. A 1,2-hydride shift from C3 gives the tertiary cation at 11.0, 8.7 kcal/mol lower.\n\nThe two possible products are about equal: 2-chloro-3-methylpentane at −16.4 kcal/mol and 3-chloro-3-methylpentane at −16.7. The rearranged product therefore owes nothing to its own stability. It reflects which cation Cl⁻ finds.\n\nBoth cations lie higher here than with HBr on vinylcyclohexane because HCl, treated here as a molecule, is the weaker acid. The difference between the two cations, about 8–9 kcal/mol in both lessons, is the part that carries over. Barriers for the shift and for capture are not calculated.\n",
+ "book": "Section 7.11 (Whitmore’s HCl + 3-methyl-1-butene) explains the rearranged product by a 1,2-hydride shift that turns the first, secondary carbocation into a more stable tertiary one.",
+ "id": "rearrangement-3-methyl-1-pentene",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "alkene": "8b9c87e39399-water",
+  "HCl": "68bd1bd95ba4-water",
+  "chloride": "21c8d3368677-water",
+  "cation_2": "20e18bd676ed-water",
+  "cation_3": "ace3ad3e2365-water",
+  "product_expected": "cb80287dd363-water",
+  "product_shifted": "e5d0b37d54bb-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "no shift",
+   "note": "Cl⁻ captures the first, secondary cation",
+   "levels": [
+    {
+     "label": "3-methyl-1-pentene + HCl",
+     "molecules": [
+      "alkene",
+      "HCl"
+     ],
+     "keys": [
+      "8b9c87e39399-water",
+      "68bd1bd95ba4-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "2° cation + Cl⁻",
+     "molecules": [
+      "cation_2",
+      "chloride"
+     ],
+     "keys": [
+      "20e18bd676ed-water",
+      "21c8d3368677-water"
+     ],
+     "kcal": 19.7
+    },
+    {
+     "label": "2-chloro-3-methylpentane",
+     "molecules": [
+      "product_expected"
+     ],
+     "keys": [
+      "cb80287dd363-water"
+     ],
+     "kcal": -16.4
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "hydride shift",
+   "note": "the C3–H moves to C2, giving a tertiary cation",
+   "levels": [
+    {
+     "label": "3-methyl-1-pentene + HCl",
+     "molecules": [
+      "alkene",
+      "HCl"
+     ],
+     "keys": [
+      "8b9c87e39399-water",
+      "68bd1bd95ba4-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "2° cation + Cl⁻",
+     "molecules": [
+      "cation_2",
+      "chloride"
+     ],
+     "keys": [
+      "20e18bd676ed-water",
+      "21c8d3368677-water"
+     ],
+     "kcal": 19.7
+    },
+    {
+     "label": "3° cation + Cl⁻",
+     "molecules": [
+      "cation_3",
+      "chloride"
+     ],
+     "keys": [
+      "ace3ad3e2365-water",
+      "21c8d3368677-water"
+     ],
+     "kcal": 11.0
+    },
+    {
+     "label": "3-chloro-3-methylpentane",
+     "molecules": [
+      "product_shifted"
+     ],
+     "keys": [
+      "e5d0b37d54bb-water"
+     ],
+     "kcal": -16.7
+    }
+   ],
+   "profile": "profile-2"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

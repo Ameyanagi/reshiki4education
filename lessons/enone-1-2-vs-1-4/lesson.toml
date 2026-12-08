@@ -1,0 +1,53 @@
+title = "Cyanide and 2-cyclohexenone: 1,2- or 1,4-addition?"
+chapter = 19
+section = "19.13"
+section_title = "Conjugate Nucleophilic Addition to α,β‑Unsaturated Aldehydes and Ketones"
+openstax = "19-13-conjugate-nucleophilic-addition-to-unsaturated-aldehydes-and-ketones"
+order = 1
+schemes = ["19-21-cyclohexenone-conjugate-cyanide", "we-19-4-methylcyclopentenone-dipropylcuprate"]
+question = "Cyanide could add to the carbonyl carbon of 2-cyclohexenone (1,2) or to the β carbon (1,4). HCN/KCN gives 3-oxocyclohexanecarbonitrile. Is the conjugate adduct simply the more stable product?"
+answer = """
+Conjugate addition wins at both stages, and by a wide margin. Cyanide adding to the carbonyl carbon gives an alkoxide only 0.8 kcal/mol below enone + CN⁻. Adding to the β carbon gives an enolate at −12.2 kcal/mol, 11.4 lower, because its charge is shared between oxygen and the α carbon (the enolate’s HOMO is 39 % on O and 48 % on the α carbon), not held on one oxygen.
+
+After protonation, 3-oxocyclohexanecarbonitrile (−27.5 kcal/mol) lies 16.0 kcal/mol below the cyanohydrin (−11.5). The 1,4-product keeps the strong C=O and gives up only the weaker C=C. Because cyanide addition is reversible, this is the thermodynamic control Section 19.13 describes: even if some cyanohydrin forms first, it falls back to enone + CN⁻ and ends up as the far more stable conjugate adduct.
+
+The orbital alone does not choose the site. The enone’s LUMO is 31 % on the β carbon and 28 % on the carbonyl carbon (23 % on O), so a nucleophile can reach both. The book’s point that the carbonyl makes the β carbon electrophilic is visible here as that large β-carbon lobe. Which addition is faster would need the two transition states, which this lesson does not calculate; what decides the product here is stability.
+"""
+book = "Section 19.13 says the carbonyl group makes the β carbon electrophilic, that the first product of conjugate addition is a resonance-stabilized enolate, and that reversible additions run under thermodynamic control, so the more stable conjugate product wins."
+
+[molecules]
+enone = "O=C1C=CCCC1"
+HCN = "C#N"
+cyanide = "[C-]#N"
+alkoxide = "N#CC1([O-])C=CCCC1"
+enolate = "N#CC1CCCC([O-])=C1"
+cyanohydrin = "N#CC1(O)C=CCCC1"
+ketonitrile = "N#CC1CCCC(=O)C1"
+
+[[paths]]
+name = "1,2-addition"
+note = "CN⁻ to the carbonyl carbon"
+levels = [
+  { label = "enone + CN⁻ + HCN", molecules = ["enone", "cyanide", "HCN"] },
+  { label = "alkoxide + HCN", molecules = ["alkoxide", "HCN"] },
+  { label = "cyanohydrin + CN⁻", molecules = ["cyanohydrin", "cyanide"] },
+]
+
+[[paths]]
+name = "1,4-addition"
+note = "CN⁻ to the β carbon"
+levels = [
+  { label = "enone + CN⁻ + HCN", molecules = ["enone", "cyanide", "HCN"] },
+  { label = "enolate + HCN", molecules = ["enolate", "HCN"] },
+  { label = "3-oxocyclohexane-carbonitrile + CN⁻", molecules = ["ketonitrile", "cyanide"] },
+]
+
+[[orbitals]]
+molecule = "enone"
+orbital = "LUMO"
+caption = "The enone’s LUMO: the C=C–C=O π* with large lobes on the carbonyl carbon and the β carbon"
+
+[[orbitals]]
+molecule = "enolate"
+orbital = "HOMO"
+caption = "The enolate from 1,4-addition: its charge is shared by O and the α carbon"

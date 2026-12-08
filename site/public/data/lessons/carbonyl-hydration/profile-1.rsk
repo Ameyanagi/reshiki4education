@@ -1,0 +1,245 @@
+{
+  "drawing_style": {
+    "name": "JACS / ACS",
+    "font_family": "Arial",
+    "bond_length_world": 42.0,
+    "bond_length_pt": 14.4,
+    "font_size_pt": 10.0,
+    "line_width_pt": 0.6,
+    "bold_width_pt": 2.0,
+    "margin_width_pt": 1.6,
+    "hash_spacing_pt": 2.5,
+    "bond_spacing_ratio": 0.18,
+    "crossing_clearance_pt": 0.8,
+    "png_dpi": 1200
+  },
+  "atom_labels": {
+    "carbons": "skeletal",
+    "hydrogens": true,
+    "stereo": false
+  },
+  "version": 43,
+  "atoms": [],
+  "bonds": [],
+  "annotations": [],
+  "arrows": [],
+  "graphics": [
+    {
+      "energy_profile": {
+        "source": null,
+        "source_key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "linked": false,
+        "method": "g-xTB",
+        "energy_kind": "electronic",
+        "unit": "kcal_per_mol",
+        "states": [
+          {
+            "kind": "reactant",
+            "label": "H₂C=O + H₂O",
+            "energy_kcal": 0.0,
+            "geometry": {
+              "frame": {
+                "numbers": [
+                  6,
+                  8,
+                  1,
+                  1,
+                  8,
+                  1,
+                  1
+                ],
+                "positions_angstrom": [
+                  [
+                    -0.01027213,
+                    0.00100857,
+                    -0.00001412
+                  ],
+                  [
+                    1.19032112,
+                    -0.11757251,
+                    0.00167536
+                  ],
+                  [
+                    -0.68112801,
+                    -0.86401322,
+                    -0.00680338
+                  ],
+                  [
+                    -0.49892198,
+                    0.98057616,
+                    0.00514314
+                  ],
+                  [
+                    4.46818878,
+                    0.38528405,
+                    -0.0
+                  ],
+                  [
+                    3.6903211200000006,
+                    -0.18453772,
+                    0.0
+                  ],
+                  [
+                    5.2339009,
+                    -0.20074633,
+                    -0.0
+                  ]
+                ],
+                "charge": 0,
+                "multiplicity": 1
+              },
+              "bonds": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ]
+            }
+          },
+          {
+            "kind": "product",
+            "label": "methanediol",
+            "energy_kcal": -10.6,
+            "geometry": {
+              "frame": {
+                "numbers": [
+                  8,
+                  6,
+                  8,
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "positions_angstrom": [
+                  [
+                    1.04121945,
+                    -0.62328695,
+                    -0.1562065
+                  ],
+                  [
+                    0.05716209,
+                    0.37912151,
+                    -0.13423463
+                  ],
+                  [
+                    -1.14927447,
+                    -0.09256814,
+                    0.4093877
+                  ],
+                  [
+                    1.27762289,
+                    -0.84724746,
+                    0.74918428
+                  ],
+                  [
+                    -0.06975686,
+                    0.70945174,
+                    -1.17107809
+                  ],
+                  [
+                    0.36217057,
+                    1.23010206,
+                    0.48468829
+                  ],
+                  [
+                    -1.51914269,
+                    -0.75557276,
+                    -0.18174104
+                  ]
+                ],
+                "charge": 0,
+                "multiplicity": 1
+              },
+              "bonds": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  6
+                ]
+              ]
+            }
+          }
+        ],
+        "steps": [
+          {
+            "from": 0,
+            "to": 1,
+            "transition": null
+          }
+        ],
+        "models": "at_levels",
+        "rotation": [
+          0.99999595,
+          -0.0027589446,
+          0.00005593008,
+          0.00071526784
+        ]
+      },
+      "id": 1,
+      "kind": "energy_profile",
+      "origin": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "axis_x": {
+        "x": 260.0,
+        "y": 0.0
+      },
+      "axis_y": {
+        "x": 0.0,
+        "y": 240.0
+      },
+      "style": {
+        "stroke": [
+          0,
+          0,
+          0
+        ],
+        "fill": null,
+        "width_pt": 0.6,
+        "pattern": "solid"
+      },
+      "sides": "both",
+      "phase": "solid",
+      "phase_flipped": false,
+      "layer": -1
+    }
+  ],
+  "groups": []
+}

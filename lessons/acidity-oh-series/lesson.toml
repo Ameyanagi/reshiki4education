@@ -1,0 +1,76 @@
+title = "Acid strength: which acid gives up H⁺ to hydroxide most easily?"
+chapter = 2
+section = "2.8"
+section_title = "Acid and Base Strength"
+openstax = "2-8-acid-and-base-strength"
+order = 1
+schemes = []
+question = "Table 2.3 ranks ethanol, HCN and acetic acid by pKa, and the chapter’s problems add phenol. If each acid hands its proton to hydroxide, how much energy does each reaction release, and does the order match the table?"
+answer = """
+Table 2.3 makes ethanol (pKa 16.00) the weakest of these acids, then phenol (9.9), HCN (9.31) and acetic acid (4.76). The calculated proton transfers to hydroxide come out in the same order. Ethanol + OH⁻ is −4.8 kcal/mol, phenol −18.0, HCN −25.2 and acetic acid −29.4. The stronger the acid, the further downhill its reaction with OH⁻.
+
+The sizes are not the experimental ones. From the pKa values, these reactions should be about +0.4, −8.0, −8.8 and −15.0 kcal/mol. The numbers here are electronic energies in a continuum model of water. The continuum cannot give the small hydroxide ion the strong hydrogen bonds real water gives it, so every reaction that uses up OH⁻ looks too favorable, and the gaps between acids come out roughly twice as large as they should. HCN also lands closer to acetic acid than its pKa says. Read the order, not the size of each step.
+
+The orbitals show why the conjugate bases differ. Ethoxide’s HOMO is 78 % on its oxygen: the charge has nowhere else to go. In phenoxide only 42 % stays on oxygen; the rest spreads onto the two ortho carbons (17 % each) and the para carbon (21 %), the positions where the resonance forms of Problem 2-61 put the charge. Acetate’s HOMO is split almost evenly between its two oxygens (52 % and 46 %). A spread-out charge is a more stable charge, so the acid that forms it gives up H⁺ more easily.
+"""
+book = "Section 2.8 ranks acids by pKa in Table 2.3 and explains the inverse link: a strong acid has a weak conjugate base that holds H⁺ loosely; Section 2.10 credits resonance for acetate’s extra stability, and Problems 2-54 and 2-61 give phenol’s pKa (9.9) and ask why phenoxide’s resonance makes phenol more acidic than an alcohol."
+zero = "each"
+
+[molecules]
+water = "O"
+hydroxide = "[OH-]"
+ethanol = "CCO"
+ethoxide = "CC[O-]"
+phenol = "Oc1ccccc1"
+phenoxide = "[O-]c1ccccc1"
+HCN = "C#N"
+cyanide = "[C-]#N"
+acetic_acid = "CC(=O)O"
+acetate = "CC(=O)[O-]"
+
+[[paths]]
+name = "ethanol"
+note = "pKa 16.00"
+levels = [
+  { label = "ethanol + OH⁻", molecules = ["ethanol", "hydroxide"] },
+  { label = "ethoxide + H₂O", molecules = ["ethoxide", "water"] },
+]
+
+[[paths]]
+name = "phenol"
+note = "pKa 9.9"
+levels = [
+  { label = "phenol + OH⁻", molecules = ["phenol", "hydroxide"] },
+  { label = "phenoxide + H₂O", molecules = ["phenoxide", "water"] },
+]
+
+[[paths]]
+name = "HCN"
+note = "pKa 9.31"
+levels = [
+  { label = "HCN + OH⁻", molecules = ["HCN", "hydroxide"] },
+  { label = "CN⁻ + H₂O", molecules = ["cyanide", "water"] },
+]
+
+[[paths]]
+name = "acetic acid"
+note = "pKa 4.76"
+levels = [
+  { label = "acetic acid + OH⁻", molecules = ["acetic_acid", "hydroxide"] },
+  { label = "acetate + H₂O", molecules = ["acetate", "water"] },
+]
+
+[[orbitals]]
+molecule = "ethoxide"
+orbital = "HOMO"
+caption = "Ethoxide’s HOMO: the negative charge stays on its oxygen"
+
+[[orbitals]]
+molecule = "phenoxide"
+orbital = "HOMO"
+caption = "Phenoxide’s HOMO: the charge spreads from oxygen into the ring"
+
+[[orbitals]]
+molecule = "acetate"
+orbital = "HOMO"
+caption = "Acetate’s HOMO: shared equally by the two oxygens"

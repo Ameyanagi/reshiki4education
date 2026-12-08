@@ -1,0 +1,25 @@
+{
+ "smiles": "Cc1ccc(S(=O)(=O)[O-])cc1",
+ "input_smiles": "Cc1ccc(cc1)S(=O)(=O)[O-]",
+ "fragment": false,
+ "formula": "C7H7O3S-",
+ "charge": -1,
+ "atoms": 18,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -895.0749057582959,
+ "dipole_debye": null,
+ "homo_ev": -5.6014,
+ "lumo_ev": 3.3481,
+ "gap_ev": 8.95,
+ "view": [
+  0.069529,
+  0.029583,
+  0.953712,
+  0.291074
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "4-methylbenzene-1-sulfonate"
+}

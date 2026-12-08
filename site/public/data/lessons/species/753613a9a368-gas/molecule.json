@@ -1,0 +1,25 @@
+{
+ "smiles": "Br",
+ "input_smiles": "Br",
+ "fragment": false,
+ "formula": "HBr",
+ "charge": 0,
+ "atoms": 2,
+ "level": "g-xTB, gas phase",
+ "energy_hartree": -2574.6047534441122,
+ "dipole_debye": 1.34,
+ "homo_ev": -11.2835,
+ "lumo_ev": -0.1637,
+ "gap_ev": 11.12,
+ "view": [
+  0.0,
+  0.0,
+  0.5373,
+  0.843391
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "hydrogen bromide"
+}

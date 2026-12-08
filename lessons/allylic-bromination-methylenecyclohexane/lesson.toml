@@ -1,0 +1,60 @@
+title = "NBS + methylenecyclohexane: which end gets Br?"
+chapter = 10
+section = "10.4"
+section_title = "Stability of the Allyl Radical: Resonance Revisited"
+openstax = "10-4-stability-of-the-allyl-radical-resonance-revisited"
+order = 1
+schemes = ["10-6-nbs-methylenecyclohexane"]
+question = "NBS takes an allylic H from methylenecyclohexane, and the radical can bond to Br at either end. Why is 1-(bromomethyl)cyclohexene the major product, and why an allylic H at all?"
+answer = """
+The allylic H is the one to take. Removing it gives the allylic radical + HBr at 8.3 kcal/mol above alkene + Br•, while taking the next ring H instead gives a plain secondary radical at 22.5, 14.2 kcal/mol higher. That is the weak allylic C–H of Section 10.3, a little larger here than the book’s 9 kcal/mol.
+
+The radical’s singly occupied orbital is spread over both ends: 46 % on the ring carbon and 40 % on the exocyclic CH₂, so Br₂ can bond at either end. The two products are about equal: 1-(bromomethyl)cyclohexene at −6.8 kcal/mol and 2-bromo-1-methylenecyclohexane at −7.2. Neither the products nor the orbital favours the CH₂ end. The trisubstituted ring double bond in the major product does not show up as a clear gain at this level.
+
+So the major product is not explained by these minima. It is decided in the Br-transfer step, where the open, primary CH₂ end is easier for Br₂ to reach than the crowded ring carbon, the “less hindered end” of Section 10.4. Showing that would need transition states, which this lesson does not calculate.
+"""
+book = "Section 10.3 credits allylic selectivity to the weak allylic C–H bond; Section 10.4 spreads the unpaired electron over both ends of the allyl radical (Figure 10.5) and says unsymmetrical radicals react mostly at the less hindered end (Problem 10-6)."
+solvent = "gas"
+
+[molecules]
+alkene = "C=C1CCCCC1"
+Br = "[Br]"
+Br2 = "BrBr"
+HBr = "Br"
+allylic = "C=C1[CH]CCCC1"
+ring_radical = "C=C1C[CH]CCC1"
+product_exo = "BrCC1=CCCCC1"
+product_ring = "C=C1C(Br)CCCC1"
+product_other = "C=C1CC(Br)CCC1"
+
+[[paths]]
+name = "Br on CH₂"
+note = "allylic radical, Br at the exocyclic CH₂ end"
+levels = [
+  { label = "alkene + Br• + Br₂", molecules = ["alkene", "Br", "Br2"] },
+  { label = "allylic radical + HBr + Br₂", molecules = ["allylic", "HBr", "Br2"] },
+  { label = "1-(bromomethyl)cyclohexene + HBr + Br•", molecules = ["product_exo", "HBr", "Br"] },
+]
+
+[[paths]]
+name = "Br on ring"
+note = "the same radical, Br at the ring end"
+levels = [
+  { label = "alkene + Br• + Br₂", molecules = ["alkene", "Br", "Br2"] },
+  { label = "allylic radical + HBr + Br₂", molecules = ["allylic", "HBr", "Br2"] },
+  { label = "2-bromo-1-methylenecyclohexane + HBr + Br•", molecules = ["product_ring", "HBr", "Br"] },
+]
+
+[[paths]]
+name = "not allylic"
+note = "H taken from the next ring CH₂ instead"
+levels = [
+  { label = "alkene + Br• + Br₂", molecules = ["alkene", "Br", "Br2"] },
+  { label = "2° ring radical + HBr + Br₂", molecules = ["ring_radical", "HBr", "Br2"] },
+  { label = "3-bromo-1-methylenecyclohexane + HBr + Br•", molecules = ["product_other", "HBr", "Br"] },
+]
+
+[[orbitals]]
+molecule = "allylic"
+orbital = "HOMO"
+caption = "The allylic radical’s singly occupied orbital: 46 % on the ring carbon and 40 % on the CH₂ carbon"

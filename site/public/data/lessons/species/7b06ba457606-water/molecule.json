@@ -1,0 +1,25 @@
+{
+ "smiles": "Clc1ccncc1",
+ "input_smiles": "Clc1ccncc1",
+ "fragment": false,
+ "formula": "C5H4ClN",
+ "charge": 0,
+ "atoms": 11,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -707.8835006406817,
+ "dipole_debye": 1.28,
+ "homo_ev": -10.3853,
+ "lumo_ev": -0.3054,
+ "gap_ev": 10.08,
+ "view": [
+  0.718629,
+  -0.46734,
+  0.269053,
+  0.439063
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "4-chloropyridine"
+}

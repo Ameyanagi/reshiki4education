@@ -1,0 +1,253 @@
+{
+ "title": "Leaving groups: which anion is most stable?",
+ "chapter": 11,
+ "section": "11.3",
+ "section_title": "Characteristics of the SN2 Reaction",
+ "openstax": "11-3-characteristics-of-the-sn2-reaction",
+ "order": 1,
+ "schemes": [],
+ "question": "Good leaving groups are the conjugate bases of strong acids. How much does it cost to pull H⁺ off HF, HCl, HBr, HI, water and a sulfonic acid in water, and does that order match the order of leaving-group ability?",
+ "answer": "The book’s rule, that weak bases are good leaving groups, shows up as a clear split. Handing H⁺ to water costs 57.2 kcal/mol for H₂O itself (giving HO⁻) and 19.3 for HF (giving F⁻), but only 7.5 for HCl, and it releases energy for the sulfonic acids (−2.3 for CH₃SO₃H, −4.0 for TsOH), HBr (−8.1) and HI (−11.7). The anions that are hard to make, HO⁻ and F⁻, are the strong bases, and they are the groups the book says are not displaced.\n\nAmong the good leaving groups the order is I⁻ > Br⁻ > TsO⁻ ≈ MsO⁻ > Cl⁻, which matches the halide order of Section 11.3. Tosylate’s charge is spread evenly: its HOMO is 35 %, 32 % and 32 % on the three sulfonate oxygens, which is why a sulfonate is so weakly basic although its negative charge is on oxygen.\n\nTwo cautions. First, the absolute numbers are off: HCl is fully dissociated in water, yet the calculation puts its dissociation 7.5 kcal/mol uphill, and water’s self-ionization at 57.2 is far above the real value. These are electronic energies with water as a smooth continuum, which misses the hydrogen bonds that hold small anions such as F⁻ and HO⁻; trust the order, not the size. Second, the book ranks tosylate above the halides as a leaving group, while here it falls between Cl⁻ and Br⁻. Acidity is only a proxy: in a substitution the leaving group departs from carbon, not from H⁺, and the C–O bond of a tosylate breaks more easily than the anion’s basicity alone suggests.\n",
+ "book": "Section 11.3 says the best leaving groups are those that best stabilize the negative charge, which are also the weakest bases (Section 2.8): Cl⁻, Br⁻, I⁻ and tosylate leave well, while F⁻, HO⁻, RO⁻ and H₂N⁻ do not.",
+ "zero": "each",
+ "orbitals": [
+  {
+   "molecule": "tosylate",
+   "orbital": "HOMO",
+   "caption": "Tosylate’s HOMO: 35 %, 32 % and 32 % on the three sulfonate oxygens"
+  }
+ ],
+ "id": "leaving-group-halides",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "water": "c4694f2e93d5-water",
+  "hydronium": "f14f19114c80-water",
+  "HF": "f67ab10ad4e4-water",
+  "fluoride": "c17c99684266-water",
+  "HCl": "68bd1bd95ba4-water",
+  "chloride": "21c8d3368677-water",
+  "HBr": "753613a9a368-water",
+  "bromide": "e6da0df46fdf-water",
+  "HI": "a83dd0ccbffe-water",
+  "iodide": "d585322da0d3-water",
+  "hydroxide": "dd4c3d37c6d9-water",
+  "MsOH": "dd1bf5d24be9-water",
+  "mesylate": "e41fad8142ed-water",
+  "TsOH": "bd15fd0fff66-water",
+  "tosylate": "52a24e2034e1-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "HO⁻",
+   "levels": [
+    {
+     "label": "H₂O + H₂O",
+     "molecules": [
+      "water",
+      "water"
+     ],
+     "keys": [
+      "c4694f2e93d5-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "HO⁻ + H₃O⁺",
+     "molecules": [
+      "hydroxide",
+      "hydronium"
+     ],
+     "keys": [
+      "dd4c3d37c6d9-water",
+      "f14f19114c80-water"
+     ],
+     "kcal": 57.2
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "F⁻",
+   "levels": [
+    {
+     "label": "HF + H₂O",
+     "molecules": [
+      "HF",
+      "water"
+     ],
+     "keys": [
+      "f67ab10ad4e4-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "F⁻ + H₃O⁺",
+     "molecules": [
+      "fluoride",
+      "hydronium"
+     ],
+     "keys": [
+      "c17c99684266-water",
+      "f14f19114c80-water"
+     ],
+     "kcal": 19.3
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "Cl⁻",
+   "levels": [
+    {
+     "label": "HCl + H₂O",
+     "molecules": [
+      "HCl",
+      "water"
+     ],
+     "keys": [
+      "68bd1bd95ba4-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "Cl⁻ + H₃O⁺",
+     "molecules": [
+      "chloride",
+      "hydronium"
+     ],
+     "keys": [
+      "21c8d3368677-water",
+      "f14f19114c80-water"
+     ],
+     "kcal": 7.5
+    }
+   ],
+   "profile": "profile-3"
+  },
+  {
+   "name": "Br⁻",
+   "levels": [
+    {
+     "label": "HBr + H₂O",
+     "molecules": [
+      "HBr",
+      "water"
+     ],
+     "keys": [
+      "753613a9a368-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "Br⁻ + H₃O⁺",
+     "molecules": [
+      "bromide",
+      "hydronium"
+     ],
+     "keys": [
+      "e6da0df46fdf-water",
+      "f14f19114c80-water"
+     ],
+     "kcal": -8.1
+    }
+   ],
+   "profile": "profile-4"
+  },
+  {
+   "name": "I⁻",
+   "levels": [
+    {
+     "label": "HI + H₂O",
+     "molecules": [
+      "HI",
+      "water"
+     ],
+     "keys": [
+      "a83dd0ccbffe-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "I⁻ + H₃O⁺",
+     "molecules": [
+      "iodide",
+      "hydronium"
+     ],
+     "keys": [
+      "d585322da0d3-water",
+      "f14f19114c80-water"
+     ],
+     "kcal": -11.7
+    }
+   ],
+   "profile": "profile-5"
+  },
+  {
+   "name": "mesylate",
+   "levels": [
+    {
+     "label": "CH₃SO₃H + H₂O",
+     "molecules": [
+      "MsOH",
+      "water"
+     ],
+     "keys": [
+      "dd1bf5d24be9-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "CH₃SO₃⁻ + H₃O⁺",
+     "molecules": [
+      "mesylate",
+      "hydronium"
+     ],
+     "keys": [
+      "e41fad8142ed-water",
+      "f14f19114c80-water"
+     ],
+     "kcal": -2.3
+    }
+   ],
+   "profile": "profile-6"
+  },
+  {
+   "name": "tosylate",
+   "levels": [
+    {
+     "label": "TsOH + H₂O",
+     "molecules": [
+      "TsOH",
+      "water"
+     ],
+     "keys": [
+      "bd15fd0fff66-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "TsO⁻ + H₃O⁺",
+     "molecules": [
+      "tosylate",
+      "hydronium"
+     ],
+     "keys": [
+      "52a24e2034e1-water",
+      "f14f19114c80-water"
+     ],
+     "kcal": -4.0
+    }
+   ],
+   "profile": "profile-7"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

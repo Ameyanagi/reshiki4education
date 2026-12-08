@@ -1,0 +1,44 @@
+title = "Ring expansion: five ring to six"
+chapter = 7
+section = "7.11"
+section_title = "Evidence for the Mechanism of Electrophilic Additions: Carbocation Rearrangements"
+openstax = "7-11-evidence-for-the-mechanism-of-electrophilic-additions-carbocation-rearrangements"
+order = 3
+schemes = ["7-31-hcl-isopropenylmethylcyclopentane-ring-expansion"]
+question = "HCl and 1-isopropenyl-1-methylcyclopentane give 1-chloro-1,2,2-trimethylcyclohexane. The first cation is already tertiary, so what does the alkyl shift that widens the ring gain?"
+answer = """
+Here the first cation is already tertiary, so a shift cannot buy more substitution. The tertiary cation next to the five ring lies at 10.2 kcal/mol (with Cl⁻). After a ring C–C bond moves over, the tertiary cation in the six ring lies at 5.2, 5.0 kcal/mol lower.
+
+The gain is ring strain. The products show the same gap: 2-chloro-2-(1-methylcyclopentyl)propane at −16.5 kcal/mol and 1-chloro-1,2,2-trimethylcyclohexane at −21.5, again 5.0 kcal/mol apart. The ring-strain lesson for Section 4.3 puts the difference between cyclopentane and cyclohexane at about 8 kcal/mol at this level; with substituents on the ring the gain here is smaller, but it has the same source.
+
+Unlike the hydride shifts, where the products were about equal, here the rearranged product is also clearly lower, because the five-to-six change is permanent and carries into the product. The barrier of the alkyl shift is not calculated.
+"""
+book = "Section 7.11 shows alkyl shifts (3,3-dimethyl-1-butene + HCl) that turn a carbocation into a more stable one; Problem 7-31 applies one to a ring bond, and Section 4.3 gives cyclopentane about 6 kcal/mol of strain and cyclohexane none."
+
+[molecules]
+alkene = "CC(=C)C1(C)CCCC1"
+HCl = "Cl"
+chloride = "[Cl-]"
+cation_5 = "C[C+](C)C1(C)CCCC1"
+cation_6 = "CC1(C)CCCC[C+]1C"
+product_5 = "CC(C)(Cl)C1(C)CCCC1"
+product_6 = "CC1(C)CCCCC1(C)Cl"
+
+[[paths]]
+name = "no shift"
+note = "Cl⁻ captures the first tertiary cation, next to the five ring"
+levels = [
+  { label = "alkene + HCl", molecules = ["alkene", "HCl"] },
+  { label = "3° cation (5 ring) + Cl⁻", molecules = ["cation_5", "chloride"] },
+  { label = "2-chloro-2-(1-methylcyclopentyl)propane", molecules = ["product_5"] },
+]
+
+[[paths]]
+name = "ring expansion"
+note = "a ring C–C bond shifts: a tertiary cation in a six ring"
+levels = [
+  { label = "alkene + HCl", molecules = ["alkene", "HCl"] },
+  { label = "3° cation (5 ring) + Cl⁻", molecules = ["cation_5", "chloride"] },
+  { label = "3° cation (6 ring) + Cl⁻", molecules = ["cation_6", "chloride"] },
+  { label = "1-chloro-1,2,2-trimethylcyclohexane", molecules = ["product_6"] },
+]

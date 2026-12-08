@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(C)(C)Br",
+ "input_smiles": "CC(C)(C)Br",
+ "fragment": false,
+ "formula": "C4H9Br",
+ "charge": 0,
+ "atoms": 14,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -2731.8409497566,
+ "dipole_debye": 2.47,
+ "homo_ev": -10.4925,
+ "lumo_ev": -0.7863,
+ "gap_ev": 9.71,
+ "view": [
+  0.45755,
+  -0.654369,
+  0.129433,
+  -0.587959
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "2-bromo-2-methylpropane"
+}

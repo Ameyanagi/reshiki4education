@@ -1,0 +1,26 @@
+{
+ "smiles": "C[C](C)C",
+ "input_smiles": "C[C](C)C",
+ "fragment": false,
+ "formula": "C4H9",
+ "charge": 0,
+ "atoms": 13,
+ "level": "g-xTB, gas phase",
+ "unpaired": 1,
+ "energy_hartree": -157.75104354466123,
+ "dipole_debye": 0.39,
+ "homo_ev": -7.2686,
+ "lumo_ev": 8.4836,
+ "gap_ev": 6.32,
+ "view": [
+  0.400424,
+  -0.231747,
+  0.524516,
+  0.714729
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --uhf 1 input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 structure.xyz"
+ ],
+ "name": "2-methylpropan-2-yl"
+}

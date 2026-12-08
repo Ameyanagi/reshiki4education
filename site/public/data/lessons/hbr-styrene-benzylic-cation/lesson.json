@@ -1,0 +1,105 @@
+{
+ "title": "HBr + styrene: why the benzylic cation?",
+ "chapter": 7,
+ "section": "7.8",
+ "section_title": "Orientation of Electrophilic Additions: Markovnikov’s Rule",
+ "openstax": "7-8-orientation-of-electrophilic-additions-markovnikov-s-rule",
+ "order": 2,
+ "schemes": [
+  "6-27-hbr-styrene"
+ ],
+ "question": "HBr adds to styrene to give (1-bromoethyl)benzene, with Br next to the ring. How much more stable is the benzylic cation than the primary one, and does the product decide it?",
+ "answer": "The benzylic cation is very easy to form: benzylic cation + Br⁻ lies at −2.8 kcal/mol, below styrene + HBr. The primary cation the other orientation would need is not even a minimum. Started from three structures, it never stays primary: the H on the benzylic carbon slides over to the CH₂⁺ carbon during the optimization, and the benzylic cation forms. A primary cation next to a phenyl ring is simply not an intermediate at this level.\n\nThe two products are about equal: (1-bromoethyl)benzene at −23.0 kcal/mol and (2-bromoethyl)benzene at −22.6. So, as for 1-ethylcyclopentene, the orientation is decided by the cation formed in the first step, not by product stability.\n\nThe benzylic cation’s LUMO shows why it is so stable. It is 46 % on the cationic carbon, 17 % on the para carbon and 14 % on each ortho carbon, with almost nothing on the meta carbons. Those are exactly the carbons that carry the positive charge in the resonance forms you can draw with the ring.\n",
+ "book": "Problem 6-27 asks for the mechanism; Section 7.8 says H⁺ adds so that the more stable carbocation forms, and the scheme note credits resonance with the ring for the benzylic cation’s stability.",
+ "orbitals": [
+  {
+   "molecule": "benzylic",
+   "orbital": "LUMO",
+   "caption": "The benzylic cation’s empty p orbital: 46 % on the CH⁺ carbon, 17 % on the para carbon and 14 % on each ortho carbon"
+  }
+ ],
+ "id": "hbr-styrene-benzylic-cation",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "styrene": "5bdf773e4226-water",
+  "HBr": "753613a9a368-water",
+  "bromide": "e6da0df46fdf-water",
+  "benzylic": "1ecd0deeea71-water",
+  "product_M": "0756b9f8d601-water",
+  "product_anti": "67b2f9f0ae69-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "Markovnikov",
+   "note": "H⁺ to the CH₂ end: a benzylic cation",
+   "levels": [
+    {
+     "label": "styrene + HBr",
+     "molecules": [
+      "styrene",
+      "HBr"
+     ],
+     "keys": [
+      "5bdf773e4226-water",
+      "753613a9a368-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "benzylic cation + Br⁻",
+     "molecules": [
+      "benzylic",
+      "bromide"
+     ],
+     "keys": [
+      "1ecd0deeea71-water",
+      "e6da0df46fdf-water"
+     ],
+     "kcal": -2.8
+    },
+    {
+     "label": "(1-bromoethyl)benzene",
+     "molecules": [
+      "product_M"
+     ],
+     "keys": [
+      "0756b9f8d601-water"
+     ],
+     "kcal": -23.0
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "anti-Markovnikov",
+   "note": "H⁺ to the ring-bearing carbon; the primary cation is not a minimum",
+   "levels": [
+    {
+     "label": "styrene + HBr",
+     "molecules": [
+      "styrene",
+      "HBr"
+     ],
+     "keys": [
+      "5bdf773e4226-water",
+      "753613a9a368-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "(2-bromoethyl)benzene",
+     "molecules": [
+      "product_anti"
+     ],
+     "keys": [
+      "67b2f9f0ae69-water"
+     ],
+     "kcal": -22.6
+    }
+   ],
+   "profile": "profile-2"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

@@ -1,0 +1,91 @@
+title = "Substituents and carboxylic acid strength"
+chapter = 20
+section = "20.4"
+section_title = "Substituent Effects on Acidity"
+openstax = "20-4-substituent-effects-on-acidity"
+order = 1
+schemes = []
+question = "Electron-withdrawing groups make a carboxylic acid stronger and donating groups make it weaker. If each acid hands its proton to acetate, how much more (or less) willing is it than acetic acid itself?"
+answer = """
+Every acid in Section 20.4 lands in the book’s order. Measured against acetic acid, the proton transfer to acetate is −2.9 kcal/mol for chloroacetic acid, −9.0 for dichloroacetic, −13.8 for trichloroacetic and −14.8 for trifluoroacetic acid. Each electron-withdrawing halogen makes the acid stronger, and three fluorines do the most.
+
+The substituted benzoic acids follow Table 20.4 too. p-Methoxybenzoic acid is −2.3, benzoic acid −3.5 and p-nitrobenzoic acid −5.0 kcal/mol. So a donating OCH₃ makes benzoic acid 1.2 kcal/mol weaker and a withdrawing NO₂ makes it 1.5 kcal/mol stronger.
+
+The sizes are too large. From the pKa values, the halogenated acids should be about −2.6, −4.5, −5.6 and −6.2 kcal/mol, and benzoic acid only −0.8. The model is a continuum: it does not give acetate, whose charge sits on two small oxygens, the extra hydrogen bonds that real water gives it. Without them the calculation behaves partly like the gas phase, where substituent effects are much larger than in water. The direction of every effect is right; the gaps are exaggerated, most for the strongest acids.
+"""
+book = "Section 20.4 says any group that stabilizes the carboxylate anion raises acidity: halogens withdraw charge inductively (CF₃CO₂H, pKa 0.23, against 4.76 for acetic acid), and in Table 20.4 p-NO₂ makes benzoic acid stronger (3.41) and p-OCH₃ weaker (4.46) than benzoic acid itself (4.19)."
+zero = "each"
+
+[molecules]
+acetic_acid = "CC(=O)O"
+acetate = "CC(=O)[O-]"
+chloroacetic_acid = "OC(=O)CCl"
+chloroacetate = "[O-]C(=O)CCl"
+dichloroacetic_acid = "OC(=O)C(Cl)Cl"
+dichloroacetate = "[O-]C(=O)C(Cl)Cl"
+trichloroacetic_acid = "OC(=O)C(Cl)(Cl)Cl"
+trichloroacetate = "[O-]C(=O)C(Cl)(Cl)Cl"
+trifluoroacetic_acid = "OC(=O)C(F)(F)F"
+trifluoroacetate = "[O-]C(=O)C(F)(F)F"
+benzoic_acid = "OC(=O)c1ccccc1"
+benzoate = "[O-]C(=O)c1ccccc1"
+nitrobenzoic_acid = "OC(=O)c1ccc(cc1)[N+](=O)[O-]"
+nitrobenzoate = "[O-]C(=O)c1ccc(cc1)[N+](=O)[O-]"
+methoxybenzoic_acid = "COc1ccc(cc1)C(=O)O"
+methoxybenzoate = "COc1ccc(cc1)C(=O)[O-]"
+
+[[paths]]
+name = "ClCH₂CO₂H"
+note = "pKa 2.86"
+levels = [
+  { label = "acid + acetate", molecules = ["chloroacetic_acid", "acetate"] },
+  { label = "anion + acetic acid", molecules = ["chloroacetate", "acetic_acid"] },
+]
+
+[[paths]]
+name = "Cl₂CHCO₂H"
+note = "pKa 1.48"
+levels = [
+  { label = "acid + acetate", molecules = ["dichloroacetic_acid", "acetate"] },
+  { label = "anion + acetic acid", molecules = ["dichloroacetate", "acetic_acid"] },
+]
+
+[[paths]]
+name = "Cl₃CCO₂H"
+note = "pKa 0.64"
+levels = [
+  { label = "acid + acetate", molecules = ["trichloroacetic_acid", "acetate"] },
+  { label = "anion + acetic acid", molecules = ["trichloroacetate", "acetic_acid"] },
+]
+
+[[paths]]
+name = "F₃CCO₂H"
+note = "pKa 0.23"
+levels = [
+  { label = "acid + acetate", molecules = ["trifluoroacetic_acid", "acetate"] },
+  { label = "anion + acetic acid", molecules = ["trifluoroacetate", "acetic_acid"] },
+]
+
+[[paths]]
+name = "p-CH₃O benzoic"
+note = "pKa 4.46"
+levels = [
+  { label = "acid + acetate", molecules = ["methoxybenzoic_acid", "acetate"] },
+  { label = "anion + acetic acid", molecules = ["methoxybenzoate", "acetic_acid"] },
+]
+
+[[paths]]
+name = "benzoic"
+note = "pKa 4.19"
+levels = [
+  { label = "acid + acetate", molecules = ["benzoic_acid", "acetate"] },
+  { label = "anion + acetic acid", molecules = ["benzoate", "acetic_acid"] },
+]
+
+[[paths]]
+name = "p-NO₂ benzoic"
+note = "pKa 3.41"
+levels = [
+  { label = "acid + acetate", molecules = ["nitrobenzoic_acid", "acetate"] },
+  { label = "anion + acetic acid", molecules = ["nitrobenzoate", "acetic_acid"] },
+]

@@ -1,0 +1,25 @@
+{
+ "smiles": "CC[C+]1CCCCC1",
+ "input_smiles": "CC[C+]1CCCCC1",
+ "fragment": false,
+ "formula": "C8H15+",
+ "charge": 1,
+ "atoms": 23,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -313.63497451013234,
+ "dipole_debye": null,
+ "homo_ev": -14.6412,
+ "lumo_ev": -7.3724,
+ "gap_ev": 7.27,
+ "view": [
+  0.027676,
+  -0.06762,
+  0.549691,
+  -0.832167
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-ethylcyclohexylium"
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "[CH2-]C#N",
+ "input_smiles": "[CH2-]C#N",
+ "fragment": false,
+ "formula": "C2H2N-",
+ "charge": -1,
+ "atoms": 5,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -132.25046011445284,
+ "dipole_debye": null,
+ "homo_ev": -2.0148,
+ "lumo_ev": 8.9055,
+ "gap_ev": 10.92,
+ "view": [
+  0.965328,
+  -0.2546,
+  -0.052143,
+  0.024547
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "cyanomethanide"
+}

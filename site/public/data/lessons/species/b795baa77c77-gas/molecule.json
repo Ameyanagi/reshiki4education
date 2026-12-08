@@ -1,0 +1,26 @@
+{
+ "smiles": "[CH2]C=C",
+ "input_smiles": "C=C[CH2]",
+ "fragment": false,
+ "formula": "C3H5",
+ "charge": 0,
+ "atoms": 8,
+ "level": "g-xTB, gas phase",
+ "unpaired": 1,
+ "energy_hartree": -117.23515312741596,
+ "dipole_debye": 0.06,
+ "homo_ev": -8.5604,
+ "lumo_ev": 2.6242,
+ "gap_ev": 7.33,
+ "view": [
+  0.406376,
+  0.883679,
+  0.040567,
+  0.228744
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --uhf 1 input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 structure.xyz"
+ ],
+ "name": "prop-2-en-1-yl"
+}

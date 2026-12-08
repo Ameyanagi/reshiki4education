@@ -1,0 +1,49 @@
+title = "Enol to carbonyl: how far downhill?"
+chapter = 9
+section = "9.4"
+section_title = "Hydration of Alkynes"
+openstax = "9-4-hydration-of-alkynes"
+order = 1
+schemes = ["9-4-hydration-4-octyne", "9-6-hydroboration-phenylacetylene"]
+question = "Hydrating an alkyne gives an enol, but the product isolated is a ketone or an aldehyde. How much lower is the carbonyl form than the enol it comes from?"
+answer = """
+All three enols are downhill to the carbonyl, as the book says. (E)-4-Octen-4-ol → 4-octanone releases 11.0 kcal/mol, and 1-phenylethenol → acetophenone 11.9. In both, a C=C and an O–H become a C=O and a C–H, and the C=O bond is the much stronger one.
+
+The aldehyde path is different: (E)-2-phenylethenol → phenylacetaldehyde releases only 3.0 kcal/mol. In that enol the C=C is conjugated with the benzene ring, and in the aldehyde that conjugation is lost, because the CH₂ separates the ring from the C=O. For acetophenone the ring is conjugated in both forms, so the difference stays large.
+
+So the equilibrium lies on the carbonyl side in every case, though by different amounts. These are electronic energies in water (ALPB), not free energies, but tautomers have nearly the same entropy, so the comparison carries over well.
+"""
+book = "Section 9.4 says the enol from Hg²⁺ hydration or hydroboration–oxidation rearranges at once by keto–enol tautomerism, and that the equilibrium lies on the carbonyl side (Section 22.1)."
+zero = "each"
+
+[molecules]
+octenol = "CCC/C=C(/O)CCC"
+octanone = "CCCC(=O)CCCC"
+styrenol_2 = "O/C=C/c1ccccc1"
+phenylacetaldehyde = "O=CCc1ccccc1"
+styrenol_1 = "C=C(O)c1ccccc1"
+acetophenone = "CC(=O)c1ccccc1"
+
+[[paths]]
+name = "4-octanone"
+note = "Hg²⁺ hydration of 4-octyne"
+levels = [
+  { label = "(E)-4-octen-4-ol", molecules = ["octenol"] },
+  { label = "4-octanone", molecules = ["octanone"] },
+]
+
+[[paths]]
+name = "aldehyde"
+note = "hydroboration–oxidation of phenylacetylene: OH on the end carbon"
+levels = [
+  { label = "(E)-2-phenylethenol", molecules = ["styrenol_2"] },
+  { label = "phenylacetaldehyde", molecules = ["phenylacetaldehyde"] },
+]
+
+[[paths]]
+name = "methyl ketone"
+note = "Hg²⁺ hydration of phenylacetylene: OH on the inner carbon"
+levels = [
+  { label = "1-phenylethenol", molecules = ["styrenol_1"] },
+  { label = "acetophenone", molecules = ["acetophenone"] },
+]

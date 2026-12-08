@@ -1,0 +1,26 @@
+{
+ "smiles": "[H]",
+ "input_smiles": "[H]",
+ "fragment": false,
+ "formula": "H",
+ "charge": 0,
+ "atoms": 1,
+ "level": "g-xTB, gas phase",
+ "unpaired": 1,
+ "energy_hartree": -0.4962620803836329,
+ "dipole_debye": null,
+ "homo_ev": -11.6959,
+ "lumo_ev": null,
+ "gap_ev": null,
+ "view": [
+  1.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "commands": [
+  "reshiki --cli calculate --task energy --method gxtb --uhf 1 input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 structure.xyz"
+ ],
+ "name": null
+}

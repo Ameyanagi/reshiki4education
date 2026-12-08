@@ -38,21 +38,26 @@ def level_of(spec: dict) -> str | None:
     return None if spec.get("solvent") == "gas" else spec.get("solvent", "water")
 
 
-def key(smiles: str, solvent: str | None) -> str:
-    return f"{species.key(smiles)}-{solvent or 'gas'}"
+def key(smiles: str, solvent: str | None, uhf: int | None = None) -> str:
+    return f"{species.key(smiles)}-{solvent or 'gas'}" + ("" if uhf is None else f"-u{uhf}")
 
 
-def calculated(todo: dict[str, tuple[str, str | None]], force: bool) -> dict[str, dict]:
+def molecule(entry: str | dict) -> tuple[str, int | None]:
+    """A [molecules] entry: a SMILES, or {smiles, unpaired} to set the unpaired electrons (0: a singlet carbene)."""
+    return (entry, None) if isinstance(entry, str) else (entry["smiles"], entry.get("unpaired"))
+
+
+def calculated(todo: dict[str, tuple[str, str | None, int | None]], force: bool) -> dict[str, dict]:
     """Each molecule's numbers (species.calculate), from SPECIES/<key>/molecule.json when already done."""
     done: dict[str, dict] = {}
 
-    def one(item: tuple[str, tuple[str, str | None]]) -> tuple[str, dict]:
-        k, (smiles, solvent) = item
+    def one(item: tuple[str, tuple[str, str | None, int | None]]) -> tuple[str, dict]:
+        k, (smiles, solvent, uhf) = item
         saved = SPECIES / k / "molecule.json"
         if saved.exists() and not force:
             return k, json.loads(saved.read_text())
         try:
-            s = species.calculate(k, smiles, solvent, SPECIES, WORK / "species")
+            s = species.calculate(k, smiles, solvent, SPECIES, WORK / "species", uhf)
         except RuntimeError as err:
             print(f"  ! {smiles}: {str(err)[-300:]}", flush=True)
             return k, {"input_smiles": smiles, "error": str(err).splitlines()[0][:200]}
@@ -72,7 +77,7 @@ def unbalanced(spec: dict) -> list[str]:
     def content(parts: list[str]) -> tuple:
         atoms, charge = Counter(), 0
         for n in parts:
-            mol = Chem.AddHs(Chem.MolFromSmiles(spec["molecules"][n]))
+            mol = Chem.AddHs(Chem.MolFromSmiles(molecule(spec["molecules"][n])[0]))
             atoms += Counter(a.GetSymbol() for a in mol.GetAtoms())
             charge += Chem.GetFormalCharge(mol)
         return tuple(sorted(atoms.items())), charge
@@ -105,13 +110,14 @@ def profile(mcp: build.Mcp, levels: list[dict], mols: dict[str, dict], out, stem
     for i, lv in enumerate(levels):
         atoms = side_by_side(lv["keys"])
         charge = sum(mols[k]["charge"] for k in lv["keys"])
+        multiplicity = 1 + sum(mols[k].get("unpaired", 0) for k in lv["keys"])
         kind = "reactant" if i == 0 else "product" if i == last else "intermediate"
         states.append(
             {
                 "kind": kind,
                 "label": lv["label"],
                 "energy_kcal": lv["kcal"],
-                "geometry": drawings.model(atoms, charge, [], [], False),
+                "geometry": drawings.model(atoms, charge, [], [], False, multiplicity),
             }
         )
     steps = [{"from": i, "to": i + 1, "transition": None} for i in range(last)]
@@ -135,10 +141,11 @@ def main() -> None:
             "Levels that do not hold the same atoms and charge cannot share an energy scale:\n" + "\n".join(problems)
         )
 
-    todo: dict[str, tuple[str, str | None]] = {}
+    todo: dict[str, tuple[str, str | None, int | None]] = {}
     for spec in chosen.values():
-        for smiles in spec["molecules"].values():
-            todo[key(smiles, level_of(spec))] = (smiles, level_of(spec))
+        for entry in spec["molecules"].values():
+            smiles, uhf = molecule(entry)
+            todo[key(smiles, level_of(spec), uhf)] = (smiles, level_of(spec), uhf)
     print(f"{len(chosen)} lessons, {len(todo)} molecules", flush=True)
     mols = calculated(todo, force)
 
@@ -159,7 +166,7 @@ def main() -> None:
             shutil.rmtree(out, ignore_errors=True)
             out.mkdir(parents=True)
             solvent = level_of(spec)
-            names = {n: key(smi, solvent) for n, smi in spec["molecules"].items()}
+            names = {n: key(*molecule(e)[:1], solvent, molecule(e)[1]) for n, e in spec["molecules"].items()}
             failed = [n for n, k in names.items() if "error" in mols[k]]
             hartree = {n: mols[k].get("energy_hartree", 0.0) for n, k in names.items()}
             paths: list[dict] = []

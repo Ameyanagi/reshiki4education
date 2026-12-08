@@ -1,0 +1,25 @@
+{
+ "smiles": "c1ccccc1",
+ "input_smiles": "c1ccccc1",
+ "fragment": false,
+ "formula": "C6H6",
+ "charge": 0,
+ "atoms": 12,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -232.2285678042675,
+ "dipole_debye": 0.0,
+ "homo_ev": -9.9706,
+ "lumo_ev": 0.8882,
+ "gap_ev": 10.86,
+ "view": [
+  0.207166,
+  -0.149277,
+  0.530731,
+  0.808161
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "benzene"
+}

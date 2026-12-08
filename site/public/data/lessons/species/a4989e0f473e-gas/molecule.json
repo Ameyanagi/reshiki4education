@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(C)C",
+ "input_smiles": "CC(C)C",
+ "fragment": false,
+ "formula": "C4H10",
+ "charge": 0,
+ "atoms": 14,
+ "level": "g-xTB, gas phase",
+ "energy_hartree": -158.41177825426564,
+ "dipole_debye": 0.02,
+ "homo_ev": -10.2963,
+ "lumo_ev": 7.8846,
+ "gap_ev": 18.18,
+ "view": [
+  0.540371,
+  0.800241,
+  -0.203538,
+  0.161818
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "2-methylpropane"
+}

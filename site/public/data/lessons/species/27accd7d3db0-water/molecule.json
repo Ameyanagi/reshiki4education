@@ -1,0 +1,25 @@
+{
+ "smiles": "O=C1CCC[C@@H]1C1(O)CCCC1",
+ "input_smiles": "O=C1CCC[C@@H]1C1(O)CCCC1",
+ "fragment": false,
+ "formula": "C10H16O2",
+ "charge": 0,
+ "atoms": 28,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -541.1571547178627,
+ "dipole_debye": 3.05,
+ "homo_ev": -9.6019,
+ "lumo_ev": -0.0653,
+ "gap_ev": 9.54,
+ "view": [
+  0.079398,
+  0.129777,
+  0.742722,
+  -0.652087
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(1R)-1'-hydroxy[1,1'-bi(cyclopentan)]-2-one"
+}

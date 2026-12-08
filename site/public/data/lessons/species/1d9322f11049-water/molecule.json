@@ -1,0 +1,25 @@
+{
+ "smiles": "N#CC1(O)C=CCCC1",
+ "input_smiles": "N#CC1(O)C=CCCC1",
+ "fragment": false,
+ "formula": "C7H9NO",
+ "charge": 0,
+ "atoms": 18,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -402.1251443267564,
+ "dipole_debye": 4.16,
+ "homo_ev": -10.2343,
+ "lumo_ev": 0.5504,
+ "gap_ev": 10.78,
+ "view": [
+  0.117743,
+  -0.104278,
+  0.705304,
+  0.691238
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-hydroxycyclohex-2-ene-1-carbonitrile"
+}

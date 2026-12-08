@@ -1,0 +1,69 @@
+{
+ "title": "Cyclooctatetraene: 8 π electrons, then 10",
+ "chapter": 15,
+ "section": "15.4",
+ "section_title": "Aromatic Ions",
+ "openstax": "15-4-aromatic-ions",
+ "order": 2,
+ "schemes": [
+  "15-7-cyclooctatetraene-dianion"
+ ],
+ "question": "Cyclooctatetraene, with 8 π electrons, is a nonplanar tub. What changes when it takes two more electrons from potassium?",
+ "answer": "This lesson has no energy to compare, because the two species differ by two electrons; it is about shape and orbitals. Cyclooctatetraene comes out as a tub: alternating C=C (1.32 Å) and C–C (1.47 Å) bonds, with a C=C–C=C dihedral of 58°, so its π bonds are not conjugated around the ring. With 8 π electrons (4n, n = 2) it has no reason to be flat.\n\nThe dianion comes out planar, with all eight C–C bonds 1.403 Å, between a single and a double bond, as in benzene (1.39 Å). Its 10 π electrons (4n + 2, n = 2) fill a pair of equal-energy orbitals that were empty in the neutral molecule; the HOMO shown below spreads over all eight carbons. That is the Hückel picture of Section 15.4: two extra electrons complete an aromatic set.\n\nOne caution about the numbers on the orbital diagram: g-xTB gives the dianion’s filled orbitals positive energies (the HOMO at +2.8 eV), as for a doubly charged ion without its potassium counter-ions. Compare shapes and the filling pattern, not those absolute values.\n",
+ "book": "Section 15.3 shows cyclooctatetraene as a nonaromatic tub with 4n π electrons, and Section 15.4 (Problem 15-7) has it take up two electrons to give a planar, aromatic dianion with 10 π electrons.",
+ "zero": "each",
+ "orbitals": [
+  {
+   "molecule": "COT",
+   "orbital": "LUMO",
+   "caption": "The tub’s LUMO: the empty orbital that the two extra electrons go into"
+  },
+  {
+   "molecule": "dianion",
+   "orbital": "HOMO",
+   "caption": "The dianion’s HOMO, one of a filled pair of equal energy, over all eight carbons of the flat ring"
+  }
+ ],
+ "id": "cyclooctatetraene-dianion",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "COT": "d41a566644ec-water",
+  "dianion": "bee72c6d1acf-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "COT (8 π)",
+   "levels": [
+    {
+     "label": "cyclooctatetraene",
+     "molecules": [
+      "COT"
+     ],
+     "keys": [
+      "d41a566644ec-water"
+     ],
+     "kcal": 0.0
+    }
+   ],
+   "profile": null
+  },
+  {
+   "name": "COT²⁻ (10 π)",
+   "levels": [
+    {
+     "label": "cyclooctatetraene dianion",
+     "molecules": [
+      "dianion"
+     ],
+     "keys": [
+      "bee72c6d1acf-water"
+     ],
+     "kcal": 0.0
+    }
+   ],
+   "profile": null
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

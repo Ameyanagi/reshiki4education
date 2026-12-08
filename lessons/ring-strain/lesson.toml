@@ -1,0 +1,55 @@
+title = "Ring strain: how much does each CH₂ pay?"
+chapter = 4
+section = "4.3"
+section_title = "Stability of Cycloalkanes: Ring Strain"
+openstax = "4-3-stability-of-cycloalkanes-ring-strain"
+order = 1
+schemes = []
+question = "Cyclopropane, cyclobutane, cyclopentane and cyclohexane are all (CH₂)ₙ. Moved from a strain-free open chain into each ring, how much energy does a CH₂ group gain?"
+answer = """
+Each path takes n CH₂ groups out of n propanes (a strain-free chain, like the book’s acyclic reference) and closes them into a ring, leaving n ethanes. Its energy is the ring’s strain. Cyclopropane costs 28.2 kcal/mol, cyclobutane 28.5, cyclopentane 9.0 and cyclohexane 1.1, close to the book’s 27.5, 26.4, 6.2 and 0 in Figure 4.4.
+
+Per CH₂ the order is clearer: 9.4 kcal/mol in cyclopropane, 7.1 in cyclobutane, 1.8 in cyclopentane and 0.2 in cyclohexane. Taking two cyclopropanes instead of one cyclohexane (the same six CH₂ groups) costs about 55 kcal/mol. Cyclohexane, with nearly tetrahedral angles and no eclipsed bonds in its chair, is strain-free within the 2 kcal/mol this level can resolve.
+
+The calculated values run 1 to 3 kcal/mol above the book’s for cyclobutane and cyclopentane. Part of that is method (g-xTB), and part is that these are electronic energies of single structures, while the book’s values come from heats of combustion. The order, and the big step between the small rings and the rest, are the same.
+"""
+book = "Section 4.3 measures strain as the heat of combustion per CH₂ minus that of a strain-free acyclic alkane (Figure 4.4: cyclopropane 27.5, cyclobutane 26.4, cyclopentane 6.2, cyclohexane 0 kcal/mol), and Section 4.4 traces it to angle and torsional strain."
+solvent = "gas"
+zero = "each"
+
+[molecules]
+ethane = "CC"
+propane = "CCC"
+cyclopropane = "C1CC1"
+cyclobutane = "C1CCC1"
+cyclopentane = "C1CCCC1"
+cyclohexane = "C1CCCCC1"
+
+[[paths]]
+name = "cyclopropane"
+note = "three CH₂ taken out of three propanes and closed into a ring"
+levels = [
+  { label = "3 propane", molecules = ["propane", "propane", "propane"] },
+  { label = "cyclopropane + 3 ethane", molecules = ["cyclopropane", "ethane", "ethane", "ethane"] },
+]
+
+[[paths]]
+name = "cyclobutane"
+levels = [
+  { label = "4 propane", molecules = ["propane", "propane", "propane", "propane"] },
+  { label = "cyclobutane + 4 ethane", molecules = ["cyclobutane", "ethane", "ethane", "ethane", "ethane"] },
+]
+
+[[paths]]
+name = "cyclopentane"
+levels = [
+  { label = "5 propane", molecules = ["propane", "propane", "propane", "propane", "propane"] },
+  { label = "cyclopentane + 5 ethane", molecules = ["cyclopentane", "ethane", "ethane", "ethane", "ethane", "ethane"] },
+]
+
+[[paths]]
+name = "cyclohexane"
+levels = [
+  { label = "6 propane", molecules = ["propane", "propane", "propane", "propane", "propane", "propane"] },
+  { label = "cyclohexane + 6 ethane", molecules = ["cyclohexane", "ethane", "ethane", "ethane", "ethane", "ethane", "ethane"] },
+]

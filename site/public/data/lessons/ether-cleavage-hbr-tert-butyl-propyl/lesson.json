@@ -1,0 +1,130 @@
+{
+ "title": "HBr cleaves an ether: which C–O bond breaks?",
+ "chapter": 18,
+ "section": "18.3",
+ "section_title": "Reactions of Ethers: Acidic Cleavage",
+ "openstax": "18-3-reactions-of-ethers-acidic-cleavage",
+ "order": 1,
+ "schemes": [
+  "we18-2-hbr-tert-butyl-propyl-ether"
+ ],
+ "question": "Protonated tert-butyl propyl ether can lose a cation from either side of the oxygen. How much easier is it to break the tert-butyl–O bond than the propyl–O bond?",
+ "answer": "Only the tertiary side can leave as a cation. Protonating the ether with HBr releases 9.7 kcal/mol. Breaking the tert-butyl–O bond from there gives (CH₃)₃C⁺ + 1-propanol + Br⁻ at +7.1 kcal/mol, 16.8 above the protonated ether, an ordinary SN1 ionization. Breaking the propyl–O bond the same way is not possible: the primary propyl cation is not a minimum, and on optimization it rearranges. So on the propyl side Br⁻ would have to push the propyl group off directly by SN2.\n\nProduct stability is not the reason. tert-Butyl bromide + 1-propanol lies at −13.2 kcal/mol and 1-bromopropane + tert-butyl alcohol at −15.0, about equal, with the observed pair even slightly higher. The protonated ether already leans the right way: its tert-butyl–O bond is 1.51 Å and its propyl–O bond 1.48 Å (1.43 and 1.41 Å in the neutral ether).\n\nSo the outcome follows the mechanism of Section 18.3: a tertiary group leaves as a stable carbocation (SN1), and the primary group stays on oxygen as 1-propanol. With two primary or secondary groups, Br⁻ would attack the less hindered side by SN2 instead.\n",
+ "book": "Section 18.3 (Worked Example 18.2) says ethers with tertiary groups cleave by SN1 because they give stable carbocations, so HBr gives tert-butyl bromide and 1-propanol, while primary and secondary groups react by SN2 at the less hindered side.",
+ "id": "ether-cleavage-hbr-tert-butyl-propyl",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "ether": "7776d6f30528-water",
+  "HBr": "753613a9a368-water",
+  "bromide": "e6da0df46fdf-water",
+  "protonated": "b675b4e74df1-water",
+  "tert_butyl": "99bbf5f25e79-water",
+  "propanol": "462b618a7419-water",
+  "tBuBr": "205589a18857-water",
+  "tBuOH": "baf10c626307-water",
+  "PrBr": "3ce6173f5159-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "t-Bu–O breaks",
+   "levels": [
+    {
+     "label": "ether + HBr",
+     "molecules": [
+      "ether",
+      "HBr"
+     ],
+     "keys": [
+      "7776d6f30528-water",
+      "753613a9a368-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "protonated ether + Br⁻",
+     "molecules": [
+      "protonated",
+      "bromide"
+     ],
+     "keys": [
+      "b675b4e74df1-water",
+      "e6da0df46fdf-water"
+     ],
+     "kcal": -9.7
+    },
+    {
+     "label": "(CH₃)₃C⁺ + 1-propanol + Br⁻",
+     "molecules": [
+      "tert_butyl",
+      "propanol",
+      "bromide"
+     ],
+     "keys": [
+      "99bbf5f25e79-water",
+      "462b618a7419-water",
+      "e6da0df46fdf-water"
+     ],
+     "kcal": 7.1
+    },
+    {
+     "label": "tert-butyl bromide + 1-propanol",
+     "molecules": [
+      "tBuBr",
+      "propanol"
+     ],
+     "keys": [
+      "205589a18857-water",
+      "462b618a7419-water"
+     ],
+     "kcal": -13.2
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "propyl–O breaks",
+   "note": "No propyl cation: Br⁻ must push the propyl group off (SN2)",
+   "levels": [
+    {
+     "label": "ether + HBr",
+     "molecules": [
+      "ether",
+      "HBr"
+     ],
+     "keys": [
+      "7776d6f30528-water",
+      "753613a9a368-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "protonated ether + Br⁻",
+     "molecules": [
+      "protonated",
+      "bromide"
+     ],
+     "keys": [
+      "b675b4e74df1-water",
+      "e6da0df46fdf-water"
+     ],
+     "kcal": -9.7
+    },
+    {
+     "label": "1-bromopropane + tert-butyl alcohol",
+     "molecules": [
+      "PrBr",
+      "tBuOH"
+     ],
+     "keys": [
+      "3ce6173f5159-water",
+      "baf10c626307-water"
+     ],
+     "kcal": -15.0
+    }
+   ],
+   "profile": "profile-2"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

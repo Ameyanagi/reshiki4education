@@ -1,0 +1,25 @@
+{
+ "smiles": "ClCc1ccccc1",
+ "input_smiles": "ClCc1ccccc1",
+ "fragment": false,
+ "formula": "C7H7Cl",
+ "charge": 0,
+ "atoms": 15,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -731.1404246147184,
+ "dipole_debye": 1.96,
+ "homo_ev": -10.0625,
+ "lumo_ev": -0.0784,
+ "gap_ev": 9.98,
+ "view": [
+  0.048308,
+  -0.045675,
+  0.86076,
+  -0.504651
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(chloromethyl)benzene"
+}

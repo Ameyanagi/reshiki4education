@@ -1,0 +1,25 @@
+{
+ "smiles": "C=C(C)O",
+ "input_smiles": "C=C(C)O",
+ "fragment": false,
+ "formula": "C3H6O",
+ "charge": 0,
+ "atoms": 10,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -193.13754231697325,
+ "dipole_debye": 0.87,
+ "homo_ev": -9.4344,
+ "lumo_ev": 1.9189,
+ "gap_ev": 11.35,
+ "view": [
+  0.977428,
+  -0.124787,
+  -0.170366,
+  -0.006143
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "prop-1-en-2-ol"
+}

@@ -1,0 +1,48 @@
+title = "Hofmann elimination: the less stable alkene"
+chapter = 24
+section = "24.7"
+section_title = "Reactions of Amines"
+openstax = "24-7-reactions-of-amines"
+order = 1
+schemes = ["24-62-hofmann-elimination-hexene", "we-24-3-hofmann-elimination-ethylene"]
+question = "(1-Methylbutyl)trimethylammonium hydroxide gives 1-pentene, not 2-pentene. Is 1-pentene the more stable product?"
+answer = """
+1-Pentene is not the more stable product. With trimethylamine and water as the other products, 1-pentene is at −14.3 kcal/mol, (Z)-2-pentene at −15.1 and (E)-2-pentene at −16.0. The Hofmann product lies 1.7 kcal/mol above the Zaitsev product, the usual gap between a monosubstituted and a disubstituted alkene (Section 7.6). If product stability decided, 2-pentene would win.
+
+So the selectivity has to come from the transition state, as Section 24.7 says. In the E2 step, hydroxide must reach a β hydrogen anti to the large −N(CH₃)₃⁺ group. The three hydrogens of the terminal CH₃ are exposed. The two on the CH₂ are harder to reach: setting one of them anti to the leaving group crowds the ethyl group on that carbon against the −N(CH₃)₃⁺ group. The less hindered path has the lower barrier, so it wins even though its alkene is less stable. That is kinetic control, and this lesson calculates only the minima. A transition-state search would be needed to put a number on the barrier difference.
+
+The whole reaction is strongly downhill (−14 to −16 kcal/mol): a neutral amine leaves a charged ammonium ion and hydroxide is neutralized. Hydroxide is too high in energy in this continuum model of water, so these overall values are too large. The gaps between the three alkenes do not depend on that.
+"""
+book = "Section 24.7 says the Hofmann elimination is an E2 reaction that, unlike other E2 reactions, gives the less substituted alkene, probably for steric reasons: the bulky trialkylamine leaving group makes the base take a proton from the most accessible position."
+
+[molecules]
+ammonium = "CCC[C@@H](C)[N+](C)(C)C"
+hydroxide = "[OH-]"
+trimethylamine = "CN(C)C"
+water = "O"
+pent_1_ene = "C=CCCC"
+pent_2_ene_E = "C/C=C/CC"
+pent_2_ene_Z = "C/C=C\\CC"
+
+[[paths]]
+name = "1-pentene"
+note = "H from the CH₃: Hofmann product"
+levels = [
+  { label = "R–NMe₃⁺ + OH⁻", molecules = ["ammonium", "hydroxide"] },
+  { label = "1-pentene + NMe₃ + H₂O", molecules = ["pent_1_ene", "trimethylamine", "water"] },
+]
+
+[[paths]]
+name = "(E)-2-pentene"
+note = "H from the CH₂: Zaitsev product"
+levels = [
+  { label = "R–NMe₃⁺ + OH⁻", molecules = ["ammonium", "hydroxide"] },
+  { label = "(E)-2-pentene + NMe₃ + H₂O", molecules = ["pent_2_ene_E", "trimethylamine", "water"] },
+]
+
+[[paths]]
+name = "(Z)-2-pentene"
+levels = [
+  { label = "R–NMe₃⁺ + OH⁻", molecules = ["ammonium", "hydroxide"] },
+  { label = "(Z)-2-pentene + NMe₃ + H₂O", molecules = ["pent_2_ene_Z", "trimethylamine", "water"] },
+]

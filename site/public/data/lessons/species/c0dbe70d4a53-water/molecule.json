@@ -1,0 +1,25 @@
+{
+ "smiles": "O=C1CCCCC2=C1CCC2",
+ "input_smiles": "O=C1CCCCC2=C1CCC2",
+ "fragment": false,
+ "formula": "C10H14O",
+ "charge": 0,
+ "atoms": 25,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -464.69678405380495,
+ "dipole_debye": 4.16,
+ "homo_ev": -9.2326,
+ "lumo_ev": -0.6186,
+ "gap_ev": 8.61,
+ "view": [
+  0.08523,
+  0.005919,
+  0.851042,
+  -0.518101
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "2,3,5,6,7,8-hexahydroazulen-4(1H)-one"
+}

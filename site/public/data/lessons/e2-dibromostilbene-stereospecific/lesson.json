@@ -1,0 +1,94 @@
+{
+ "title": "E2 stereospecificity: Z or E bromostilbene?",
+ "chapter": 11,
+ "section": "11.8",
+ "section_title": "The E2 Reaction and the Deuterium Isotope Effect",
+ "openstax": "11-8-the-e2-reaction-and-the-deuterium-isotope-effect",
+ "order": 1,
+ "schemes": [
+  "11-4-e2-1s-2s-dibromo-diphenylethane"
+ ],
+ "question": "(1S,2S)-1,2-Dibromo-1,2-diphenylethane gives only (Z)-1-bromo-1,2-diphenylethylene on E2 elimination. Is the Z alkene simply the more stable one?",
+ "answer": "No: the two alkenes are about equally stable. (Z)-1-Bromo-1,2-diphenylethylene + H₂O + Br⁻ lies at −44.6 kcal/mol and the (E) isomer at −45.2; the E isomer, which does not form, is even 0.6 kcal/mol lower. A difference that small cannot explain why the reaction gives only one of the two.\n\nBoth alkenes are crowded. In the Z isomer the two phenyls are on opposite sides but the Br sits next to a phenyl; in the E isomer the two phenyls sit next to each other. Each isomer twists its phenyl rings out of the double-bond plane (by 39–57° here) to relieve the crowding, so neither has a clear advantage.\n\nThe product is fixed by the mechanism, not by stability. E2 needs the H and the Br that leave to be anti periplanar. In the (1S,2S) isomer, that conformation puts the remaining Br and the phenyl on the other carbon on the same side, so only the Z alkene can form; the meso isomer gives only the E alkene for the same reason (Section 11.8). The reaction is stereospecific: each stereoisomer of the reactant gives one stereoisomer of the product, whichever is more stable.\n",
+ "book": "Section 11.8 (Worked Example 11.4) derives the product from anti-periplanar geometry: H and Br leave from opposite sides, so the configuration of the starting material fixes the alkene geometry.",
+ "id": "e2-dibromostilbene-stereospecific",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "substrate": "02a54cb0fa37-water",
+  "hydroxide": "dd4c3d37c6d9-water",
+  "water": "c4694f2e93d5-water",
+  "bromide": "e6da0df46fdf-water",
+  "Z": "d372083d58de-water",
+  "E": "d68c75c19be9-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "Z (observed)",
+   "note": "Anti-periplanar H and Br in the (S,S) isomer",
+   "levels": [
+    {
+     "label": "(1S,2S)-dibromide + HO⁻",
+     "molecules": [
+      "substrate",
+      "hydroxide"
+     ],
+     "keys": [
+      "02a54cb0fa37-water",
+      "dd4c3d37c6d9-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "(Z)-alkene + H₂O + Br⁻",
+     "molecules": [
+      "Z",
+      "water",
+      "bromide"
+     ],
+     "keys": [
+      "d372083d58de-water",
+      "c4694f2e93d5-water",
+      "e6da0df46fdf-water"
+     ],
+     "kcal": -44.6
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "E (not formed)",
+   "note": "Would need syn-periplanar H and Br",
+   "levels": [
+    {
+     "label": "(1S,2S)-dibromide + HO⁻",
+     "molecules": [
+      "substrate",
+      "hydroxide"
+     ],
+     "keys": [
+      "02a54cb0fa37-water",
+      "dd4c3d37c6d9-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "(E)-alkene + H₂O + Br⁻",
+     "molecules": [
+      "E",
+      "water",
+      "bromide"
+     ],
+     "keys": [
+      "d68c75c19be9-water",
+      "c4694f2e93d5-water",
+      "e6da0df46fdf-water"
+     ],
+     "kcal": -45.2
+    }
+   ],
+   "profile": "profile-2"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

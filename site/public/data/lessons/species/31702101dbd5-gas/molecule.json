@@ -1,0 +1,26 @@
+{
+ "smiles": "C[CH]C",
+ "input_smiles": "C[CH]C",
+ "fragment": false,
+ "formula": "C3H7",
+ "charge": 0,
+ "atoms": 10,
+ "level": "g-xTB, gas phase",
+ "unpaired": 1,
+ "energy_hartree": -118.4382810189417,
+ "dipole_debye": 0.36,
+ "homo_ev": -7.6947,
+ "lumo_ev": 8.3936,
+ "gap_ev": 6.93,
+ "view": [
+  0.065601,
+  -0.014263,
+  0.512847,
+  0.855851
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --uhf 1 input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 structure.xyz"
+ ],
+ "name": "propan-2-yl"
+}

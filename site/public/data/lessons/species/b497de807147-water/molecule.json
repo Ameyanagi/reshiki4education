@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(=O)OC(C)=O",
+ "input_smiles": "CC(=O)OC(C)=O",
+ "fragment": false,
+ "formula": "C4H6O3",
+ "charge": 0,
+ "atoms": 13,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -381.77555942246704,
+ "dipole_debye": 5.06,
+ "homo_ev": -10.3469,
+ "lumo_ev": -0.2909,
+ "gap_ev": 10.06,
+ "view": [
+  0.724891,
+  0.680954,
+  0.052581,
+  0.089837
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "acetic anhydride"
+}

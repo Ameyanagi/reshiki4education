@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(=O)Cl",
+ "input_smiles": "CC(Cl)=O",
+ "fragment": false,
+ "formula": "C2H3ClO",
+ "charge": 0,
+ "atoms": 7,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -613.4574364507564,
+ "dipole_debye": 3.09,
+ "homo_ev": -11.0424,
+ "lumo_ev": -0.6413,
+ "gap_ev": 10.4,
+ "view": [
+  0.484637,
+  0.847173,
+  -0.161723,
+  0.145846
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "acetyl chloride"
+}

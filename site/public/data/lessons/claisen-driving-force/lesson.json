@@ -1,0 +1,150 @@
+{
+ "title": "What drives the Claisen condensation?",
+ "chapter": 23,
+ "section": "23.7",
+ "section_title": "The Claisen Condensation Reaction",
+ "openstax": "23-7-the-claisen-condensation-reaction",
+ "order": 1,
+ "schemes": [
+  "we-23-3-ethyl-propanoate-claisen",
+  "23-11-ethyl-phenylacetate-claisen"
+ ],
+ "question": "Ethoxide barely deprotonates ethyl acetate, and an ester enolate adding to a second ester is a reversible step. What pulls the Claisen condensation to completion?",
+ "answer": "The calculation backs Section 23.7’s argument. Ethoxide taking an α proton from ethyl acetate is uphill (+2.8 kcal/mol), so only a little ester enolate is present at any time. Joining two esters into ethyl acetoacetate + ethanol is uphill too, at +9.8 kcal/mol. On its own the condensation would go backward.\n\nWhat saves it is the product’s acidity. Ethoxide deprotonates ethyl acetoacetate with −21.4 kcal/mol, 24.2 kcal/mol more easily than it deprotonates ethyl acetate. Adding that last step turns the whole sequence, two esters + ethoxide → β-keto ester enolate + two ethanols, into −11.7 kcal/mol. That is why a full equivalent of base is needed. An ester with only one α hydrogen gives a product with no hydrogen left between the two carbonyls, so it loses this last step.\n\nThe HOMOs show the difference between the two anions. The β-keto ester enolate’s HOMO is 49 % on the central carbon and is shared by both carbonyl oxygens (25 % on the ketone O and 15 % on the ester C=O). The simple ester enolate has one carbonyl to share with: 57 % on carbon and 30 % on its oxygen. The sizes are again too large for a continuum model of water and ethoxide (experimentally ethyl acetate, pKa 25, is far less acidic than ethanol, pKa 16), but the direction and the order are clear.\n",
+ "book": "Section 23.7 says that when the starting ester has more than one α hydrogen, the β-keto ester product has a highly acidic, doubly activated hydrogen; removing it takes a full equivalent of base and drives the reversible condensation completely to the product side.",
+ "zero": "each",
+ "orbitals": [
+  {
+   "molecule": "acetoacetate_enolate",
+   "orbital": "HOMO",
+   "caption": "The β-keto ester enolate’s HOMO: the charge spread over two carbonyl oxygens and the central carbon"
+  },
+  {
+   "molecule": "ester_enolate",
+   "orbital": "HOMO",
+   "caption": "The simple ester enolate’s HOMO: only one carbonyl to share the charge"
+  }
+ ],
+ "id": "claisen-driving-force",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "ethoxide": "0fec382c819d-water",
+  "ethanol": "ab1de819ede9-water",
+  "ethyl_acetate": "aa776d017a74-water",
+  "ester_enolate": "ae591c39022b-water",
+  "acetoacetate": "9db88c05897a-water",
+  "acetoacetate_enolate": "de331a913068-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "ester α-H",
+   "levels": [
+    {
+     "label": "ethyl acetate + EtO⁻",
+     "molecules": [
+      "ethyl_acetate",
+      "ethoxide"
+     ],
+     "keys": [
+      "aa776d017a74-water",
+      "0fec382c819d-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "ester enolate + EtOH",
+     "molecules": [
+      "ester_enolate",
+      "ethanol"
+     ],
+     "keys": [
+      "ae591c39022b-water",
+      "ab1de819ede9-water"
+     ],
+     "kcal": 2.8
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "β-keto ester α-H",
+   "levels": [
+    {
+     "label": "ethyl acetoacetate + EtO⁻",
+     "molecules": [
+      "acetoacetate",
+      "ethoxide"
+     ],
+     "keys": [
+      "9db88c05897a-water",
+      "0fec382c819d-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "enolate + EtOH",
+     "molecules": [
+      "acetoacetate_enolate",
+      "ethanol"
+     ],
+     "keys": [
+      "de331a913068-water",
+      "ab1de819ede9-water"
+     ],
+     "kcal": -21.4
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "Claisen overall",
+   "levels": [
+    {
+     "label": "2 ethyl acetate + EtO⁻",
+     "molecules": [
+      "ethyl_acetate",
+      "ethyl_acetate",
+      "ethoxide"
+     ],
+     "keys": [
+      "aa776d017a74-water",
+      "aa776d017a74-water",
+      "0fec382c819d-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "ethyl acetoacetate + EtOH + EtO⁻",
+     "molecules": [
+      "acetoacetate",
+      "ethanol",
+      "ethoxide"
+     ],
+     "keys": [
+      "9db88c05897a-water",
+      "ab1de819ede9-water",
+      "0fec382c819d-water"
+     ],
+     "kcal": 9.8
+    },
+    {
+     "label": "β-keto ester enolate + 2 EtOH",
+     "molecules": [
+      "acetoacetate_enolate",
+      "ethanol",
+      "ethanol"
+     ],
+     "keys": [
+      "de331a913068-water",
+      "ab1de819ede9-water",
+      "ab1de819ede9-water"
+     ],
+     "kcal": -11.7
+    }
+   ],
+   "profile": "profile-3"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "CCC(C)=O",
+ "input_smiles": "CCC(C)=O",
+ "fragment": false,
+ "formula": "C4H8O",
+ "charge": 0,
+ "atoms": 13,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -232.45845558935483,
+ "dipole_debye": 3.57,
+ "homo_ev": -9.6756,
+ "lumo_ev": 0.0568,
+ "gap_ev": 9.73,
+ "view": [
+  0.477095,
+  0.878449,
+  0.010653,
+  -0.024388
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "butan-2-one"
+}

@@ -1,0 +1,85 @@
+{
+ "title": "Nitration of benzoic acid: ortho, meta or para?",
+ "chapter": 16,
+ "section": "16.4",
+ "section_title": "Substituent Effects in Electrophilic Substitutions",
+ "openstax": "16-4-substituent-effects-in-electrophilic-substitutions",
+ "order": 4,
+ "schemes": [
+  "16-54-nitration-benzoic-acid"
+ ],
+ "question": "NO₂⁺ can attack benzoic acid ortho, meta or para to the CO₂H group. Which of the three carbocation intermediates (σ complexes) is the most stable, and does that match the book’s claim that CO₂H is a deactivating meta-director?",
+ "answer": "The meta σ complex is the most stable, as the book says, but only by a little. Taking the ortho complex as zero, the meta complex lies at −1.8 kcal/mol and the para complex at 0.0. At this level all three are about equal, while Table 16.1 gives 22 % ortho, 76 % meta and 2 % para.\n\nThe LUMO confirms the book’s picture of where the charge goes. In the para complex it is 29 % on the carbon that carries CO₂H; in the meta complex it is 0 % there. So ortho and para attack do put positive charge next to the positively polarized carboxyl carbon (Figure 16.17), and meta attack does not.\n\nThe calculated gap is small for two likely reasons. First, the cation does not have to accept the unfavourable form as drawn: in the ortho and para complexes the CO₂H group twists out of the ring plane (by about 43° and 32°) and so decouples itself, while in the meta complex it stays flat. Second, water as a continuum screens the repulsion between the two positive centres, which in the real reaction mixture, concentrated acid, is screened less. The barrier is set at the transition state, which this lesson does not calculate; the σ complexes are only its proxy.\n",
+ "book": "Section 16.4 explains meta direction by carbonyl groups: ortho or para attack would put the positive charge directly on the carbon next to the positively polarized carbonyl carbon, which meta attack avoids (Figure 16.17, for benzaldehyde).",
+ "orbitals": [
+  {
+   "molecule": "para",
+   "orbital": "LUMO",
+   "caption": "The para σ complex’s LUMO, where the positive charge sits: 29 % on the carbon that carries CO₂H"
+  },
+  {
+   "molecule": "meta",
+   "orbital": "LUMO",
+   "caption": "The meta σ complex’s LUMO: 0 % on the carbon that carries CO₂H"
+  }
+ ],
+ "id": "nitration-benzoic-acid-sigma-complexes",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "ortho": "58b2e4de0d56-water",
+  "meta": "16e14c99cbec-water",
+  "para": "165361045f17-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "ortho",
+   "levels": [
+    {
+     "label": "ortho σ complex",
+     "molecules": [
+      "ortho"
+     ],
+     "keys": [
+      "58b2e4de0d56-water"
+     ],
+     "kcal": 0.0
+    }
+   ],
+   "profile": null
+  },
+  {
+   "name": "meta",
+   "levels": [
+    {
+     "label": "meta σ complex",
+     "molecules": [
+      "meta"
+     ],
+     "keys": [
+      "16e14c99cbec-water"
+     ],
+     "kcal": -1.8
+    }
+   ],
+   "profile": null
+  },
+  {
+   "name": "para",
+   "levels": [
+    {
+     "label": "para σ complex",
+     "molecules": [
+      "para"
+     ],
+     "keys": [
+      "165361045f17-water"
+     ],
+     "kcal": -0.0
+    }
+   ],
+   "profile": null
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

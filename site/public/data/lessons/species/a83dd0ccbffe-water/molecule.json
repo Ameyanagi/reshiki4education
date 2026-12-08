@@ -1,0 +1,25 @@
+{
+ "smiles": "I",
+ "input_smiles": "I",
+ "fragment": false,
+ "formula": "HI",
+ "charge": 0,
+ "atoms": 2,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -298.28414254538285,
+ "dipole_debye": 1.03,
+ "homo_ev": -10.4355,
+ "lumo_ev": -0.4383,
+ "gap_ev": 10.0,
+ "view": [
+  0.0,
+  0.0,
+  0.5373,
+  0.843391
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "hydrogen iodide"
+}

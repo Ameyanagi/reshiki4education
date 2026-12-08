@@ -1,0 +1,58 @@
+title = "HCl + a diene: the 1,2 or the 1,4 product?"
+chapter = 14
+section = "14.3"
+section_title = "Kinetic versus Thermodynamic Control of Reactions"
+openstax = "14-3-kinetic-versus-thermodynamic-control-of-reactions"
+order = 1
+schemes = ["14-1-hcl-2-methyl-1-3-cyclohexadiene"]
+question = "HCl adds to 2-methyl-1,3-cyclohexadiene through an allylic cation that Cl⁻ can attack at either end. Which cation forms, and which of its two products is the more stable, thermodynamic one?"
+answer = """
+First the cation, as Worked Example 14.1 argues. Putting H⁺ on C1 gives the tertiary allylic cation at 2.8 kcal/mol above diene + HCl; putting it on C4 gives the secondary allylic cation at 9.9, 7.1 kcal/mol higher. The reaction goes through the tertiary one. Its LUMO is 44 % on C2 (the methyl-bearing carbon) and 35 % on C4, so Cl⁻ can attack either end, and it is somewhat more open at the tertiary end.
+
+Then the products of that cation. Attack at C2 gives the 1,2 adduct, 3-chloro-3-methylcyclohexene (−14.6 kcal/mol); attack at C4 gives the 1,4 adduct, 3-chloro-1-methylcyclohexene (−16.2). The 1,4 adduct, with the trisubstituted double bond, is 1.6 kcal/mol more stable. That is the direction Section 14.3 expects for the thermodynamic product, but the gap is under 2 kcal/mol, so at this level the two are close to equal.
+
+So the 1,4 adduct should dominate if the reaction is allowed to equilibrate (thermodynamic control), and the 1,2 adduct can dominate under kinetic control, because Cl⁻ meets the larger share of the cation’s LUMO at C2. The product of the other, secondary cation, 6-chloro-1-methylcyclohexene (−15.8), is as stable as the others: it is not formed because its cation is harder to make, not because it is unstable.
+"""
+book = "Worked Example 14.1 (Section 14.2) picks protonation that gives the tertiary allylic cation; Section 14.3 explains that the faster-formed product wins under kinetic control and the more stable one, usually the 1,4 adduct with the more substituted double bond, under thermodynamic control."
+
+[molecules]
+diene = "CC1=CCCC=C1"
+HCl = "Cl"
+chloride = "[Cl-]"
+cation_3 = "C[C+]1CCCC=C1"
+cation_2 = "CC1=CCCC[CH+]1"
+adduct_12 = "CC1(Cl)CCCC=C1"
+adduct_14 = "CC1=CC(Cl)CCC1"
+adduct_6 = "CC1=CCCCC1Cl"
+
+[[paths]]
+name = "1,2 adduct"
+note = "H⁺ to C1: tertiary allylic cation; Cl⁻ at C2"
+levels = [
+  { label = "diene + HCl", molecules = ["diene", "HCl"] },
+  { label = "tertiary allylic cation + Cl⁻", molecules = ["cation_3", "chloride"] },
+  { label = "3-chloro-3-methylcyclohexene", molecules = ["adduct_12"] },
+]
+
+[[paths]]
+name = "1,4 adduct"
+note = "H⁺ to C1: tertiary allylic cation; Cl⁻ at C4"
+levels = [
+  { label = "diene + HCl", molecules = ["diene", "HCl"] },
+  { label = "tertiary allylic cation + Cl⁻", molecules = ["cation_3", "chloride"] },
+  { label = "3-chloro-1-methylcyclohexene", molecules = ["adduct_14"] },
+]
+
+[[paths]]
+name = "H⁺ to C4"
+note = "Secondary allylic cation; both ends give the same product"
+levels = [
+  { label = "diene + HCl", molecules = ["diene", "HCl"] },
+  { label = "secondary allylic cation + Cl⁻", molecules = ["cation_2", "chloride"] },
+  { label = "6-chloro-1-methylcyclohexene", molecules = ["adduct_6"] },
+]
+
+[[orbitals]]
+molecule = "cation_3"
+orbital = "LUMO"
+caption = "The tertiary allylic cation’s empty π orbital: 44 % on C2 (with the CH₃) and 35 % on C4, the two ends where Cl⁻ can attack"

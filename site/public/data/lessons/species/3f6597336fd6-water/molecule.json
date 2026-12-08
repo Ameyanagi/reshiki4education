@@ -1,0 +1,25 @@
+{
+ "smiles": "C[C@H]1CCCC=C1[O-]",
+ "input_smiles": "C[C@H]1CCCC=C1[O-]",
+ "fragment": false,
+ "formula": "C7H11O-",
+ "charge": -1,
+ "atoms": 19,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -348.6862302517138,
+ "dipole_debye": null,
+ "homo_ev": -2.5461,
+ "lumo_ev": 7.8888,
+ "gap_ev": 10.43,
+ "view": [
+  0.826297,
+  -0.243311,
+  -0.414675,
+  -0.293391
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(6S)-6-methylcyclohex-1-en-1-olate"
+}

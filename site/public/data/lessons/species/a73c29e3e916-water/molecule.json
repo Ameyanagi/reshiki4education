@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(N)=O",
+ "input_smiles": "CC(N)=O",
+ "fragment": false,
+ "formula": "C2H5NO",
+ "charge": 0,
+ "atoms": 9,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -209.24004181115657,
+ "dipole_debye": 4.97,
+ "homo_ev": -9.7492,
+ "lumo_ev": 1.2087,
+ "gap_ev": 10.96,
+ "view": [
+  0.352045,
+  0.920164,
+  -0.066536,
+  0.15791
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "acetamide"
+}

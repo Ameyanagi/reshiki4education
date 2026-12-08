@@ -1,0 +1,69 @@
+title = "SNAr on chloropyridines: why C4 and not C3?"
+chapter = 16
+section = "16.6"
+section_title = "Nucleophilic Aromatic Substitution"
+openstax = "16-6-nucleophilic-aromatic-substitution"
+order = 1
+schemes = ["16-39-4-chloropyridine-dimethylamine"]
+question = "Dimethylamine displaces Cl⁻ from 4-chloropyridine but not from 3-chloropyridine. Is the overall reaction different, or is it where the negative charge of the addition intermediate can go?"
+answer = """
+The overall reactions are similar. 4-Chloropyridine + 2 Me₂NH → 4-(dimethylamino)pyridine + Me₂NH₂⁺ + Cl⁻ releases 32.1 kcal/mol; the same reaction of 3-chloropyridine releases 29.1. Both are strongly downhill, so the 3-chloro compound does not fail for lack of driving force; the difference has to be in the path.
+
+The intermediate is where it differs. The intermediates of the real reaction could not be calculated: the zwitterion (Me₂NH⁺ on the ring carbon, negative charge in the ring) is not a minimum for either isomer, and even after losing its N–H proton the C4 adduct throws out Cl⁻ as soon as it is optimized. So the lesson uses a model, Me₂N added to a C–H carbon of pyridine, where nothing can leave. Adding at C4 costs 35.7 kcal/mol and adding at C3 49.1: the C4 intermediate is 13.4 kcal/mol more stable.
+
+The HOMOs show why. In the C4 adduct the extra electron pair is 32 % on the ring nitrogen and 25 % and 24 % on the two carbons next to the new C–N bond. In the C3 adduct it is on three carbons (33, 26 and 23 %) and only 1 % on nitrogen. Addition para (or ortho) to the ring nitrogen lets the electronegative nitrogen carry the negative charge, as a nitro group does in Figure 16.18; addition meta to it does not, and by the Hammond postulate that intermediate’s higher energy means a higher barrier.
+"""
+book = "Section 16.6 says nucleophilic aromatic substitution goes by addition to give a negatively charged intermediate and then loss of the halide, and works only when the negative charge can be delocalized onto an electron-withdrawing group ortho or para to the leaving group (Problem 16-39: here the ring nitrogen)."
+zero = "each"
+
+[molecules]
+amine = "CNC"
+dimethylammonium = "C[NH2+]C"
+chloride = "[Cl-]"
+Cl4 = "Clc1ccncc1"
+product4 = "CN(C)c1ccncc1"
+Cl3 = "Clc1cccnc1"
+product3 = "CN(C)c1cccnc1"
+pyridine = "c1ccncc1"
+adduct4 = "CN(C)C1C=C[N-]C=C1"
+adduct3 = "CN(C)C1[CH-]C=CN=C1"
+
+[[paths]]
+name = "4-Cl overall"
+levels = [
+  { label = "4-chloropyridine + 2 Me₂NH", molecules = ["Cl4", "amine", "amine"] },
+  { label = "4-(dimethylamino)pyridine + Me₂NH₂⁺ + Cl⁻", molecules = ["product4", "dimethylammonium", "chloride"] },
+]
+
+[[paths]]
+name = "3-Cl overall"
+levels = [
+  { label = "3-chloropyridine + 2 Me₂NH", molecules = ["Cl3", "amine", "amine"] },
+  { label = "3-(dimethylamino)pyridine + Me₂NH₂⁺ + Cl⁻", molecules = ["product3", "dimethylammonium", "chloride"] },
+]
+
+[[paths]]
+name = "adds at C4"
+note = "Model intermediate: Me₂N on a C–H carbon, so nothing can leave"
+levels = [
+  { label = "pyridine + 2 Me₂NH", molecules = ["pyridine", "amine", "amine"] },
+  { label = "C4 adduct anion + Me₂NH₂⁺", molecules = ["adduct4", "dimethylammonium"] },
+]
+
+[[paths]]
+name = "adds at C3"
+note = "Model intermediate: Me₂N on a C–H carbon, so nothing can leave"
+levels = [
+  { label = "pyridine + 2 Me₂NH", molecules = ["pyridine", "amine", "amine"] },
+  { label = "C3 adduct anion + Me₂NH₂⁺", molecules = ["adduct3", "dimethylammonium"] },
+]
+
+[[orbitals]]
+molecule = "adduct4"
+orbital = "HOMO"
+caption = "The C4 adduct’s HOMO: where the extra electron pair sits"
+
+[[orbitals]]
+molecule = "adduct3"
+orbital = "HOMO"
+caption = "The C3 adduct’s HOMO: the same pair, kept on carbon"

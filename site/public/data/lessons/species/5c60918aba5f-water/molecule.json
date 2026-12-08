@@ -1,0 +1,25 @@
+{
+ "smiles": "CCC(=O)CC",
+ "input_smiles": "CCC(=O)CC",
+ "fragment": false,
+ "formula": "C5H10O",
+ "charge": 0,
+ "atoms": 16,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -271.76475098313034,
+ "dipole_debye": 3.47,
+ "homo_ev": -9.6137,
+ "lumo_ev": 0.1417,
+ "gap_ev": 9.76,
+ "view": [
+  0.738497,
+  0.661456,
+  0.115108,
+  0.062039
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "pentan-3-one"
+}

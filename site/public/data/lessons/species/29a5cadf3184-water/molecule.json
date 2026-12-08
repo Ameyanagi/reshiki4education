@@ -1,0 +1,25 @@
+{
+ "smiles": "O=CC1CC=CCC1",
+ "input_smiles": "O=CC1CCC=CC1",
+ "fragment": false,
+ "formula": "C7H10O",
+ "charge": 0,
+ "atoms": 18,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -347.9573108227596,
+ "dipole_debye": 3.21,
+ "homo_ev": -9.5431,
+ "lumo_ev": 0.1197,
+ "gap_ev": 9.66,
+ "view": [
+  0.838014,
+  -0.493613,
+  -0.123346,
+  -0.19714
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "cyclohex-3-ene-1-carbaldehyde"
+}

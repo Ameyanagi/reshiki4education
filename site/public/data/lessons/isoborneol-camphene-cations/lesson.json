@@ -1,0 +1,115 @@
+{
+ "title": "Isoborneol to camphene: the Wagner–Meerwein shift",
+ "chapter": 27,
+ "section": "27.5",
+ "section_title": "Terpenoids",
+ "openstax": "27-5-terpenoids",
+ "order": 1,
+ "schemes": [
+  "27-16-isoborneol-to-camphene"
+ ],
+ "question": "Acid turns isoborneol into camphene, whose carbon skeleton is different. Losing water should give a secondary 2-bornyl cation; how much does the C–C bond shift to the tertiary cation gain, and is the secondary cation even a stable intermediate?",
+ "answer": "The shift is strongly downhill. Losing water from protonated isoborneol to give the secondary 2-bornyl cation costs 20.0 kcal/mol. The rearranged tertiary cation is at 11.3, 8.7 kcal/mol lower. Losing a proton from its methyl group gives camphene, at +8.8 relative to isoborneol + H₃O⁺. That last step makes one molecule into two, which entropy favors, and these electronic energies leave that out.\n\nThe secondary cation is a minimum here, but not a plain classical one. The C1–C6 bond, anti to where the water left, has stretched from 1.53 Å in isoborneol to 1.66 Å, and C6 leans toward the cationic carbon (C6···C2 is 1.99 Å, against 2.42 Å in isoborneol). Its LUMO is 60 % on C2, but 12 % is already on C6. The bond that migrates in the Wagner–Meerwein shift is partly shared with the empty orbital before it moves, partway toward the bridged ion that 2-norbornyl-type cations are known for. So the 2° cation sits at the start of the shift rather than as a separate intermediate.\n\nThe tertiary cation is classical: its LUMO is 62 % on the cationic carbon, which is shortened toward its methyl group (1.43 Å) by hyperconjugation. That is the Section 7.11 rule at work. The ring bond moves because the new cation is more substituted and more stable, and camphene then forms by an E1-like loss of H⁺ from the methyl group next to it.\n",
+ "book": "Problem 27-16 asks for the mechanism, an acid-catalyzed rearrangement through carbocations; Section 7.11 shows carbocations rearranging toward more substituted, more stable ones, and Section 27.5 notes that the cations of terpenoid biosynthesis often rearrange or undergo hydride shifts.",
+ "orbitals": [
+  {
+   "molecule": "cation_3",
+   "orbital": "LUMO",
+   "caption": "The tertiary cation’s empty p orbital"
+  }
+ ],
+ "id": "isoborneol-camphene-cations",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "isoborneol": "3ab7f02251c1-water",
+  "hydronium": "f14f19114c80-water",
+  "water": "c4694f2e93d5-water",
+  "cation_2": "8514c47edcc4-water",
+  "cation_3": "2fa5b8e2dda1-water",
+  "camphene": "8e116d8e0557-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "2° bornyl cation",
+   "note": "water leaves; no shift",
+   "levels": [
+    {
+     "label": "isoborneol + H₃O⁺",
+     "molecules": [
+      "isoborneol",
+      "hydronium"
+     ],
+     "keys": [
+      "3ab7f02251c1-water",
+      "f14f19114c80-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "2° cation + 2 H₂O",
+     "molecules": [
+      "cation_2",
+      "water",
+      "water"
+     ],
+     "keys": [
+      "8514c47edcc4-water",
+      "c4694f2e93d5-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 20.0
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "Wagner–Meerwein",
+   "note": "C–C bond shift, then loss of H⁺",
+   "levels": [
+    {
+     "label": "isoborneol + H₃O⁺",
+     "molecules": [
+      "isoborneol",
+      "hydronium"
+     ],
+     "keys": [
+      "3ab7f02251c1-water",
+      "f14f19114c80-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "3° cation + 2 H₂O",
+     "molecules": [
+      "cation_3",
+      "water",
+      "water"
+     ],
+     "keys": [
+      "2fa5b8e2dda1-water",
+      "c4694f2e93d5-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 11.3
+    },
+    {
+     "label": "camphene + H₃O⁺ + H₂O",
+     "molecules": [
+      "camphene",
+      "hydronium",
+      "water"
+     ],
+     "keys": [
+      "8e116d8e0557-water",
+      "f14f19114c80-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 8.8
+    }
+   ],
+   "profile": "profile-2"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

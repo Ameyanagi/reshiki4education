@@ -1,0 +1,25 @@
+{
+ "smiles": "CCC[OH+]C(C)(C)C",
+ "input_smiles": "CCC[OH+]C(C)(C)C",
+ "fragment": false,
+ "formula": "C7H17O+",
+ "charge": 1,
+ "atoms": 25,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -351.97309716194854,
+ "dipole_debye": null,
+ "homo_ev": -14.6209,
+ "lumo_ev": -3.1552,
+ "gap_ev": 11.47,
+ "view": [
+  0.253437,
+  0.064047,
+  0.914301,
+  0.309389
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(tert-butyl)(propyl)oxidanium"
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "CCC/C=C(/O)CCC",
+ "input_smiles": "CCC/C=C(/O)CCC",
+ "fragment": false,
+ "formula": "C8H16O",
+ "charge": 0,
+ "atoms": 25,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -389.6666837779932,
+ "dipole_debye": 1.1,
+ "homo_ev": -8.9548,
+ "lumo_ev": 1.868,
+ "gap_ev": 10.82,
+ "view": [
+  0.00316,
+  0.056085,
+  0.243053,
+  0.968385
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(4E)-oct-4-en-4-ol"
+}

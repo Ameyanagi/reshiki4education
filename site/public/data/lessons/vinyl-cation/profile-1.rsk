@@ -1,0 +1,281 @@
+{
+  "drawing_style": {
+    "name": "JACS / ACS",
+    "font_family": "Arial",
+    "bond_length_world": 42.0,
+    "bond_length_pt": 14.4,
+    "font_size_pt": 10.0,
+    "line_width_pt": 0.6,
+    "bold_width_pt": 2.0,
+    "margin_width_pt": 1.6,
+    "hash_spacing_pt": 2.5,
+    "bond_spacing_ratio": 0.18,
+    "crossing_clearance_pt": 0.8,
+    "png_dpi": 1200
+  },
+  "atom_labels": {
+    "carbons": "skeletal",
+    "hydrogens": true,
+    "stereo": false
+  },
+  "version": 43,
+  "atoms": [],
+  "bonds": [],
+  "annotations": [],
+  "arrows": [],
+  "graphics": [
+    {
+      "energy_profile": {
+        "source": null,
+        "source_key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "linked": false,
+        "method": "g-xTB",
+        "energy_kind": "electronic",
+        "unit": "kcal_per_mol",
+        "states": [
+          {
+            "kind": "reactant",
+            "label": "propyne + HBr",
+            "energy_kcal": 0.0,
+            "geometry": {
+              "frame": {
+                "numbers": [
+                  6,
+                  6,
+                  6,
+                  1,
+                  1,
+                  1,
+                  1,
+                  35,
+                  1
+                ],
+                "positions_angstrom": [
+                  [
+                    -0.94536748,
+                    0.06831861,
+                    0.06077034
+                  ],
+                  [
+                    0.49925842,
+                    -0.03620567,
+                    -0.0320384
+                  ],
+                  [
+                    1.68633011,
+                    -0.12194247,
+                    -0.10837587
+                  ],
+                  [
+                    -1.42290784,
+                    -0.44996674,
+                    -0.77436309
+                  ],
+                  [
+                    -1.25731053,
+                    1.11537009,
+                    0.03861369
+                  ],
+                  [
+                    -1.30414132,
+                    -0.37723074,
+                    0.99182826
+                  ],
+                  [
+                    2.74413964,
+                    -0.19834308,
+                    -0.17643493
+                  ],
+                  [
+                    6.66585864,
+                    -0.0,
+                    0.0
+                  ],
+                  [
+                    5.24413964,
+                    -0.0,
+                    0.0
+                  ]
+                ],
+                "charge": 0,
+                "multiplicity": 1
+              },
+              "bonds": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  6
+                ],
+                [
+                  7,
+                  8
+                ]
+              ]
+            }
+          },
+          {
+            "kind": "product",
+            "label": "2-propenyl cation + Br⁻",
+            "energy_kcal": 3.9,
+            "geometry": {
+              "frame": {
+                "numbers": [
+                  6,
+                  6,
+                  6,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  35
+                ],
+                "positions_angstrom": [
+                  [
+                    -1.16338925,
+                    -0.16972835,
+                    0.05574533
+                  ],
+                  [
+                    0.20349637,
+                    0.09960906,
+                    -0.0128933
+                  ],
+                  [
+                    1.45167906,
+                    0.28711702,
+                    -0.07255422
+                  ],
+                  [
+                    -1.15388143,
+                    -1.27228418,
+                    0.09962545
+                  ],
+                  [
+                    -1.71146532,
+                    0.10735808,
+                    -0.83863567
+                  ],
+                  [
+                    -1.63531549,
+                    0.17964721,
+                    0.96811044
+                  ],
+                  [
+                    1.84478567,
+                    1.29410469,
+                    -0.12952737
+                  ],
+                  [
+                    2.16408939,
+                    -0.52582351,
+                    -0.06987165
+                  ],
+                  [
+                    4.66408939,
+                    0.0,
+                    0.0
+                  ]
+                ],
+                "charge": 0,
+                "multiplicity": 1
+              },
+              "bonds": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  6
+                ],
+                [
+                  2,
+                  7
+                ]
+              ]
+            }
+          }
+        ],
+        "steps": [
+          {
+            "from": 0,
+            "to": 1,
+            "transition": null
+          }
+        ],
+        "models": "at_levels",
+        "rotation": [
+          0.93454635,
+          -0.35569105,
+          -0.0036744317,
+          0.009669499
+        ]
+      },
+      "id": 1,
+      "kind": "energy_profile",
+      "origin": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "axis_x": {
+        "x": 260.0,
+        "y": 0.0
+      },
+      "axis_y": {
+        "x": 0.0,
+        "y": 240.0
+      },
+      "style": {
+        "stroke": [
+          0,
+          0,
+          0
+        ],
+        "fill": null,
+        "width_pt": 0.6,
+        "pattern": "solid"
+      },
+      "sides": "both",
+      "phase": "solid",
+      "phase_flipped": false,
+      "layer": -1
+    }
+  ],
+  "groups": []
+}

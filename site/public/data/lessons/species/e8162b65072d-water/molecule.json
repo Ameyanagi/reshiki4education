@@ -1,0 +1,25 @@
+{
+ "smiles": "CCC=O",
+ "input_smiles": "CCC=O",
+ "fragment": false,
+ "formula": "C3H6O",
+ "charge": 0,
+ "atoms": 10,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -193.14111371213403,
+ "dipole_debye": 3.32,
+ "homo_ev": -9.7498,
+ "lumo_ev": 0.0117,
+ "gap_ev": 9.76,
+ "view": [
+  0.017324,
+  0.23417,
+  0.013182,
+  -0.971952
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "propanal"
+}

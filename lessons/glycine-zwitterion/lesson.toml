@@ -1,0 +1,33 @@
+title = "Glycine: zwitterion or neutral molecule?"
+chapter = 26
+section = "26.1"
+section_title = "Structures of Amino Acids"
+openstax = "26-1-structures-of-amino-acids"
+order = 1
+schemes = []
+question = "Glycine can be drawn as H₂NCH₂CO₂H or as the dipolar ion ⁺H₃NCH₂CO₂⁻. Which form is more stable in water, and by how much?"
+answer = """
+In water the zwitterion is the more stable form, as Section 26.1 says. ⁺H₃NCH₂CO₂⁻ lies 4.2 kcal/mol below H₂NCH₂CO₂H. Moving the proton from the carboxyl group to the amino group puts the acid’s H⁺ on the stronger base (glycine’s ammonium group has a pKa near 9.6, its carboxyl group near 2.3), and water stabilizes the two separated charges.
+
+The solvent decides this. A free glycine molecule in the gas phase has nothing to stabilize the charges, and there the neutral form is far more stable. Calculations generally find that the zwitterion is not even a minimum without solvent: the proton slides back from nitrogen to oxygen. Here, in a continuum model of water, it is a minimum, with one N–H pointing at a carboxylate oxygen (2.01 Å). The zwitterion’s HOMO is on the carboxylate oxygens (76 % on the oxygen without that hydrogen bond, 14 % on the other), where the negative charge sits.
+
+4.2 kcal/mol corresponds to about 1000 zwitterions per neutral molecule. Experiment puts the ratio higher in water, because real water molecules hydrogen-bond directly to the NH₃⁺ and CO₂⁻ groups, which a continuum model only partly captures. The direction is clear.
+"""
+book = "Section 26.1 says that in water the carboxyl group is deprotonated and the amino group protonated, so amino acids exist mainly as zwitterions, internal salts with large dipole moments and salt-like properties."
+
+[molecules]
+neutral = "NCC(=O)O"
+zwitterion = "[NH3+]CC(=O)[O-]"
+
+[[paths]]
+name = "neutral"
+levels = [{ label = "H₂NCH₂CO₂H", molecules = ["neutral"] }]
+
+[[paths]]
+name = "zwitterion"
+levels = [{ label = "⁺H₃NCH₂CO₂⁻", molecules = ["zwitterion"] }]
+
+[[orbitals]]
+molecule = "zwitterion"
+orbital = "HOMO"
+caption = "The zwitterion’s HOMO: on the carboxylate oxygens"

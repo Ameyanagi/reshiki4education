@@ -1,0 +1,25 @@
+{
+ "smiles": "O=C(O)c1ccccc1",
+ "input_smiles": "OC(=O)c1ccccc1",
+ "fragment": false,
+ "formula": "C7H6O2",
+ "charge": 0,
+ "atoms": 15,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -420.8636646441566,
+ "dipole_debye": 2.4,
+ "homo_ev": -10.3337,
+ "lumo_ev": -0.7607,
+ "gap_ev": 9.57,
+ "view": [
+  0.076788,
+  0.127581,
+  -0.827907,
+  0.540737
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "benzoic acid"
+}

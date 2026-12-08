@@ -1,0 +1,25 @@
+{
+ "smiles": "C1CC1",
+ "input_smiles": "C1CC1",
+ "fragment": false,
+ "formula": "C3H6",
+ "charge": 0,
+ "atoms": 9,
+ "level": "g-xTB, gas phase",
+ "energy_hartree": -117.87319740034306,
+ "dipole_debye": 0.0,
+ "homo_ev": -10.7676,
+ "lumo_ev": 6.0878,
+ "gap_ev": 16.86,
+ "view": [
+  0.014235,
+  0.087829,
+  -0.788241,
+  0.608901
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "cyclopropane"
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "CCC(C)(C)c1ccccc1",
+ "input_smiles": "CCC(C)(C)c1ccccc1",
+ "fragment": false,
+ "formula": "C11H16",
+ "charge": 0,
+ "atoms": 27,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -428.7632647249462,
+ "dipole_debye": 0.41,
+ "homo_ev": -9.5291,
+ "lumo_ev": 0.9188,
+ "gap_ev": 10.45,
+ "view": [
+  0.79837,
+  -0.528012,
+  -0.029602,
+  -0.287979
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(2-methylbutan-2-yl)benzene"
+}

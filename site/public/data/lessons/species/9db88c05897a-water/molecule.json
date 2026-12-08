@@ -1,0 +1,25 @@
+{
+ "smiles": "CCOC(=O)CC(C)=O",
+ "input_smiles": "CCOC(=O)CC(C)=O",
+ "fragment": false,
+ "formula": "C6H10O3",
+ "charge": 0,
+ "atoms": 19,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -460.37095718819694,
+ "dipole_debye": 2.11,
+ "homo_ev": -9.9266,
+ "lumo_ev": -0.4922,
+ "gap_ev": 9.43,
+ "view": [
+  0.08255,
+  -0.005843,
+  0.450412,
+  -0.888977
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "ethyl 3-oxobutanoate"
+}

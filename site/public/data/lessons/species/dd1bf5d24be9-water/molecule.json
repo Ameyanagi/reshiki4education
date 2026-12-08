@@ -1,0 +1,25 @@
+{
+ "smiles": "CS(=O)(=O)O",
+ "input_smiles": "CS(=O)(=O)O",
+ "fragment": false,
+ "formula": "CH4O3S",
+ "charge": 0,
+ "atoms": 9,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -664.4334870934395,
+ "dipole_debye": 5.49,
+ "homo_ev": -11.3883,
+ "lumo_ev": 0.6153,
+ "gap_ev": 12.0,
+ "view": [
+  0.018827,
+  0.138348,
+  0.794732,
+  -0.590683
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "methanesulfonic acid"
+}

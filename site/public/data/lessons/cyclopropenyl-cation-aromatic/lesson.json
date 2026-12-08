@@ -1,0 +1,121 @@
+{
+ "title": "The cyclopropenyl cation: aromatic with 2 π electrons",
+ "chapter": 15,
+ "section": "15.4",
+ "section_title": "Aromatic Ions",
+ "openstax": "15-4-aromatic-ions",
+ "order": 1,
+ "schemes": [
+  "15-29-cyclopropenyl-cation"
+ ],
+ "question": "3-Chlorocyclopropene gives up Cl⁻ easily to form the cyclopropenyl cation. How much easier is that than for a secondary alkyl chloride, whose cation has no π electrons, or for 3-chloropropene, whose allyl cation has 2 π electrons but no ring?",
+ "answer": "The aromatic cation is by far the easiest to make. Pulling Cl⁻ off 3-chlorocyclopropene in water costs 15.2 kcal/mol. The same step costs 36.2 for 2-chloropropane, whose secondary cation has no π electrons, and 37.8 for 3-chloropropene, whose allyl cation has 2 π electrons spread over three carbons but no ring. The cyclopropenyl cation is about 21–23 kcal/mol easier to form than either, despite the strain of a three-membered ring with three sp² carbons.\n\nThe difference between the cyclopropenyl and allyl cations is the ring: both have 2 π electrons over three carbons, but only in the ring do the two ends also bond to each other, which closes a cyclic π system with 4n + 2 electrons (n = 0). The calculated cation is an equilateral triangle, all three C–C bonds 1.365 Å, and its one filled π orbital is 33 % on each carbon.\n\nThe comparison the book suggests, with chlorocyclopropane, could not be made: the cyclopropyl cation is not a minimum. On optimization its ring opens to the allyl cation, so it is replaced here by the isopropyl cation, the nearest secondary cation without π electrons. That opening is itself a sign of how unfavourable a cation on a three-membered ring is without aromaticity.\n",
+ "book": "Section 15.4 applies Hückel’s 4n + 2 rule to ions: the planar cyclopropenyl cation, with 2 π electrons (n = 0), is aromatic and unusually stable (Problem 15-29).",
+ "zero": "each",
+ "orbitals": [
+  {
+   "molecule": "cyclopropenyl",
+   "orbital": "HOMO-2",
+   "caption": "The cyclopropenyl cation’s one filled π orbital (below two filled σ orbitals), holding its 2 π electrons: 33 % on each carbon"
+  }
+ ],
+ "id": "cyclopropenyl-cation-aromatic",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "chloride": "21c8d3368677-water",
+  "chlorocyclopropene": "fc7792a2693d-water",
+  "cyclopropenyl": "0bb882a0cdc3-water",
+  "iPrCl": "98fb4631ce22-water",
+  "isopropyl": "08781fdb8c3a-water",
+  "allylCl": "e19d9ad75946-water",
+  "allyl": "bf3ca3520bdd-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "cyclopropenyl",
+   "levels": [
+    {
+     "label": "3-chlorocyclopropene",
+     "molecules": [
+      "chlorocyclopropene"
+     ],
+     "keys": [
+      "fc7792a2693d-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "cyclopropenyl cation + Cl⁻",
+     "molecules": [
+      "cyclopropenyl",
+      "chloride"
+     ],
+     "keys": [
+      "0bb882a0cdc3-water",
+      "21c8d3368677-water"
+     ],
+     "kcal": 15.2
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "isopropyl",
+   "levels": [
+    {
+     "label": "2-chloropropane",
+     "molecules": [
+      "iPrCl"
+     ],
+     "keys": [
+      "98fb4631ce22-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "(CH₃)₂CH⁺ + Cl⁻",
+     "molecules": [
+      "isopropyl",
+      "chloride"
+     ],
+     "keys": [
+      "08781fdb8c3a-water",
+      "21c8d3368677-water"
+     ],
+     "kcal": 36.2
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "allyl",
+   "levels": [
+    {
+     "label": "3-chloropropene",
+     "molecules": [
+      "allylCl"
+     ],
+     "keys": [
+      "e19d9ad75946-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "allyl cation + Cl⁻",
+     "molecules": [
+      "allyl",
+      "chloride"
+     ],
+     "keys": [
+      "bf3ca3520bdd-water",
+      "21c8d3368677-water"
+     ],
+     "kcal": 37.8
+    }
+   ],
+   "profile": "profile-3"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

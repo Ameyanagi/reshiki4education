@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(Br)C1CCCCC1",
+ "input_smiles": "CC(Br)C1CCCCC1",
+ "fragment": false,
+ "formula": "C8H15Br",
+ "charge": 0,
+ "atoms": 24,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -2887.8771765369406,
+ "dipole_debye": 2.39,
+ "homo_ev": -10.136,
+ "lumo_ev": -0.5478,
+ "gap_ev": 9.59,
+ "view": [
+  0.864551,
+  0.496294,
+  0.0678,
+  0.040584
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(1-bromoethyl)cyclohexane"
+}

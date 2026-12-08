@@ -1,0 +1,25 @@
+{
+ "smiles": "CC",
+ "input_smiles": "CC",
+ "fragment": false,
+ "formula": "C2H6",
+ "charge": 0,
+ "atoms": 8,
+ "level": "g-xTB, gas phase",
+ "energy_hartree": -79.79758092947114,
+ "dipole_debye": 0.0,
+ "homo_ev": -10.6199,
+ "lumo_ev": 9.0294,
+ "gap_ev": 19.65,
+ "view": [
+  0.036456,
+  -0.025521,
+  -0.106388,
+  0.993328
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "ethane"
+}

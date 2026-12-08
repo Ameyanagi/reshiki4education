@@ -1,0 +1,25 @@
+{
+ "smiles": "CC1(Cl)C=CCCC1",
+ "input_smiles": "CC1(Cl)CCCC=C1",
+ "fragment": false,
+ "formula": "C7H11Cl",
+ "charge": 0,
+ "atoms": 19,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -733.5281520072824,
+ "dipole_debye": 2.34,
+ "homo_ev": -9.8248,
+ "lumo_ev": 0.3576,
+ "gap_ev": 10.18,
+ "view": [
+  0.99481,
+  0.100487,
+  0.01597,
+  0.000704
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "3-chloro-3-methylcyclohex-1-ene"
+}

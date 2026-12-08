@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(C)[C+]1CCCCC1",
+ "input_smiles": "CC(C)[C+]1CCCCC1",
+ "fragment": false,
+ "formula": "C9H17+",
+ "charge": 1,
+ "atoms": 26,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -352.9428818051439,
+ "dipole_debye": null,
+ "homo_ev": -14.5836,
+ "lumo_ev": -7.1722,
+ "gap_ev": 7.41,
+ "view": [
+  0.593851,
+  0.798706,
+  0.072011,
+  0.06499
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-(propan-2-yl)cyclohexylium"
+}

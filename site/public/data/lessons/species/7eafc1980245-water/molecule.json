@@ -1,0 +1,25 @@
+{
+ "smiles": "O=C1CCCC[C@]2(O)CCC[C@@H]12",
+ "input_smiles": "O=C1CCCC[C@]2(O)CCC[C@@H]12",
+ "fragment": false,
+ "formula": "C10H16O2",
+ "charge": 0,
+ "atoms": 28,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -541.1586921850974,
+ "dipole_debye": 5.12,
+ "homo_ev": -9.246,
+ "lumo_ev": 0.4737,
+ "gap_ev": 9.72,
+ "view": [
+  0.060524,
+  0.083089,
+  0.889661,
+  -0.4449
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(3aR,8aS)-8a-hydroxyoctahydrocyclopenta[7]annulen-4(1H)-one"
+}

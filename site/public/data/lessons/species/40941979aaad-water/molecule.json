@@ -1,0 +1,25 @@
+{
+ "smiles": "O=C(O)C(F)(F)F",
+ "input_smiles": "OC(=O)C(F)(F)F",
+ "fragment": false,
+ "formula": "C2HF3O2",
+ "charge": 0,
+ "atoms": 8,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -526.9258593897201,
+ "dipole_debye": 2.92,
+ "homo_ev": -11.4828,
+ "lumo_ev": -0.6371,
+ "gap_ev": 10.85,
+ "view": [
+  0.302095,
+  0.126459,
+  0.939846,
+  0.097147
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "trifluoroacetic acid"
+}

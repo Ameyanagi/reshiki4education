@@ -1,0 +1,25 @@
+{
+ "smiles": "C1CCC1",
+ "input_smiles": "C1CCC1",
+ "fragment": false,
+ "formula": "C4H8",
+ "charge": 0,
+ "atoms": 12,
+ "level": "g-xTB, gas phase",
+ "energy_hartree": -157.17863699066282,
+ "dipole_debye": 0.0,
+ "homo_ev": -9.9469,
+ "lumo_ev": 6.6444,
+ "gap_ev": 16.59,
+ "view": [
+  0.021978,
+  0.022418,
+  0.121122,
+  -0.992141
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "cyclobutane"
+}

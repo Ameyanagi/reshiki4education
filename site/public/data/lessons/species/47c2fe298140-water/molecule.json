@@ -1,0 +1,25 @@
+{
+ "smiles": "[NH3+]c1ccccc1",
+ "input_smiles": "[NH3+]c1ccccc1",
+ "fragment": false,
+ "formula": "C6H8N+",
+ "charge": 1,
+ "atoms": 15,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -288.0487386672346,
+ "dipole_debye": null,
+ "homo_ev": -14.4544,
+ "lumo_ev": -4.0408,
+ "gap_ev": 10.41,
+ "view": [
+  0.69751,
+  0.714123,
+  -0.022475,
+  -0.054807
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "anilinium"
+}

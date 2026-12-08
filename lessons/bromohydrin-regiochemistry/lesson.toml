@@ -1,0 +1,49 @@
+title = "Bromohydrins: which carbon gets the OH?"
+chapter = 8
+section = "8.3"
+section_title = "Halohydrins from Alkenes: Addition of HO-X"
+openstax = "8-3-halohydrins-from-alkenes-addition-of-ho-x"
+order = 1
+schemes = ["8-5-nbs-water-cyclopentene", "8-38-bromoetherification-4-penten-1-ol"]
+question = "Br₂ and water add to propene with OH on the more substituted carbon (1-bromo-2-propanol). Is that product lower, or does the bromonium ion steer water there?"
+answer = """
+The products do not decide it. 1-Bromo-2-propanol (OH on the CH carbon) and 2-bromo-1-propanol (OH on the CH₂ carbon), each with HBr, both lie at −19.8 kcal/mol. The difference must come from the intermediate, the bromonium ion at 2.8 kcal/mol (with Br⁻ and H₂O).
+
+That bromonium ion is lopsided. Its C–Br bond to the CH carbon is 2.15 Å, against 1.99 Å to the CH₂ carbon. Its LUMO, the orbital a water lone pair fills when it attacks, is 46 % on the CH carbon and 45 % on Br, but under 1 % on the CH₂ carbon. Water therefore attacks the more substituted carbon, from the back, opening the longer, weaker bond: OH ends up on C2 and Br on C1, as Problem 8-6 says. The same lopsided bromonium explains Problem 8-38, where the molecule’s own OH closes on the more substituted carbon.
+
+The open secondary cation, Br on C1 and + on C2, is not a minimum: started from three structures, the bromine always swings over and bonds to C2, giving the bromonium ion again. So at this level the bridged ion is the only intermediate, but it behaves partly like the secondary cation it nearly is. HBr is treated as a molecule, so only the comparison between the two products is meaningful, not their height below the start.
+"""
+book = "Section 8.3 has water open the bromonium ion of Section 8.2 from the back; Problem 8-6 asks why Br ends up on the less substituted carbon, and Problem 8-38 has an OH group of the same molecule open it at the more substituted carbon."
+
+[molecules]
+propene = "CC=C"
+Br2 = "BrBr"
+water = "O"
+bromide = "[Br-]"
+HBr = "Br"
+bromonium = "CC1C[Br+]1"
+product_M = "CC(O)CBr"
+product_anti = "CC(Br)CO"
+
+[[paths]]
+name = "OH on C2"
+note = "water opens the bromonium ion at the CH carbon"
+levels = [
+  { label = "propene + Br₂ + H₂O", molecules = ["propene", "Br2", "water"] },
+  { label = "bromonium ion + Br⁻ + H₂O", molecules = ["bromonium", "bromide", "water"] },
+  { label = "1-bromo-2-propanol + HBr", molecules = ["product_M", "HBr"] },
+]
+
+[[paths]]
+name = "OH on C1"
+note = "water opens it at the CH₂ carbon"
+levels = [
+  { label = "propene + Br₂ + H₂O", molecules = ["propene", "Br2", "water"] },
+  { label = "bromonium ion + Br⁻ + H₂O", molecules = ["bromonium", "bromide", "water"] },
+  { label = "2-bromo-1-propanol + HBr", molecules = ["product_anti", "HBr"] },
+]
+
+[[orbitals]]
+molecule = "bromonium"
+orbital = "LUMO"
+caption = "The bromonium ion’s LUMO: 46 % on the CH carbon, 45 % on Br, under 1 % on the CH₂ carbon. Water attacks where it is"

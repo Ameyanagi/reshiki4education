@@ -1,0 +1,25 @@
+{
+ "smiles": "CCCCC(=O)CCC",
+ "input_smiles": "CCCC(=O)CCCC",
+ "fragment": false,
+ "formula": "C8H16O",
+ "charge": 0,
+ "atoms": 25,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -389.6841894945919,
+ "dipole_debye": 3.34,
+ "homo_ev": -9.5149,
+ "lumo_ev": 0.2258,
+ "gap_ev": 9.74,
+ "view": [
+  0.975934,
+  0.213422,
+  -0.044563,
+  -0.004125
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "octan-4-one"
+}

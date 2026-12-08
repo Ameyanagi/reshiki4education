@@ -1,0 +1,25 @@
+{
+ "smiles": "CCC(CC)=NC",
+ "input_smiles": "CCC(=NC)CC",
+ "fragment": false,
+ "formula": "C6H13N",
+ "charge": 0,
+ "atoms": 20,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -291.1628284310849,
+ "dipole_debye": 2.5,
+ "homo_ev": -9.4745,
+ "lumo_ev": 1.0023,
+ "gap_ev": 10.48,
+ "view": [
+  0.137339,
+  -0.248116,
+  -0.45,
+  -0.846803
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "N-methylpentan-3-imine"
+}

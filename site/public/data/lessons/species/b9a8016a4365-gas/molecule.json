@@ -1,0 +1,25 @@
+{
+ "smiles": "C=CCC",
+ "input_smiles": "C=CCC",
+ "fragment": false,
+ "formula": "C4H8",
+ "charge": 0,
+ "atoms": 12,
+ "level": "g-xTB, gas phase",
+ "energy_hartree": -157.18531086299768,
+ "dipole_debye": 0.35,
+ "homo_ev": -9.9467,
+ "lumo_ev": 1.8104,
+ "gap_ev": 11.76,
+ "view": [
+  0.07115,
+  0.060298,
+  0.973339,
+  -0.209552
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "but-1-ene"
+}

@@ -1,0 +1,26 @@
+{
+ "smiles": "[CH]=C",
+ "input_smiles": "C=[CH]",
+ "fragment": false,
+ "formula": "C2H3",
+ "charge": 0,
+ "atoms": 5,
+ "level": "g-xTB, gas phase",
+ "unpaired": 1,
+ "energy_hartree": -77.88234818457396,
+ "dipole_debye": 0.12,
+ "homo_ev": -8.0734,
+ "lumo_ev": 1.8631,
+ "gap_ev": 7.55,
+ "view": [
+  0.951433,
+  -0.3032,
+  -0.045053,
+  -0.028563
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --uhf 1 input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 structure.xyz"
+ ],
+ "name": "ethenyl"
+}

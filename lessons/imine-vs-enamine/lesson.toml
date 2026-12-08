@@ -1,0 +1,55 @@
+title = "Imine or enamine?"
+chapter = 19
+section = "19.8"
+section_title = "Nucleophilic Addition of Amines: Imine and Enamine Formation"
+openstax = "19-8-nucleophilic-addition-of-amines-imine-and-enamine-formation"
+order = 1
+schemes = ["we-19-1-3-pentanone-methylamine-imine", "19-10-cyclohexanone-diethylamine-enamine"]
+question = "Methylamine and 3-pentanone give the imine, not its enamine tautomer; dimethylamine gives an enamine. Is the imine simply more stable, and why does a secondary amine end up as an enamine?"
+answer = """
+With methylamine, the imine is the more stable tautomer. 3-Pentanone + CH₃NH₂ → imine + H₂O is −1.9 kcal/mol, while the same reaction ending in the enamine tautomer (CH₃CH=C(NHCH₃)CH₂CH₃) is +1.4 kcal/mol, 3.3 kcal/mol higher. Both form from the same iminium ion, by losing the N–H proton or an α C–H proton, and they can interconvert. So the product that accumulates is the imine.
+
+Dimethylamine has no choice at all. Its iminium ion has no N–H left, so the only neutral product it can reach is the enamine, which Section 19.8 explains. That enamine is +4.7 kcal/mol above ketone + amine in electronic energy. Both sides have two molecules, so entropy changes little, and the equilibrium does not favor it on its own. That is why enamine formation is usually pushed forward by removing water as it forms.
+
+The enamine’s HOMO shows what the product is good for. It is 47 % on nitrogen and 16 % on the alkene carbon not bonded to nitrogen: the nitrogen lone pair is conjugated with the C=C, which makes that carbon nucleophilic. The Stork reaction of Section 23.11 uses exactly that carbon.
+"""
+book = "Section 19.8 says a primary amine’s iminium ion loses its N–H proton to give an imine, while a secondary amine’s iminium ion has no N–H left and loses an α C–H proton instead, giving an enamine."
+zero = "each"
+
+[molecules]
+ketone = "CCC(=O)CC"
+methylamine = "CN"
+dimethylamine = "CNC"
+water = "O"
+imine = "CCC(=NC)CC"
+enamine_NH = "C/C=C(/CC)NC"
+enamine_NMe2 = "C/C=C(/CC)N(C)C"
+
+[[paths]]
+name = "imine"
+note = "CH₃NH₂: C=N–CH₃"
+levels = [
+  { label = "3-pentanone + CH₃NH₂", molecules = ["ketone", "methylamine"] },
+  { label = "imine + H₂O", molecules = ["imine", "water"] },
+]
+
+[[paths]]
+name = "enamine (NHMe)"
+note = "CH₃NH₂: the imine’s enamine tautomer"
+levels = [
+  { label = "3-pentanone + CH₃NH₂", molecules = ["ketone", "methylamine"] },
+  { label = "enamine + H₂O", molecules = ["enamine_NH", "water"] },
+]
+
+[[paths]]
+name = "enamine (NMe₂)"
+note = "(CH₃)₂NH: no imine is possible"
+levels = [
+  { label = "3-pentanone + (CH₃)₂NH", molecules = ["ketone", "dimethylamine"] },
+  { label = "enamine + H₂O", molecules = ["enamine_NMe2", "water"] },
+]
+
+[[orbitals]]
+molecule = "enamine_NMe2"
+orbital = "HOMO"
+caption = "The enamine’s HOMO: the nitrogen lone pair conjugated with the C=C"

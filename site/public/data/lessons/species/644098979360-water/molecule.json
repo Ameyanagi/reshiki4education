@@ -1,0 +1,25 @@
+{
+ "smiles": "[c-]1ccccc1",
+ "input_smiles": "[c-]1ccccc1",
+ "fragment": false,
+ "formula": "C6H5-",
+ "charge": -1,
+ "atoms": 11,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -231.66883692402163,
+ "dipole_debye": null,
+ "homo_ev": -1.9647,
+ "lumo_ev": 6.5231,
+ "gap_ev": 8.49,
+ "view": [
+  0.605227,
+  -0.375317,
+  -0.386161,
+  -0.586274
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "benzenide"
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "CC([NH3+])=O",
+ "input_smiles": "CC(=O)[NH3+]",
+ "fragment": false,
+ "formula": "C2H6NO+",
+ "charge": 1,
+ "atoms": 10,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -209.6598796385962,
+ "dipole_debye": null,
+ "homo_ev": -16.3067,
+ "lumo_ev": -6.1047,
+ "gap_ev": 10.2,
+ "view": [
+  0.885112,
+  0.462198,
+  -0.022857,
+  0.049273
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": null
+}

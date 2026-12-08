@@ -1,0 +1,25 @@
+{
+ "smiles": "C=C(C)[O-]",
+ "input_smiles": "C=C(C)[O-]",
+ "fragment": false,
+ "formula": "C3H5O-",
+ "charge": -1,
+ "atoms": 9,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -192.6530369369932,
+ "dipole_debye": null,
+ "homo_ev": -2.532,
+ "lumo_ev": 8.3806,
+ "gap_ev": 10.91,
+ "view": [
+  0.042349,
+  -0.059767,
+  0.726077,
+  0.6837
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "prop-1-en-2-olate"
+}

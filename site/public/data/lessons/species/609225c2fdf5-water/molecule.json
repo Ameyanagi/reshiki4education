@@ -1,0 +1,25 @@
+{
+ "smiles": "O=C([O-])CCl",
+ "input_smiles": "[O-]C(=O)CCl",
+ "fragment": false,
+ "formula": "C2H2ClO2-",
+ "charge": -1,
+ "atoms": 7,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -688.2620736875133,
+ "dipole_debye": null,
+ "homo_ev": -4.3101,
+ "lumo_ev": 4.8202,
+ "gap_ev": 9.13,
+ "view": [
+  0.112778,
+  0.907412,
+  0.397504,
+  -0.076649
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "chloroacetate"
+}

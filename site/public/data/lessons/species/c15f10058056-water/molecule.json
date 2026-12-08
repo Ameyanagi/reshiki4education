@@ -1,0 +1,25 @@
+{
+ "smiles": "[CH3-]",
+ "input_smiles": "[CH3-]",
+ "fragment": false,
+ "formula": "CH3-",
+ "charge": -1,
+ "atoms": 4,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -39.92817099569256,
+ "dipole_debye": null,
+ "homo_ev": -0.2921,
+ "lumo_ev": 19.1036,
+ "gap_ev": 19.4,
+ "view": [
+  0.124816,
+  0.343078,
+  0.805593,
+  -0.466625
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": null
+}

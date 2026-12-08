@@ -1,0 +1,25 @@
+{
+ "smiles": "COc1ccc(C(=O)O)cc1",
+ "input_smiles": "COc1ccc(cc1)C(=O)O",
+ "fragment": false,
+ "formula": "C8H8O3",
+ "charge": 0,
+ "atoms": 19,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -535.3985606207532,
+ "dipole_debye": 2.44,
+ "homo_ev": -9.4344,
+ "lumo_ev": -0.5688,
+ "gap_ev": 8.87,
+ "view": [
+  0.528557,
+  0.847896,
+  -0.02913,
+  0.029178
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "4-methoxybenzoic acid"
+}

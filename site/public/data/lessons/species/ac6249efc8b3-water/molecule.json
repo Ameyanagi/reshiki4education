@@ -1,0 +1,25 @@
+{
+ "smiles": "[C-]#N",
+ "input_smiles": "[C-]#N",
+ "fragment": false,
+ "formula": "CN-",
+ "charge": -1,
+ "atoms": 2,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -92.97528596853613,
+ "dipole_debye": null,
+ "homo_ev": -3.4997,
+ "lumo_ev": 11.1044,
+ "gap_ev": 14.6,
+ "view": [
+  0.0,
+  0.0,
+  0.5373,
+  0.843391
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "cyanide"
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "OC1(CCl)CCCCC1",
+ "input_smiles": "OC1(CCl)CCCCC1",
+ "fragment": false,
+ "formula": "C7H13ClO",
+ "charge": 0,
+ "atoms": 22,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -809.9947414792987,
+ "dipole_debye": 1.59,
+ "homo_ev": -10.1103,
+ "lumo_ev": 0.8472,
+ "gap_ev": 10.96,
+ "view": [
+  0.79525,
+  -0.599806,
+  -0.004985,
+  0.088236
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-(chloromethyl)cyclohexan-1-ol"
+}

@@ -1,0 +1,120 @@
+{
+ "title": "Friedel–Crafts alkylation: why the cation rearranges",
+ "chapter": 16,
+ "section": "16.3",
+ "section_title": "Alkylation and Acylation of Aromatic Rings: The Friedel–Crafts Reaction",
+ "openstax": "16-3-alkylation-and-acylation-of-aromatic-rings-the-friedel-crafts-reaction",
+ "order": 1,
+ "schemes": [
+  "we16-1-friedel-crafts-rearrangement"
+ ],
+ "question": "AlCl₃ pulls Cl⁻ off 2-chloro-3-methylbutane to give a secondary carbocation, but benzene ends up carrying the rearranged tert-pentyl group. How much lower is the tertiary cation that a hydride shift gives?",
+ "answer": "The rearranged cation is much more stable. Taking 2-chloro-3-methylbutane + benzene as zero, the secondary cation + Cl⁻ lies at 37.0 kcal/mol and the tertiary cation that a hydride shift gives at 26.9, 10.1 kcal/mol lower. A shift of H⁻ from C3 to C2 turns a secondary carbocation into a tertiary one, exactly the driving force of Section 7.11.\n\nThe products are not the reason. (3-Methylbutan-2-yl)benzene, from the unrearranged cation, lies at −9.7 kcal/mol, and (2-methylbutan-2-yl)benzene, the observed product, at −8.4; the two are about equal, the observed one even slightly higher. As with Markovnikov’s rule, the product is decided by the cation, not by product stability.\n\nTwo cautions. The secondary cation is still a minimum here, so g-xTB in water puts a small barrier on the hydride shift; in the real reaction the shift is fast compared with attack on benzene. And AlCl₃ could not be included, because the pipeline cannot yet check bonds to aluminium; the cations are formed here by losing Cl⁻ into water, not by giving it to AlCl₃. The comparison between the two cations, which share the same counter-ion, does not depend on that choice.\n",
+ "book": "Section 16.3 (Worked Example 16.1) says the secondary carbocation from 2-chloro-3-methylbutane rearranges by a hydride shift to the more stable tertiary cation before it alkylates the ring (Section 7.11).",
+ "id": "friedel-crafts-cation-rearrangement",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "RCl": "89de0c584b3e-water",
+  "chloride": "21c8d3368677-water",
+  "benzene": "13cad05ca8f4-water",
+  "HCl": "68bd1bd95ba4-water",
+  "cation_2": "f42f465a7ed1-water",
+  "cation_3": "35110c741ed6-water",
+  "product_2": "95fa09dbaad1-water",
+  "product_3": "94f3fcbe41fe-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "no shift",
+   "note": "The secondary cation alkylates the ring as it forms",
+   "levels": [
+    {
+     "label": "R–Cl + benzene",
+     "molecules": [
+      "RCl",
+      "benzene"
+     ],
+     "keys": [
+      "89de0c584b3e-water",
+      "13cad05ca8f4-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "2° cation + Cl⁻ + benzene",
+     "molecules": [
+      "cation_2",
+      "chloride",
+      "benzene"
+     ],
+     "keys": [
+      "f42f465a7ed1-water",
+      "21c8d3368677-water",
+      "13cad05ca8f4-water"
+     ],
+     "kcal": 37.0
+    },
+    {
+     "label": "(3-methylbutan-2-yl)benzene + HCl",
+     "molecules": [
+      "product_2",
+      "HCl"
+     ],
+     "keys": [
+      "95fa09dbaad1-water",
+      "68bd1bd95ba4-water"
+     ],
+     "kcal": -9.7
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "hydride shift",
+   "note": "H⁻ moves from C3 to C2: a tertiary cation",
+   "levels": [
+    {
+     "label": "R–Cl + benzene",
+     "molecules": [
+      "RCl",
+      "benzene"
+     ],
+     "keys": [
+      "89de0c584b3e-water",
+      "13cad05ca8f4-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "3° cation + Cl⁻ + benzene",
+     "molecules": [
+      "cation_3",
+      "chloride",
+      "benzene"
+     ],
+     "keys": [
+      "35110c741ed6-water",
+      "21c8d3368677-water",
+      "13cad05ca8f4-water"
+     ],
+     "kcal": 26.9
+    },
+    {
+     "label": "(2-methylbutan-2-yl)benzene + HCl",
+     "molecules": [
+      "product_3",
+      "HCl"
+     ],
+     "keys": [
+      "94f3fcbe41fe-water",
+      "68bd1bd95ba4-water"
+     ],
+     "kcal": -8.4
+    }
+   ],
+   "profile": "profile-2"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

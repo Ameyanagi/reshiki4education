@@ -1,0 +1,25 @@
+{
+ "smiles": "C=CCCC",
+ "input_smiles": "C=CCCC",
+ "fragment": false,
+ "formula": "C5H10",
+ "charge": 0,
+ "atoms": 15,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -196.4920212961548,
+ "dipole_debye": 0.36,
+ "homo_ev": -9.8905,
+ "lumo_ev": 1.8182,
+ "gap_ev": 11.71,
+ "view": [
+  0.026933,
+  0.129483,
+  -0.989993,
+  0.049214
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "pent-1-ene"
+}

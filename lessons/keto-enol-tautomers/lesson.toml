@@ -1,0 +1,57 @@
+title = "Keto or enol?"
+chapter = 22
+section = "22.1"
+section_title = "Keto–Enol Tautomerism"
+openstax = "22-1-keto-enol-tautomerism"
+order = 1
+schemes = ["22-20-butenol-tautomerization"]
+question = "Acetone is almost entirely keto, but 2,4-pentanedione is about 76 % enol. How much does each enol cost or gain, and what does the internal hydrogen bond contribute?"
+answer = """
+Simple ketones are almost entirely keto, as Section 22.1 says. Acetone’s enol lies 9.2 kcal/mol above the ketone, and 2-butanone’s (the enol of Problem 22-20) 9.8 kcal/mol above. That is the right size: the book’s 0.0001 % enol for cyclohexanone corresponds to about 8 kcal/mol.
+
+2,4-Pentanedione is different. Its Z enol, with the O–H hydrogen-bonded to the other C=O (O···O 2.58 Å), is 3.0 kcal/mol below the diketone. The E enol, which is just as conjugated but cannot form that hydrogen bond, is 5.1 kcal/mol above. So the internal hydrogen bond is worth about 8 kcal/mol here, and conjugation alone is not enough to make the enol win.
+
+The book’s 76 % enol is for 2,4-pentanedione on its own. In water the keto form is the larger part, because water hydrogen-bonds to both C=O groups of the diketone and competes with the internal hydrogen bond. A continuum model of water cannot form those hydrogen bonds, so the −3.0 kcal/mol here is closer to the neat liquid or a nonpolar solvent than to an aqueous solution.
+"""
+book = "Section 22.1 says most monocarbonyl compounds are almost entirely keto (cyclohexanone has about 0.0001 % enol) and that an enol can predominate only when stabilized by conjugation or an internal hydrogen bond, as in 2,4-pentanedione (76 % enol)."
+zero = "each"
+
+[molecules]
+acetone = "CC(C)=O"
+acetone_enol = "C=C(C)O"
+butanone = "CCC(C)=O"
+butanone_enol = "C/C=C(/C)O"
+pentanedione = "CC(=O)CC(C)=O"
+enol_Hbond = "C/C(O)=C/C(C)=O"
+enol_open = "C/C(O)=C\\C(C)=O"
+
+[[paths]]
+name = "acetone"
+levels = [
+  { label = "acetone", molecules = ["acetone"] },
+  { label = "propen-2-ol", molecules = ["acetone_enol"] },
+]
+
+[[paths]]
+name = "2-butanone"
+note = "Problem 22-20"
+levels = [
+  { label = "2-butanone", molecules = ["butanone"] },
+  { label = "(E)-but-2-en-2-ol", molecules = ["butanone_enol"] },
+]
+
+[[paths]]
+name = "pentanedione"
+note = "the Z enol, O–H···O=C"
+levels = [
+  { label = "2,4-pentanedione", molecules = ["pentanedione"] },
+  { label = "H-bonded enol", molecules = ["enol_Hbond"] },
+]
+
+[[paths]]
+name = "no H-bond"
+note = "the E enol: conjugated, no H-bond"
+levels = [
+  { label = "2,4-pentanedione", molecules = ["pentanedione"] },
+  { label = "E enol", molecules = ["enol_open"] },
+]

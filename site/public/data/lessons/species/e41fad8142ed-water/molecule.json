@@ -1,0 +1,25 @@
+{
+ "smiles": "CS(=O)(=O)[O-]",
+ "input_smiles": "CS(=O)(=O)[O-]",
+ "fragment": false,
+ "formula": "CH3O3S-",
+ "charge": -1,
+ "atoms": 8,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -664.021011435131,
+ "dipole_debye": null,
+ "homo_ev": -5.3584,
+ "lumo_ev": 7.7383,
+ "gap_ev": 13.1,
+ "view": [
+  0.159398,
+  0.956986,
+  -0.237499,
+  -0.04863
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "methanesulfonate"
+}

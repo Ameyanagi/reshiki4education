@@ -1,0 +1,25 @@
+{
+ "smiles": "C1CCC2(CC1)CO2",
+ "input_smiles": "C1CCC2(CC1)CO2",
+ "fragment": false,
+ "formula": "C7H12O",
+ "charge": 0,
+ "atoms": 20,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -349.1578950854544,
+ "dipole_debye": 2.62,
+ "homo_ev": -9.7539,
+ "lumo_ev": 4.0829,
+ "gap_ev": 13.84,
+ "view": [
+  0.130553,
+  0.125219,
+  -0.565129,
+  -0.804926
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-oxaspiro[2.5]octane"
+}

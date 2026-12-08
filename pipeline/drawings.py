@@ -62,10 +62,28 @@ def sketch(spec: dict) -> dict:
 
     return {
         "atoms": [
-            {"element": a[0], "x": a[1], "y": a[2], "charge": a[3] if len(a) > 3 else 0, "hydrogens": hydrogens(i, a), "isotope": 0, "variable": None, "color": None}
+            {
+                "element": a[0],
+                "x": a[1],
+                "y": a[2],
+                "charge": a[3] if len(a) > 3 else 0,
+                "hydrogens": hydrogens(i, a),
+                "isotope": 0,
+                "variable": None,
+                "color": None,
+            }
             for i, a in enumerate(spec["atoms"])
         ],
-        "bonds": [{"a": b[0], "b": b[1], "order": b[2] if len(b) > 2 else 1, "display": b[3] if len(b) > 3 else "plain", "ring_arc": False} for b in spec.get("bonds", [])],
+        "bonds": [
+            {
+                "a": b[0],
+                "b": b[1],
+                "order": b[2] if len(b) > 2 else 1,
+                "display": b[3] if len(b) > 3 else "plain",
+                "ring_arc": False,
+            }
+            for b in spec.get("bonds", [])
+        ],
         "arrows": [{"start": point(a[0], a[1]), "end": point(a[2], a[3])} for a in spec.get("arrows", [])],
         "captions": [{"text": c[0], "position": point(c[1], c[2]), "color": None} for c in spec.get("captions", [])],
         "abbreviations": [],
@@ -88,7 +106,10 @@ def subset(spec: dict, keep: list[int]) -> dict:
         "captions": [c for c in spec.get("captions", []) if min(xs) < c[1] < max(xs)],
         "carbons": [index[i] for i in spec.get("carbons", []) if i in index],
         "hide_charge": [index[i] for i in spec.get("hide_charge", []) if i in index],
-        **{k: [[index[m[0]], *m[1:]] for m in spec.get(k, []) if m[0] in index] for k in ("partial", "charge_at", "maps")},
+        **{
+            k: [[index[m[0]], *m[1:]] for m in spec.get(k, []) if m[0] in index]
+            for k in ("partial", "charge_at", "maps")
+        },
         "brackets": [b for b in spec.get("brackets", []) if b[0] < min(xs) and max(xs) < b[2]],
     }
 
@@ -96,7 +117,9 @@ def subset(spec: dict, keep: list[int]) -> dict:
 def decorate(doc: dict, spec: dict) -> None:
     """Add what the sketch schema cannot express to a native drawing, in place."""
     atoms = doc["atoms"]  # in sketch order
-    serial = max(o["id"] for kind in ("atoms", "annotations", "arrows", "graphics", "groups") for o in doc.get(kind, []))
+    serial = max(
+        o["id"] for kind in ("atoms", "annotations", "arrows", "graphics", "groups") for o in doc.get(kind, [])
+    )
 
     def world(x: float, y: float) -> dict:
         return {"x": round(x * WORLD, 3), "y": round(y * WORLD, 3)}
@@ -164,13 +187,15 @@ def decorate(doc: dict, spec: dict) -> None:
         def species(groups: list[list[int]]) -> list[dict]:
             return [{"atoms": [atoms[i]["id"] for i in group], "coefficient": 1} for group in groups]
 
-        doc.setdefault("reactions", []).append({
-            "arrow": straight[step["arrow"]],
-            "reactants": species(step["reactants"]),
-            "products": species(step["products"]),
-            "agents": [],
-            "annotations": [],
-        })
+        doc.setdefault("reactions", []).append(
+            {
+                "arrow": straight[step["arrow"]],
+                "reactants": species(step["reactants"]),
+                "products": species(step["products"]),
+                "agents": [],
+                "annotations": [],
+            }
+        )
     for x1, y1, x2, y2, superscript in spec.get("brackets", []):
         serial += 1
         doc.setdefault("graphics", []).append(
@@ -192,7 +217,10 @@ def draw(mcp, spec: dict, out: Path, stem: str, formats: tuple[str, ...] = ("rsk
     """Compose the sketch, add the decorations and save <stem>.<format> for each format."""
 
     def save(handle: str, path: Path, fmt: str) -> None:
-        mcp.tool("file_save", {"document": handle, "path": str(path), "format": fmt, "overwrite": True, "pages": None, "svg_text": None})
+        mcp.tool(
+            "file_save",
+            {"document": handle, "path": str(path), "format": fmt, "overwrite": True, "pages": None, "svg_text": None},
+        )
 
     proposal = {
         "explanation": "",
@@ -220,7 +248,17 @@ def draw(mcp, spec: dict, out: Path, stem: str, formats: tuple[str, ...] = ("rsk
 
 def save(mcp, handle: str, out: Path, stem: str, formats: tuple[str, ...]) -> None:
     for fmt in formats:
-        mcp.tool("file_save", {"document": handle, "path": str(out / f"{stem}.{fmt}"), "format": fmt, "overwrite": True, "pages": None, "svg_text": None})
+        mcp.tool(
+            "file_save",
+            {
+                "document": handle,
+                "path": str(out / f"{stem}.{fmt}"),
+                "format": fmt,
+                "overwrite": True,
+                "pages": None,
+                "svg_text": None,
+            },
+        )
     mcp.tool("document_close", {"document": handle})
 
 
@@ -228,7 +266,10 @@ def placed_figure(mcp, kind: str, field: str, content: dict, size: tuple[float, 
     """One of ReShiki's placed figures, alone in a drawing, saved as <stem>.rsk, .svg and .png."""
     empty = mcp.tool("document_new", {})["value"]["document"]
     native = out / f"{stem}.rsk"
-    mcp.tool("file_save", {"document": empty, "path": str(native), "format": "rsk", "overwrite": True, "pages": None, "svg_text": None})
+    mcp.tool(
+        "file_save",
+        {"document": empty, "path": str(native), "format": "rsk", "overwrite": True, "pages": None, "svg_text": None},
+    )
     mcp.tool("document_close", {"document": empty})
     doc = json.loads(native.read_text())
     doc["graphics"] = [
@@ -246,8 +287,36 @@ def placed_figure(mcp, kind: str, field: str, content: dict, size: tuple[float, 
     save(mcp, handle, out, stem, ("rsk", "svg", "png"))
 
 
-NUMBERS = {"H": 1, "B": 5, "C": 6, "N": 7, "O": 8, "F": 9, "Si": 14, "P": 15, "S": 16, "Cl": 17, "Br": 35, "I": 53}
-RADII = {"H": 0.31, "B": 0.84, "C": 0.76, "N": 0.71, "O": 0.66, "F": 0.57, "Si": 1.11, "P": 1.07, "S": 1.05, "Cl": 1.02, "Br": 1.20, "I": 1.39}
+NUMBERS = {
+    "H": 1,
+    "B": 5,
+    "C": 6,
+    "N": 7,
+    "O": 8,
+    "F": 9,
+    "Al": 13,
+    "Si": 14,
+    "P": 15,
+    "S": 16,
+    "Cl": 17,
+    "Br": 35,
+    "I": 53,
+}
+RADII = {
+    "H": 0.31,
+    "B": 0.84,
+    "C": 0.76,
+    "N": 0.71,
+    "O": 0.66,
+    "F": 0.57,
+    "Al": 1.21,
+    "Si": 1.11,
+    "P": 1.07,
+    "S": 1.05,
+    "Cl": 1.02,
+    "Br": 1.20,
+    "I": 1.39,
+}
 
 
 def flat_view(atoms: list[dict]) -> list[float]:
@@ -271,6 +340,9 @@ def flat_view(atoms: list[dict]) -> list[float]:
     d = sum(a * b for a, b in zip(x, y))
     y = [b - d * a for a, b in zip(x, y)]
     norm = math.sqrt(sum(c * c for c in y))
+    if norm < 1e-9:  # a linear molecule: any direction across it
+        y = [-x[1], x[0], 0.0] if abs(x[2]) < 0.9 else [0.0, -x[2], x[1]]
+        norm = math.sqrt(sum(c * c for c in y))
     y = [c / norm for c in y]
     z = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]]
     r = [x, y, z]  # rows: the rotation that takes x, y, z to the picture axes
@@ -283,21 +355,44 @@ def flat_view(atoms: list[dict]) -> list[float]:
     return [0.0, qx, math.copysign(qy, r[0][1]), math.copysign(qz, r[0][2])]
 
 
-def model(atoms: list[dict], charge: int, forming: list[list[int]], breaking: list[list[int]], is_ts: bool) -> dict:
+def model(
+    atoms: list[dict],
+    charge: int,
+    forming: list[list[int]],
+    breaking: list[list[int]],
+    is_ts: bool,
+    multiplicity: int = 1,
+) -> dict:
     """One level's 3D model in a placed energy profile: bonds by distance; at a TS, the changing bonds as forming
     and breaking; away from it, a changing bond either made or absent by the same distance test."""
-    bonded = lambda i, j: math.dist(atoms[i]["xyz"], atoms[j]["xyz"]) < 1.25 * (RADII[atoms[i]["el"]] + RADII[atoms[j]["el"]])
+    bonded = lambda i, j: (
+        math.dist(atoms[i]["xyz"], atoms[j]["xyz"]) < 1.25 * (RADII[atoms[i]["el"]] + RADII[atoms[j]["el"]])
+    )
     changing = [sorted(b) for b in forming + breaking]
-    bonds = [[i, j] for i in range(len(atoms)) for j in range(i + 1, len(atoms)) if [i, j] not in changing and bonded(i, j)]
+    bonds = [
+        [i, j] for i in range(len(atoms)) for j in range(i + 1, len(atoms)) if [i, j] not in changing and bonded(i, j)
+    ]
     made = [b for b in changing if bonded(*b)]
     return {
-        "frame": {"numbers": [NUMBERS[a["el"]] for a in atoms], "positions_angstrom": [a["xyz"] for a in atoms], "charge": charge, "multiplicity": 1},
+        "frame": {
+            "numbers": [NUMBERS[a["el"]] for a in atoms],
+            "positions_angstrom": [a["xyz"] for a in atoms],
+            "charge": charge,
+            "multiplicity": multiplicity,
+        },
         "bonds": bonds if is_ts else bonds + made,
         **({"forming": [sorted(b) for b in forming], "breaking": [sorted(b) for b in breaking]} if is_ts else {}),
     }
 
 
-def energy_profile(mcp, manifest: dict, geometries: dict[str, list[dict]], forming: list[list[int]], breaking: list[list[int]], out: Path) -> None:
+def energy_profile(
+    mcp,
+    manifest: dict,
+    geometries: dict[str, list[dict]],
+    forming: list[list[int]],
+    breaking: list[list[int]],
+    out: Path,
+) -> None:
     """ReShiki's placed energy profile: R, TS and P levels, the IRC curve and a 3D model at each level."""
     irc = manifest["irc_kcal"]
     ts, last = irc.index(max(irc)), len(irc) - 1
@@ -311,13 +406,26 @@ def energy_profile(mcp, manifest: dict, geometries: dict[str, list[dict]], formi
         "method": manifest["level"].split(",")[0],
         "energy_kind": "electronic",
         "unit": "kcal_per_mol",
-        "states": [{"kind": kind, "label": label, "energy_kcal": e[names[kind]], "geometry": model(geometries[names[kind]], manifest["charge"], forming, breaking, kind == "transition_state")} for kind, label in states],
+        "states": [
+            {
+                "kind": kind,
+                "label": label,
+                "energy_kcal": e[names[kind]],
+                "geometry": model(
+                    geometries[names[kind]], manifest["charge"], forming, breaking, kind == "transition_state"
+                ),
+            }
+            for kind, label in states
+        ],
         "steps": [
             {
                 "from": 0,
                 "to": 2,
                 "transition": 1,
-                "irc": [{"x": 0.5 * i / ts if i <= ts else 0.5 + 0.5 * (i - ts) / (last - ts), "energy_kcal": v} for i, v in enumerate(irc)],
+                "irc": [
+                    {"x": 0.5 * i / ts if i <= ts else 0.5 + 0.5 * (i - ts) / (last - ts), "energy_kcal": v}
+                    for i, v in enumerate(irc)
+                ],
             }
         ],
         "models": "at_levels",
@@ -328,8 +436,22 @@ def energy_profile(mcp, manifest: dict, geometries: dict[str, list[dict]], formi
 
 def mo_diagram(mcp, orb: dict, out: Path, stem: str) -> None:
     """ReShiki's placed MO diagram for HOMO−3 … LUMO+2 of one geometry."""
-    column = {"spin": "alpha", "label": "", "energies_ev": orb["energies_ev"], "occupations": orb["occupations"], "occupied": orb["homo"] + 1}
-    content = {"molecule": None, "result": stem, "linked": False, "columns": [column], "below": 3, "above": 2, "pictures": []}
+    column = {
+        "spin": "alpha",
+        "label": "",
+        "energies_ev": orb["energies_ev"],
+        "occupations": orb["occupations"],
+        "occupied": orb["homo"] + 1,
+    }
+    content = {
+        "molecule": None,
+        "result": stem,
+        "linked": False,
+        "columns": [column],
+        "below": 3,
+        "above": 2,
+        "pictures": [],
+    }
     placed_figure(mcp, "mo_diagram", "mo", content, (360.0, 260.0), out, stem)
 
 
@@ -340,7 +462,11 @@ def conformation_profile(mcp, manifest: dict, frames: list[list[dict]], out: Pat
     after the page's points of the same energy."""
     e = manifest["kcal"]
     scan = bool(manifest["coordinate"].get("atoms"))
-    low = lambda i: e[i] <= e[i - 1] and e[i] <= e[(i + 1) % len(e)] if scan else (i == 0 or e[i] <= e[i - 1]) and (i == len(e) - 1 or e[i] <= e[i + 1])
+    low = lambda i: (
+        e[i] <= e[i - 1] and e[i] <= e[(i + 1) % len(e)]
+        if scan
+        else (i == 0 or e[i] <= e[i - 1]) and (i == len(e) - 1 or e[i] <= e[i + 1])
+    )
     if scan:
         g = e.index(min(e))
         seq = [*range(g, len(e)), *range(1, g + 1)]  # frame 0 is frame len - 1 again
@@ -357,17 +483,53 @@ def conformation_profile(mcp, manifest: dict, frames: list[list[dict]], out: Pat
         seq = list(range(len(e)))
         turns = [p["frame"] for p in manifest["points"]]
     # A scan point is named at its grid frame, which can sit one step off the turning point: match by energy.
-    name = lambda i: next((p["name"] for p in sorted(manifest["points"], key=lambda p: abs(p["kcal"] - e[i])) if abs(p["kcal"] - e[i]) < 0.1), "")
-    kind = lambda k, i: "reactant" if k == 0 else "product" if k == len(turns) - 1 else "intermediate" if low(i) else "transition_state"
+    name = lambda i: next(
+        (
+            p["name"]
+            for p in sorted(manifest["points"], key=lambda p: abs(p["kcal"] - e[i]))
+            if abs(p["kcal"] - e[i]) < 0.1
+        ),
+        "",
+    )
+    kind = lambda k, i: (
+        "reactant" if k == 0 else "product" if k == len(turns) - 1 else "intermediate" if low(i) else "transition_state"
+    )
     base = e[seq[turns[0]]]
-    states = [{"kind": kind(k, seq[i]), "label": name(seq[i]), "energy_kcal": round(e[seq[i]] - base, 3), "geometry": model(frames[seq[i]], 0, [], [], False)}
-              for k, i in enumerate(turns)]
+    states = [
+        {
+            "kind": kind(k, seq[i]),
+            "label": name(seq[i]),
+            "energy_kcal": round(e[seq[i]] - base, 3),
+            "geometry": model(frames[seq[i]], 0, [], [], False),
+        }
+        for k, i in enumerate(turns)
+    ]
     steps = []
     for k in range(0, len(turns) - 2, 2):
         a, t, b = turns[k : k + 3]
         # A scan's points are held structures, not a reaction path: ReShiki draws its own curve between the levels.
-        irc = [] if scan else [{"x": 0.5 * (i - a) / (t - a) if i <= t else 0.5 + 0.5 * (i - t) / (b - t), "energy_kcal": e[seq[i]] - base} for i in range(a, b + 1)]
+        irc = (
+            []
+            if scan
+            else [
+                {
+                    "x": 0.5 * (i - a) / (t - a) if i <= t else 0.5 + 0.5 * (i - t) / (b - t),
+                    "energy_kcal": e[seq[i]] - base,
+                }
+                for i in range(a, b + 1)
+            ]
+        )
         steps.append({"from": k, "to": k + 2, "transition": k + 1, "irc": irc})
-    profile = {"source": None, "source_key": "0" * 64, "linked": False, "method": manifest["level"].split(",")[0], "energy_kind": "electronic",
-               "unit": "kcal_per_mol", "states": states, "steps": steps, "models": "at_levels", "rotation": manifest["views"]["side"]}
+    profile = {
+        "source": None,
+        "source_key": "0" * 64,
+        "linked": False,
+        "method": manifest["level"].split(",")[0],
+        "energy_kind": "electronic",
+        "unit": "kcal_per_mol",
+        "states": states,
+        "steps": steps,
+        "models": "at_levels",
+        "rotation": manifest["views"]["side"],
+    }
     placed_figure(mcp, "energy_profile", "energy_profile", profile, (150.0 + 110.0 * len(steps), 240.0), out, "profile")

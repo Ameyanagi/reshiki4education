@@ -1,0 +1,25 @@
+{
+ "smiles": "C/C=C/C",
+ "input_smiles": "C/C=C/C",
+ "fragment": false,
+ "formula": "C4H8",
+ "charge": 0,
+ "atoms": 12,
+ "level": "g-xTB, gas phase",
+ "energy_hartree": -157.18862042610724,
+ "dipole_debye": 0.0,
+ "homo_ev": -9.3946,
+ "lumo_ev": 1.6662,
+ "gap_ev": 11.06,
+ "view": [
+  0.004323,
+  0.033866,
+  -0.29797,
+  0.953964
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "(2E)-but-2-ene"
+}

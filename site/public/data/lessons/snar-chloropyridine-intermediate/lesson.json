@@ -1,0 +1,179 @@
+{
+ "title": "SNAr on chloropyridines: why C4 and not C3?",
+ "chapter": 16,
+ "section": "16.6",
+ "section_title": "Nucleophilic Aromatic Substitution",
+ "openstax": "16-6-nucleophilic-aromatic-substitution",
+ "order": 1,
+ "schemes": [
+  "16-39-4-chloropyridine-dimethylamine"
+ ],
+ "question": "Dimethylamine displaces Cl⁻ from 4-chloropyridine but not from 3-chloropyridine. Is the overall reaction different, or is it where the negative charge of the addition intermediate can go?",
+ "answer": "The overall reactions are similar. 4-Chloropyridine + 2 Me₂NH → 4-(dimethylamino)pyridine + Me₂NH₂⁺ + Cl⁻ releases 32.1 kcal/mol; the same reaction of 3-chloropyridine releases 29.1. Both are strongly downhill, so the 3-chloro compound does not fail for lack of driving force; the difference has to be in the path.\n\nThe intermediate is where it differs. The intermediates of the real reaction could not be calculated: the zwitterion (Me₂NH⁺ on the ring carbon, negative charge in the ring) is not a minimum for either isomer, and even after losing its N–H proton the C4 adduct throws out Cl⁻ as soon as it is optimized. So the lesson uses a model, Me₂N added to a C–H carbon of pyridine, where nothing can leave. Adding at C4 costs 35.7 kcal/mol and adding at C3 49.1: the C4 intermediate is 13.4 kcal/mol more stable.\n\nThe HOMOs show why. In the C4 adduct the extra electron pair is 32 % on the ring nitrogen and 25 % and 24 % on the two carbons next to the new C–N bond. In the C3 adduct it is on three carbons (33, 26 and 23 %) and only 1 % on nitrogen. Addition para (or ortho) to the ring nitrogen lets the electronegative nitrogen carry the negative charge, as a nitro group does in Figure 16.18; addition meta to it does not, and by the Hammond postulate that intermediate’s higher energy means a higher barrier.\n",
+ "book": "Section 16.6 says nucleophilic aromatic substitution goes by addition to give a negatively charged intermediate and then loss of the halide, and works only when the negative charge can be delocalized onto an electron-withdrawing group ortho or para to the leaving group (Problem 16-39: here the ring nitrogen).",
+ "zero": "each",
+ "orbitals": [
+  {
+   "molecule": "adduct4",
+   "orbital": "HOMO",
+   "caption": "The C4 adduct’s HOMO: where the extra electron pair sits"
+  },
+  {
+   "molecule": "adduct3",
+   "orbital": "HOMO",
+   "caption": "The C3 adduct’s HOMO: the same pair, kept on carbon"
+  }
+ ],
+ "id": "snar-chloropyridine-intermediate",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "amine": "047aaa859de4-water",
+  "dimethylammonium": "50c32beea145-water",
+  "chloride": "21c8d3368677-water",
+  "Cl4": "7b06ba457606-water",
+  "product4": "0ac602b352d9-water",
+  "Cl3": "126fe2941331-water",
+  "product3": "c6193dac4bdf-water",
+  "pyridine": "75c7a4b0b41e-water",
+  "adduct4": "5b936b7f53f4-water",
+  "adduct3": "3b14edbd4810-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "4-Cl overall",
+   "levels": [
+    {
+     "label": "4-chloropyridine + 2 Me₂NH",
+     "molecules": [
+      "Cl4",
+      "amine",
+      "amine"
+     ],
+     "keys": [
+      "7b06ba457606-water",
+      "047aaa859de4-water",
+      "047aaa859de4-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "4-(dimethylamino)pyridine + Me₂NH₂⁺ + Cl⁻",
+     "molecules": [
+      "product4",
+      "dimethylammonium",
+      "chloride"
+     ],
+     "keys": [
+      "0ac602b352d9-water",
+      "50c32beea145-water",
+      "21c8d3368677-water"
+     ],
+     "kcal": -32.1
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "3-Cl overall",
+   "levels": [
+    {
+     "label": "3-chloropyridine + 2 Me₂NH",
+     "molecules": [
+      "Cl3",
+      "amine",
+      "amine"
+     ],
+     "keys": [
+      "126fe2941331-water",
+      "047aaa859de4-water",
+      "047aaa859de4-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "3-(dimethylamino)pyridine + Me₂NH₂⁺ + Cl⁻",
+     "molecules": [
+      "product3",
+      "dimethylammonium",
+      "chloride"
+     ],
+     "keys": [
+      "c6193dac4bdf-water",
+      "50c32beea145-water",
+      "21c8d3368677-water"
+     ],
+     "kcal": -29.1
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "adds at C4",
+   "note": "Model intermediate: Me₂N on a C–H carbon, so nothing can leave",
+   "levels": [
+    {
+     "label": "pyridine + 2 Me₂NH",
+     "molecules": [
+      "pyridine",
+      "amine",
+      "amine"
+     ],
+     "keys": [
+      "75c7a4b0b41e-water",
+      "047aaa859de4-water",
+      "047aaa859de4-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "C4 adduct anion + Me₂NH₂⁺",
+     "molecules": [
+      "adduct4",
+      "dimethylammonium"
+     ],
+     "keys": [
+      "5b936b7f53f4-water",
+      "50c32beea145-water"
+     ],
+     "kcal": 35.7
+    }
+   ],
+   "profile": "profile-3"
+  },
+  {
+   "name": "adds at C3",
+   "note": "Model intermediate: Me₂N on a C–H carbon, so nothing can leave",
+   "levels": [
+    {
+     "label": "pyridine + 2 Me₂NH",
+     "molecules": [
+      "pyridine",
+      "amine",
+      "amine"
+     ],
+     "keys": [
+      "75c7a4b0b41e-water",
+      "047aaa859de4-water",
+      "047aaa859de4-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "C3 adduct anion + Me₂NH₂⁺",
+     "molecules": [
+      "adduct3",
+      "dimethylammonium"
+     ],
+     "keys": [
+      "3b14edbd4810-water",
+      "50c32beea145-water"
+     ],
+     "kcal": 49.1
+    }
+   ],
+   "profile": "profile-4"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

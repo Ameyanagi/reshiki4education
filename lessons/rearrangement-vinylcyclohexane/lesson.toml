@@ -1,0 +1,54 @@
+title = "Hydride shift: HBr + vinylcyclohexane"
+chapter = 7
+section = "7.11"
+section_title = "Evidence for the Mechanism of Electrophilic Additions: Carbocation Rearrangements"
+openstax = "7-11-evidence-for-the-mechanism-of-electrophilic-additions-carbocation-rearrangements"
+order = 1
+schemes = ["7-21-hbr-vinylcyclohexane-rearrangement"]
+question = "HBr and vinylcyclohexane give 1-bromo-1-ethylcyclohexane, not the expected (1-bromoethyl)cyclohexane. How much does the hydride shift gain, and which product is lower?"
+answer = """
+The hydride shift is downhill. The first cation, secondary and next to the ring, lies at 4.3 kcal/mol (with Br⁻) above vinylcyclohexane + HBr. Moving the ring C–H over gives the tertiary ring cation at −3.8 kcal/mol, 8.1 kcal/mol lower. That is the book’s “less stable carbocation rearranges to a more stable one”.
+
+The two products are about equal: (1-bromoethyl)cyclohexane at −25.6 kcal/mol and 1-bromo-1-ethylcyclohexane at −26.0. So the rearranged product does not form because it is more stable. It forms because the cation rearranges before Br⁻ arrives, and Br⁻ then traps the cation that is there.
+
+This lesson compares minima only. The barrier for the shift itself, and how fast Br⁻ captures the secondary cation, would need transition states. The 8 kcal/mol drop is why a shift is worth making when the barrier is small, as it usually is for a 1,2-hydride shift. The LUMOs show the change: the secondary cation’s empty orbital is 65 % on the CH⁺ carbon, the tertiary one’s 64 % on the ring carbon, which has three carbon neighbours instead of two.
+"""
+book = "Section 7.11 explains rearranged products by a secondary carbocation that turns into a more stable tertiary one by a hydride shift; Problem 7-21 applies it to vinylcyclohexane."
+
+[molecules]
+alkene = "C=CC1CCCCC1"
+HBr = "Br"
+bromide = "[Br-]"
+cation_2 = "C[CH+]C1CCCCC1"
+cation_3 = "CC[C+]1CCCCC1"
+product_expected = "CC(Br)C1CCCCC1"
+product_shifted = "CCC1(Br)CCCCC1"
+
+[[paths]]
+name = "no shift"
+note = "Br⁻ captures the first, secondary cation"
+levels = [
+  { label = "vinylcyclohexane + HBr", molecules = ["alkene", "HBr"] },
+  { label = "2° cation + Br⁻", molecules = ["cation_2", "bromide"] },
+  { label = "(1-bromoethyl)cyclohexane", molecules = ["product_expected"] },
+]
+
+[[paths]]
+name = "hydride shift"
+note = "the ring C–H moves over, giving a tertiary cation"
+levels = [
+  { label = "vinylcyclohexane + HBr", molecules = ["alkene", "HBr"] },
+  { label = "2° cation + Br⁻", molecules = ["cation_2", "bromide"] },
+  { label = "3° cation + Br⁻", molecules = ["cation_3", "bromide"] },
+  { label = "1-bromo-1-ethylcyclohexane", molecules = ["product_shifted"] },
+]
+
+[[orbitals]]
+molecule = "cation_2"
+orbital = "LUMO"
+caption = "The secondary cation’s empty p orbital, 65 % on the CH⁺ carbon"
+
+[[orbitals]]
+molecule = "cation_3"
+orbital = "LUMO"
+caption = "The tertiary cation’s empty p orbital, 64 % on the ring carbon"

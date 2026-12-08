@@ -1,0 +1,25 @@
+{
+ "smiles": "C[C@]1(Cl)CCCC[C@]1(C)Cl",
+ "input_smiles": "C[C@]1(Cl)CCCC[C@]1(C)Cl",
+ "fragment": false,
+ "formula": "C8H14Cl2",
+ "charge": 0,
+ "atoms": 24,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -1233.6585478772893,
+ "dipole_debye": 0.29,
+ "homo_ev": -10.3788,
+ "lumo_ev": 0.2068,
+ "gap_ev": 10.59,
+ "view": [
+  0.541017,
+  -0.596467,
+  0.226306,
+  -0.548008
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(1S,2S)-1,2-dichloro-1,2-dimethylcyclohexane"
+}

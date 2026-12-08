@@ -1,0 +1,25 @@
+{
+ "smiles": "Nc1nc(O)c2[nH]cnc2n1",
+ "input_smiles": "Nc1nc(O)c2[nH]cnc2n1",
+ "fragment": false,
+ "formula": "C5H5N5O",
+ "charge": 0,
+ "atoms": 16,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -542.6475040868381,
+ "dipole_debye": 4.92,
+ "homo_ev": -9.1356,
+ "lumo_ev": -0.1355,
+ "gap_ev": 9.0,
+ "view": [
+  0.170157,
+  -0.015955,
+  -0.780747,
+  0.601021
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "2-amino-7H-purin-6-ol"
+}

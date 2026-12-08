@@ -1,0 +1,200 @@
+{
+ "title": "Where does the aldol equilibrium lie?",
+ "chapter": 23,
+ "section": "23.1",
+ "section_title": "Carbonyl Condensations: The Aldol Reaction",
+ "openstax": "23-1-carbonyl-condensations-the-aldol-reaction",
+ "order": 1,
+ "schemes": [
+  "we-23-1-propanal-aldol",
+  "we-23-2-acetaldehyde-crotonaldehyde",
+  "23-3-cyclopentanone-aldol-condensation"
+ ],
+ "question": "Aldehydes give good yields of aldol, but acetone and other ketones give little. How much does joining two molecules into the aldol release for each, and how much more does losing water to the enone add?",
+ "answer": "Aldehydes give the more favorable aldol additions, as Section 23.1 says. Two acetaldehydes → 3-hydroxybutanal is −15.1 kcal/mol and two propanals → the aldol of Worked Example 23.1 is −15.3, while acetone gives −11.3 and cyclopentanone −10.9. The ketone aldols lose about 4 kcal/mol because the new C–C bond is made at a carbon that already carries two carbon groups, the steric crowding the book blames.\n\nEvery aldol is downhill here, but the book says the acetone equilibrium favors acetone. These are electronic energies, and the aldol joins two molecules into one, which costs several kcal/mol of entropy at room temperature. That penalty is about the same for all four, so it pushes the ketone aldols to around zero or uphill while leaving the aldehyde aldols downhill.\n\nDehydration goes the other way in electronic energy. Losing water from each aldol costs 5.6 (acetaldehyde), 4.1 (propanal), 8.2 (acetone) and 3.4 kcal/mol (cyclopentanone, Problem 23-3). But dehydration turns one molecule into two, which regains entropy, and removing the water as it forms pulls the equilibrium further. That is how Section 23.3 says the condensation is driven to completion, even for ketones whose aldol step alone is unfavorable.\n",
+ "book": "Section 23.1 says the aldol equilibrium depends on structure: it favors the product for aldehydes with no α substituent but the reactant for disubstituted aldehydes and most ketones, steric factors being responsible; Section 23.3 says dehydration to the conjugated enone drives the overall reaction to completion.",
+ "zero": "each",
+ "id": "aldol-equilibria",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "water": "c4694f2e93d5-water",
+  "acetaldehyde": "540cc0181e11-water",
+  "acetaldehyde_aldol": "843a04b7facd-water",
+  "crotonaldehyde": "693611d1f384-water",
+  "propanal": "e8162b65072d-water",
+  "propanal_aldol": "c54b1dd724c8-water",
+  "propanal_enal": "be1c160d4430-water",
+  "acetone": "de84a3a5e7d8-water",
+  "acetone_aldol": "249e43f02037-water",
+  "mesityl_oxide": "72a186dd058b-water",
+  "cyclopentanone": "25ef9bca067e-water",
+  "cyclopentanone_aldol": "27accd7d3db0-water",
+  "cyclopentanone_enone": "63303ad04ccd-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "acetaldehyde",
+   "levels": [
+    {
+     "label": "2 CH₃CHO",
+     "molecules": [
+      "acetaldehyde",
+      "acetaldehyde"
+     ],
+     "keys": [
+      "540cc0181e11-water",
+      "540cc0181e11-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "3-hydroxybutanal",
+     "molecules": [
+      "acetaldehyde_aldol"
+     ],
+     "keys": [
+      "843a04b7facd-water"
+     ],
+     "kcal": -15.1
+    },
+    {
+     "label": "crotonaldehyde + H₂O",
+     "molecules": [
+      "crotonaldehyde",
+      "water"
+     ],
+     "keys": [
+      "693611d1f384-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": -9.5
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "propanal",
+   "note": "Worked Example 23.1",
+   "levels": [
+    {
+     "label": "2 propanal",
+     "molecules": [
+      "propanal",
+      "propanal"
+     ],
+     "keys": [
+      "e8162b65072d-water",
+      "e8162b65072d-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "3-hydroxy-2-methylpentanal",
+     "molecules": [
+      "propanal_aldol"
+     ],
+     "keys": [
+      "c54b1dd724c8-water"
+     ],
+     "kcal": -15.3
+    },
+    {
+     "label": "2-methyl-2-pentenal + H₂O",
+     "molecules": [
+      "propanal_enal",
+      "water"
+     ],
+     "keys": [
+      "be1c160d4430-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": -11.2
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "acetone",
+   "levels": [
+    {
+     "label": "2 acetone",
+     "molecules": [
+      "acetone",
+      "acetone"
+     ],
+     "keys": [
+      "de84a3a5e7d8-water",
+      "de84a3a5e7d8-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "diacetone alcohol",
+     "molecules": [
+      "acetone_aldol"
+     ],
+     "keys": [
+      "249e43f02037-water"
+     ],
+     "kcal": -11.3
+    },
+    {
+     "label": "mesityl oxide + H₂O",
+     "molecules": [
+      "mesityl_oxide",
+      "water"
+     ],
+     "keys": [
+      "72a186dd058b-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": -3.1
+    }
+   ],
+   "profile": "profile-3"
+  },
+  {
+   "name": "cyclopentanone",
+   "note": "Problem 23-3",
+   "levels": [
+    {
+     "label": "2 cyclopentanone",
+     "molecules": [
+      "cyclopentanone",
+      "cyclopentanone"
+     ],
+     "keys": [
+      "25ef9bca067e-water",
+      "25ef9bca067e-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "aldol",
+     "molecules": [
+      "cyclopentanone_aldol"
+     ],
+     "keys": [
+      "27accd7d3db0-water"
+     ],
+     "kcal": -10.9
+    },
+    {
+     "label": "enone + H₂O",
+     "molecules": [
+      "cyclopentanone_enone",
+      "water"
+     ],
+     "keys": [
+      "63303ad04ccd-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": -7.5
+    }
+   ],
+   "profile": "profile-4"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

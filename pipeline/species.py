@@ -18,6 +18,7 @@ Molecules already calculated are kept unless --force.
 import hashlib
 import json
 import math
+import random
 import shutil
 import sys
 from collections import Counter
@@ -57,15 +58,29 @@ def charged(mol: Chem.Mol) -> bool:
 
 
 def xyz_text(mol: Chem.Mol, conf: int) -> str:
-    return Chem.MolToXYZBlock(mol, confId=conf)
+    """The start as XYZ, each atom nudged by up to 0.05 Å: RDKit makes some molecules exactly linear (a carbene, a
+    vinyl anion), and the optimizer would stay on that symmetric saddle point."""
+    rng = random.Random(conf)
+    lines = Chem.MolToXYZBlock(mol, confId=conf).splitlines()
+    atoms = [
+        f"{el} " + " ".join(f"{float(v) + rng.uniform(-0.05, 0.05):.6f}" for v in xyz)
+        for el, *xyz in (line.split() for line in lines[2:])
+    ]
+    return "\n".join([*lines[:2], *atoms]) + "\n"
 
 
 def calculate(
-    k: str, smiles: str, solvent: str | None | bool = True, out_root: Path = OUT, work_root: Path = WORK
+    k: str,
+    smiles: str,
+    solvent: str | None | bool = True,
+    out_root: Path = OUT,
+    work_root: Path = WORK,
+    uhf: int | None = None,
 ) -> dict:
     """The lowest g-xTB minimum of the largest fragment, its orbitals and its numbers; raises if it fails.
     `solvent`: True picks water for ions and zwitterions and the gas phase otherwise; a name or None fixes it.
-    A radical is calculated with its unpaired electrons; a single atom gets a single-point energy."""
+    A radical is calculated with its unpaired electrons (`uhf` overrides the count, e.g. 0 for a singlet carbene);
+    a single atom gets a single-point energy."""
     work = work_root / k
     work.mkdir(parents=True, exist_ok=True)
     frags = Chem.GetMolFrags(Chem.MolFromSmiles(smiles), asMols=True)
@@ -73,7 +88,7 @@ def calculate(
     charge = Chem.GetFormalCharge(mol)
     ionic = charged(mol)
     water = ("water" if ionic else None) if solvent is True else solvent or None
-    uhf = Descriptors.NumRadicalElectrons(mol)
+    uhf = Descriptors.NumRadicalElectrons(mol) if uhf is None else uhf
     single = mol.GetNumAtoms() == 1
     if single:
         conf = Chem.Conformer(1)

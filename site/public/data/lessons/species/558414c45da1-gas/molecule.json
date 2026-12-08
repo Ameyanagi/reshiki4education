@@ -1,0 +1,25 @@
+{
+ "smiles": "C=C1CCCCC1",
+ "input_smiles": "C=C1CCCCC1",
+ "fragment": false,
+ "formula": "C7H12",
+ "charge": 0,
+ "atoms": 19,
+ "level": "g-xTB, gas phase",
+ "energy_hartree": -273.9210080064913,
+ "dipole_debye": 0.54,
+ "homo_ev": -9.5901,
+ "lumo_ev": 1.7367,
+ "gap_ev": 11.33,
+ "view": [
+  0.019336,
+  -0.17315,
+  -0.495275,
+  -0.851086
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "methylidenecyclohexane"
+}

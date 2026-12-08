@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(=O)CC(C)(C)O",
+ "input_smiles": "CC(=O)CC(C)(C)O",
+ "fragment": false,
+ "formula": "C6H12O2",
+ "charge": 0,
+ "atoms": 20,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -386.322289950914,
+ "dipole_debye": 4.65,
+ "homo_ev": -9.8391,
+ "lumo_ev": -0.3114,
+ "gap_ev": 9.53,
+ "view": [
+  0.085584,
+  -0.058578,
+  -0.254974,
+  -0.96137
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "4-hydroxy-4-methylpentan-2-one"
+}

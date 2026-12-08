@@ -1,0 +1,25 @@
+{
+ "smiles": "C=C",
+ "input_smiles": "C=C",
+ "fragment": false,
+ "formula": "C2H4",
+ "charge": 0,
+ "atoms": 6,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -78.5707853264971,
+ "dipole_debye": 0.0,
+ "homo_ev": -10.5344,
+ "lumo_ev": 1.8459,
+ "gap_ev": 12.38,
+ "view": [
+  0.122554,
+  -0.868342,
+  0.477423,
+  0.055036
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "ethene"
+}

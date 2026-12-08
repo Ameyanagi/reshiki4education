@@ -1,0 +1,25 @@
+{
+ "smiles": "C[C@]1(O)CCC(=O)C1",
+ "input_smiles": "C[C@]1(O)CCC(=O)C1",
+ "fragment": false,
+ "formula": "C6H10O2",
+ "charge": 0,
+ "atoms": 18,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -385.1271607331777,
+ "dipole_debye": 4.08,
+ "homo_ev": -9.5625,
+ "lumo_ev": 0.0987,
+ "gap_ev": 9.66,
+ "view": [
+  0.276749,
+  0.086752,
+  0.954309,
+  -0.071956
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(3S)-3-hydroxy-3-methylcyclopentan-1-one"
+}

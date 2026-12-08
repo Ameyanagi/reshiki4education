@@ -1,0 +1,25 @@
+{
+ "smiles": "O=CC(Cl)(Cl)Cl",
+ "input_smiles": "O=CC(Cl)(Cl)Cl",
+ "fragment": false,
+ "formula": "C2HCl3O",
+ "charge": 0,
+ "atoms": 7,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -1532.6101584779312,
+ "dipole_debye": 2.02,
+ "homo_ev": -10.7964,
+ "lumo_ev": -1.4063,
+ "gap_ev": 9.39,
+ "view": [
+  0.150323,
+  -0.359626,
+  0.539055,
+  0.746654
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "2,2,2-trichloroethanal"
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "C=CC(C)(Br)CBr",
+ "input_smiles": "C=CC(C)(Br)CBr",
+ "fragment": false,
+ "formula": "C5H8Br2",
+ "charge": 0,
+ "atoms": 15,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -5343.343815241601,
+ "dipole_debye": 0.71,
+ "homo_ev": -10.5254,
+ "lumo_ev": -1.5565,
+ "gap_ev": 8.97,
+ "view": [
+  0.449261,
+  0.639132,
+  0.62144,
+  -0.059046
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "3,4-dibromo-3-methylbut-1-ene"
+}

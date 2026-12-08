@@ -1,0 +1,96 @@
+title = "SN1 reactivity: how stable is each carbocation?"
+chapter = 11
+section = "11.5"
+section_title = "Characteristics of the SN1 Reaction"
+openstax = "11-5-characteristics-of-the-sn1-reaction"
+order = 1
+schemes = ["11-8-acetic-acid-s-3-chloro-3-methyloctane", "11-2-sn1-1-chloro-1-phenylpropane-acetate"]
+question = "The SN1 rate-limiting step is R–Cl → R⁺ + Cl⁻. How much does that step cost for methyl, primary, secondary, tertiary, allylic and benzylic chlorides, and is a primary benzylic cation really about as stable as a secondary one?"
+answer = """
+The book’s order holds, and by wide margins. Pulling Cl⁻ off in water costs 72.1 kcal/mol for CH₃Cl, 45.8 for ethyl chloride (primary), 36.2 for 2-chloropropane (secondary) and 28.1 for 2-chloro-2-methylpropane (tertiary). Each methyl group on the cationic carbon makes ionization cheaper, by 26 kcal/mol for the first and about 8–10 for each one after. By the Hammond postulate the barrier of this rate-limiting step follows the same order, and so does the SN1 rate.
+
+The resonance-stabilized cations land where the book puts them. The allyl (37.8) and benzyl (35.6) cations are primary, yet they sit within about 2 kcal/mol of the secondary isopropyl cation (36.2), so they are “about as stable as a secondary alkyl cation”. The secondary benzylic 1-phenylpropyl cation of Worked Example 11.2 (29.5) is within 1.4 kcal/mol of tert-butyl (28.1), so it is “about as stable as a tertiary” one.
+
+The LUMOs show where the positive charge goes. The benzyl cation’s empty orbital is 44 % on the CH₂ carbon, 22 % on the para carbon, 17 % on each ortho carbon and nothing on the meta carbons: exactly the carbons that carry “+” in the resonance forms of Figure 11.13. The tert-butyl cation’s is 64 % on the central carbon and 8 % on each of three hydrogens, one per methyl group, whose C–H bond lines up with the empty p orbital: that is hyperconjugation.
+
+Read the numbers as a ranking, not as barriers. They are electronic energies with water as a continuum; real ionization also gains entropy and specific hydrogen bonds to Cl⁻. The primary ethyl cation is also not quite a normal cation here: one C–H of the CH₃ leans over toward the cationic carbon (H 1.57 Å from it, C–C shortened to 1.38 Å), part way to a bridged ion. Primary cations hardly form in solution, which is why primary substrates react by SN2 instead.
+"""
+book = "Section 11.5 orders SN1 reactivity by carbocation stability, 3° > 2° > 1° > methyl (Section 7.9), adds that allylic and benzylic cations are resonance-stabilized so that a primary one is about as stable as a secondary alkyl cation, and ties stability to rate by the Hammond postulate (Section 7.10)."
+zero = "each"
+
+[molecules]
+chloride = "[Cl-]"
+MeCl = "CCl"
+methyl = "[CH3+]"
+EtCl = "CCCl"
+ethyl = "C[CH2+]"
+iPrCl = "CC(C)Cl"
+isopropyl = "C[CH+]C"
+tBuCl = "CC(C)(C)Cl"
+tert_butyl = "C[C+](C)C"
+allylCl = "C=CCCl"
+allyl = "C=C[CH2+]"
+benzylCl = "ClCc1ccccc1"
+benzyl = "[CH2+]c1ccccc1"
+phenylpropylCl = "CCC(Cl)c1ccccc1"
+phenylpropyl = "CC[CH+]c1ccccc1"
+
+[[paths]]
+name = "methyl"
+levels = [
+  { label = "CH₃Cl", molecules = ["MeCl"] },
+  { label = "CH₃⁺ + Cl⁻", molecules = ["methyl", "chloride"] },
+]
+
+[[paths]]
+name = "ethyl (1°)"
+levels = [
+  { label = "CH₃CH₂Cl", molecules = ["EtCl"] },
+  { label = "CH₃CH₂⁺ + Cl⁻", molecules = ["ethyl", "chloride"] },
+]
+
+[[paths]]
+name = "isopropyl (2°)"
+levels = [
+  { label = "2-chloropropane", molecules = ["iPrCl"] },
+  { label = "(CH₃)₂CH⁺ + Cl⁻", molecules = ["isopropyl", "chloride"] },
+]
+
+[[paths]]
+name = "tert-butyl (3°)"
+levels = [
+  { label = "2-chloro-2-methylpropane", molecules = ["tBuCl"] },
+  { label = "(CH₃)₃C⁺ + Cl⁻", molecules = ["tert_butyl", "chloride"] },
+]
+
+[[paths]]
+name = "allyl (1°)"
+levels = [
+  { label = "3-chloropropene", molecules = ["allylCl"] },
+  { label = "allyl cation + Cl⁻", molecules = ["allyl", "chloride"] },
+]
+
+[[paths]]
+name = "benzyl (1°)"
+levels = [
+  { label = "benzyl chloride", molecules = ["benzylCl"] },
+  { label = "benzyl cation + Cl⁻", molecules = ["benzyl", "chloride"] },
+]
+
+[[paths]]
+name = "1-phenylpropyl"
+note = "The secondary benzylic chloride of Worked Example 11.2"
+levels = [
+  { label = "(1-chloropropyl)benzene", molecules = ["phenylpropylCl"] },
+  { label = "1-phenylpropyl cation + Cl⁻", molecules = ["phenylpropyl", "chloride"] },
+]
+
+[[orbitals]]
+molecule = "benzyl"
+orbital = "LUMO"
+caption = "The benzyl cation’s empty orbital: 44 % on CH₂, 22 % on the para carbon, 17 % on each ortho carbon, none on meta"
+
+[[orbitals]]
+molecule = "tert_butyl"
+orbital = "LUMO"
+caption = "The tert-butyl cation’s empty p orbital: 64 % on the central carbon, 8 % on each of three C–H hydrogens lined up with it"

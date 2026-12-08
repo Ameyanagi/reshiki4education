@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(C)(O)O",
+ "input_smiles": "CC(C)(O)O",
+ "fragment": false,
+ "formula": "C3H8O2",
+ "charge": 0,
+ "atoms": 13,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -269.6095459798686,
+ "dipole_debye": 0.49,
+ "homo_ev": -10.535,
+ "lumo_ev": 5.6413,
+ "gap_ev": 16.18,
+ "view": [
+  0.105912,
+  0.985723,
+  -0.042596,
+  0.123771
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "propane-2,2-diol"
+}

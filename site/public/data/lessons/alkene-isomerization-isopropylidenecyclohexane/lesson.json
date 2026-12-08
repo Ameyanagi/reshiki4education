@@ -1,0 +1,77 @@
+{
+ "title": "Acid isomerization: which alkene wins?",
+ "chapter": 6,
+ "section": "6.7",
+ "section_title": "Describing a Reaction: Equilibria, Rates, and Energy Changes",
+ "openstax": "6-7-describing-a-reaction-equilibria-rates-and-energy-changes",
+ "order": 1,
+ "schemes": [
+  "6-25-isopropylidenecyclohexane-isomerization"
+ ],
+ "question": "Strong acid turns isopropylidenecyclohexane into an equilibrium mixture with about 70 % 1-isopropylcyclohexene. How far apart are the two alkenes, and how high is the carbocation that connects them?",
+ "answer": "The book’s 70 : 30 equilibrium means Keq ≈ 2.3, so 1-isopropylcyclohexene should be about 0.5 kcal/mol lower than isopropylidenecyclohexane. The calculation puts it −0.5 kcal/mol below. That match is closer than this level can promise: anything under about 2 kcal/mol is “about equal”, which is what a 70 : 30 mixture means. Substitution alone would favour the starting alkene: its exocyclic C=C is tetrasubstituted and the ring C=C only trisubstituted. The likely reason it loses anyway is crowding between its two methyl groups and the ring CH₂ groups held in the same plane, which these numbers include but do not separate out.\n\nThe tertiary ring cation that connects them sits 5.2 kcal/mol above the starting alkene + H₃O⁺. Because it is shared by both alkenes, it can lose H⁺ from the isopropyl CH (back to the start) or from a ring CH₂ (to the product). That is why the result is an equilibrium mixture rather than one alkene.\n\nThe cation is only an intermediate: the transition states for adding and removing H⁺ lie above it and are not calculated here. The book’s point that the reaction is slow at room temperature means a ΔG‡ of roughly 20 kcal/mol, well above the 5.2 shown. The proton is handed to a single water molecule in a continuum solvent, so the cation’s height is only approximate.\n",
+ "book": "Problem 6-25 gives the 30 : 70 equilibrium and asks for Keq, ΔG‡ and an energy diagram, using the relation between Keq and ΔG° from Section 6.7.",
+ "orbitals": [
+  {
+   "molecule": "cation",
+   "orbital": "LUMO",
+   "caption": "The ring cation’s empty p orbital, 64 % on the cationic carbon"
+  }
+ ],
+ "id": "alkene-isomerization-isopropylidenecyclohexane",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "exocyclic": "cfd72e69439a-water",
+  "endocyclic": "c6c5cfe6de58-water",
+  "hydronium": "f14f19114c80-water",
+  "water": "c4694f2e93d5-water",
+  "cation": "3cfaff925d6b-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "isomerization",
+   "note": "H⁺ to the isopropylidene carbon, then off a ring CH₂",
+   "levels": [
+    {
+     "label": "isopropylidenecyclohexane + H₃O⁺",
+     "molecules": [
+      "exocyclic",
+      "hydronium"
+     ],
+     "keys": [
+      "cfd72e69439a-water",
+      "f14f19114c80-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "3° cation + H₂O",
+     "molecules": [
+      "cation",
+      "water"
+     ],
+     "keys": [
+      "3cfaff925d6b-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 5.2
+    },
+    {
+     "label": "1-isopropylcyclohexene + H₃O⁺",
+     "molecules": [
+      "endocyclic",
+      "hydronium"
+     ],
+     "keys": [
+      "c6c5cfe6de58-water",
+      "f14f19114c80-water"
+     ],
+     "kcal": -0.5
+    }
+   ],
+   "profile": "profile-1"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

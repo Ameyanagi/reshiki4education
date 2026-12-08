@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(=O)C=C(C)[O-]",
+ "input_smiles": "CC(=O)C=C(C)[O-]",
+ "fragment": false,
+ "formula": "C5H7O2-",
+ "charge": -1,
+ "atoms": 14,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -345.3462961248081,
+ "dipole_debye": null,
+ "homo_ev": -3.9052,
+ "lumo_ev": 4.8118,
+ "gap_ev": 8.72,
+ "view": [
+  0.196866,
+  -0.149786,
+  0.719456,
+  0.648993
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "4-oxopent-2-en-2-olate"
+}

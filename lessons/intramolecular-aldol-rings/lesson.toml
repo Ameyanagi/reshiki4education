@@ -1,0 +1,74 @@
+title = "Intramolecular aldol: which ring closes?"
+chapter = 23
+section = "23.6"
+section_title = "Intramolecular Aldol Reactions"
+openstax = "23-6-intramolecular-aldol-reactions"
+order = 1
+schemes = ["23-10-cyclodecanedione-intramolecular-aldol"]
+question = "2,5-Hexanedione could close a five-membered ring or a three-membered one, and 2,6-heptanedione a six- or a four-membered ring. How much more stable is the product that actually forms? And what choice does 1,6-cyclodecanedione have?"
+answer = """
+The strained alternatives are far uphill. From 2,5-hexanedione, the five-membered aldol is at −3.2 kcal/mol and 3-methyl-2-cyclopentenone + water at −0.6, while the three-membered aldol is at +12.8 and the cyclopropene + water at +48.1. The two enones are 48.7 kcal/mol apart. From 2,6-heptanedione, the six-membered aldol (−6.4) and 3-methyl-2-cyclohexenone + water (−1.7) lie 19.8 and 26.2 kcal/mol below the four-membered aldol (+13.4) and the acylcyclobutene (+24.5).
+
+These gaps are ring strain, and they are much larger than any difference in how fast the enolates form. Every step of the intramolecular aldol is reversible, as Section 23.6 says, so a three- or four-membered aldol that forms simply opens again, and the mixture ends up as the five- or six-membered ring. Ring closure is one molecule to one, so electronic energy is a fair guide here. The dehydration step releases a water molecule, which entropy favors, so the enones are more favorable than these electronic numbers alone suggest.
+
+1,6-Cyclodecanedione (Problem 23-10) has no real choice. Its four α carbons are equivalent, and each can only reach the other carbonyl across the ring, closing a five-membered ring fused to a seven-membered one. That aldol is at −3.5 kcal/mol and the bicyclic enone + water at +2.6, much like 2,5-hexanedione, with the heat and loss of water carrying the dehydration.
+"""
+book = "Section 23.6 says all steps of the intramolecular aldol are reversible, so the strain-free cyclopentenone from 2,5-hexanedione forms rather than the strained cyclopropene, and 1,5-diketones give cyclohexenones rather than acylcyclobutenes."
+zero = "each"
+
+[molecules]
+water = "O"
+hexanedione = "CC(=O)CCC(C)=O"
+aldol_5 = "C[C@]1(O)CCC(=O)C1"
+enone_5 = "CC1=CC(=O)CC1"
+aldol_3 = "CC(=O)[C@@H]1C[C@]1(C)O"
+enone_3 = "CC(=O)C1=C(C)C1"
+heptanedione = "CC(=O)CCCC(C)=O"
+aldol_6 = "C[C@]1(O)CCCC(=O)C1"
+enone_6 = "CC1=CC(=O)CCC1"
+aldol_4 = "CC(=O)[C@@H]1CC[C@]1(C)O"
+enone_4 = "CC(=O)C1=C(C)CC1"
+cyclodecanedione = "O=C1CCCCC(=O)CCCC1"
+aldol_57 = "O=C1CCCC[C@]2(O)CCC[C@@H]12"
+enone_57 = "O=C1CCCCC2=C1CCC2"
+
+[[paths]]
+name = "1,4-dione: 5-ring"
+levels = [
+  { label = "2,5-hexanedione", molecules = ["hexanedione"] },
+  { label = "aldol", molecules = ["aldol_5"] },
+  { label = "3-methyl-2-cyclopentenone + H₂O", molecules = ["enone_5", "water"] },
+]
+
+[[paths]]
+name = "1,4-dione: 3-ring"
+levels = [
+  { label = "2,5-hexanedione", molecules = ["hexanedione"] },
+  { label = "aldol", molecules = ["aldol_3"] },
+  { label = "acetylmethylcyclopropene + H₂O", molecules = ["enone_3", "water"] },
+]
+
+[[paths]]
+name = "1,5-dione: 6-ring"
+levels = [
+  { label = "2,6-heptanedione", molecules = ["heptanedione"] },
+  { label = "aldol", molecules = ["aldol_6"] },
+  { label = "3-methyl-2-cyclohexenone + H₂O", molecules = ["enone_6", "water"] },
+]
+
+[[paths]]
+name = "1,5-dione: 4-ring"
+levels = [
+  { label = "2,6-heptanedione", molecules = ["heptanedione"] },
+  { label = "aldol", molecules = ["aldol_4"] },
+  { label = "acetylmethylcyclobutene + H₂O", molecules = ["enone_4", "water"] },
+]
+
+[[paths]]
+name = "cyclodecanedione"
+note = "Problem 23-10: every α carbon closes the same 5-ring"
+levels = [
+  { label = "1,6-cyclodecanedione", molecules = ["cyclodecanedione"] },
+  { label = "aldol", molecules = ["aldol_57"] },
+  { label = "bicyclic enone + H₂O", molecules = ["enone_57", "water"] },
+]

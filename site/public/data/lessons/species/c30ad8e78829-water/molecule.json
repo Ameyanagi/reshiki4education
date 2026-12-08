@@ -1,0 +1,25 @@
+{
+ "smiles": "CSC(C)([O-])O",
+ "input_smiles": "CSC(C)([O-])O",
+ "fragment": false,
+ "formula": "C3H7O2S-",
+ "charge": -1,
+ "atoms": 13,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -667.3253394894565,
+ "dipole_debye": null,
+ "homo_ev": -3.8209,
+ "lumo_ev": 5.0723,
+ "gap_ev": 8.89,
+ "view": [
+  0.029557,
+  -0.025694,
+  0.477487,
+  0.877766
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-hydroxy-1-(methylsulfanyl)ethan-1-olate"
+}

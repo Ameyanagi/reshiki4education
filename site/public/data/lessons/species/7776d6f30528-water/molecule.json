@@ -1,0 +1,25 @@
+{
+ "smiles": "CCCOC(C)(C)C",
+ "input_smiles": "CCCOC(C)(C)C",
+ "fragment": false,
+ "formula": "C7H16O",
+ "charge": 0,
+ "atoms": 24,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -351.5544592521621,
+ "dipole_debye": 1.7,
+ "homo_ev": -9.3562,
+ "lumo_ev": 4.556,
+ "gap_ev": 13.91,
+ "view": [
+  0.072453,
+  -0.154306,
+  0.002886,
+  -0.985359
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "2-methyl-2-propoxypropane"
+}

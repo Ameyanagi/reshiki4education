@@ -1,0 +1,88 @@
+title = "Leaving groups: which anion is most stable?"
+chapter = 11
+section = "11.3"
+section_title = "Characteristics of the SN2 Reaction"
+openstax = "11-3-characteristics-of-the-sn2-reaction"
+order = 1
+schemes = []
+question = "Good leaving groups are the conjugate bases of strong acids. How much does it cost to pull H⁺ off HF, HCl, HBr, HI, water and a sulfonic acid in water, and does that order match the order of leaving-group ability?"
+answer = """
+The book’s rule, that weak bases are good leaving groups, shows up as a clear split. Handing H⁺ to water costs 57.2 kcal/mol for H₂O itself (giving HO⁻) and 19.3 for HF (giving F⁻), but only 7.5 for HCl, and it releases energy for the sulfonic acids (−2.3 for CH₃SO₃H, −4.0 for TsOH), HBr (−8.1) and HI (−11.7). The anions that are hard to make, HO⁻ and F⁻, are the strong bases, and they are the groups the book says are not displaced.
+
+Among the good leaving groups the order is I⁻ > Br⁻ > TsO⁻ ≈ MsO⁻ > Cl⁻, which matches the halide order of Section 11.3. Tosylate’s charge is spread evenly: its HOMO is 35 %, 32 % and 32 % on the three sulfonate oxygens, which is why a sulfonate is so weakly basic although its negative charge is on oxygen.
+
+Two cautions. First, the absolute numbers are off: HCl is fully dissociated in water, yet the calculation puts its dissociation 7.5 kcal/mol uphill, and water’s self-ionization at 57.2 is far above the real value. These are electronic energies with water as a smooth continuum, which misses the hydrogen bonds that hold small anions such as F⁻ and HO⁻; trust the order, not the size. Second, the book ranks tosylate above the halides as a leaving group, while here it falls between Cl⁻ and Br⁻. Acidity is only a proxy: in a substitution the leaving group departs from carbon, not from H⁺, and the C–O bond of a tosylate breaks more easily than the anion’s basicity alone suggests.
+"""
+book = "Section 11.3 says the best leaving groups are those that best stabilize the negative charge, which are also the weakest bases (Section 2.8): Cl⁻, Br⁻, I⁻ and tosylate leave well, while F⁻, HO⁻, RO⁻ and H₂N⁻ do not."
+zero = "each"
+
+[molecules]
+water = "O"
+hydronium = "[OH3+]"
+HF = "F"
+fluoride = "[F-]"
+HCl = "Cl"
+chloride = "[Cl-]"
+HBr = "Br"
+bromide = "[Br-]"
+HI = "I"
+iodide = "[I-]"
+hydroxide = "[OH-]"
+MsOH = "CS(=O)(=O)O"
+mesylate = "CS(=O)(=O)[O-]"
+TsOH = "Cc1ccc(cc1)S(=O)(=O)O"
+tosylate = "Cc1ccc(cc1)S(=O)(=O)[O-]"
+
+[[paths]]
+name = "HO⁻"
+levels = [
+  { label = "H₂O + H₂O", molecules = ["water", "water"] },
+  { label = "HO⁻ + H₃O⁺", molecules = ["hydroxide", "hydronium"] },
+]
+
+[[paths]]
+name = "F⁻"
+levels = [
+  { label = "HF + H₂O", molecules = ["HF", "water"] },
+  { label = "F⁻ + H₃O⁺", molecules = ["fluoride", "hydronium"] },
+]
+
+[[paths]]
+name = "Cl⁻"
+levels = [
+  { label = "HCl + H₂O", molecules = ["HCl", "water"] },
+  { label = "Cl⁻ + H₃O⁺", molecules = ["chloride", "hydronium"] },
+]
+
+[[paths]]
+name = "Br⁻"
+levels = [
+  { label = "HBr + H₂O", molecules = ["HBr", "water"] },
+  { label = "Br⁻ + H₃O⁺", molecules = ["bromide", "hydronium"] },
+]
+
+[[paths]]
+name = "I⁻"
+levels = [
+  { label = "HI + H₂O", molecules = ["HI", "water"] },
+  { label = "I⁻ + H₃O⁺", molecules = ["iodide", "hydronium"] },
+]
+
+[[paths]]
+name = "mesylate"
+levels = [
+  { label = "CH₃SO₃H + H₂O", molecules = ["MsOH", "water"] },
+  { label = "CH₃SO₃⁻ + H₃O⁺", molecules = ["mesylate", "hydronium"] },
+]
+
+[[paths]]
+name = "tosylate"
+levels = [
+  { label = "TsOH + H₂O", molecules = ["TsOH", "water"] },
+  { label = "TsO⁻ + H₃O⁺", molecules = ["tosylate", "hydronium"] },
+]
+
+[[orbitals]]
+molecule = "tosylate"
+orbital = "HOMO"
+caption = "Tosylate’s HOMO: 35 %, 32 % and 32 % on the three sulfonate oxygens"

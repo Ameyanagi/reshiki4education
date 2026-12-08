@@ -1,0 +1,25 @@
+{
+ "smiles": "CCC[C@@H](C)[N+](C)(C)C",
+ "input_smiles": "CCC[C@@H](C)[N+](C)(C)C",
+ "fragment": false,
+ "formula": "C8H20N+",
+ "charge": 1,
+ "atoms": 29,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -371.4127837333773,
+ "dipole_debye": null,
+ "homo_ev": -13.6306,
+ "lumo_ev": -0.9892,
+ "gap_ev": 12.64,
+ "view": [
+  0.014893,
+  0.134471,
+  -0.217081,
+  -0.966732
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(2R)-N,N,N-trimethylpentan-2-aminium"
+}

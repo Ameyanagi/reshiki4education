@@ -1,0 +1,25 @@
+{
+ "smiles": "ClC(Cl)Cl",
+ "input_smiles": "ClC(Cl)Cl",
+ "fragment": false,
+ "formula": "CHCl3",
+ "charge": 0,
+ "atoms": 5,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -1419.280221702615,
+ "dipole_debye": 0.85,
+ "homo_ev": -11.9044,
+ "lumo_ev": -0.978,
+ "gap_ev": 10.93,
+ "view": [
+  0.822629,
+  -0.515269,
+  -0.137114,
+  -0.197432
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "trichloromethane"
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "N#CC1([O-])C=CCCC1",
+ "input_smiles": "N#CC1([O-])C=CCCC1",
+ "fragment": false,
+ "formula": "C7H8NO-",
+ "charge": -1,
+ "atoms": 17,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -401.6409592447102,
+ "dipole_debye": null,
+ "homo_ev": -3.336,
+ "lumo_ev": 5.3581,
+ "gap_ev": 8.69,
+ "view": [
+  0.226341,
+  0.072471,
+  0.951158,
+  -0.197018
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-cyanocyclohex-2-en-1-olate"
+}

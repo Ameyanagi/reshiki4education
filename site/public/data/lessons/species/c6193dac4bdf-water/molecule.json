@@ -1,0 +1,25 @@
+{
+ "smiles": "CN(C)c1cccnc1",
+ "input_smiles": "CN(C)c1cccnc1",
+ "fragment": false,
+ "formula": "C7H10N2",
+ "charge": 0,
+ "atoms": 19,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -382.23380370518015,
+ "dipole_debye": 3.66,
+ "homo_ev": -8.6433,
+ "lumo_ev": 0.5859,
+ "gap_ev": 9.23,
+ "view": [
+  0.973058,
+  -0.19467,
+  -0.100237,
+  -0.072209
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "N,N-dimethylpyridin-3-amine"
+}

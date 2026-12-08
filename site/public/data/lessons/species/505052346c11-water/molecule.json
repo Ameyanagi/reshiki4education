@@ -1,0 +1,25 @@
+{
+ "smiles": "C[C@H]1C=CCCC1",
+ "input_smiles": "C1=CCCC[C@H]1C",
+ "fragment": false,
+ "formula": "C7H12",
+ "charge": 0,
+ "atoms": 19,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -273.9198349925109,
+ "dipole_debye": 0.27,
+ "homo_ev": -9.3227,
+ "lumo_ev": 1.7762,
+ "gap_ev": 11.1,
+ "view": [
+  0.946455,
+  -0.304604,
+  0.051359,
+  -0.093816
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(3R)-3-methylcyclohex-1-ene"
+}

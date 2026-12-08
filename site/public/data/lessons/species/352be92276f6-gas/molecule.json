@@ -1,0 +1,25 @@
+{
+ "smiles": "C=CC",
+ "input_smiles": "C=CC",
+ "fragment": false,
+ "formula": "C3H6",
+ "charge": 0,
+ "atoms": 9,
+ "level": "g-xTB, gas phase",
+ "energy_hartree": -117.87978547701084,
+ "dipole_debye": 0.37,
+ "homo_ev": -9.9092,
+ "lumo_ev": 1.7513,
+ "gap_ev": 11.66,
+ "view": [
+  0.012983,
+  -0.050416,
+  -0.911576,
+  0.407823
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "propene"
+}

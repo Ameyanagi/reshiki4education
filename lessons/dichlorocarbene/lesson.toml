@@ -1,0 +1,56 @@
+title = "Dichlorocarbene: a lone pair and an empty orbital on one carbon"
+chapter = 8
+section = "8.9"
+section_title = "Addition of Carbenes to Alkenes: Cyclopropane Synthesis"
+openstax = "8-9-addition-of-carbenes-to-alkenes-cyclopropane-synthesis"
+order = 1
+schemes = ["8-17-dichlorocarbene-methylenecyclohexane"]
+question = "Chloroform and KOH turn methylenecyclohexane into a dichlorocyclopropane. What is dichlorocarbene, why is it formed in two steps, and why does it add to the C=C bond in one?"
+answer = """
+The first step is easy: hydroxide takes chloroform’s proton, and the trichloromethanide anion plus water lies 12.3 kcal/mol below chloroform + OH⁻. Three chlorines pull electron density away from the carbon, which makes that C–H unusually acidic for an alkane-like carbon. The second step costs energy: losing Cl⁻ to give :CCl₂ climbs to +2.1 kcal/mol, 14.4 above the anion. The carbene is a short-lived, high-energy intermediate, and it does not wait around.
+
+What kind of carbene is it? Calculated with its two nonbonding electrons paired, it is bent (Cl–C–Cl 111°), and it lies 26.3 kcal/mol below the triplet, where the two electrons sit unpaired in two orbitals. So dichlorocarbene is a singlet, as the book draws it. Its HOMO is the lone pair: 62 % on carbon, a mix of carbon s and in-plane p. Its LUMO is a carbon p orbital (69 % on carbon) standing perpendicular to the molecule’s plane, and it is empty.
+
+That pair of orbitals is why the addition happens in one step. The alkene’s π electrons can flow into the empty p orbital while the lone pair swings over to bond the second carbon, so both new C–C bonds form together and the cis/trans geometry of the alkene is kept (Problem 8-45). The addition releases 68 kcal/mol: from +2.1 down to −65.9 for 1,1-dichlorospiro[2.5]octane, so once the carbene forms, it is trapped almost at once.
+"""
+book = "Section 8.9 forms :CCl₂ by deprotonating chloroform and losing Cl⁻ from the trichloromethanide anion, and describes it as sp² with a lone pair and a vacant p orbital, so it is both a nucleophile and an electrophile."
+
+[molecules]
+chloroform = "ClC(Cl)Cl"
+hydroxide = "[OH-]"
+water = "O"
+anion = "Cl[C-](Cl)Cl"
+carbene = { smiles = "Cl[C]Cl", unpaired = 0 }
+carbene_triplet = { smiles = "Cl[C]Cl", unpaired = 2 }
+chloride = "[Cl-]"
+alkene = "C=C1CCCCC1"
+product = "ClC1(Cl)CC12CCCCC2"
+
+[[paths]]
+name = "singlet :CCl₂"
+note = "both nonbonding electrons paired in one orbital"
+levels = [
+  { label = "CHCl₃ + OH⁻ + alkene", molecules = ["chloroform", "hydroxide", "alkene"] },
+  { label = "⁻CCl₃ + H₂O", molecules = ["anion", "water", "alkene"] },
+  { label = ":CCl₂ + Cl⁻ + H₂O", molecules = ["carbene", "chloride", "water", "alkene"] },
+  { label = "dichlorocyclopropane", molecules = ["product", "chloride", "water"] },
+]
+
+[[paths]]
+name = "triplet CCl₂"
+note = "the two electrons unpaired, one in each orbital"
+levels = [
+  { label = "CHCl₃ + OH⁻ + alkene", molecules = ["chloroform", "hydroxide", "alkene"] },
+  { label = "⁻CCl₃ + H₂O", molecules = ["anion", "water", "alkene"] },
+  { label = "triplet CCl₂ + Cl⁻ + H₂O", molecules = ["carbene_triplet", "chloride", "water", "alkene"] },
+]
+
+[[orbitals]]
+molecule = "carbene"
+orbital = "HOMO"
+caption = "The carbene’s lone pair, in the plane of the molecule"
+
+[[orbitals]]
+molecule = "carbene"
+orbital = "LUMO"
+caption = "The empty orbital, perpendicular to the plane"

@@ -1,0 +1,25 @@
+{
+ "smiles": "C=Cc1ccccc1",
+ "input_smiles": "C=Cc1ccccc1",
+ "fragment": false,
+ "formula": "C8H8",
+ "charge": 0,
+ "atoms": 16,
+ "level": "g-xTB, gas phase",
+ "energy_hartree": -309.6218298258163,
+ "dipole_debye": 0.08,
+ "homo_ev": -9.3076,
+ "lumo_ev": -0.0516,
+ "gap_ev": 9.26,
+ "view": [
+  0.016949,
+  0.113189,
+  -0.185686,
+  -0.975921
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "ethenylbenzene"
+}

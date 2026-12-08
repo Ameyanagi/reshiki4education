@@ -1,0 +1,25 @@
+{
+ "smiles": "C1CCC(C2C[OH+]2)CC1",
+ "input_smiles": "C1CCC(CC1)C1C[OH+]1",
+ "fragment": false,
+ "formula": "C8H15O+",
+ "charge": 1,
+ "atoms": 24,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -388.8717777159059,
+ "dipole_debye": null,
+ "homo_ev": -13.4588,
+ "lumo_ev": -3.2193,
+ "gap_ev": 10.24,
+ "view": [
+  0.713834,
+  0.695373,
+  0.062516,
+  -0.054665
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "2-cyclohexyloxiran-1-ium"
+}

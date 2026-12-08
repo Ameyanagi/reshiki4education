@@ -1,0 +1,25 @@
+{
+ "smiles": "O=CCc1ccccc1",
+ "input_smiles": "O=CCc1ccccc1",
+ "fragment": false,
+ "formula": "C8H8O",
+ "charge": 0,
+ "atoms": 17,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -384.8799429509482,
+ "dipole_debye": 3.21,
+ "homo_ev": -9.5163,
+ "lumo_ev": -0.2465,
+ "gap_ev": 9.27,
+ "view": [
+  0.169664,
+  -0.028001,
+  -0.772707,
+  -0.611028
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "2-phenylethanal"
+}

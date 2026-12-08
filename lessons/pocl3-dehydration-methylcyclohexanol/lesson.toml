@@ -1,0 +1,36 @@
+title = "POCl₃ dehydration: the less stable alkene again"
+chapter = 17
+section = "17.6"
+section_title = "Reactions of Alcohols"
+openstax = "17-6-reactions-of-alcohols"
+order = 2
+schemes = ["17-13-pocl3-trans-2-methylcyclohexanol"]
+question = "POCl₃ in pyridine dehydrates trans-2-methylcyclohexanol to 3-methylcyclohexene, not 1-methylcyclohexene. Which of the two alkenes is more stable?"
+answer = """
+Again the observed alkene is the less stable one. From trans-2-methylcyclohexanol, 1-methylcyclohexene + H₂O lies at 8.7 kcal/mol and the observed 3-methylcyclohexene + H₂O at 10.7: the Zaitsev alkene is 2.0 kcal/mol more stable, the same gap as in the E2 of the bromide (Section 11.9). Both steps are uphill here because these are electronic energies; the entropy of releasing a molecule and the POCl₃ reagent, which turns OH into a leaving group, drive the real reaction.
+
+Since product stability favours 1-methylcyclohexene, it cannot explain the result. POCl₃ dehydration is E2, so the H and the leaving group must be trans diaxial. In trans-2-methylcyclohexanol the H on the methyl-bearing carbon is cis to the OH, never anti to it, so the only anti-periplanar H is on the other neighbouring CH₂, and 3-methylcyclohexene forms.
+
+The real leaving group is –OPOCl₂, not –OH, and the base is pyridine; neither changes which alkene is more stable, which is all this lesson calculates.
+"""
+book = "Section 17.6 says POCl₃ dehydration is an E2 reaction, so, as for alkyl halides (Section 11.9), the H and the leaving group must be anti periplanar (trans diaxial in a cyclohexane)."
+
+[molecules]
+alcohol = "O[C@@H]1CCCC[C@H]1C"
+water = "O"
+alkene_3 = "C1=CCCC[C@H]1C"
+alkene_1 = "CC1=CCCCC1"
+
+[[paths]]
+name = "observed"
+levels = [
+  { label = "trans-2-methylcyclohexanol", molecules = ["alcohol"] },
+  { label = "3-methylcyclohexene + H₂O", molecules = ["alkene_3", "water"] },
+]
+
+[[paths]]
+name = "Zaitsev"
+levels = [
+  { label = "trans-2-methylcyclohexanol", molecules = ["alcohol"] },
+  { label = "1-methylcyclohexene + H₂O", molecules = ["alkene_1", "water"] },
+]

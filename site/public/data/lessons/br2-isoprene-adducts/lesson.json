@@ -1,0 +1,150 @@
+{
+ "title": "Br₂ + isoprene: three products",
+ "chapter": 14,
+ "section": "14.3",
+ "section_title": "Kinetic versus Thermodynamic Control of Reactions",
+ "openstax": "14-3-kinetic-versus-thermodynamic-control-of-reactions",
+ "order": 2,
+ "schemes": [
+  "14-28-br2-isoprene"
+ ],
+ "question": "Br₂ adds to isoprene to give 76 % of the 1,4 adduct, 21 % of one 1,2 adduct and 3 % of the other. Do the cations and the products explain those numbers?",
+ "answer": "The 1,4 adduct is the most stable product, as Section 14.3 says it usually is: (E)-1,4-dibromo-2-methyl-2-butene lies at −32.6 kcal/mol, against −29.6 for 3,4-dibromo-3-methyl-1-butene (21 %) and −31.7 for 3,4-dibromo-2-methyl-1-butene (3 %). Its double bond is trisubstituted, and its two bromines are on separate carbons.\n\nThe split between the two 1,2 adducts is not about product stability. The 3 % product is 2.1 kcal/mol more stable than the 21 % one. The difference is in the cations: Br⁺ on C1 gives a tertiary allylic cation at −6.1 kcal/mol, Br⁺ on C4 a secondary allylic cation at +1.5, 7.6 kcal/mol higher. The 21 % adduct comes from the tertiary cation; the 3 % adduct can only come from the secondary one. The book’s explanation for this split (a tertiary positive charge) is the right one.\n\nIn both cations the bromine leans toward the cationic carbon (2.5–2.7 Å away) and carries 16–24 % of the LUMO, part way to a bridged bromonium ion (Section 8.2); g-xTB in water still finds them open. The 1,4 adduct can form from the tertiary cation, by attack at its far end, which is how 76 % of the product ends up there.\n",
+ "book": "Section 14.2 explains the 1,2 and 1,4 adducts through an allylic cation, and Section 14.3 says that the 1,4 adduct is usually the more stable one.",
+ "id": "br2-isoprene-adducts",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "isoprene": "42afa455bb29-water",
+  "Br2": "ece4250f156f-water",
+  "bromide": "e6da0df46fdf-water",
+  "cation_t": "690a11a926a7-water",
+  "cation_s": "5ad453f76d40-water",
+  "p14": "2ef7296db20d-water",
+  "p12_t": "d7a1cfa3eb0c-water",
+  "p12_s": "da30ef44dbc1-water"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "1,4 (76 %)",
+   "levels": [
+    {
+     "label": "isoprene + Br₂",
+     "molecules": [
+      "isoprene",
+      "Br2"
+     ],
+     "keys": [
+      "42afa455bb29-water",
+      "ece4250f156f-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "tertiary allylic cation + Br⁻",
+     "molecules": [
+      "cation_t",
+      "bromide"
+     ],
+     "keys": [
+      "690a11a926a7-water",
+      "e6da0df46fdf-water"
+     ],
+     "kcal": -6.1
+    },
+    {
+     "label": "(E)-1,4-dibromo-2-methyl-2-butene",
+     "molecules": [
+      "p14"
+     ],
+     "keys": [
+      "2ef7296db20d-water"
+     ],
+     "kcal": -32.6
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "1,2 (21 %)",
+   "levels": [
+    {
+     "label": "isoprene + Br₂",
+     "molecules": [
+      "isoprene",
+      "Br2"
+     ],
+     "keys": [
+      "42afa455bb29-water",
+      "ece4250f156f-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "tertiary allylic cation + Br⁻",
+     "molecules": [
+      "cation_t",
+      "bromide"
+     ],
+     "keys": [
+      "690a11a926a7-water",
+      "e6da0df46fdf-water"
+     ],
+     "kcal": -6.1
+    },
+    {
+     "label": "3,4-dibromo-3-methyl-1-butene",
+     "molecules": [
+      "p12_t"
+     ],
+     "keys": [
+      "d7a1cfa3eb0c-water"
+     ],
+     "kcal": -29.6
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "1,2 (3 %)",
+   "levels": [
+    {
+     "label": "isoprene + Br₂",
+     "molecules": [
+      "isoprene",
+      "Br2"
+     ],
+     "keys": [
+      "42afa455bb29-water",
+      "ece4250f156f-water"
+     ],
+     "kcal": 0.0
+    },
+    {
+     "label": "secondary allylic cation + Br⁻",
+     "molecules": [
+      "cation_s",
+      "bromide"
+     ],
+     "keys": [
+      "5ad453f76d40-water",
+      "e6da0df46fdf-water"
+     ],
+     "kcal": 1.5
+    },
+    {
+     "label": "3,4-dibromo-2-methyl-1-butene",
+     "molecules": [
+      "p12_s"
+     ],
+     "keys": [
+      "da30ef44dbc1-water"
+     ],
+     "kcal": -31.7
+    }
+   ],
+   "profile": "profile-3"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

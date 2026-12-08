@@ -1,0 +1,25 @@
+{
+ "smiles": "O=[N+]([O-])c1ccccc1",
+ "input_smiles": "[O-][N+](=O)c1ccccc1",
+ "fragment": false,
+ "formula": "C6H5NO2",
+ "charge": 0,
+ "atoms": 14,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -436.79099181635314,
+ "dipole_debye": 5.63,
+ "homo_ev": -10.8324,
+ "lumo_ev": -1.8753,
+ "gap_ev": 8.96,
+ "view": [
+  0.150345,
+  -0.098907,
+  -0.656568,
+  -0.732484
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "nitrobenzene"
+}

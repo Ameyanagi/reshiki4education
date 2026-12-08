@@ -1,0 +1,25 @@
+{
+ "smiles": "CCC(C)C(C)Cl",
+ "input_smiles": "CC(Cl)C(C)CC",
+ "fragment": false,
+ "formula": "C6H13Cl",
+ "charge": 0,
+ "atoms": 20,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -696.6287061654532,
+ "dipole_debye": 2.0,
+ "homo_ev": -10.4318,
+ "lumo_ev": 1.0071,
+ "gap_ev": 11.44,
+ "view": [
+  0.215086,
+  0.971333,
+  -0.059166,
+  0.082159
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "2-chloro-3-methylpentane"
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "C#C",
+ "input_smiles": "C#C",
+ "fragment": false,
+ "formula": "C2H2",
+ "charge": 0,
+ "atoms": 4,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -77.33069326209093,
+ "dipole_debye": 0.0,
+ "homo_ev": -10.7568,
+ "lumo_ev": 3.564,
+ "gap_ev": 14.32,
+ "view": [
+  0.838925,
+  0.542975,
+  -0.027538,
+  0.025
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "acetylene"
+}

@@ -1,0 +1,25 @@
+{
+ "smiles": "[CH3+]",
+ "input_smiles": "[CH3+]",
+ "fragment": false,
+ "formula": "CH3+",
+ "charge": 1,
+ "atoms": 4,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -39.60701246123476,
+ "dipole_debye": null,
+ "homo_ev": -21.4624,
+ "lumo_ev": -11.7132,
+ "gap_ev": 9.75,
+ "view": [
+  0.159423,
+  -0.08806,
+  0.527944,
+  0.829521
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "methylium"
+}

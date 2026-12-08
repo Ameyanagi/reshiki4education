@@ -1,0 +1,25 @@
+{
+ "smiles": "O=c1ccocc1",
+ "input_smiles": "O=c1ccocc1",
+ "fragment": false,
+ "formula": "C5H4O2",
+ "charge": 0,
+ "atoms": 11,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -343.3861411368634,
+ "dipole_debye": 4.94,
+ "homo_ev": -9.5041,
+ "lumo_ev": -0.7407,
+ "gap_ev": 8.76,
+ "view": [
+  0.533771,
+  -0.360955,
+  0.406577,
+  0.647685
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "4H-pyran-4-one"
+}

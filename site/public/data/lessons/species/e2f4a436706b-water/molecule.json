@@ -1,0 +1,25 @@
+{
+ "smiles": "CCOC(=O)C1CC=CCC1",
+ "input_smiles": "CCOC(=O)C1CCC=CC1",
+ "fragment": false,
+ "formula": "C9H14O2",
+ "charge": 0,
+ "atoms": 25,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -501.83541979191153,
+ "dipole_debye": 2.31,
+ "homo_ev": -9.4271,
+ "lumo_ev": 0.9759,
+ "gap_ev": 10.4,
+ "view": [
+  0.110374,
+  0.034061,
+  -0.992436,
+  -0.041571
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "ethyl cyclohex-3-ene-1-carboxylate"
+}

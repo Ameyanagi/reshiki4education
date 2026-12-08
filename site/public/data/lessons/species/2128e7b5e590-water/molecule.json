@@ -1,0 +1,25 @@
+{
+ "smiles": "CC(=O)[C@@H]1CC[C@]1(C)O",
+ "input_smiles": "CC(=O)[C@@H]1CC[C@]1(C)O",
+ "fragment": false,
+ "formula": "C7H12O2",
+ "charge": 0,
+ "atoms": 21,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -424.40631300475866,
+ "dipole_debye": 4.01,
+ "homo_ev": -9.7029,
+ "lumo_ev": -0.1832,
+ "gap_ev": 9.52,
+ "view": [
+  0.89976,
+  -0.425898,
+  0.028187,
+  0.090822
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-[(1R,2S)-2-hydroxy-2-methylcyclobutyl]ethan-1-one"
+}

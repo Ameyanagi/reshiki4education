@@ -1,0 +1,25 @@
+{
+ "smiles": "[CH2-]C",
+ "input_smiles": "C[CH2-]",
+ "fragment": false,
+ "formula": "C2H5-",
+ "charge": -1,
+ "atoms": 7,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -79.22350613424622,
+ "dipole_debye": null,
+ "homo_ev": -0.4515,
+ "lumo_ev": 15.8427,
+ "gap_ev": 16.29,
+ "view": [
+  0.805736,
+  -0.57554,
+  -0.138417,
+  -0.019584
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "ethanide"
+}

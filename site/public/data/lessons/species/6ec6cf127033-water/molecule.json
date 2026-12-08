@@ -1,0 +1,25 @@
+{
+ "smiles": "CC1=CCCC=C1",
+ "input_smiles": "CC1=CCCC=C1",
+ "fragment": false,
+ "formula": "C7H10",
+ "charge": 0,
+ "atoms": 17,
+ "level": "g-xTB, water (ALPB)",
+ "energy_hartree": -272.7028825700498,
+ "dipole_debye": 0.22,
+ "homo_ev": -8.6662,
+ "lumo_ev": 0.3513,
+ "gap_ev": 9.02,
+ "view": [
+  0.071509,
+  -0.064573,
+  -0.363668,
+  -0.926533
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "2-methylcyclohexa-1,3-diene"
+}
