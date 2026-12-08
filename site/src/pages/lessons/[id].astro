@@ -7,7 +7,7 @@ import Badges from "../../components/Badges.astro";
 import Drawing from "../../components/Drawing.astro";
 import Explorer from "../../components/Explorer.astro";
 import { BOOK } from "../../lib/chapters";
-import { examples, lessonMolecule, lessons, type Lesson } from "../../lib/data";
+import { examples, lessonMolecule, lessons, type Lesson, type LessonLevel } from "../../lib/data";
 import { chemTitle, dataUrl, minus, niceTicks, num, wrapCommand } from "../../scripts/chem.js";
 
 export const getStaticPaths = () => lessons.map((l) => ({ params: { id: l.id }, props: { l } }));
@@ -34,21 +34,27 @@ const titleOf = (key: string) => mols.find((m) => m.key === key)?.title ?? nameO
 const file = (key: string, f: string) => `species/${key}/${f}`;
 
 // Figure 1: every path's levels on one scale. Levels shared by all paths (the same molecules) are drawn once.
-const columns = Math.max(...l.paths.map((p) => p.levels.length));
-const W = 76 + 130 * columns, H = 300, L = 62, R = 14, T = 26, B = 26;
+// A series (each path its own reaction, or one level per path) gets a column per path instead: its last level,
+// named under the axis.
+const series = l.zero === "each" || l.paths.every((p) => p.levels.length === 1);
+const columns = series ? l.paths.length : Math.max(...l.paths.map((p) => p.levels.length));
+const W = 76 + (series ? 96 : 130) * columns, H = series ? 320 : 300, L = 62, R = 14, T = 26, B = series ? 44 : 26;
 const all = l.paths.flatMap((p) => p.levels.map((v) => v.kcal ?? 0));
 const ticks = niceTicks(Math.min(0, ...all), Math.max(0, ...all), 5);
 const [lo, hi] = [Math.min(...ticks), Math.max(...ticks)];
 const y = (v: number) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
 const slot = (W - L - R) / columns;
-const shared = (i: number) => l.paths.every((p) => p.levels[i] && p.levels[i].keys.join() === l.paths[0].levels[i]?.keys.join());
-const bars = l.paths.flatMap((p, k) => p.levels.map((v, i) => {
-  if (k > 0 && shared(i)) return null;
-  const dx = shared(i) ? 0 : (k - (l.paths.length - 1) / 2) * 10;
-  const x = L + slot * i + slot * 0.2 + dx, w = slot * 0.6;
-  return { k, i, x, w, v, y: y(v.kcal ?? 0), below: !shared(i) && k % 2 === 1 };
-})).filter((b) => b !== null);
-const joins = l.paths.map((p, k) => p.levels.slice(1).map((_, i) => {
+const shared = (i: number) => !series && l.paths.every((p) => p.levels[i] && p.levels[i].keys.join() === l.paths[0].levels[i]?.keys.join());
+type Bar = { k: number; i: number; x: number; w: number; v: LessonLevel; y: number; below: boolean };
+const bars: Bar[] = series
+  ? l.paths.map((p, k) => { const v = p.levels[p.levels.length - 1]; return { k, i: 0, x: L + slot * k + slot * 0.18, w: slot * 0.64, v, y: y(v.kcal ?? 0), below: (v.kcal ?? 0) < 0 }; })
+  : l.paths.flatMap((p, k) => p.levels.map((v, i) => {
+      if (k > 0 && shared(i)) return null;
+      const dx = shared(i) ? 0 : (k - (l.paths.length - 1) / 2) * 10;
+      const x = L + slot * i + slot * 0.2 + dx, w = slot * 0.6;
+      return { k, i, x, w, v, y: y(v.kcal ?? 0), below: !shared(i) && k % 2 === 1 };
+    })).filter((b) => b !== null);
+const joins = series ? [] : l.paths.map((p, k) => p.levels.slice(1).map((_, i) => {
   const a = bars.find((b) => b.i === i && (b.k === k || shared(i)))!, b = bars.find((c) => c.i === i + 1 && (c.k === k || shared(i + 1)))!;
   return `M${(a.x + a.w).toFixed(1)},${a.y.toFixed(1)}L${b.x.toFixed(1)},${b.y.toFixed(1)}`;
 }).join(""));
@@ -78,8 +84,9 @@ const zip = [
               <line class="zero" x1={L} x2={W - R} y1={y(0)} y2={y(0)} />
               <text class="axis-title" transform={`translate(16 ${(T + H - B) / 2}) rotate(-90)`}>ΔE (kcal/mol)</text>
               {joins.map((d, k) => <path class={`join lp-${k}`} d={d} />)}
+              {series && bars.map((b) => <><line class="stem" x1={b.x + b.w / 2} x2={b.x + b.w / 2} y1={y(0)} y2={b.y} /><text class="name" x={b.x + b.w / 2} y={H - 14}>{l.paths[b.k].name}</text></>)}
               {bars.map((b) => (
-                <g class={`level lp-${b.k}`} data-pick={b.v.keys[0]} tabindex="0" role="button" aria-label={`${b.v.label}: ${num(b.v.kcal ?? 0)} kcal/mol. Show its molecules`}>
+                <g class={`level lp-${series ? 0 : b.k}`} data-pick={b.v.keys[0]} tabindex="0" role="button" aria-label={`${b.v.label}: ${num(b.v.kcal ?? 0)} kcal/mol. Show its molecules`}>
                   <rect class="hit" x={b.x - 4} y={b.below ? b.y - 5 : b.y - 25} width={b.w + 8} height={30} />
                   <line x1={b.x} x2={b.x + b.w} y1={b.y} y2={b.y} />
                   <text x={b.x + b.w / 2} y={b.below ? b.y + 19 : b.y - 8}>{minus(num(b.v.kcal ?? 0))}</text>
@@ -88,7 +95,7 @@ const zip = [
             </svg>
           </div>
           <figcaption>
-            <ul class="lesson-legend">{l.paths.map((p, k) => <li class={`lp-${k}`}><i aria-hidden="true" /><b>{p.name}</b>{p.note && <> — <span set:html={chemTitle(p.note)} /></>}</li>)}</ul>
+            {!series && <ul class="lesson-legend">{l.paths.map((p, k) => <li class={`lp-${k}`}><i aria-hidden="true" /><b>{p.name}</b>{p.note && <> — <span set:html={chemTitle(p.note)} /></>}</li>)}</ul>}
             <p><b>Figure 1.</b> {l.zero === "each" ? <>Every path on one scale, each in kcal/mol from its own first level:</> : <>Every path on one scale, in kcal/mol from <span set:html={chemTitle(l.paths[0].levels[0].label)} />:</>} g-xTB electronic energies of each molecule’s lowest structure found, added up per level; {l.level.replace("g-xTB, ", "")}. Tap a level to see its molecules below.</p>
           </figcaption>
         </figure>
