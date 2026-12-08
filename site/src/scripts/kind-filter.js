@@ -34,7 +34,7 @@ export function kindFilter(root) {
     clear.hidden = !want.length;
     status.textContent = !want.length ? ""
       : pages + schemes === 0 ? "Nothing has all of these yet."
-      : `Showing ${plural(pages, "calculated page")} and ${plural(schemes, "scheme")}.`;
+      : `Showing ${[pages && plural(pages, "calculated page"), schemes && plural(schemes, "scheme")].filter(Boolean).join(" and ")}.`;
   };
 
   const wanted = () => buttons.filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.kind);
