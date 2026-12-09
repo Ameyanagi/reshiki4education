@@ -1,0 +1,29 @@
+{
+ "smiles": "C=C/C=C/C",
+ "input_smiles": "C/C=C/C=C",
+ "fragment": false,
+ "formula": "C5H8",
+ "charge": 0,
+ "atoms": 13,
+ "level": "g-xTB, gas phase",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.08573768986687469,
+ "imaginary": 0,
+ "lowest_cm1": 121.2,
+ "energy_hartree": -195.27617013321063,
+ "dipole_debye": 0.52,
+ "homo_ev": -9.1608,
+ "lumo_ev": 0.3294,
+ "gap_ev": 9.49,
+ "view": [
+  0.529174,
+  0.829322,
+  0.064832,
+  0.167325
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "(3E)-penta-1,3-diene"
+}

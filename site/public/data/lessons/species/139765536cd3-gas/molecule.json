@@ -1,0 +1,29 @@
+{
+ "smiles": "C=CC=C",
+ "input_smiles": "C=CC=C",
+ "fragment": false,
+ "formula": "C4H6",
+ "charge": 0,
+ "atoms": 10,
+ "level": "g-xTB, gas phase",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.060089197689706,
+ "imaginary": 0,
+ "lowest_cm1": 146.8,
+ "energy_hartree": -155.96673303690977,
+ "dipole_debye": 0.0,
+ "homo_ev": -9.5702,
+ "lumo_ev": 0.3298,
+ "gap_ev": 9.9,
+ "view": [
+  0.042068,
+  -0.075498,
+  0.609821,
+  0.787813
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "buta-1,3-diene"
+}

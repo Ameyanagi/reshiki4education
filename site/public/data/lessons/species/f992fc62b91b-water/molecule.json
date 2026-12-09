@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "pentane-2,4-dione"
+ "name": "pentane-2,4-dione",
+ "gibbs_correction_hartree": 0.09211859574281789,
+ "imaginary": 0,
+ "lowest_cm1": 67.3
 }

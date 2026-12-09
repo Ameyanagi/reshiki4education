@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "trichloroacetic acid"
+ "name": "trichloroacetic acid",
+ "gibbs_correction_hartree": 0.00025243067648261786,
+ "imaginary": 0,
+ "lowest_cm1": 21.8
 }

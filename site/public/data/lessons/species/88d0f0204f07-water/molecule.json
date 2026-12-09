@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "octan-4-one"
+ "name": "octan-4-one",
+ "gibbs_correction_hartree": 0.19413364126359056,
+ "imaginary": 0,
+ "lowest_cm1": 27.1
 }

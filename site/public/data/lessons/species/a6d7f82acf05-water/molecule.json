@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "butan-2-one"
+ "name": "butan-2-one",
+ "gibbs_correction_hartree": 0.08440130220969877,
+ "imaginary": 0,
+ "lowest_cm1": 62.6
 }

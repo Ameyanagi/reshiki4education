@@ -1,0 +1,29 @@
+{
+ "smiles": "C=CCC=C",
+ "input_smiles": "C=CCC=C",
+ "fragment": false,
+ "formula": "C5H8",
+ "charge": 0,
+ "atoms": 13,
+ "level": "g-xTB, gas phase",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.08650168975282213,
+ "imaginary": 0,
+ "lowest_cm1": 84.6,
+ "energy_hartree": -195.2670158446549,
+ "dipole_debye": 0.13,
+ "homo_ev": -9.8866,
+ "lumo_ev": 1.286,
+ "gap_ev": 11.17,
+ "view": [
+  0.036578,
+  -0.061439,
+  -0.507856,
+  0.858469
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "penta-1,4-diene"
+}

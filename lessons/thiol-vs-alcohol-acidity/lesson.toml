@@ -1,0 +1,50 @@
+title = "Thiols are stronger acids than alcohols"
+chapter = 18
+section = "18.7"
+section_title = "Thiols and Sulfides"
+openstax = "18-7-thiols-and-sulfides"
+order = 1
+schemes = []
+question = "Methanethiol (pKa 10.3) is about 100,000 times more acidic than methanol (pKa 15.54). If each hands its proton to hydroxide, how different are the two reactions?"
+takeaway = "Thiol wins clearly: CH₃SH gives its proton to hydroxide 14.2 kcal/mol more favorably than CH₃OH, twice the 7.1 kcal/mol from the pKa values."
+predict = "Which is the stronger acid?"
+winner = "CH₃SH"
+limits = "Proton transfer to hydroxide in a continuum model of water, which misses the hydrogen bonds water gives hydroxide and methoxide."
+answer = """
+Methanethiol is by far the stronger acid. Handing its proton to hydroxide is −18.0 kcal/mol (ΔG) for CH₃SH and −3.8 for CH₃OH, a gap of 14.2 kcal/mol in the direction of the pKa values.
+
+The gap is twice too large. The pKa values, 10.3 and 15.54, differ by 5.2 units, which is 7.1 kcal/mol at 25 °C. Both reactions also come out too favorable: from its pKa, methanol’s reaction with hydroxide should be slightly uphill, about +2 kcal/mol. Real water hydrogen-bonds strongly to small, compact anions such as hydroxide and methoxide, and a continuum model of water misses that. The larger thiolate depends less on those hydrogen bonds, which probably explains why its advantage is exaggerated here.
+
+Sulfur is a larger atom than oxygen, with its valence electrons farther from the nucleus (Section 18.7), and that is the usual reason a thiolate holds a negative charge more easily than an alkoxide. The calculation shows the size of the effect, about twice too large, not the reason.
+"""
+book = "Section 18.7 says thiols, like alcohols, are weakly acidic, with a pKa of 10.3 for CH₃SH (against 15.54 for CH₃OH in Table 17.1), and that sulfur’s valence electrons are farther from the nucleus and less tightly held than oxygen’s."
+zero = "each"
+
+[check]
+question = "Which is the stronger acid, H₂S or H₂O? And which is the better nucleophile toward CH₃I, CH₃S⁻ or CH₃O⁻?"
+answer = "H₂S, for the same reason CH₃SH beats CH₃OH: the larger sulfur holds a negative charge more easily. CH₃S⁻ is also the better nucleophile, though the weaker base: sulfur’s valence electrons are less tightly held (Section 18.7)."
+
+[molecules]
+hydroxide = { smiles = "[OH-]", label = "hydroxide" }
+water = { smiles = "O", label = "water" }
+methanethiol = { smiles = "CS", label = "methanethiol" }
+methanethiolate = { smiles = "C[S-]", label = "methanethiolate" }
+methanol = { smiles = "CO", label = "methanol" }
+methoxide = { smiles = "C[O-]", label = "methoxide" }
+
+[[paths]]
+name = "CH₃SH"
+note = "pKa 10.3"
+levels = [
+  { label = "CH₃SH + OH⁻", molecules = ["methanethiol", "hydroxide"] },
+  { label = "CH₃S⁻ + H₂O", molecules = ["methanethiolate", "water"] },
+]
+
+[[paths]]
+name = "CH₃OH"
+note = "pKa 15.54"
+levels = [
+  { label = "CH₃OH + OH⁻", molecules = ["methanol", "hydroxide"] },
+  { label = "CH₃O⁻ + H₂O", molecules = ["methoxide", "water"] },
+]
+

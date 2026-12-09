@@ -6,24 +6,32 @@ openstax = "22-1-keto-enol-tautomerism"
 order = 1
 schemes = ["22-20-butenol-tautomerization"]
 question = "Acetone is almost entirely keto, but 2,4-pentanedione is about 76 % enol. How much does each enol cost or gain, and what does the internal hydrogen bond contribute?"
+takeaway = "Decided by the internal hydrogen bond: 2,4-pentanedione’s hydrogen-bonded enol is 3.8 kcal/mol below the diketone; the enol without it is 4.0 above."
+predict = "Which of these is mostly enol?"
+winner = "pentanedione"
 answer = """
-Simple ketones are almost entirely keto, as Section 22.1 says. Acetone’s enol lies 9.2 kcal/mol above the ketone, and 2-butanone’s (the enol of Problem 22-20) 9.8 kcal/mol above. That is the right size: the book’s 0.0001 % enol for cyclohexanone corresponds to about 8 kcal/mol.
+Simple ketones are almost entirely keto. Acetone’s enol lies 9.4 kcal/mol (ΔG) above the ketone, and (Z)-but-2-en-2-ol, the enol of 2-butanone in Problem 22-20, 9.5 above. The book’s 0.0001 % enol for cyclohexanone corresponds to about 8 kcal/mol, so the size is right.
 
-2,4-Pentanedione is different. Its Z enol, with the O–H hydrogen-bonded to the other C=O (O···O 2.58 Å), is 3.0 kcal/mol below the diketone. The E enol, which is just as conjugated but cannot form that hydrogen bond, is 5.1 kcal/mol above. So the internal hydrogen bond is worth about 8 kcal/mol here, and conjugation alone is not enough to make the enol win.
+2,4-Pentanedione is different. Its Z enol, with the O–H hydrogen-bonded to the other C=O (O···O 2.58 Å), is 3.8 kcal/mol below the diketone. The E enol, just as conjugated but unable to form that hydrogen bond, is 4.0 above. The two enols differ by 7.8 kcal/mol. Most of that is the internal hydrogen bond, though their shapes and solvation differ too. Conjugation alone does not make the enol win.
 
-The book’s 76 % enol is for 2,4-pentanedione on its own. In water the keto form is the larger part, because water hydrogen-bonds to both C=O groups of the diketone and competes with the internal hydrogen bond. A continuum model of water cannot form those hydrogen bonds, so the −3.0 kcal/mol here is closer to the neat liquid or a nonpolar solvent than to an aqueous solution.
+The disagreement is with water. The book’s 76 % is close to the value for the pure liquid; in water, 2,4-pentanedione is mostly keto, because water hydrogen-bonds to both C=O groups and competes with the internal hydrogen bond. A continuum model of water cannot form those hydrogen bonds, so its −3.8 kcal/mol is closer to a nonpolar solvent than to an aqueous solution.
 """
 book = "Section 22.1 says most monocarbonyl compounds are almost entirely keto (cyclohexanone has about 0.0001 % enol) and that an enol can predominate only when stabilized by conjugation or an internal hydrogen bond, as in 2,4-pentanedione (76 % enol)."
+limits = "Continuum water: no water molecule hydrogen-bonds to the diketone’s C=O groups, which is why the calculation favors the enol where real water favors the keto form."
 zero = "each"
 
+[check]
+question = "Which is more enolized at equilibrium, 2,4-pentanedione or 2,5-hexanedione? Why?"
+answer = "2,4-Pentanedione. Its enol is conjugated with the second C=O and closes a six-membered ring through an internal hydrogen bond. In 2,5-hexanedione the carbonyls are separated by two CH₂ groups, so its enol has neither, and it is almost entirely keto, like acetone."
+
 [molecules]
-acetone = "CC(C)=O"
-acetone_enol = "C=C(C)O"
-butanone = "CCC(C)=O"
-butanone_enol = "C/C=C(/C)O"
-pentanedione = "CC(=O)CC(C)=O"
-enol_Hbond = "C/C(O)=C/C(C)=O"
-enol_open = "C/C(O)=C\\C(C)=O"
+acetone = { smiles = "CC(C)=O", label = "acetone" }
+acetone_enol = { smiles = "C=C(C)O", label = "acetone enol" }
+butanone = { smiles = "CCC(C)=O", label = "2-butanone" }
+butanone_enol = { smiles = "C/C=C(/C)O", label = "(Z)-but-2-en-2-ol" }
+pentanedione = { smiles = "CC(=O)CC(C)=O", label = "2,4-pentanedione" }
+enol_Hbond = { smiles = "C/C(O)=C/C(C)=O", label = "H-bonded enol" }
+enol_open = { smiles = 'C/C(O)=C\C(C)=O', label = "E enol" }
 
 [[paths]]
 name = "acetone"
@@ -37,7 +45,7 @@ name = "2-butanone"
 note = "Problem 22-20"
 levels = [
   { label = "2-butanone", molecules = ["butanone"] },
-  { label = "(E)-but-2-en-2-ol", molecules = ["butanone_enol"] },
+  { label = "(Z)-but-2-en-2-ol", molecules = ["butanone_enol"] },
 ]
 
 [[paths]]

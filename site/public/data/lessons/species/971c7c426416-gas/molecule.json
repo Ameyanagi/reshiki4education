@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
  ],
- "name": "1-bromo-2-methylidenecyclohexane"
+ "name": "1-bromo-2-methylidenecyclohexane",
+ "gibbs_correction_hartree": 0.13555836875366367,
+ "imaginary": 0,
+ "lowest_cm1": 102.1
 }

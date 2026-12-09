@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "2-chloro-3-methylbutane"
+ "name": "2-chloro-3-methylbutane",
+ "gibbs_correction_hartree": 0.12230360203091095,
+ "imaginary": 0,
+ "lowest_cm1": 84.6
 }

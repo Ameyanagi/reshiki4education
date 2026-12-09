@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "1-hydroxycyclohex-2-ene-1-carbonitrile"
+ "name": "1-hydroxycyclohex-2-ene-1-carbonitrile",
+ "gibbs_correction_hartree": 0.11868038456651675,
+ "imaginary": 0,
+ "lowest_cm1": 87.8
 }

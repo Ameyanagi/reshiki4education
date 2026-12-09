@@ -1,0 +1,67 @@
+title = "Why does a β-lactam open so easily?"
+chapter = 21
+section = "21.7"
+section_title = "Chemistry of Amides"
+openstax = "21-7-chemistry-of-amides"
+order = 1
+schemes = ["21-20a-n-ethylbenzamide-hydrolysis"]
+question = "Amides are the least reactive acid derivatives, yet the four-membered amide ring of penicillin opens readily. How much more does hydrolysis gain for a β-lactam than for a five-membered lactam or an open-chain amide?"
+takeaway = "Decided by ring strain: hydrolyzing the β-lactam is 20.4 kcal/mol more favorable than hydrolyzing the five-membered lactam."
+answer = """
+Opening the four-membered ring gains far more than opening the five-membered one. β-Lactam + water → β-alanine is −8.2 kcal/mol (ΔG); 2-pyrrolidinone + water → 4-aminobutanoic acid is +12.2, 20.4 kcal/mol less favorable. Both turn two molecules into one, so the gap is ring strain, close to the 20 kcal/mol by which cyclobutane is more strained than cyclopentane (26.4 against 6.2, Chapter 4).
+
+The open-chain amide is uphill too: N-methylacetamide + water → acetic acid + methylamine is +8.0. An unstrained amide is stable in water, as Section 21.7 says. That reaction makes two molecules from two, so compare it with the lactams by ΔE as well: −18.3 (β), +3.4 (γ), +9.4 (open chain), the same order.
+
+Does the small ring also cost the amide its resonance? In the simple β-lactam, hardly: its nitrogen is planar (bond angles summing to 360.0°) and its C–N bond (1.352 Å) is barely longer than the γ-lactam’s (1.344 Å). In the penam, the β-lactam fused to a sulfur ring as in penicillin, the nitrogen is pyramidal (331°, near the 328.5° of a tetrahedral atom), the C–N bond is longer (1.386 Å) and the C=O shorter (1.205 against 1.217 Å): an amide that has lost much of its resonance. Its hydrolysis, −8.8, is nonetheless close to the simple β-lactam’s. The penicillin’s reactivity toward the enzyme is a question of barriers, which this lesson does not calculate.
+"""
+book = "Section 21.7 says amides are the least reactive acid derivatives and hydrolyze only on heating with acid or base; the chapter’s Chemistry Matters says the biological activity of penicillins and cephalosporins comes from the strained β-lactam ring, which reacts with and deactivates the transpeptidase enzyme."
+limits = "The products are shown as neutral molecules. In water they ionize (zwitterions, or acetate and methylammonium), which makes every hydrolysis more favorable; the continuum model describes those ions poorly, so they are left out. The penam lacks penicillin’s side chain and carboxylate."
+zero = "each"
+
+[check]
+question = "Caprolactam, a seven-membered lactam, is opened by water to start nylon 6 (Section 21.9). Would you expect its hydrolysis to be more like the β-lactam’s or the γ-lactam’s?"
+answer = "Much more like the γ-lactam’s. A seven-membered ring carries little strain compared with a four-membered one, so opening it gains little; only a small amount of caprolactam is hydrolyzed when nylon 6 is made."
+
+[molecules]
+water = { smiles = "O", label = "water" }
+azetidinone = { smiles = "O=C1CCN1", label = "β-lactam" }
+beta_alanine = { smiles = "NCCC(=O)O", label = "β-alanine" }
+penam = { smiles = "O=C1C[C@H]2SCCN12", label = "penam" }
+penam_acid = { smiles = "OC(=O)C[C@H]1SCCN1", label = "ring-opened penam" }
+pyrrolidinone = { smiles = "O=C1CCCN1", label = "γ-lactam" }
+gaba = { smiles = "NCCCC(=O)O", label = "4-aminobutanoic acid" }
+nma = { smiles = "CNC(C)=O", label = "N-methylacetamide" }
+acetic_acid = { smiles = "CC(=O)O", label = "acetic acid" }
+methylamine = { smiles = "CN", label = "methylamine" }
+
+[[paths]]
+name = "β-lactam"
+note = "azetidin-2-one, a four-membered ring"
+levels = [
+  { label = "β-lactam + H₂O", molecules = ["azetidinone", "water"] },
+  { label = "β-alanine", molecules = ["beta_alanine"] },
+]
+
+[[paths]]
+name = "penam"
+note = "the β-lactam fused to a thiazolidine, as in penicillin"
+levels = [
+  { label = "penam + H₂O", molecules = ["penam", "water"] },
+  { label = "thiazolidinylacetic acid", molecules = ["penam_acid"] },
+]
+
+[[paths]]
+name = "γ-lactam"
+note = "2-pyrrolidinone, a five-membered ring"
+levels = [
+  { label = "γ-lactam + H₂O", molecules = ["pyrrolidinone", "water"] },
+  { label = "4-aminobutanoic acid", molecules = ["gaba"] },
+]
+
+[[paths]]
+name = "open-chain amide"
+note = "N-methylacetamide"
+levels = [
+  { label = "CH₃CONHCH₃ + H₂O", molecules = ["nma", "water"] },
+  { label = "CH₃CO₂H + CH₃NH₂", molecules = ["acetic_acid", "methylamine"] },
+]

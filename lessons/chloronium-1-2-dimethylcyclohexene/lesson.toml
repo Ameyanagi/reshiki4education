@@ -6,23 +6,29 @@ openstax = "8-2-halogenation-of-alkenes-addition-of-x2"
 order = 1
 schemes = ["8-3-cl2-1-2-dimethylcyclohexene"]
 question = "Cl₂ adds to 1,2-dimethylcyclohexene anti, giving the trans dichloride. Is the intermediate really a bridged chloronium ion, or would an open tertiary carbocation be lower?"
+takeaway = "Here the open cation is 4.2 kcal/mol below the bridged chloronium ion, and the cis and trans dichlorides are equal (ΔG). The minima alone do not explain the anti addition."
 answer = """
-For this alkene the open cation is lower. The bridged chloronium ion + Cl⁻ lies at −12.6 kcal/mol below alkene + Cl₂, and the open tertiary cation with Cl on the other carbon at −15.9, 3.3 kcal/mol lower. The two dichlorides are about equal: trans at −48.4 and cis at −48.1 kcal/mol.
+In this calculation the open cation is lower. Open tertiary cation + Cl⁻ lies 12.6 kcal/mol below alkene + Cl₂ in ΔG, and the bridged chloronium ion + Cl⁻ 8.4 below, 4.2 kcal/mol higher; both are separated ions in a continuum model of water. The two dichlorides are equal: trans at −34.5 and cis at −34.6.
 
-So the simple picture in Section 8.2 is subtler for Cl₂ on a tetrasubstituted alkene. Chlorine is smaller and holds its electrons more tightly than bromine, so it bridges less well. Meanwhile, the two methyl groups make the open cation tertiary and well stabilized. Even the chloronium ion, with two nearly equal C–Cl bonds (1.91 and 1.94 Å), is lopsided in its LUMO: 47 % on Cl and 40 % on one ring carbon, but only 4 % on the other. Chlorine additions are known to be less cleanly anti than bromine additions, especially for alkenes that can form a well-stabilized open cation.
+Both ions are minima. The chloronium ion has two C–Cl bonds, 1.91 and 1.94 Å. In the open ion the Cl is 1.80 Å from one carbon and 2.72 Å from the cationic one, which is tertiary because of its methyl group. So for Cl₂ on a tetrasubstituted alkene, these numbers do not single out the bridged ion of Section 8.2. Chlorine additions are known to be less cleanly anti than bromine additions, especially for alkenes that form well-stabilized open cations.
 
-Three cautions. The gap is small for g-xTB (3 kcal/mol). The solvent here is water, which favors the open ion with its more concentrated charge, while the reaction is run in CH₂Cl₂. And the product ratio is decided by transition states for Cl⁻ attack, not calculated here. The book’s answer to Problem 8-3, the trans dichloride, assumes the bridged ion; these numbers say both ions are close in energy for this alkene.
+Three cautions. The book’s reaction runs in CH₂Cl₂, where the ions stay paired; here they are separate in water, and how that shifts a 4.2 kcal/mol gap is not calculated. Anti or syn addition is decided by the barriers for Cl⁻ attack, which are not calculated either. And an open cation can be attacked on either face, giving trans as well as cis dichloride; the figure ends its path at cis to mark the syn product. The book’s answer to Problem 8-3, the trans dichloride, assumes the bridged ion.
 """
 book = "Section 8.2 explains anti addition by a bridged halonium ion that shields one face, rather than a planar carbocation that could be attacked from either side; Problem 8-3 asks for the product’s stereochemistry."
+limits = "The ions are separated in a continuum model of water, while the book’s reaction runs in CH₂Cl₂ with the ions paired. The barriers for Cl⁻ attack, which decide anti versus syn addition, are not calculated."
+
+[check]
+question = "Br₂ adds to cyclohexene. Is a bridged ion more likely to be the intermediate there than here, and what product forms?"
+answer = "Yes. Bromine is larger and more polarizable, so it bridges better, and cyclohexene’s open cation would be only secondary. Br⁻ opens the bromonium ion from the back, giving trans-1,2-dibromocyclohexane (Section 8.2)."
 
 [molecules]
-alkene = "CC1=C(C)CCCC1"
-Cl2 = "ClCl"
-chloride = "[Cl-]"
-chloronium = "CC12CCCCC1(C)[Cl+]2"
-open_cation = "C[C+]1CCCCC1(C)Cl"
-trans_product = "C[C@]1(Cl)CCCC[C@]1(C)Cl"
-cis_product = "C[C@@]1(Cl)CCCC[C@]1(C)Cl"
+alkene = { smiles = "CC1=C(C)CCCC1", label = "1,2-dimethylcyclohexene" }
+Cl2 = { smiles = "ClCl", label = "Cl₂" }
+chloride = { smiles = "[Cl-]", label = "chloride" }
+chloronium = { smiles = "CC12CCCCC1(C)[Cl+]2", label = "chloronium ion" }
+open_cation = { smiles = "C[C+]1CCCCC1(C)Cl", label = "open 3° cation" }
+trans_product = { smiles = "C[C@]1(Cl)CCCC[C@]1(C)Cl", label = "trans-dichloride" }
+cis_product = { smiles = "C[C@@]1(Cl)CCCC[C@]1(C)Cl", label = "cis-dichloride" }
 
 [[paths]]
 name = "bridged"
@@ -35,7 +41,7 @@ levels = [
 
 [[paths]]
 name = "open"
-note = "a planar tertiary cation; Cl⁻ could attack either face"
+note = "a planar tertiary cation; Cl⁻ can attack either face, giving cis as well as trans product (cis shown)"
 levels = [
   { label = "alkene + Cl₂", molecules = ["alkene", "Cl2"] },
   { label = "open 3° cation + Cl⁻", molecules = ["open_cation", "chloride"] },
@@ -45,4 +51,4 @@ levels = [
 [[orbitals]]
 molecule = "chloronium"
 orbital = "LUMO"
-caption = "The chloronium ion’s LUMO: 47 % on Cl and 40 % on one ring carbon, only 4 % on the other"
+caption = "The chloronium ion’s LUMO, 47 % of its weight on Cl. Its uneven split between the two ring carbons comes from a small asymmetry in this one structure and is not meaningful"

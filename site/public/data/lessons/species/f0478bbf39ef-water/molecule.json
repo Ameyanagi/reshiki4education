@@ -1,0 +1,29 @@
+{
+ "smiles": "[Cl][Al]([Cl])[Cl]",
+ "input_smiles": "Cl[Al](Cl)Cl",
+ "fragment": false,
+ "formula": "AlCl3",
+ "charge": 0,
+ "atoms": 4,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": -0.025054503071942236,
+ "imaginary": 0,
+ "lowest_cm1": 129.9,
+ "energy_hartree": -1623.2170631588058,
+ "dipole_debye": 0.0,
+ "homo_ev": -12.3828,
+ "lumo_ev": -2.7713,
+ "gap_ev": 9.61,
+ "view": [
+  0.278787,
+  -0.192139,
+  -0.500222,
+  -0.796956
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "trichloroalumane"
+}

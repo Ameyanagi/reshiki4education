@@ -7,18 +7,26 @@
  "order": 1,
  "schemes": [],
  "question": "2-Methylcyclohexanone can lose an α proton from C2 (toward the methyl) or from C6. Halogenation goes through the more substituted enol, but LDA alkylation happens mainly at C6. Which enolate and which enol are actually more stable?",
- "answer": "The two enolates are close. Removing the C2 proton gives the more substituted C1=C2 enolate at −3.5 kcal/mol; removing a C6 proton gives the C1=C6 enolate at −1.8. The more substituted enolate is 1.7 kcal/mol more stable, a small preference in the direction Section 7.6 predicts for alkenes. The two enols are equal here (both +10.0 kcal/mol above ketone + OH⁻), so the more-substituted-enol preference that Section 22.3 uses for bromination is too small to show at this level. Treat it as about equal.\n\nSo the C6 selectivity of LDA alkylation in Section 22.7 is not about stability: the C6 enolate is, if anything, slightly less stable. LDA is a bulky base that removes a proton quickly and irreversibly at low temperature, so the product reflects which proton comes off fastest. One of the two hydrogens on the open C6 CH₂ is easier to reach than the single C2 hydrogen next to the methyl. That is a transition-state question, and this lesson does not calculate transition states. Only when the enolates can equilibrate (a weaker base, a protic solvent, longer times) does the small preference for the C2 enolate decide the product.\n\nBoth enolates have the same kind of HOMO: 44 % on C2 and 35 % on oxygen in one, 45 % on C6 and 40 % on oxygen in the other. Each reacts at the carbon that carries the double bond, so which enolate forms decides where the new alkyl group goes.\n",
+ "takeaway": "Not decided by stability under LDA: the C6 enolate that LDA forms is 2.2 kcal/mol less stable than the C2 enolate.",
+ "predict": "Which enolate is more stable?",
+ "winner": "enolate, C2",
+ "answer": "The more substituted enolate is the more stable one. Removing the C2 proton gives the C1=C2 enolate at −3.3 kcal/mol (ΔG, from ketone + OH⁻); removing a C6 proton gives the C1=C6 enolate at −1.1. The 2.2 kcal/mol gap is in the direction Section 7.6 gives for alkenes. The enols lean the same way by less: the C1=C2 enol at +8.5, the C1=C6 enol at +9.5. That 1.0 kcal/mol (0.0 in ΔE) agrees in direction with Section 22.3’s more substituted enol, but it is within this method’s error.\n\nSo LDA’s C6 alkylation in Section 22.7 is not explained by stability: the C6 enolate is the less stable one. The book’s explanation is access. LDA, a bulky strong base, removes a proton irreversibly at low temperature, so the proton it removes fastest decides the enolate, and the two hydrogens on the open C6 CH₂ are easier to reach than the single C2 hydrogen beside the methyl. That is a barrier question, not calculated here.\n\nBoth enolates have the same kind of HOMO: 44 % of its weight on C2 and 35 % on oxygen in one, 45 % on C6 and 40 % on oxygen in the other. Each is alkylated at the carbon of its C=C, so the enolate decides where the new alkyl group goes.\n",
  "book": "Section 22.3 says bromination of 2-methylcyclohexanone occurs on the more substituted α carbon because the more substituted enol is favored (as for alkenes, Section 7.6); Section 22.7 says LDA alkylation of the same ketone occurs mainly at the less hindered, more accessible C6.",
+ "limits": "Free enolates in water, formed with OH⁻; LDA gives lithium enolates in THF, and Li⁺ is left out. Which proton LDA removes faster needs barriers, which are not calculated.",
+ "check": {
+  "question": "If the two enolates of 2-methylcyclohexanone could interconvert before CH₃I traps them, which dimethylcyclohexanone would you expect more of?",
+  "answer": "More 2,2-dimethylcyclohexanone, from the more stable, more substituted C1=C2 enolate. With LDA at low temperature the enolates cannot interconvert, and the C6 enolate, which forms faster, gives 2,6-dimethylcyclohexanone."
+ },
  "orbitals": [
   {
    "molecule": "enolate_C2",
    "orbital": "HOMO",
-   "caption": "The more substituted enolate’s HOMO: the C=C–O⁻ π system"
+   "caption": "The more substituted enolate’s HOMO: 44 % of its weight on C2, 35 % on oxygen"
   },
   {
    "molecule": "enolate_C6",
    "orbital": "HOMO",
-   "caption": "The less substituted enolate’s HOMO, at the unhindered C6"
+   "caption": "The less substituted enolate’s HOMO: 45 % on C6, 40 % on oxygen"
   }
  ],
  "id": "kinetic-thermodynamic-enolate",
@@ -31,6 +39,15 @@
   "enolate_C6": "3f6597336fd6-water",
   "enol_C2": "f5320a26e53e-water",
   "enol_C6": "abf3ba469bcb-water"
+ },
+ "labels": {
+  "ketone": "2-methylcyclohexanone",
+  "hydroxide": "OH⁻",
+  "water": "water",
+  "enolate_C2": "C1=C2 enolate",
+  "enolate_C6": "C1=C6 enolate",
+  "enol_C2": "C1=C2 enol",
+  "enol_C6": "C1=C6 enol"
  },
  "failed": [],
  "paths": [
@@ -48,7 +65,8 @@
       "81816c8189b9-water",
       "dd4c3d37c6d9-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "C1=C2 enolate + H₂O",
@@ -60,7 +78,8 @@
       "2db6418eadd1-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": -3.5
+     "kcal": -3.5,
+     "g": -3.3
     }
    ],
    "profile": "profile-1"
@@ -79,7 +98,8 @@
       "81816c8189b9-water",
       "dd4c3d37c6d9-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "C1=C6 enolate + H₂O",
@@ -91,7 +111,8 @@
       "3f6597336fd6-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": -1.8
+     "kcal": -1.8,
+     "g": -1.1
     }
    ],
    "profile": "profile-2"
@@ -109,7 +130,8 @@
       "81816c8189b9-water",
       "dd4c3d37c6d9-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "C1=C2 enol + OH⁻",
@@ -121,7 +143,8 @@
       "f5320a26e53e-water",
       "dd4c3d37c6d9-water"
      ],
-     "kcal": 10.0
+     "kcal": 10.0,
+     "g": 8.5
     }
    ],
    "profile": "profile-3"
@@ -139,7 +162,8 @@
       "81816c8189b9-water",
       "dd4c3d37c6d9-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "C1=C6 enol + OH⁻",
@@ -151,7 +175,8 @@
       "abf3ba469bcb-water",
       "dd4c3d37c6d9-water"
      ],
-     "kcal": 10.0
+     "kcal": 10.0,
+     "g": 9.5
     }
    ],
    "profile": "profile-4"

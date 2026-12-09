@@ -5,25 +5,34 @@ section_title = "Kinetic versus Thermodynamic Control of Reactions"
 openstax = "14-3-kinetic-versus-thermodynamic-control-of-reactions"
 order = 1
 schemes = ["14-1-hcl-2-methyl-1-3-cyclohexadiene"]
-question = "HCl adds to 2-methyl-1,3-cyclohexadiene through an allylic cation that Cl⁻ can attack at either end. Which cation forms, and which of its two products is the more stable, thermodynamic one?"
+question = "HCl adds to 2-methyl-1,3-cyclohexadiene through an allylic cation that Cl⁻ can attack at either end. Which cation is the more stable, and which of its two products is the more stable, thermodynamic one?"
+predict = "Which adduct is the more stable, thermodynamic product?"
+winner = "1,4 adduct"
+takeaway = "The cations differ by 6.5 kcal/mol, the products by 2 or less: the tertiary cation is clearly favored, the 1,4 adduct only slightly."
 answer = """
-First the cation, as Worked Example 14.1 argues. Putting H⁺ on C1 gives the tertiary allylic cation at 2.8 kcal/mol above diene + HCl; putting it on C4 gives the secondary allylic cation at 9.9, 7.1 kcal/mol higher. The reaction goes through the tertiary one. Its LUMO is 44 % on C2 (the methyl-bearing carbon) and 35 % on C4, so Cl⁻ can attack either end, and it is somewhat more open at the tertiary end.
+First the cation, as Worked Example 14.1 argues. H⁺ on C1 gives the tertiary allylic cation at ΔG +7.7 kcal/mol above diene + HCl (separated ions in water); H⁺ on C4 gives the secondary allylic cation at +14.2, 6.5 higher. The book calls the first protonation more likely; by the Hammond postulate it takes the more stable cation to form faster. The barriers are not calculated here. The tertiary cation’s LUMO is 44 % on C2 (the methyl-bearing carbon) and 35 % on C4, the two ends where Cl⁻ can bond.
 
-Then the products of that cation. Attack at C2 gives the 1,2 adduct, 3-chloro-3-methylcyclohexene (−14.6 kcal/mol); attack at C4 gives the 1,4 adduct, 3-chloro-1-methylcyclohexene (−16.2). The 1,4 adduct, with the trisubstituted double bond, is 1.6 kcal/mol more stable. That is the direction Section 14.3 expects for the thermodynamic product, but the gap is under 2 kcal/mol, so at this level the two are close to equal.
+Then the products of that cation. Cl⁻ at C2 gives the 1,2 adduct, 3-chloro-3-methylcyclohexene (−0.7); Cl⁻ at C4 gives the 1,4 adduct, 3-chloro-1-methylcyclohexene (−2.7). The 1,4 adduct, with the trisubstituted double bond, is 2.0 lower (1.6 in electronic energy), the direction Section 14.3 expects for the thermodynamic product, though by a small margin at this level.
 
-So the 1,4 adduct should dominate if the reaction is allowed to equilibrate (thermodynamic control), and the 1,2 adduct can dominate under kinetic control, because Cl⁻ meets the larger share of the cation’s LUMO at C2. The product of the other, secondary cation, 6-chloro-1-methylcyclohexene (−15.8), is as stable as the others: it is not formed because its cation is harder to make, not because it is unstable.
+So if the adducts equilibrate, these numbers favor the 1,4 adduct. Which adduct forms faster depends on barriers, which minima cannot show; the book’s own kinetic-versus-thermodynamic example is HBr + 1,3-butadiene. The product of the secondary cation, 6-chloro-1-methylcyclohexene (−2.2), is about as stable as the others: if less of it forms, its cation is the reason, not its stability.
 """
-book = "Worked Example 14.1 (Section 14.2) picks protonation that gives the tertiary allylic cation; Section 14.3 explains that the faster-formed product wins under kinetic control and the more stable one, usually the 1,4 adduct with the more substituted double bond, under thermodynamic control."
+book = "Worked Example 14.1 (Section 14.2) picks protonation that gives the tertiary allylic cation as the more likely; Section 14.3 explains that the faster-formed product wins under kinetic control and the more stable one, usually the 1,4 adduct, under thermodynamic control."
+limits = "The cations and Cl⁻ are separated ions in water, and HCl is a molecule in the continuum; the book gives no solvent for this reaction."
+stages = ["diene + HCl", "cation + Cl⁻", "product"]
+
+[check]
+question = "HBr adds to 1,3-butadiene to give 3-bromo-1-butene and 1-bromo-2-butene. Which is the thermodynamic product, and why is it the more stable one?"
+answer = "1-Bromo-2-butene, the 1,4 adduct, which dominates at 40 °C. Its double bond is internal and disubstituted, while that of 3-bromo-1-butene is terminal and monosubstituted."
 
 [molecules]
-diene = "CC1=CCCC=C1"
-HCl = "Cl"
-chloride = "[Cl-]"
-cation_3 = "C[C+]1CCCC=C1"
-cation_2 = "CC1=CCCC[CH+]1"
-adduct_12 = "CC1(Cl)CCCC=C1"
-adduct_14 = "CC1=CC(Cl)CCC1"
-adduct_6 = "CC1=CCCCC1Cl"
+diene = { smiles = "CC1=CCCC=C1", label = "2-methyl-1,3-cyclohexadiene" }
+HCl = { smiles = "Cl", label = "HCl" }
+chloride = { smiles = "[Cl-]", label = "Cl⁻" }
+cation_3 = { smiles = "C[C+]1CCCC=C1", label = "3° allylic cation" }
+cation_2 = { smiles = "CC1=CCCC[CH+]1", label = "2° allylic cation" }
+adduct_12 = { smiles = "CC1(Cl)CCCC=C1", label = "1,2 adduct" }
+adduct_14 = { smiles = "CC1=CC(Cl)CCC1", label = "1,4 adduct" }
+adduct_6 = { smiles = "CC1=CCCCC1Cl", label = "6-chloro adduct" }
 
 [[paths]]
 name = "1,2 adduct"
@@ -45,7 +54,7 @@ levels = [
 
 [[paths]]
 name = "H⁺ to C4"
-note = "Secondary allylic cation; both ends give the same product"
+note = "secondary allylic cation; both ends give the same product"
 levels = [
   { label = "diene + HCl", molecules = ["diene", "HCl"] },
   { label = "secondary allylic cation + Cl⁻", molecules = ["cation_2", "chloride"] },
@@ -55,4 +64,4 @@ levels = [
 [[orbitals]]
 molecule = "cation_3"
 orbital = "LUMO"
-caption = "The tertiary allylic cation’s empty π orbital: 44 % on C2 (with the CH₃) and 35 % on C4, the two ends where Cl⁻ can attack"
+caption = "The tertiary allylic cation’s empty π orbital: 44 % on C2 (with the CH₃) and 35 % on C4, the two ends where Cl⁻ can bond"

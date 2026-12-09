@@ -1,0 +1,105 @@
+{
+ "title": "Peptide bonds: why trans, and why proline is different",
+ "chapter": 26,
+ "section": "26.4",
+ "section_title": "Peptides and Proteins",
+ "openstax": "26-4-peptides-and-proteins",
+ "order": 1,
+ "schemes": [],
+ "question": "The book says a peptide bond is planar, with its N–H 180° from its C=O (trans). How much would the cis form cost, and is the cost the same when the nitrogen belongs to proline?",
+ "book": "Section 26.4 says resonance gives the peptide C–N bond partial double-bond character, so the amide is planar, rotation about it is restricted, and the N–H lies 180° from the C=O; Section 26.1 notes that proline’s nitrogen is part of a pyrrolidine ring.",
+ "takeaway": "Decided by what sits next to the acetyl group: cis costs 2.1 kcal/mol in an ordinary amide, but only 1.2 kcal/mol when the nitrogen is proline’s.",
+ "predict": "Which amide has the smaller cost for going cis?",
+ "winner": "Ac-Pro-OMe",
+ "limits": "These are single small amides in a continuum of water, not residues in a folded protein.",
+ "answer": "For an ordinary peptide bond, modelled by N-methylacetamide (NMA), the cis form is 2.1 kcal/mol above trans in free energy. For a bond to proline, modelled by N-acetylproline methyl ester (Ac-Pro-OMe), cis costs only 1.2 kcal/mol. All four structures are planar amides: the C–N bond in trans NMA is 1.34 Å, shorter than its N–CH₃ single bond (1.45 Å), as the resonance of Section 26.4 predicts.\n\nThe two methyl groups of NMA stand for the α carbons of two residues. In trans NMA they sit on opposite sides of the C–N bond, and the small N–H sits next to the acetyl CH₃. In cis NMA the two carbons are side by side. Proline’s nitrogen carries two carbons, its α carbon and the ring CH₂, so cis and trans each put a carbon next to the acetyl CH₃, and the two forms differ much less. With two identical groups on nitrogen, as in N,N-dimethylacetamide or N-acetylpyrrolidine, cis and trans would be the same molecule, which is why the proline model keeps its ester group.\n\nThe direction agrees with experiment and the sizes are close. In water, roughly 1–2 % of NMA is cis (about 2.5 kcal/mol), and Ac-Pro-OMe is roughly 4 : 1 trans : cis (about 0.9 kcal/mol). This is why most of the few cis peptide bonds in proteins come just before a proline.\n",
+ "conformers": 6,
+ "zero": "each",
+ "orbitals": [
+  {
+   "molecule": "nma_trans",
+   "orbital": "HOMO-1",
+   "caption": "Trans NMA’s π orbital (HOMO−1): 49 % on N and 29 % on O, the nitrogen lone pair spread onto the carbonyl"
+  }
+ ],
+ "check": {
+  "question": "Sarcosine (N-methylglycine) has a methyl group on its nitrogen. Would you expect a peptide bond to a sarcosine nitrogen to cost about as much to make cis as NMA, or about as little as proline?",
+  "answer": "About as little as proline. Like proline’s, sarcosine’s nitrogen carries two carbons (its α carbon and the N-methyl), so cis and trans each put a carbon next to the acyl group, and neither form is much favored."
+ },
+ "id": "peptide-bond-cis-trans",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "nma_trans": "f3943e36607a-water-x766cd1",
+  "nma_cis": "f3943e36607a-water-x31310c",
+  "pro_trans": "40c53e45cedf-water-x77bf95",
+  "pro_cis": "40c53e45cedf-water-xc7d9a7"
+ },
+ "labels": {
+  "nma_trans": "trans NMA",
+  "nma_cis": "cis NMA",
+  "pro_trans": "trans Ac-Pro-OMe",
+  "pro_cis": "cis Ac-Pro-OMe"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "NMA",
+   "note": "N-methylacetamide: an ordinary peptide bond",
+   "levels": [
+    {
+     "label": "trans",
+     "molecules": [
+      "nma_trans"
+     ],
+     "keys": [
+      "f3943e36607a-water-x766cd1"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "cis",
+     "molecules": [
+      "nma_cis"
+     ],
+     "keys": [
+      "f3943e36607a-water-x31310c"
+     ],
+     "kcal": 2.0,
+     "g": 2.1
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "Ac-Pro-OMe",
+   "note": "N-acetylproline methyl ester: a bond to proline",
+   "levels": [
+    {
+     "label": "trans",
+     "molecules": [
+      "pro_trans"
+     ],
+     "keys": [
+      "40c53e45cedf-water-x77bf95"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "cis",
+     "molecules": [
+      "pro_cis"
+     ],
+     "keys": [
+      "40c53e45cedf-water-xc7d9a7"
+     ],
+     "kcal": 1.3,
+     "g": 1.2
+    }
+   ],
+   "profile": "profile-2"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

@@ -1,0 +1,51 @@
+title = "Base pairs: how much stronger is G·C than A·T?"
+chapter = 28
+section = "28.2"
+section_title = "Base Pairing in DNA"
+openstax = "28-2-base-pairing-in-dna"
+order = 1
+schemes = []
+question = "Figure 28.3 pairs G with C through three hydrogen bonds and A with T through two. How much does each pair gain over its two separated bases, and is G·C really the stronger pair?"
+book = "Section 28.2 says the two strands are held together by hydrogen bonds between specific pairs of bases, A with T and C with G, and Figure 28.3 shows three hydrogen bonds in G–C and two in A–T, with oppositely charged edge regions brought together."
+takeaway = "Decided by the third hydrogen bond: G·C gains 18.2 kcal/mol in energy and A·T 11.8; after the cost of joining two molecules, G·C stays bound (ΔG −4.3) and A·T does not (+0.6)."
+predict = "Which pair holds together more strongly?"
+winner = "G·C"
+zero = "each"
+limits = "Each pair is two bases in a continuum of water, with no stacking, sugar–phosphate backbone or neighbouring pairs; methyl groups stand in for the sugars. The continuum misses the hydrogen bonds water makes to the separated bases."
+answer = """
+G·C is the stronger pair. Joining 9-methylguanine and 1-methylcytosine lowers the energy by 18.2 kcal/mol and the free energy by 4.3. Joining 9-methyladenine and 1-methylthymine lowers the energy by 11.8, but the free energy rises by 0.6. Both pairs kept the Watson–Crick geometry of Figure 28.3, with three and two N–H···O or N–H···N hydrogen bonds of 1.7–2.0 Å.
+
+The gap between ΔE and ΔG, about 14 kcal/mol for G·C and 12 for A·T, is the entropy lost when two molecules become one. It is similar for both pairs, so the third hydrogen bond decides: G·C is ahead by 6.4 kcal/mol in energy and 4.9 in free energy. This kind of ΔG is the least reliable, so trust the gap between the pairs more than the sign of each.
+
+These are two bases in a continuum of water. Real water also hydrogen-bonds to the free bases’ edges, which a continuum cannot, so both ΔG values are probably too favorable: free bases in water are not seen to pair to any useful extent. In chloroform, which cannot hydrogen-bond, they do pair, and G·C much more strongly than A·U.
+
+In DNA, many pairs act at once and the flat bases stack inside the helix; this lesson leaves both out. The extra hydrogen bond is consistent with G·C-rich DNA needing a higher temperature to separate, though stacking also contributes.
+"""
+
+[check]
+question = "Some bacterial viruses replace adenine with 2-aminoadenine, which has an extra NH₂ at C2. How would its pair with thymine compare with A·T?"
+answer = "It should be stronger, closer to G·C. The C2 NH₂ can donate a third hydrogen bond to thymine’s O2, just as guanine’s NH₂ does to cytosine’s O2."
+
+[molecules]
+guanine = { smiles = "Cn1cnc2c(=O)[nH]c(N)nc21", label = "9-methylguanine" }
+cytosine = { smiles = "Cn1ccc(N)nc1=O", label = "1-methylcytosine" }
+adenine = { smiles = "Cn1cnc2c(N)ncnc21", label = "9-methyladenine" }
+thymine = { smiles = "Cn1cc(C)c(=O)[nH]c1=O", label = "1-methylthymine" }
+gc = { smiles = "Cn1cnc2c(=O)[nH]c(N)nc21.Cn1ccc(N)nc1=O", xyz = "gc-pair.xyz", label = "G·C pair" }
+at = { smiles = "Cn1cnc2c(N)ncnc21.Cn1cc(C)c(=O)[nH]c1=O", xyz = "at-pair.xyz", label = "A·T pair" }
+
+[[paths]]
+name = "G·C"
+note = "three hydrogen bonds"
+levels = [
+  { label = "G + C, separated", molecules = ["guanine", "cytosine"] },
+  { label = "G·C pair", molecules = ["gc"] },
+]
+
+[[paths]]
+name = "A·T"
+note = "two hydrogen bonds"
+levels = [
+  { label = "A + T, separated", molecules = ["adenine", "thymine"] },
+  { label = "A·T pair", molecules = ["at"] },
+]

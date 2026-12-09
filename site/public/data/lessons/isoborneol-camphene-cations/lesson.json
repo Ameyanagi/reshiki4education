@@ -8,10 +8,23 @@
  "schemes": [
   "27-16-isoborneol-to-camphene"
  ],
- "question": "Acid turns isoborneol into camphene, whose carbon skeleton is different. Losing water should give a secondary 2-bornyl cation; how much does the C–C bond shift to the tertiary cation gain, and is the secondary cation even a stable intermediate?",
- "answer": "The shift is strongly downhill. Losing water from protonated isoborneol to give the secondary 2-bornyl cation costs 20.0 kcal/mol. The rearranged tertiary cation is at 11.3, 8.7 kcal/mol lower. Losing a proton from its methyl group gives camphene, at +8.8 relative to isoborneol + H₃O⁺. That last step makes one molecule into two, which entropy favors, and these electronic energies leave that out.\n\nThe secondary cation is a minimum here, but not a plain classical one. The C1–C6 bond, anti to where the water left, has stretched from 1.53 Å in isoborneol to 1.66 Å, and C6 leans toward the cationic carbon (C6···C2 is 1.99 Å, against 2.42 Å in isoborneol). Its LUMO is 60 % on C2, but 12 % is already on C6. The bond that migrates in the Wagner–Meerwein shift is partly shared with the empty orbital before it moves, partway toward the bridged ion that 2-norbornyl-type cations are known for. So the 2° cation sits at the start of the shift rather than as a separate intermediate.\n\nThe tertiary cation is classical: its LUMO is 62 % on the cationic carbon, which is shortened toward its methyl group (1.43 Å) by hyperconjugation. That is the Section 7.11 rule at work. The ring bond moves because the new cation is more substituted and more stable, and camphene then forms by an E1-like loss of H⁺ from the methyl group next to it.\n",
+ "question": "Dilute acid turns isoborneol into camphene, whose carbon skeleton is different. Losing water should give a secondary 2-bornyl cation; how much does the C–C bond shift to a tertiary cation gain, and how does camphene compare with the alkene the unshifted cation would give?",
  "book": "Problem 27-16 asks for the mechanism, an acid-catalyzed rearrangement through carbocations; Section 7.11 shows carbocations rearranging toward more substituted, more stable ones, and Section 27.5 notes that the cations of terpenoid biosynthesis often rearrange or undergo hydride shifts.",
+ "takeaway": "Decided by the cations: the shifted tertiary cation is 8.1 kcal/mol below the secondary one, and camphene is 5.3 kcal/mol below 2-bornene.",
+ "predict": "Which path does isoborneol take in acid?",
+ "winner": "Wagner–Meerwein",
+ "limits": "Dilute H₂SO₄ is modelled as H₃O⁺, and every level is separated molecules and ions in water, not ion pairs. The barriers for losing water, for the shift and for losing H⁺ are not calculated.",
+ "answer": "The shift is strongly downhill. The tertiary cation is 8.1 kcal/mol below the secondary 2-bornyl cation in free energy (8.7 kcal/mol in electronic energy). The alkenes follow: camphene + H₃O⁺ lies 5.3 kcal/mol below 2-bornene + H₃O⁺, the alkene the unshifted cation would give by losing H⁺ from C3.\n\nProtonating isoborneol with H₃O⁺ costs 0.9 kcal/mol. Losing water from the protonated alcohol to give the 2° cation costs 7.9 kcal/mol in free energy but 21.1 in electronic energy: that step releases a water molecule, and the free energy includes its entropy. In the last step, the 3° cation passes H⁺ from its methyl group to a water molecule, giving camphene and H₃O⁺, 2.8 kcal/mol downhill.\n\nThe 2° cation is a minimum, but not a plain classical one. The C1–C6 bond, anti to where the water left, has stretched from 1.53 Å in isoborneol to 1.66 Å, and C6 has moved toward C2 (1.99 Å, against 2.42 Å in isoborneol). Its LUMO is 60 % on C2 and 12 % on C6: the bond that migrates already leans toward the empty orbital, partway to the bridged ion known for 2-norbornyl cations. Whether the 2° cation lives long enough to lose a proton is a question about barriers, which these minima do not answer.\n\nThe tertiary cation is classical: its LUMO is 62 % on the cationic carbon, whose bond to its methyl group is shortened to 1.43 Å by hyperconjugation. That is the Section 7.11 rule at work.\n",
+ "check": {
+  "question": "In acid, 3,3-dimethyl-2-butanol gives mainly 2,3-dimethyl-2-butene rather than 3,3-dimethyl-1-butene. Which cation step explains this?",
+  "answer": "Losing water gives a secondary cation next to a quaternary carbon. A methyl group shifts to it, giving a tertiary cation, as the ring bond does here, and that cation loses H⁺ to the more substituted alkene."
+ },
  "orbitals": [
+  {
+   "molecule": "cation_2",
+   "orbital": "LUMO",
+   "caption": "The 2° cation’s LUMO: mostly on C2, with some weight on C6, the carbon of the bond that shifts"
+  },
   {
    "molecule": "cation_3",
    "orbital": "LUMO",
@@ -24,15 +37,27 @@
   "isoborneol": "3ab7f02251c1-water",
   "hydronium": "f14f19114c80-water",
   "water": "c4694f2e93d5-water",
+  "oxonium": "e79784700fd4-water",
   "cation_2": "8514c47edcc4-water",
+  "bornene": "21f87689829b-water",
   "cation_3": "2fa5b8e2dda1-water",
   "camphene": "8e116d8e0557-water"
+ },
+ "labels": {
+  "isoborneol": "isoborneol",
+  "hydronium": "H₃O⁺",
+  "water": "water",
+  "oxonium": "protonated isoborneol",
+  "cation_2": "2° bornyl cation",
+  "bornene": "2-bornene",
+  "cation_3": "3° cation",
+  "camphene": "camphene"
  },
  "failed": [],
  "paths": [
   {
-   "name": "2° bornyl cation",
-   "note": "water leaves; no shift",
+   "name": "no shift",
+   "note": "the 2° cation loses H⁺ from C3",
    "levels": [
     {
      "label": "isoborneol + H₃O⁺",
@@ -44,7 +69,21 @@
       "3ab7f02251c1-water",
       "f14f19114c80-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "protonated alcohol + H₂O",
+     "molecules": [
+      "oxonium",
+      "water"
+     ],
+     "keys": [
+      "e79784700fd4-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": -1.1,
+     "g": 0.9
     },
     {
      "label": "2° cation + 2 H₂O",
@@ -58,14 +97,30 @@
       "c4694f2e93d5-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 20.0
+     "kcal": 20.0,
+     "g": 8.8
+    },
+    {
+     "label": "2-bornene + H₃O⁺ + H₂O",
+     "molecules": [
+      "bornene",
+      "hydronium",
+      "water"
+     ],
+     "keys": [
+      "21f87689829b-water",
+      "f14f19114c80-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 14.9,
+     "g": 3.2
     }
    ],
    "profile": "profile-1"
   },
   {
    "name": "Wagner–Meerwein",
-   "note": "C–C bond shift, then loss of H⁺",
+   "note": "C–C bond shift to the 3° cation, then loss of H⁺",
    "levels": [
     {
      "label": "isoborneol + H₃O⁺",
@@ -77,7 +132,21 @@
       "3ab7f02251c1-water",
       "f14f19114c80-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "protonated alcohol + H₂O",
+     "molecules": [
+      "oxonium",
+      "water"
+     ],
+     "keys": [
+      "e79784700fd4-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": -1.1,
+     "g": 0.9
     },
     {
      "label": "3° cation + 2 H₂O",
@@ -91,7 +160,8 @@
       "c4694f2e93d5-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 11.3
+     "kcal": 11.3,
+     "g": 0.7
     },
     {
      "label": "camphene + H₃O⁺ + H₂O",
@@ -105,7 +175,8 @@
       "f14f19114c80-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 8.8
+     "kcal": 8.8,
+     "g": -2.1
     }
    ],
    "profile": "profile-2"

@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
  ],
- "name": "propene"
+ "name": "propene",
+ "gibbs_correction_hartree": 0.05576061232959262,
+ "imaginary": 0,
+ "lowest_cm1": 214.8
 }

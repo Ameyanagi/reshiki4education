@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "ethynide"
+ "name": "ethynide",
+ "gibbs_correction_hartree": -0.0045072594152486545,
+ "imaginary": 0,
+ "lowest_cm1": 687.1
 }

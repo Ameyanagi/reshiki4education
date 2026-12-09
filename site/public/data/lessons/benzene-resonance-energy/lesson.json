@@ -1,0 +1,182 @@
+{
+ "title": "Benzene’s resonance energy from heats of hydrogenation",
+ "chapter": 15,
+ "section": "15.2",
+ "section_title": "Structure and Stability of Benzene",
+ "openstax": "15-2-structure-and-stability-of-benzene",
+ "order": 1,
+ "schemes": [],
+ "question": "Hydrogenating cyclohexene releases 28.2 kcal/mol. A “cyclohexatriene” with three such double bonds should release about three times that, yet benzene releases only 49.3. How much more stable than expected is benzene in the calculation?",
+ "book": "Section 15.2 (Figure 15.3) compares heats of hydrogenation of cyclohexene (−28.2 kcal/mol), 1,3-cyclohexadiene (−55.0) and benzene (−49.3), and concludes that benzene is 35.4 kcal/mol more stable than three isolated C=C bonds would make it.",
+ "solvent": "gas",
+ "zero": "each",
+ "conformers": 6,
+ "takeaway": "Decided by aromaticity: benzene takes up 3 H₂ with 35.0 kcal/mol less ΔG than three separate C=C bonds; conjugation in the diene is worth only 1.1.",
+ "predict": "Which releases more energy on hydrogenation: one benzene, or three cyclohexenes?",
+ "winner": "3 × cyclohexene",
+ "limits": "Gas phase, one molecule of each. The book’s values are measured heats (ΔH); the calculation gives ΔE and ΔG, which bracket them.",
+ "answer": "Benzene is 35.0 kcal/mol (ΔG) more stable than three isolated C=C bonds, close to the book’s 35.4. Hydrogenating three cyclohexenes has ΔG −59.2 kcal/mol in the gas phase; hydrogenating one benzene with the same three H₂ has only −24.2. By ΔE the gap is 39.2 kcal/mol.\n\nConjugation in 1,3-cyclohexadiene is worth little by comparison. Twice the cyclohexene value is −39.4 kcal/mol (ΔG), and the diene’s is −38.3, only 1.1 less; the book’s heats give 1.4. Ordinary conjugation is a small effect next to benzene’s 35.\n\nEvery calculated hydrogenation is more exothermic by ΔE than the book’s measured heat (−37.6 against −28.2 for cyclohexene) and less by ΔG (−19.7). The book’s values are enthalpies. ΔE leaves out vibrational zero-point energy, and ΔG includes the entropy lost as H₂ is used up. The resonance energy compares reactions that use the same number of H₂, so it comes out near the book’s value either way.\n",
+ "check": {
+  "question": "Naphthalene’s aromatic stabilization is about 60 kcal/mol (§15.6). Is that more or less per ring than benzene’s?",
+  "answer": "Less per ring: 60 kcal/mol over two rings is about 30 per ring, against 35.4 for benzene’s single ring."
+ },
+ "id": "benzene-resonance-energy",
+ "level": "g-xTB, gas phase",
+ "molecules": {
+  "H2": "ea7e44a64c74-gas",
+  "cyclohexene": "fe8528cff2df-gas",
+  "diene": "3b1dd4020ec1-gas",
+  "benzene": "13cad05ca8f4-gas",
+  "cyclohexane": "a21c4f64dcc5-gas"
+ },
+ "labels": {
+  "H2": "H₂",
+  "cyclohexene": "cyclohexene",
+  "diene": "1,3-cyclohexadiene",
+  "benzene": "benzene",
+  "cyclohexane": "cyclohexane"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "cyclohexene",
+   "levels": [
+    {
+     "label": "cyclohexene + H₂",
+     "molecules": [
+      "cyclohexene",
+      "H2"
+     ],
+     "keys": [
+      "fe8528cff2df-gas",
+      "ea7e44a64c74-gas"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "cyclohexane",
+     "molecules": [
+      "cyclohexane"
+     ],
+     "keys": [
+      "a21c4f64dcc5-gas"
+     ],
+     "kcal": -37.6,
+     "g": -19.7
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "1,3-diene",
+   "levels": [
+    {
+     "label": "1,3-cyclohexadiene + 2 H₂",
+     "molecules": [
+      "diene",
+      "H2",
+      "H2"
+     ],
+     "keys": [
+      "3b1dd4020ec1-gas",
+      "ea7e44a64c74-gas",
+      "ea7e44a64c74-gas"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "cyclohexane",
+     "molecules": [
+      "cyclohexane"
+     ],
+     "keys": [
+      "a21c4f64dcc5-gas"
+     ],
+     "kcal": -73.3,
+     "g": -38.3
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "3 × cyclohexene",
+   "note": "Three isolated C=C bonds: the book’s expectation for “cyclohexatriene”",
+   "levels": [
+    {
+     "label": "3 cyclohexene + 3 H₂",
+     "molecules": [
+      "cyclohexene",
+      "cyclohexene",
+      "cyclohexene",
+      "H2",
+      "H2",
+      "H2"
+     ],
+     "keys": [
+      "fe8528cff2df-gas",
+      "fe8528cff2df-gas",
+      "fe8528cff2df-gas",
+      "ea7e44a64c74-gas",
+      "ea7e44a64c74-gas",
+      "ea7e44a64c74-gas"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "3 cyclohexane",
+     "molecules": [
+      "cyclohexane",
+      "cyclohexane",
+      "cyclohexane"
+     ],
+     "keys": [
+      "a21c4f64dcc5-gas",
+      "a21c4f64dcc5-gas",
+      "a21c4f64dcc5-gas"
+     ],
+     "kcal": -112.9,
+     "g": -59.2
+    }
+   ],
+   "profile": "profile-3"
+  },
+  {
+   "name": "benzene",
+   "levels": [
+    {
+     "label": "benzene + 3 H₂",
+     "molecules": [
+      "benzene",
+      "H2",
+      "H2",
+      "H2"
+     ],
+     "keys": [
+      "13cad05ca8f4-gas",
+      "ea7e44a64c74-gas",
+      "ea7e44a64c74-gas",
+      "ea7e44a64c74-gas"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "cyclohexane",
+     "molecules": [
+      "cyclohexane"
+     ],
+     "keys": [
+      "a21c4f64dcc5-gas"
+     ],
+     "kcal": -73.7,
+     "g": -24.2
+    }
+   ],
+   "profile": "profile-4"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

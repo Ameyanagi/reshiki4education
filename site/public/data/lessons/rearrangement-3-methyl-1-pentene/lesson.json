@@ -8,9 +8,17 @@
  "schemes": [
   "7-27-hcl-3-methyl-1-pentene-rearrangement"
  ],
- "question": "HCl and 3-methyl-1-pentene give 3-chloro-3-methylpentane, with Cl on a carbon H⁺ never touched. How much lower is the tertiary cation the hydride shift makes?",
- "answer": "The same pattern as in the book’s 3-methyl-1-butene. The secondary cation from H⁺ on C1 lies at 19.7 kcal/mol (with Cl⁻) above alkene + HCl. A 1,2-hydride shift from C3 gives the tertiary cation at 11.0, 8.7 kcal/mol lower.\n\nThe two possible products are about equal: 2-chloro-3-methylpentane at −16.4 kcal/mol and 3-chloro-3-methylpentane at −16.7. The rearranged product therefore owes nothing to its own stability. It reflects which cation Cl⁻ finds.\n\nBoth cations lie higher here than with HBr on vinylcyclohexane because HCl, treated here as a molecule, is the weaker acid. The difference between the two cations, about 8–9 kcal/mol in both lessons, is the part that carries over. Barriers for the shift and for capture are not calculated.\n",
+ "question": "HCl and 3-methyl-1-pentene give 3-chloro-3-methylpentane, with Cl on a carbon outside the original double bond. How much lower is the tertiary cation the hydride shift makes, and do the two possible products differ?",
+ "predict": "Which product forms?",
+ "winner": "hydride shift",
+ "takeaway": "Decided by the cations: the shift makes a tertiary cation 8.4 kcal/mol below the secondary one, while the two products are equal (ΔG).",
+ "answer": "The hydride shift gains 8.4 kcal/mol. H⁺ on C1 gives a secondary cation, 23.3 kcal/mol above alkene + HCl in ΔG, with the cation and Cl⁻ as separated ions in water. Moving the hydrogen from C3 to C2 gives the tertiary cation at 14.9. This is the same pattern as the book’s 3-methyl-1-butene.\n\nThe two possible products are equal: 2-chloro-3-methylpentane and 3-chloro-3-methylpentane both lie at −3.1 kcal/mol (ΔE −16.4 and −16.7). The unrearranged product has two stereocentres; the lower of its two diastereomers is shown, and the other is 0.2 kcal/mol higher. So the rearranged product owes nothing to its own stability. Section 7.11 explains it by the shift to the more stable cation, which Cl⁻ then captures.\n\nThese are minima only. The barrier of the shift, and whether the shift is faster than Cl⁻ capture of the secondary cation, are not calculated. HCl is a neutral molecule here, so the heights above the start are approximate; the gap between the two cations, each measured with the same Cl⁻, is the number to compare.\n",
  "book": "Section 7.11 (Whitmore’s HCl + 3-methyl-1-butene) explains the rearranged product by a 1,2-hydride shift that turns the first, secondary carbocation into a more stable tertiary one.",
+ "limits": "HCl is a neutral molecule, and each cation and Cl⁻ are separated ions in a continuum model of water; in a real solution they form ion pairs. The shift’s barrier is not calculated.",
+ "check": {
+  "question": "HCl adds to 3,3-dimethyl-1-butene. What rearrangement would you expect, and what product?",
+  "answer": "A methyl shift. H⁺ on C1 gives a secondary cation next to a carbon with no H to move, so a methyl group shifts instead, giving a tertiary cation and then 2-chloro-2,3-dimethylbutane (Section 7.11)."
+ },
  "id": "rearrangement-3-methyl-1-pentene",
  "level": "g-xTB, water (ALPB)",
  "molecules": {
@@ -19,8 +27,17 @@
   "chloride": "21c8d3368677-water",
   "cation_2": "20e18bd676ed-water",
   "cation_3": "ace3ad3e2365-water",
-  "product_expected": "cb80287dd363-water",
+  "product_expected": "85ba7150bc63-water",
   "product_shifted": "e5d0b37d54bb-water"
+ },
+ "labels": {
+  "alkene": "3-methyl-1-pentene",
+  "HCl": "HCl",
+  "chloride": "chloride",
+  "cation_2": "2° cation",
+  "cation_3": "3° cation",
+  "product_expected": "unrearranged product",
+  "product_shifted": "rearranged product"
  },
  "failed": [],
  "paths": [
@@ -38,7 +55,8 @@
       "8b9c87e39399-water",
       "68bd1bd95ba4-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "2° cation + Cl⁻",
@@ -50,7 +68,8 @@
       "20e18bd676ed-water",
       "21c8d3368677-water"
      ],
-     "kcal": 19.7
+     "kcal": 19.7,
+     "g": 23.3
     },
     {
      "label": "2-chloro-3-methylpentane",
@@ -58,9 +77,10 @@
       "product_expected"
      ],
      "keys": [
-      "cb80287dd363-water"
+      "85ba7150bc63-water"
      ],
-     "kcal": -16.4
+     "kcal": -16.4,
+     "g": -3.1
     }
    ],
    "profile": "profile-1"
@@ -79,7 +99,8 @@
       "8b9c87e39399-water",
       "68bd1bd95ba4-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "2° cation + Cl⁻",
@@ -91,7 +112,8 @@
       "20e18bd676ed-water",
       "21c8d3368677-water"
      ],
-     "kcal": 19.7
+     "kcal": 19.7,
+     "g": 23.3
     },
     {
      "label": "3° cation + Cl⁻",
@@ -103,7 +125,8 @@
       "ace3ad3e2365-water",
       "21c8d3368677-water"
      ],
-     "kcal": 11.0
+     "kcal": 11.0,
+     "g": 14.9
     },
     {
      "label": "3-chloro-3-methylpentane",
@@ -113,7 +136,8 @@
      "keys": [
       "e5d0b37d54bb-water"
      ],
-     "kcal": -16.7
+     "kcal": -16.7,
+     "g": -3.1
     }
    ],
    "profile": "profile-2"

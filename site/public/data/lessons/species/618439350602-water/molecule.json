@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "dichloroacetic acid"
+ "name": "dichloroacetic acid",
+ "gibbs_correction_hartree": 0.01241209818954303,
+ "imaginary": 0,
+ "lowest_cm1": 51.2
 }

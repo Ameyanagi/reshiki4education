@@ -1,0 +1,29 @@
+{
+ "smiles": "O=C1CCN1",
+ "input_smiles": "O=C1CCN1",
+ "fragment": false,
+ "formula": "C3H5NO",
+ "charge": 0,
+ "atoms": 10,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.05361630739713519,
+ "imaginary": 0,
+ "lowest_cm1": 122.8,
+ "energy_hartree": -247.3061584599788,
+ "dipole_debye": 4.7,
+ "homo_ev": -9.9602,
+ "lumo_ev": 1.2195,
+ "gap_ev": 11.18,
+ "view": [
+  0.161899,
+  0.115112,
+  -0.544469,
+  -0.814918
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "azetidin-2-one"
+}

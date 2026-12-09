@@ -22,5 +22,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --uhf 2 --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --uhf 2 --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": null
+ "name": null,
+ "gibbs_correction_hartree": -0.021223888746817465,
+ "imaginary": 0,
+ "lowest_cm1": 308.7
 }

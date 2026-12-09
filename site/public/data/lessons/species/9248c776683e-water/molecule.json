@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "S-methyl ethanethioate"
+ "name": "S-methyl ethanethioate",
+ "gibbs_correction_hartree": 0.05468739527145772,
+ "imaginary": 0,
+ "lowest_cm1": 73.9
 }

@@ -1,0 +1,29 @@
+{
+ "smiles": "ClC1C=CC=C1",
+ "input_smiles": "ClC1C=CC=C1",
+ "fragment": false,
+ "formula": "C5H5Cl",
+ "charge": 0,
+ "atoms": 11,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.0558596297588565,
+ "imaginary": 0,
+ "lowest_cm1": 142.4,
+ "energy_hartree": -653.6830021753087,
+ "dipole_debye": 1.71,
+ "homo_ev": -9.7127,
+ "lumo_ev": -0.7002,
+ "gap_ev": 9.01,
+ "view": [
+  0.203215,
+  -0.028294,
+  -0.825399,
+  0.525947
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "5-chlorocyclopenta-1,3-diene"
+}

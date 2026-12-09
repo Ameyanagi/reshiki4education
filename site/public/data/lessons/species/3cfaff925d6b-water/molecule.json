@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "1-(propan-2-yl)cyclohexylium"
+ "name": "1-(propan-2-yl)cyclohexylium",
+ "gibbs_correction_hartree": 0.21195417946051975,
+ "imaginary": 0,
+ "lowest_cm1": 64.5
 }

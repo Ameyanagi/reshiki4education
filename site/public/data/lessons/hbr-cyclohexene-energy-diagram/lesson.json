@@ -9,18 +9,24 @@
   "6-4-hbr-cyclohexene"
  ],
  "question": "HBr adds to cyclohexene in two steps through a carbocation. Where does that intermediate sit between the reactants and the product?",
- "answer": "The calculation reproduces the shape of Figure 6.8. The cyclohexyl cation + Br⁻ lies 6.0 kcal/mol above cyclohexene + HBr, and bromocyclohexane lies −25.5 kcal/mol below it. The intermediate is higher than both the reactants and the product, so it cannot pile up: it goes on to the product as fast as it forms.\n\nThe overall change, −25.5 kcal/mol, plays the part of the book’s overall ΔG°, but it is an electronic energy, without zero-point energy or entropy. Two molecules becoming one costs entropy, so the real ΔG° is less negative than this.\n\nThe transition states on either side of the cation are not calculated here; only minima are. By the Hammond postulate (Section 7.10), the first transition state looks like the cation, so the 6.0 kcal/mol uphill step is a floor for the first barrier. HBr is treated as a molecule in water, so the first step is only approximate. In the orbitals, cyclohexene’s HOMO is the π bond, 58 % on the two alkene carbons. The cation’s LUMO is 67 % on the cationic carbon, with most of the rest on the C–H bonds next to it, where Br⁻ bonds in step 2.\n",
- "book": "Section 6.4 writes the two polar steps for HBr + ethylene, and Section 6.10 (Figure 6.8) draws the intermediate as an energy minimum above both the reactants and the product.",
+ "takeaway": "The cation is a high point between two lower levels: 9.3 kcal/mol above cyclohexene + HBr, while bromocyclohexane is 12.1 below (ΔG).",
+ "answer": "The carbocation sits above both ends. Cyclohexyl cation + Br⁻, as separated ions in water, lies 9.3 kcal/mol above cyclohexene + HBr in ΔG, and bromocyclohexane lies 12.1 kcal/mol below. That is the order of the minima in Figure 6.8, which the book draws for ethylene: the intermediate higher than both the reactants and the product.\n\nThe overall change is −12.1 kcal/mol in ΔG but −25.5 in ΔE. ΔG includes the entropy lost when two molecules become one, which ΔE leaves out, so the free energy released is about half the energy released.\n\nOnly minima are calculated. The two transition states of Figure 6.8, one on each side of the cation, are not, so these numbers give no barrier heights. By the Hammond postulate (Section 7.10), the book takes the first transition state to resemble the cation. HBr is a neutral molecule here, so the cation’s height above the start is approximate.\n\nIn the orbitals, cyclohexene’s HOMO is the π bond, with 58 % of its weight on the two alkene carbons. The cation’s LUMO has 67 % of its weight on the cationic carbon, the carbon Br⁻ bonds to in step 2, and most of the rest on the C–H bonds next to it.\n",
+ "book": "Section 6.4 writes the two polar steps for HBr + ethylene, and Section 6.10 (Figure 6.8) draws the intermediate as an energy minimum above both the reactants and the product, between two transition states.",
+ "limits": "HBr is a neutral molecule, and the cation and Br⁻ are separated ions in a continuum model of water, not an ion pair. The transition states on either side of the cation are not calculated.",
+ "check": {
+  "question": "On this diagram, where would the two transition states go, and which would be higher?",
+  "answer": "One between the reactants and the cation, one between the cation and the product, both above the cation. In Figure 6.8 the first, which forms the cation, is the higher one, so its ΔG‡ is the overall activation energy that controls the rate."
+ },
  "orbitals": [
   {
    "molecule": "cyclohexene",
    "orbital": "HOMO",
-   "caption": "The C=C π bond: the electron pair that reaches for H⁺ in step 1"
+   "caption": "The C=C π bond, 58 % of its weight on the two alkene carbons: the electron pair that reaches for H⁺ in step 1"
   },
   {
    "molecule": "cation",
    "orbital": "LUMO",
-   "caption": "The empty p orbital of the cyclohexyl cation, where Br⁻ bonds in step 2"
+   "caption": "The cyclohexyl cation’s empty p orbital, 67 % on the cationic carbon, which Br⁻ bonds to in step 2"
   }
  ],
  "id": "hbr-cyclohexene-energy-diagram",
@@ -31,6 +37,13 @@
   "cation": "fce75aae2c2d-water",
   "bromide": "e6da0df46fdf-water",
   "product": "c26106c76586-water"
+ },
+ "labels": {
+  "cyclohexene": "cyclohexene",
+  "HBr": "HBr",
+  "cation": "cyclohexyl cation",
+  "bromide": "bromide",
+  "product": "bromocyclohexane"
  },
  "failed": [],
  "paths": [
@@ -47,7 +60,8 @@
       "fe8528cff2df-water",
       "753613a9a368-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "cyclohexyl cation + Br⁻",
@@ -59,7 +73,8 @@
       "fce75aae2c2d-water",
       "e6da0df46fdf-water"
      ],
-     "kcal": 6.0
+     "kcal": 6.0,
+     "g": 9.3
     },
     {
      "label": "bromocyclohexane",
@@ -69,7 +84,8 @@
      "keys": [
       "c26106c76586-water"
      ],
-     "kcal": -25.5
+     "kcal": -25.5,
+     "g": -12.1
     }
    ],
    "profile": "profile-1"

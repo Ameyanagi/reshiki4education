@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "ethyl prop-2-enoate"
+ "name": "ethyl prop-2-enoate",
+ "gibbs_correction_hartree": 0.09242842844855659,
+ "imaginary": 0,
+ "lowest_cm1": 51.3
 }

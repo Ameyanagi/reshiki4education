@@ -1,0 +1,159 @@
+{
+ "title": "Cyclopentadiene: an acidic hydrocarbon",
+ "chapter": 15,
+ "section": "15.4",
+ "section_title": "Aromatic Ions",
+ "openstax": "15-4-aromatic-ions",
+ "order": 1,
+ "schemes": [],
+ "question": "1,3-Cyclopentadiene has pKa 16, close to water. Is that because its anion is aromatic, or just because the charge is spread over five carbons? Compare it with 1,4-pentadiene, whose C3 anion also has 6 π electrons over five carbons but no ring, and with cycloheptatriene, whose anion has 8.",
+ "book": "Section 15.4 (Figures 15.7 and 15.8) says removing H⁺ from the CH₂ of 1,3-cyclopentadiene gives the six-π-electron cyclopentadienyl anion, which is aromatic, so cyclopentadiene is one of the most acidic hydrocarbons (pKa = 16); the eight-π-electron cycloheptatrienyl anion is reactive and hard to make.",
+ "zero": "each",
+ "conformers": 6,
+ "predict": "Which hydrocarbon gives up H⁺ to hydroxide most easily?",
+ "winner": "cyclopentadiene",
+ "takeaway": "Decided by the ring and the count: 6 π electrons in a ring make the anion 22.0 kcal/mol easier to form than the same 6 in a chain, and 35.0 easier than 8 in a ring.",
+ "limits": "Each level is separated ions in a water continuum, with OH⁻ as the base. The absolute ΔG depends on how the continuum treats OH⁻, so the differences between rows are the firmer numbers.",
+ "answer": "Cyclopentadiene gives up H⁺ far more easily than either comparison. With OH⁻ in water its ΔG is −13.8 kcal/mol. 1,4-Pentadiene, whose C3 anion has the same 6 π electrons over five carbons but no ring, comes out at +8.2, 22.0 kcal/mol harder. Cycloheptatriene, whose ring anion would have 8 π electrons, comes out at +21.2, 35.0 harder.\n\nThe structures show the difference. The cyclopentadienyl anion is a regular pentagon, all C–C bonds 1.40 Å, as its five equivalent resonance forms require (Problem 15-6). In the open pentadienyl anion the HOMO has 40 % of its weight on C3 and 30 % on each end, none on C2 and C4, and it lies 1.0 eV higher than the ring anion’s HOMO. The cycloheptatrienyl anion keeps alternating bonds, 1.33 to 1.49 Å: its 8 π electrons do not even out the ring as an aromatic set does.\n\nThe absolute numbers are too negative. Cyclopentadiene’s pKa of 16 is about that of water, so its reaction with OH⁻ should be near zero, not −13.8. Hydroxide in a continuum, without hydrogen-bonded water around it, is the likely cause; it is the same error in every row, so compare the rows with each other.\n",
+ "check": {
+  "question": "Which would you expect to be more acidic, 1,3-cyclopentadiene or cyclopentene, and why?",
+  "answer": "Cyclopentadiene: losing H⁺ from its CH₂ gives a planar ring with 6 π electrons, which is aromatic. Cyclopentene’s allylic anion has 4 π electrons over three carbons and no cyclic conjugation."
+ },
+ "orbitals": [
+  {
+   "molecule": "cp_anion",
+   "orbital": "HOMO",
+   "caption": "The cyclopentadienyl anion’s HOMO, one of a filled pair at the same energy (−2.7 eV)"
+  },
+  {
+   "molecule": "pd_anion",
+   "orbital": "HOMO",
+   "caption": "The pentadienyl anion’s HOMO (−1.7 eV): 40 % of its weight on C3, 30 % on each end, none on C2 and C4"
+  }
+ ],
+ "id": "cyclopentadiene-acidity",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "hydroxide": "dd4c3d37c6d9-water",
+  "water": "c4694f2e93d5-water",
+  "cp": "0d89d26eb184-water",
+  "cp_anion": "6e0feee42909-water",
+  "pd": "cba973bba07a-water",
+  "pd_anion": "8cb3c2e3e251-water",
+  "cht": "190e1a314bd6-water",
+  "cht_anion": "69068dfc5ccf-water"
+ },
+ "labels": {
+  "hydroxide": "OH⁻",
+  "water": "H₂O",
+  "cp": "cyclopentadiene",
+  "cp_anion": "C₅H₅⁻ (6 π, ring)",
+  "pd": "1,4-pentadiene",
+  "pd_anion": "pentadienyl⁻ (6 π, chain)",
+  "cht": "cycloheptatriene",
+  "cht_anion": "C₇H₇⁻ (8 π, ring)"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "cyclopentadiene",
+   "note": "6 π electrons in a ring",
+   "levels": [
+    {
+     "label": "cyclopentadiene + OH⁻",
+     "molecules": [
+      "cp",
+      "hydroxide"
+     ],
+     "keys": [
+      "0d89d26eb184-water",
+      "dd4c3d37c6d9-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "cyclopentadienyl anion + H₂O",
+     "molecules": [
+      "cp_anion",
+      "water"
+     ],
+     "keys": [
+      "6e0feee42909-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": -15.5,
+     "g": -13.8
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "1,4-pentadiene",
+   "note": "6 π electrons in an open chain",
+   "levels": [
+    {
+     "label": "1,4-pentadiene + OH⁻",
+     "molecules": [
+      "pd",
+      "hydroxide"
+     ],
+     "keys": [
+      "cba973bba07a-water",
+      "dd4c3d37c6d9-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "pentadienyl anion + H₂O",
+     "molecules": [
+      "pd_anion",
+      "water"
+     ],
+     "keys": [
+      "8cb3c2e3e251-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 8.2,
+     "g": 8.2
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "cycloheptatriene",
+   "note": "8 π electrons in a ring",
+   "levels": [
+    {
+     "label": "cycloheptatriene + OH⁻",
+     "molecules": [
+      "cht",
+      "hydroxide"
+     ],
+     "keys": [
+      "190e1a314bd6-water",
+      "dd4c3d37c6d9-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "cycloheptatrienyl anion + H₂O",
+     "molecules": [
+      "cht_anion",
+      "water"
+     ],
+     "keys": [
+      "69068dfc5ccf-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 24.5,
+     "g": 21.2
+    }
+   ],
+   "profile": "profile-3"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

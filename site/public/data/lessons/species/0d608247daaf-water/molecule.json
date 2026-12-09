@@ -1,0 +1,29 @@
+{
+ "smiles": "O=[N+]([O-])[n+]1ccccc1",
+ "input_smiles": "[O-][N+](=O)[n+]1ccccc1",
+ "fragment": false,
+ "formula": "C5H5N2O2+",
+ "charge": 1,
+ "atoms": 14,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.0735551557872327,
+ "imaginary": 0,
+ "lowest_cm1": 42.5,
+ "energy_hartree": -453.22250734474386,
+ "dipole_debye": null,
+ "homo_ev": -16.3469,
+ "lumo_ev": -7.2573,
+ "gap_ev": 9.09,
+ "view": [
+  0.089257,
+  -0.064316,
+  -0.488513,
+  -0.865593
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-nitropyridin-1-ium"
+}

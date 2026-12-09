@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "(1S,2S,4S)-1,7,7-trimethylbicyclo[2.2.1]heptan-2-ol"
+ "name": "(1S,2S,4S)-1,7,7-trimethylbicyclo[2.2.1]heptan-2-ol",
+ "gibbs_correction_hartree": 0.23519178102770866,
+ "imaginary": 0,
+ "lowest_cm1": 124.6
 }

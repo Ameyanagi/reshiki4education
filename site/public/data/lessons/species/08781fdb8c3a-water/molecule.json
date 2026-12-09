@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "propan-2-ylium"
+ "name": "propan-2-ylium",
+ "gibbs_correction_hartree": 0.06557093518365775,
+ "imaginary": 0,
+ "lowest_cm1": 207.5
 }

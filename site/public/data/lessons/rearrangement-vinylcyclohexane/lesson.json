@@ -9,13 +9,21 @@
   "7-21-hbr-vinylcyclohexane-rearrangement"
  ],
  "question": "HBr and vinylcyclohexane give 1-bromo-1-ethylcyclohexane, not the expected (1-bromoethyl)cyclohexane. How much does the hydride shift gain, and which product is lower?",
- "answer": "The hydride shift is downhill. The first cation, secondary and next to the ring, lies at 4.3 kcal/mol (with Br⁻) above vinylcyclohexane + HBr. Moving the ring C–H over gives the tertiary ring cation at −3.8 kcal/mol, 8.1 kcal/mol lower. That is the book’s “less stable carbocation rearranges to a more stable one”.\n\nThe two products are about equal: (1-bromoethyl)cyclohexane at −25.6 kcal/mol and 1-bromo-1-ethylcyclohexane at −26.0. So the rearranged product does not form because it is more stable. It forms because the cation rearranges before Br⁻ arrives, and Br⁻ then traps the cation that is there.\n\nThis lesson compares minima only. The barrier for the shift itself, and how fast Br⁻ captures the secondary cation, would need transition states. The 8 kcal/mol drop is why a shift is worth making when the barrier is small, as it usually is for a 1,2-hydride shift. The LUMOs show the change: the secondary cation’s empty orbital is 65 % on the CH⁺ carbon, the tertiary one’s 64 % on the ring carbon, which has three carbon neighbours instead of two.\n",
+ "predict": "Which product forms?",
+ "winner": "hydride shift",
+ "takeaway": "Decided by the cations: the tertiary ring cation is 8.6 kcal/mol below the secondary one, while the products differ by 0.2 (ΔG).",
+ "answer": "The hydride shift is downhill by 8.6 kcal/mol. The first cation, secondary and next to the ring, lies 8.7 kcal/mol above vinylcyclohexane + HBr in ΔG, with Br⁻ as a separate ion in water. Moving the ring C–H over gives the tertiary ring cation at 0.1. That is the book’s less stable carbocation rearranging to a more stable one.\n\nThe two products are about equal: (1-bromoethyl)cyclohexane at −12.0 kcal/mol and 1-bromo-1-ethylcyclohexane at −12.2. So the rearranged product is not lower in its own right. Section 7.11 explains it by the cation: the secondary cation rearranges to the tertiary one, and Br⁻ bonds to that.\n\nWhether the shift is faster than Br⁻ capture of the secondary cation depends on barriers, which are not calculated; nor is the ion pair that the cation and Br⁻ form in a real solution. The LUMOs show the change: the secondary cation’s has 65 % of its weight on the CH⁺ carbon, the tertiary one’s 64 % on the ring carbon, which has three carbon neighbours instead of two.\n",
  "book": "Section 7.11 explains rearranged products by a secondary carbocation that turns into a more stable tertiary one by a hydride shift; Problem 7-21 applies it to vinylcyclohexane.",
+ "limits": "HBr is a neutral molecule, and each cation and Br⁻ are separated ions in a continuum model of water; in a real solution they form ion pairs. The shift’s barrier is not calculated.",
+ "check": {
+  "question": "Would HBr + isopropenylcyclohexane, CH₂=C(CH₃)–C₆H₁₁, be likely to rearrange the same way? Why or why not?",
+  "answer": "Not for the same gain. H⁺ on the CH₂ end already gives a tertiary cation, and moving the ring H over would give another tertiary cation, so there is no step up in substitution to drive the shift. The expected product is 2-bromo-2-cyclohexylpropane."
+ },
  "orbitals": [
   {
    "molecule": "cation_2",
    "orbital": "LUMO",
-   "caption": "The secondary cation’s empty p orbital, 65 % on the CH⁺ carbon"
+   "caption": "The secondary cation’s empty p orbital, 65 % of its weight on the CH⁺ carbon"
   },
   {
    "molecule": "cation_3",
@@ -34,6 +42,15 @@
   "product_expected": "46b20018b932-water",
   "product_shifted": "6f84772eff7d-water"
  },
+ "labels": {
+  "alkene": "vinylcyclohexane",
+  "HBr": "HBr",
+  "bromide": "bromide",
+  "cation_2": "2° cation",
+  "cation_3": "3° cation",
+  "product_expected": "unrearranged product",
+  "product_shifted": "rearranged product"
+ },
  "failed": [],
  "paths": [
   {
@@ -50,7 +67,8 @@
       "1366452e757a-water",
       "753613a9a368-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "2° cation + Br⁻",
@@ -62,7 +80,8 @@
       "8f9433770bfe-water",
       "e6da0df46fdf-water"
      ],
-     "kcal": 4.3
+     "kcal": 4.3,
+     "g": 8.7
     },
     {
      "label": "(1-bromoethyl)cyclohexane",
@@ -72,7 +91,8 @@
      "keys": [
       "46b20018b932-water"
      ],
-     "kcal": -25.6
+     "kcal": -25.6,
+     "g": -12.0
     }
    ],
    "profile": "profile-1"
@@ -91,7 +111,8 @@
       "1366452e757a-water",
       "753613a9a368-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "2° cation + Br⁻",
@@ -103,7 +124,8 @@
       "8f9433770bfe-water",
       "e6da0df46fdf-water"
      ],
-     "kcal": 4.3
+     "kcal": 4.3,
+     "g": 8.7
     },
     {
      "label": "3° cation + Br⁻",
@@ -115,7 +137,8 @@
       "d3a662956b62-water",
       "e6da0df46fdf-water"
      ],
-     "kcal": -3.8
+     "kcal": -3.8,
+     "g": 0.1
     },
     {
      "label": "1-bromo-1-ethylcyclohexane",
@@ -125,7 +148,8 @@
      "keys": [
       "6f84772eff7d-water"
      ],
-     "kcal": -26.0
+     "kcal": -26.0,
+     "g": -12.2
     }
    ],
    "profile": "profile-2"

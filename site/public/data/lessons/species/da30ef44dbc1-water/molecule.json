@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "3,4-dibromo-2-methylbut-1-ene"
+ "name": "3,4-dibromo-2-methylbut-1-ene",
+ "gibbs_correction_hartree": 0.0833478416698199,
+ "imaginary": 0,
+ "lowest_cm1": 70.6
 }

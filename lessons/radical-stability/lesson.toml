@@ -6,33 +6,41 @@ openstax = "10-2-preparing-alkyl-halides-from-alkanes-radical-halogenation"
 order = 1
 schemes = ["10-31-nbs-toluene-benzylic-bromination"]
 question = "Radical halogenation prefers tertiary over secondary over primary hydrogens, and NBS takes allylic and benzylic ones. How much does it cost to break each kind of C–H bond?"
+predict = "Which C–H bond is the weakest?"
+winner = "allyl"
+takeaway = "Decided by the radical: each extra alkyl group lowers the C–H cost by about 3 kcal/mol, and delocalization (allyl, benzyl) by 9–13."
 answer = """
-The calculated C–H bond energies follow the book’s order. Methyl 111.1 kcal/mol, primary (ethyl) 108.7, secondary (isopropyl) 106.1 and tertiary (tert-butyl) 103.2. Each step from primary to tertiary is 2.6–2.9 kcal/mol, close to the book’s 101 → 98 → 96. A weaker bond means a more stable radical, so the tertiary radical forms most easily.
+The calculated C–H costs follow the book’s order. In free energy, methyl 95.3 kcal/mol, primary (ethyl) 91.2, secondary (isopropyl) 88.7 and tertiary (tert-butyl) 85.6: steps of 2.5 and 3.1 from primary to tertiary, against the book’s 101 → 98 → 96. A weaker C–H bond means a more stable radical.
 
-The allylic C–H in propene is the weakest at 93.1 kcal/mol, and the benzylic C–H in toluene is close at 95.6. Both are 13–16 kcal/mol below the primary C–H in ethane, which is why NBS takes allylic and benzylic hydrogens. The vinylic C–H in ethylene, at 120.5, is the strongest, as in Section 10.3.
+The allylic C–H in propene is the weakest, 78.7, and the benzylic C–H in toluene is close, 81.9: 12.5 and 9.3 below the primary C–H of ethane. The book’s allylic 88 against primary 101 is a 13 kcal/mol gap. The vinylic C–H in ethylene, 101.4, is the strongest, 10 above ethane’s, as the book’s 111 against 101. The SOMOs show why allyl and benzyl are special: allyl’s is 50 % on each end carbon and 0 % on the middle one, as in Figure 10.5; benzyl’s is 46 % on CH₂, 21 % para and 16 % on each ortho carbon.
 
-The values all run about 6–10 kcal/mol above the book’s. Most of that is because these are electronic energies without zero-point energy: the C–H bond being broken loses its vibration, which would lower every value by several kcal/mol. The differences between bonds, which is what decides selectivity, are what to compare. The singly occupied orbitals show why allyl and benzyl are special. Allyl’s is 50 % on each end carbon and 0 % on the middle one, as in Figure 10.5. Benzyl’s is 46 % on the CH₂ carbon, 21 % on the para carbon and 16 % on each ortho carbon.
+These free energies are not the book’s bond dissociation energies, which are enthalpies. ΔG includes the entropy gained as the H atom flies off, which puts every value 14–18 kcal/mol below its electronic energy (ΔE: 111.1, 108.7, 106.1, 103.2). The ΔE values in turn run 6–8 above the book’s. The differences between bonds are what to compare, and they agree with the book within about 1 kcal/mol for the alkyl series.
 """
 book = "Section 10.2 explains the 3° > 2° > 1° reactivity by bond dissociation energies (Table 6.3: 96, 98 and 101 kcal/mol), and Section 10.3 adds the weak allylic C–H (about 88 kcal/mol) and the strong vinylic one (111)."
+limits = "Gas-phase bond energies of single molecules. The selectivity of a halogenation also depends on the H-abstraction barriers and on how many hydrogens of each kind there are (Section 10.2); neither is calculated here."
 solvent = "gas"
 zero = "each"
 
+[check]
+question = "Which hydrogen of propylbenzene does NBS replace with Br, and why?"
+answer = "The benzylic one, on the CH₂ next to the ring. That C–H is the weakest because its radical is delocalized into the ring, as the benzyl SOMO here shows, and it is secondary as well."
+
 [molecules]
-H = "[H]"
-methane = "C"
-methyl = "[CH3]"
-ethane = "CC"
-ethyl = "C[CH2]"
-propane = "CCC"
-isopropyl = "C[CH]C"
-isobutane = "CC(C)C"
-tert_butyl = "C[C](C)C"
-ethylene = "C=C"
-vinyl = "C=[CH]"
-propene = "C=CC"
-allyl = "C=C[CH2]"
-toluene = "Cc1ccccc1"
-benzyl = "[CH2]c1ccccc1"
+H = { smiles = "[H]", label = "H•" }
+methane = { smiles = "C", label = "methane" }
+methyl = { smiles = "[CH3]", label = "methyl radical" }
+ethane = { smiles = "CC", label = "ethane" }
+ethyl = { smiles = "C[CH2]", label = "ethyl radical" }
+propane = { smiles = "CCC", label = "propane" }
+isopropyl = { smiles = "C[CH]C", label = "isopropyl radical" }
+isobutane = { smiles = "CC(C)C", label = "isobutane" }
+tert_butyl = { smiles = "C[C](C)C", label = "tert-butyl radical" }
+ethylene = { smiles = "C=C", label = "ethylene" }
+vinyl = { smiles = "C=[CH]", label = "vinyl radical" }
+propene = { smiles = "C=CC", label = "propene" }
+allyl = { smiles = "C=C[CH2]", label = "allyl radical" }
+toluene = { smiles = "Cc1ccccc1", label = "toluene" }
+benzyl = { smiles = "[CH2]c1ccccc1", label = "benzyl radical" }
 
 [[paths]]
 name = "methyl"
@@ -86,9 +94,9 @@ levels = [
 [[orbitals]]
 molecule = "allyl"
 orbital = "HOMO"
-caption = "The allyl radical’s singly occupied orbital: 50 % on each end carbon, 0 % on the middle one"
+caption = "The allyl radical’s SOMO: 50 % on each end carbon, 0 % on the middle one"
 
 [[orbitals]]
 molecule = "benzyl"
 orbital = "HOMO"
-caption = "The benzyl radical’s singly occupied orbital: 46 % on CH₂, 21 % para, 16 % on each ortho carbon"
+caption = "The benzyl radical’s SOMO: 46 % on CH₂, 21 % para, 16 % on each ortho carbon"

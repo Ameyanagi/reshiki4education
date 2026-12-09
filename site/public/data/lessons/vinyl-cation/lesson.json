@@ -8,10 +8,16 @@
  "schemes": [
   "9-3-hbr-ethynylcyclopentane"
  ],
- "question": "Propyne and propene both take H⁺ from HBr at the CH end, but propyne would have to make a vinylic cation. How much harder is that than making the secondary alkyl cation from propene?",
- "answer": "Measured from each starting material, the two protonations cost about the same. Propyne + HBr → 2-propenyl cation + Br⁻ is 3.9 kcal/mol uphill, and propene + HBr → isopropyl cation + Br⁻ is 2.6. That is within 2 kcal/mol, “about equal” at this level.\n\nCompared directly, the cations are not equal. Handing a hydride from propane to the vinylic cation, giving propene and the isopropyl cation, releases 9.6 kcal/mol. So the vinylic cation is about 10 kcal/mol less stable than the secondary alkyl cation, as Figure 9.3 says. The reason the first comparison comes out even is that propyne itself starts higher in energy than propene: the triple bond is the less stable starting point, which offsets the less stable cation.\n\nThe LUMO shows why the vinylic cation is poor. It is 63 % on the cationic carbon and 0 % on the CH₂ carbon: the empty p orbital lies at right angles to the π bond, so the π electrons cannot reach it. What help it gets comes from the neighbouring C–H bonds.\n\nThe book’s claim is about rates. Judged from each starting material, these minima do not show a harder first step for the alkyne, so the extra cost must lie in the transition state, which is not calculated here. What the minima do confirm is the book’s structural point: the vinylic cation itself is about 10 kcal/mol less stable than an alkyl cation with the same substitution.\n",
+ "question": "HBr gives H⁺ to the terminal carbon of propyne (its ≡CH) and of propene (its =CH₂). Propyne then has to make a vinylic cation. How much less stable is that cation than an alkyl cation?",
+ "takeaway": "Decided by the cation: compared directly, the 2° vinylic cation lies 8.8 kcal/mol above the 2° alkyl cation and within 2 of the 1° one.",
+ "answer": "Compared directly, the vinylic cation is the less stable one, as Figure 9.3 says. Propane handing H⁻ to the 2-propenyl cation, giving propene and the isopropyl cation, is downhill by ΔG −8.8 kcal/mol. Ethane doing the same, giving the primary ethyl cation, is uphill by +1.8. So the secondary vinylic cation lies about 9 kcal/mol above the secondary alkyl cation and within 2 of the primary one, which fits the book’s “about as readily as a primary alkyl carbocation”.\n\nMeasured from each starting material, the two protonations cost about the same: propyne + HBr → 2-propenyl cation + Br⁻ is +6.2, and propene + HBr → isopropyl cation + Br⁻ is +7.0, both as separated ions in water. These two numbers also contain the different π bonds of propyne and propene, so they do not compare the cations alone; the hydride transfers do.\n\nThe LUMO shows why the vinylic cation is poor. It is 63 % on the cationic carbon and 0 % on the CH₂ carbon: the empty p orbital lies at right angles to the remaining π bond, which cannot help it.\n\nThe book’s claim is about rates. By the Hammond postulate it takes the less stable cation to form more slowly. These minima show no harder protonation for propyne, so any slower addition must come from barriers, which are not calculated here; the book itself says many alkyne additions take more complex paths.\n",
  "book": "Section 9.3 (Figure 9.3) says a vinylic carbocation, with an sp-hybridized cationic carbon, forms less readily than an alkyl one: a secondary vinylic cation about as readily as a primary alkyl cation.",
+ "limits": "The cations and Br⁻ are separated ions in water, and HBr is a molecule in the continuum. The primary ethyl cation is partly bridged here (one C–H leans toward the cationic carbon), so the 1° comparison is approximate.",
  "zero": "each",
+ "check": {
+  "question": "One equivalent of HBr adds to 1-hexyne. Where does the Br go, and why?",
+  "answer": "To C2, giving 2-bromo-1-hexene. H⁺ on the terminal CH gives a secondary vinylic cation; H⁺ on C2 would give a primary vinylic cation, which the book says is so hard to form that there is no clear evidence it exists."
+ },
  "orbitals": [
   {
    "molecule": "vinyl",
@@ -33,12 +39,25 @@
   "bromide": "e6da0df46fdf-water",
   "vinyl": "c18331181f30-water",
   "isopropyl": "08781fdb8c3a-water",
-  "propane": "8c55ff95a660-water"
+  "propane": "8c55ff95a660-water",
+  "ethane": "a56362a10c81-water",
+  "ethyl": "b661998be114-water"
+ },
+ "labels": {
+  "propyne": "propyne",
+  "propene": "propene",
+  "HBr": "HBr",
+  "bromide": "Br⁻",
+  "vinyl": "2° vinylic cation",
+  "isopropyl": "2° alkyl cation",
+  "propane": "propane",
+  "ethane": "ethane",
+  "ethyl": "1° alkyl cation"
  },
  "failed": [],
  "paths": [
   {
-   "name": "propyne",
+   "name": "propyne + H⁺",
    "note": "a secondary vinylic cation",
    "levels": [
     {
@@ -51,7 +70,8 @@
       "85680a509563-water",
       "753613a9a368-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "2-propenyl cation + Br⁻",
@@ -63,13 +83,14 @@
       "c18331181f30-water",
       "e6da0df46fdf-water"
      ],
-     "kcal": 3.9
+     "kcal": 3.9,
+     "g": 6.2
     }
    ],
    "profile": "profile-1"
   },
   {
-   "name": "propene",
+   "name": "propene + H⁺",
    "note": "a secondary alkyl cation",
    "levels": [
     {
@@ -82,7 +103,8 @@
       "352be92276f6-water",
       "753613a9a368-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "isopropyl cation + Br⁻",
@@ -94,13 +116,14 @@
       "08781fdb8c3a-water",
       "e6da0df46fdf-water"
      ],
-     "kcal": 2.6
+     "kcal": 2.6,
+     "g": 7.0
     }
    ],
    "profile": "profile-2"
   },
   {
-   "name": "H⁻ transfer",
+   "name": "vs 2° alkyl",
    "note": "the two cations compared directly: propane hands H⁻ to the vinylic cation",
    "levels": [
     {
@@ -113,7 +136,8 @@
       "c18331181f30-water",
       "8c55ff95a660-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "propene + isopropyl cation",
@@ -125,10 +149,44 @@
       "352be92276f6-water",
       "08781fdb8c3a-water"
      ],
-     "kcal": -9.6
+     "kcal": -9.6,
+     "g": -8.8
     }
    ],
    "profile": "profile-3"
+  },
+  {
+   "name": "vs 1° alkyl",
+   "note": "ethane hands H⁻ to the vinylic cation, giving the primary ethyl cation",
+   "levels": [
+    {
+     "label": "2-propenyl cation + ethane",
+     "molecules": [
+      "vinyl",
+      "ethane"
+     ],
+     "keys": [
+      "c18331181f30-water",
+      "a56362a10c81-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "propene + ethyl cation",
+     "molecules": [
+      "propene",
+      "ethyl"
+     ],
+     "keys": [
+      "352be92276f6-water",
+      "b661998be114-water"
+     ],
+     "kcal": 1.3,
+     "g": 1.8
+    }
+   ],
+   "profile": "profile-4"
   }
  ],
  "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"

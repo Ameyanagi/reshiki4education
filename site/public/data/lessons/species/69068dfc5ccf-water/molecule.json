@@ -1,0 +1,29 @@
+{
+ "smiles": "C1=CC=C[CH-]C=C1",
+ "input_smiles": "[CH-]1C=CC=CC=C1",
+ "fragment": false,
+ "formula": "C7H7-",
+ "charge": -1,
+ "atoms": 14,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.08019116328222253,
+ "imaginary": 0,
+ "lowest_cm1": 85.2,
+ "energy_hartree": -270.93777887162076,
+ "dipole_debye": null,
+ "homo_ev": -1.1751,
+ "lumo_ev": 4.9398,
+ "gap_ev": 6.11,
+ "view": [
+  0.076463,
+  0.164292,
+  -0.849351,
+  0.495747
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "cyclohepta-2,4,6-trien-1-ide"
+}

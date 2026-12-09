@@ -8,14 +8,22 @@
  "schemes": [
   "15-42-protonated-4-pyrone"
  ],
- "question": "4-Pyrone has two oxygens. Acid protonates the carbonyl oxygen, not the ring oxygen. How much more stable is the cation that results, and is it aromatic?",
- "answer": "The carbonyl oxygen wins by a wide margin. Moving H⁺ from H₃O⁺ to the carbonyl oxygen of 4-pyrone gives 4-hydroxypyrylium at −10.8 kcal/mol; moving it to the ring oxygen gives a cation at +31.7. The two cations differ by 42.5 kcal/mol, so only the first forms, as Problem 15-42 says.\n\nThe bond lengths show why. In 4-pyrone the ring alternates (C=C 1.34 Å, C–C 1.45 Å) and the C=O is 1.23 Å. In 4-hydroxypyrylium the ring evens out (C–C 1.41 and 1.35 Å, C–O in the ring 1.33 Å), and the C–OH bond (1.30 Å) is between single and double: six π electrons now circulate in the planar ring, as in pyridine. Protonating the ring oxygen instead takes its lone pair out of the π system; that cation keeps strongly alternating bonds (1.32 and 1.46 Å), its ring O–C bonds stretch to 1.41 Å, and the ring puckers slightly.\n\nThe HOMO of 4-hydroxypyrylium is a π orbital spread over the ring and the OH oxygen (35 % on the OH oxygen, 18 % on the ring oxygen, the rest on ring carbons): the oxygen lone pair has become part of the aromatic system.\n",
+ "question": "Acid protonates 4-pyrone on its carbonyl oxygen, not on the ring oxygen (Problem 15-42). How much more stable is that cation, and is it aromatic?",
  "book": "Problem 15-42 (Section 15.5) has acid protonate the carbonyl oxygen because the cation has a 4-hydroxypyrylium resonance form: six π electrons in a planar ring, like pyridine.",
+ "takeaway": "Decided by aromaticity: only carbonyl protonation gives a 6 π pyrylium ring, 40.9 kcal/mol below the ring-protonated cation.",
+ "predict": "Which oxygen takes the proton?",
+ "winner": "carbonyl O",
+ "limits": "The proton comes from H₃O⁺ in a water continuum. The absolute −9.4 depends on how well the continuum treats H₃O⁺; the 40.9 between the two isomeric cations is the firmer number.",
+ "answer": "The carbonyl oxygen wins by a wide margin. Moving H⁺ from H₃O⁺ to the carbonyl oxygen gives 4-hydroxypyrylium at ΔG −9.4 kcal/mol; moving it to the ring oxygen gives a cation at +31.5. The two cations are isomers and differ by 40.9 kcal/mol.\n\nThe bond lengths show the aromatic cation. 4-Pyrone’s ring alternates (C=C 1.34 Å, C–C 1.45 Å), and its C=O is 1.23 Å. In 4-hydroxypyrylium the ring evens out (C–C 1.41 and 1.35 Å, ring C–O 1.33 Å), and C–OH (1.30 Å) is between single and double: six π electrons around a planar ring, as in pyridine. The ring-protonated cation keeps alternating bonds (1.32 and 1.46 Å), and its ring C–O bonds lengthen to 1.41 Å, single bonds: it has no pyrylium form.\n\nThe HOMO of 4-hydroxypyrylium is a π orbital over the ring and both oxygens, with 35 % of its weight on the OH oxygen and 18 % on the ring oxygen.\n",
+ "check": {
+  "question": "Pyridine and pyrrole both have a nitrogen lone pair. Which keeps its aromatic sextet when that nitrogen is protonated?",
+  "answer": "Pyridine: its lone pair lies in the ring plane, outside the π system, so pyridinium still has 6 π electrons. Pyrrole’s lone pair is part of its sextet, so protonating the nitrogen would destroy the aromaticity (§15.5)."
+ },
  "orbitals": [
   {
    "molecule": "hydroxypyrylium",
    "orbital": "HOMO",
-   "caption": "The HOMO of 4-hydroxypyrylium, a π orbital over the ring and the OH oxygen (35 % on the OH oxygen)"
+   "caption": "The HOMO of 4-hydroxypyrylium, a π orbital over the ring and both oxygens: 35 % of its weight on the OH oxygen"
   }
  ],
  "id": "pyrone-protonation-site",
@@ -26,6 +34,13 @@
   "water": "c4694f2e93d5-water",
   "hydroxypyrylium": "f8f6732de3a1-water",
   "ring_protonated": "61c77819310e-water"
+ },
+ "labels": {
+  "pyrone": "4-pyrone",
+  "hydronium": "H₃O⁺",
+  "water": "H₂O",
+  "hydroxypyrylium": "4-hydroxypyrylium",
+  "ring_protonated": "ring-O-protonated"
  },
  "failed": [],
  "paths": [
@@ -42,7 +57,8 @@
       "403a29d7f172-water",
       "f14f19114c80-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "4-hydroxypyrylium + H₂O",
@@ -54,7 +70,8 @@
       "f8f6732de3a1-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": -10.8
+     "kcal": -10.8,
+     "g": -9.4
     }
    ],
    "profile": "profile-1"
@@ -72,7 +89,8 @@
       "403a29d7f172-water",
       "f14f19114c80-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "ring-O-protonated + H₂O",
@@ -84,7 +102,8 @@
       "61c77819310e-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 31.7
+     "kcal": 31.7,
+     "g": 31.5
     }
    ],
    "profile": "profile-2"

@@ -183,7 +183,7 @@ diagram, text kept as text), and `structure.rsk`/`input.rsk` (below).
 
 Lessons, calculated by `pipeline/lessons.py` from `lessons/<id>/lesson.toml`. `index.json` lists each lesson's `id`,
 `title`, `chapter`, `section`, `section_title`, `openstax` and `order`. Per lesson, `<id>/lesson.json` is the spec
-(`question`, `book`, `answer`, `takeaway`, `predict`, `winner`, `check`, `limits`, `stages`, `energies`, `schemes`,
+(`question`, `book`, `answer`, `takeaway`, `predict`, `winner`, `check`, `limits`, `stages`, `energies`, `metric` (the energy Figure 1 opens on: `g`, the default, or `kcal`), `schemes`,
 `zero`, `orbitals`) with `level`, `molecules` (name → key), `labels` (name → short name), `failed` (molecules that
 could not be calculated) and `paths`: each with `name`, `note`, `levels` (`label`, `molecules`, `keys`, `kcal` (ΔE)
 and `g` (ΔG at 298.15 K: solutes at 1 M, water at 55.5 M in a water lesson, 1 atm in the gas phase), from the

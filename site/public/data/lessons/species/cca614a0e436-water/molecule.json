@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "(3Z)-4-hydroxypent-3-en-2-one"
+ "name": "(3Z)-4-hydroxypent-3-en-2-one",
+ "gibbs_correction_hartree": 0.09086430713699656,
+ "imaginary": 0,
+ "lowest_cm1": 81.7
 }

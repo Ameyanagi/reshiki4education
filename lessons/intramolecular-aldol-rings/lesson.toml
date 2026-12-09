@@ -6,34 +6,46 @@ openstax = "23-6-intramolecular-aldol-reactions"
 order = 1
 schemes = ["23-10-cyclodecanedione-intramolecular-aldol"]
 question = "2,5-Hexanedione could close a five-membered ring or a three-membered one, and 2,6-heptanedione a six- or a four-membered ring. How much more stable is the product that actually forms? And what choice does 1,6-cyclodecanedione have?"
+takeaway = "Decided by ring strain at equilibrium: the five- and six-membered enones lie 45 and 23 kcal/mol below their three- and four-membered alternatives."
+predict = "Which ring does 2,5-hexanedione close?"
+winner = "5-ring"
 answer = """
-The strained alternatives are far uphill. From 2,5-hexanedione, the five-membered aldol is at −3.2 kcal/mol and 3-methyl-2-cyclopentenone + water at −0.6, while the three-membered aldol is at +12.8 and the cyclopropene + water at +48.1. The two enones are 48.7 kcal/mol apart. From 2,6-heptanedione, the six-membered aldol (−6.4) and 3-methyl-2-cyclohexenone + water (−1.7) lie 19.8 and 26.2 kcal/mol below the four-membered aldol (+13.4) and the acylcyclobutene (+24.5).
+The strained alternatives lie far uphill. From 2,5-hexanedione, 3-methyl-2-cyclopentenone + water is at −8.6 kcal/mol (ΔG) and the cyclopropene + water at +36.6, 45.2 kcal/mol higher. From 2,6-heptanedione, 3-methyl-2-cyclohexenone + water is at −8.9 and the acylcyclobutene + water at +13.6, 22.5 higher.
 
-These gaps are ring strain, and they are much larger than any difference in how fast the enolates form. Every step of the intramolecular aldol is reversible, as Section 23.6 says, so a three- or four-membered aldol that forms simply opens again, and the mixture ends up as the five- or six-membered ring. Ring closure is one molecule to one, so electronic energy is a fair guide here. The dehydration step releases a water molecule, which entropy favors, so the enones are more favorable than these electronic numbers alone suggest.
+The aldols already differ by 14–16 kcal/mol: the five- and six-membered ones are at +0.3 and −2.2, the three- and four-membered ones both at +14.1. That is ring strain (cyclopropane and cyclobutane carry about 27 kcal/mol, Chapter 4), and it grows when dehydration puts a double bond into the small ring. Section 23.6 says every step is reversible, so the mixture settles at the most stable product. That is an equilibrium argument; the rates of the competing ring closures are not calculated.
 
-1,6-Cyclodecanedione (Problem 23-10) has no real choice. Its four α carbons are equivalent, and each can only reach the other carbonyl across the ring, closing a five-membered ring fused to a seven-membered one. That aldol is at −3.5 kcal/mol and the bicyclic enone + water at +2.6, much like 2,5-hexanedione, with the heat and loss of water carrying the dehydration.
+Dehydration turns one molecule into two. In electronic energy it is slightly uphill for the five-membered ring (−3.3 → −0.6), but in ΔG it is downhill by 8.9 kcal/mol.
+
+1,6-Cyclodecanedione (Problem 23-10) has no real choice. Its four α carbons are equivalent, and each reaches the other carbonyl only across the ring, closing a five-membered ring fused to a seven-membered one. That aldol is at −2.5 and the bicyclic enone + water at −8.3, much like the open-chain diketones.
 """
 book = "Section 23.6 says all steps of the intramolecular aldol are reversible, so the strain-free cyclopentenone from 2,5-hexanedione forms rather than the strained cyclopropene, and 1,5-diketones give cyclohexenones rather than acylcyclobutenes."
+limits = "Only the neutral diketones, aldols and enones are calculated; the base and the enolates are left out."
 zero = "each"
+conformers = 6
+
+[check]
+question = "2,8-Nonanedione can close a six-membered or an eight-membered ring by intramolecular aldol. Which product would you expect?"
+answer = "The six-membered ring, 1-acetyl-2-methylcyclohexene. The steps are reversible, and a six-membered ring is nearly strain-free while an eight-membered ring is not, so the equilibrium favors the cyclohexene."
 
 [molecules]
-water = "O"
-hexanedione = "CC(=O)CCC(C)=O"
-aldol_5 = "C[C@]1(O)CCC(=O)C1"
-enone_5 = "CC1=CC(=O)CC1"
-aldol_3 = "CC(=O)[C@@H]1C[C@]1(C)O"
-enone_3 = "CC(=O)C1=C(C)C1"
-heptanedione = "CC(=O)CCCC(C)=O"
-aldol_6 = "C[C@]1(O)CCCC(=O)C1"
-enone_6 = "CC1=CC(=O)CCC1"
-aldol_4 = "CC(=O)[C@@H]1CC[C@]1(C)O"
-enone_4 = "CC(=O)C1=C(C)CC1"
-cyclodecanedione = "O=C1CCCCC(=O)CCCC1"
-aldol_57 = "O=C1CCCC[C@]2(O)CCC[C@@H]12"
-enone_57 = "O=C1CCCCC2=C1CCC2"
+water = { smiles = "O", label = "water" }
+hexanedione = { smiles = "CC(=O)CCC(C)=O", label = "2,5-hexanedione" }
+aldol_5 = { smiles = "C[C@]1(O)CCC(=O)C1", label = "5-ring aldol" }
+enone_5 = { smiles = "CC1=CC(=O)CC1", label = "3-methyl-2-cyclopentenone" }
+aldol_3 = { smiles = "CC(=O)[C@@H]1C[C@]1(C)O", label = "3-ring aldol" }
+enone_3 = { smiles = "CC(=O)C1=C(C)C1", label = "cyclopropene" }
+heptanedione = { smiles = "CC(=O)CCCC(C)=O", label = "2,6-heptanedione" }
+aldol_6 = { smiles = "C[C@]1(O)CCCC(=O)C1", label = "6-ring aldol" }
+enone_6 = { smiles = "CC1=CC(=O)CCC1", label = "3-methyl-2-cyclohexenone" }
+aldol_4 = { smiles = "CC(=O)[C@@H]1CC[C@]1(C)O", label = "4-ring aldol" }
+enone_4 = { smiles = "CC(=O)C1=C(C)CC1", label = "acylcyclobutene" }
+cyclodecanedione = { smiles = "O=C1CCCCC(=O)CCCC1", label = "1,6-cyclodecanedione" }
+aldol_57 = { smiles = "O=C1CCCC[C@]2(O)CCC[C@@H]12", label = "bicyclic aldol" }
+enone_57 = { smiles = "O=C1CCCCC2=C1CCC2", label = "bicyclic enone" }
 
 [[paths]]
-name = "1,4-dione: 5-ring"
+name = "5-ring"
+note = "2,5-hexanedione"
 levels = [
   { label = "2,5-hexanedione", molecules = ["hexanedione"] },
   { label = "aldol", molecules = ["aldol_5"] },
@@ -41,7 +53,8 @@ levels = [
 ]
 
 [[paths]]
-name = "1,4-dione: 3-ring"
+name = "3-ring"
+note = "2,5-hexanedione"
 levels = [
   { label = "2,5-hexanedione", molecules = ["hexanedione"] },
   { label = "aldol", molecules = ["aldol_3"] },
@@ -49,7 +62,8 @@ levels = [
 ]
 
 [[paths]]
-name = "1,5-dione: 6-ring"
+name = "6-ring"
+note = "2,6-heptanedione"
 levels = [
   { label = "2,6-heptanedione", molecules = ["heptanedione"] },
   { label = "aldol", molecules = ["aldol_6"] },
@@ -57,7 +71,8 @@ levels = [
 ]
 
 [[paths]]
-name = "1,5-dione: 4-ring"
+name = "4-ring"
+note = "2,6-heptanedione"
 levels = [
   { label = "2,6-heptanedione", molecules = ["heptanedione"] },
   { label = "aldol", molecules = ["aldol_4"] },

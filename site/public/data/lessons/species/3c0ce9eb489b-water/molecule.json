@@ -1,0 +1,29 @@
+{
+ "smiles": "O=C=O",
+ "input_smiles": "O=C=O",
+ "fragment": false,
+ "formula": "CO2",
+ "charge": 0,
+ "atoms": 3,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": -0.008855991211248693,
+ "imaginary": 0,
+ "lowest_cm1": 711.8,
+ "energy_hartree": -188.6315811424689,
+ "dipole_debye": 0.0,
+ "homo_ev": -13.1804,
+ "lumo_ev": 1.4623,
+ "gap_ev": 14.64,
+ "view": [
+  0.514381,
+  0.857481,
+  -0.0069,
+  -0.009507
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "carbon dioxide"
+}

@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "ethane-1,1-diol"
+ "name": "ethane-1,1-diol",
+ "gibbs_correction_hartree": 0.05756267638821555,
+ "imaginary": 0,
+ "lowest_cm1": 234.8
 }

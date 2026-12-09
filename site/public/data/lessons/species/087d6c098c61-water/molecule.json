@@ -1,0 +1,29 @@
+{
+ "smiles": "BrC1C=C[CH+]c2ccccc21",
+ "input_smiles": "BrC1C=C[CH+]c2ccccc21",
+ "fragment": false,
+ "formula": "C10H8Br+",
+ "charge": 1,
+ "atoms": 19,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.11514570374265531,
+ "imaginary": 0,
+ "lowest_cm1": 50.6,
+ "energy_hartree": -2959.6672236848312,
+ "dipole_debye": null,
+ "homo_ev": -14.3766,
+ "lumo_ev": -7.7448,
+ "gap_ev": 6.63,
+ "view": [
+  0.853263,
+  -0.459853,
+  -0.228659,
+  -0.090516
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "4-bromo-1,4-dihydronaphthalen-1-ylium"
+}

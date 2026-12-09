@@ -1,41 +1,54 @@
-title = "Which acid derivative takes hydroxide most readily?"
+title = "Acid derivatives: the hydroxide adduct and the leaving group"
 chapter = 21
 section = "21.2"
 section_title = "Nucleophilic Acyl Substitution Reactions"
 openstax = "21-2-nucleophilic-acyl-substitution-reactions"
 order = 1
 schemes = ["we-21-1-benzoyl-chloride-2-propanol", "we-21-3-propanoyl-chloride-methylamine"]
-question = "Acid chlorides react fastest with nucleophiles and amides slowest. For each derivative of acetic acid, how far downhill is hydroxide adding to the C=O, and how far is the whole substitution, once the leaving group has gone?"
+question = "Section 21.2 ranks the acid derivatives acid chloride > anhydride > thioester > ester > amide. For each derivative of acetic acid, how stable is the adduct when hydroxide adds to the C=O, and how good is the leaving group?"
+takeaway = "Ordered by Y’s lone-pair donation: adding OH⁻ gives −5.9 kcal/mol for the thioester, −3.5 for the ester and +7.0 for the amide; the acid chloride and anhydride gave no adduct at all."
+predict = "Which derivative gains the least by adding hydroxide?"
+winner = "amide"
 answer = """
-The first step follows the book’s order. Hydroxide adds to the thioester C=O with −17.8 kcal/mol, to the ester with −15.0 and to the amide with only −5.3. The better Y donates its lone pair into the carbonyl, the more stabilization the addition destroys. For the acid chloride and the anhydride there is no number for that step: the tetrahedral alkoxide is not a minimum. Every start expelled Cl⁻ or acetate during optimization, so addition and loss of the leaving group merge into one downhill slide, to −58.7 kcal/mol for the acid chloride and −39.5 for the anhydride.
+The adducts follow the book’s order. Hydroxide adding to the C=O gives the tetrahedral alkoxide at −5.9 kcal/mol (ΔG) for the thioester, −3.5 for the ester and +7.0 for the amide. For the acid chloride and the anhydride there is no adduct to compare: from ten starts each, none stayed tetrahedral, and every one lost Cl⁻ or acetate on optimization. Their whole substitution is far downhill, −53.3 and −39.3.
 
-The second step sorts the leaving groups. From the tetrahedral alkoxide, losing CH₃S⁻ costs almost nothing (−17.0 overall), losing CH₃O⁻ costs 10.9 kcal/mol (−4.1 overall) and losing NH₂⁻ costs 43.5 (+38.2 overall). In real basic hydrolysis the proton transfers that follow, giving the carboxylate and NH₃, pull the amide reaction through; they are not shown here. Hydroxide energies are too favorable in this continuum model of water, as in the acid-strength lesson, so compare the derivatives with each other rather than reading each number alone.
+The more Y donates its lone pair into the C=O, the more stabilization the addition destroys. The LUMOs show the same from the reactant side: acetyl chloride −0.64 eV, the thioester −0.50, the anhydride −0.29, methyl acetate +0.69, acetamide +1.21. 14 % of acetamide’s LUMO weight is on nitrogen. Only the anhydride and the thioester trade places relative to the book.
 
-The LUMOs tell the same story from the reactant side. Acetyl chloride’s is at −0.64 eV, the thioester’s −0.50, the anhydride’s −0.29, methyl acetate’s +0.69 and acetamide’s +1.21 eV. Oxygen and especially nitrogen push their lone pair into the C=O π system and raise its π*; 14 % of acetamide’s LUMO sits on nitrogen. Only the anhydride and the thioester trade places relative to the book’s order, and they are close.
+The leaving group sorts the second step. From the alkoxide, losing CH₃S⁻ is downhill (to −15.4), losing CH₃O⁻ about even (−4.3), and losing NH₂⁻ climbs to +36.6. NH₂⁻ is far too strong a base to exist in water, so that level is formal. The final proton transfer, to acetate + CH₃SH (−24.3), CH₃OH (−27.4) or NH₃ (−20.5), makes every reaction downhill in the end.
+
+Section 21.2 says the addition step is usually rate-limiting and argues reactivity from it. The calculation gives the adduct energies, not the barriers.
 """
 book = "Section 21.2 orders the derivatives acid chloride > anhydride > thioester > ester > amide, says the addition step is usually rate-limiting, and explains the order by polarization: Cl withdraws electrons inductively, while N, O and S donate them to the carbonyl by resonance."
+limits = "Charged levels are separated ions in water. Hydroxide in this continuum model makes proton transfers and additions look too favorable, so compare the derivatives with each other. No barrier is calculated."
 zero = "each"
 
+[check]
+question = "Rank benzoyl chloride, methyl benzoate and benzamide by reactivity toward hydroxide, and name the best leaving group."
+answer = "Benzoyl chloride > methyl benzoate > benzamide. Chlorine donates least to the C=O, and Cl⁻, the weakest base, is the best leaving group; nitrogen donates most, so the amide is least reactive and NH₂⁻ is the worst leaving group."
+
 [molecules]
-hydroxide = "[OH-]"
-acetic_acid = "CC(=O)O"
-acetyl_chloride = "CC(Cl)=O"
-chloride = "[Cl-]"
-acetic_anhydride = "CC(=O)OC(C)=O"
-acetate = "CC(=O)[O-]"
-methyl_thioacetate = "CSC(C)=O"
-TI_thioester = "CSC(C)([O-])O"
-methanethiolate = "C[S-]"
-methyl_acetate = "COC(C)=O"
-TI_ester = "COC(C)([O-])O"
-methoxide = "C[O-]"
-acetamide = "CC(N)=O"
-TI_amide = "CC([O-])(N)O"
-amide_ion = "[NH2-]"
+hydroxide = { smiles = "[OH-]", label = "OH⁻" }
+acetic_acid = { smiles = "CC(=O)O", label = "acetic acid" }
+acetate = { smiles = "CC(=O)[O-]", label = "acetate" }
+acetyl_chloride = { smiles = "CC(Cl)=O", label = "acetyl chloride" }
+chloride = { smiles = "[Cl-]", label = "Cl⁻" }
+acetic_anhydride = { smiles = "CC(=O)OC(C)=O", label = "acetic anhydride" }
+methyl_thioacetate = { smiles = "CSC(C)=O", label = "thioester" }
+TI_thioester = { smiles = "CSC(C)([O-])O", label = "thioester adduct" }
+methanethiolate = { smiles = "C[S-]", label = "CH₃S⁻" }
+methanethiol = { smiles = "CS", label = "CH₃SH" }
+methyl_acetate = { smiles = "COC(C)=O", label = "methyl acetate" }
+TI_ester = { smiles = "COC(C)([O-])O", label = "ester adduct" }
+methoxide = { smiles = "C[O-]", label = "CH₃O⁻" }
+methanol = { smiles = "CO", label = "methanol" }
+acetamide = { smiles = "CC(N)=O", label = "acetamide" }
+TI_amide = { smiles = "CC([O-])(N)O", label = "amide adduct" }
+amide_ion = { smiles = "[NH2-]", label = "NH₂⁻" }
+ammonia = { smiles = "N", label = "NH₃" }
 
 [[paths]]
 name = "acid chloride"
-note = "the adduct is not a minimum: it loses Cl⁻"
+note = "no adduct stayed tetrahedral: it loses Cl⁻"
 levels = [
   { label = "CH₃COCl + OH⁻", molecules = ["acetyl_chloride", "hydroxide"] },
   { label = "CH₃CO₂H + Cl⁻", molecules = ["acetic_acid", "chloride"] },
@@ -43,7 +56,7 @@ levels = [
 
 [[paths]]
 name = "anhydride"
-note = "the adduct is not a minimum: it loses acetate"
+note = "no adduct stayed tetrahedral: it loses acetate"
 levels = [
   { label = "(CH₃CO)₂O + OH⁻", molecules = ["acetic_anhydride", "hydroxide"] },
   { label = "CH₃CO₂H + CH₃CO₂⁻", molecules = ["acetic_acid", "acetate"] },
@@ -55,6 +68,7 @@ levels = [
   { label = "CH₃COSCH₃ + OH⁻", molecules = ["methyl_thioacetate", "hydroxide"] },
   { label = "tetrahedral alkoxide", molecules = ["TI_thioester"] },
   { label = "CH₃CO₂H + CH₃S⁻", molecules = ["acetic_acid", "methanethiolate"] },
+  { label = "CH₃CO₂⁻ + CH₃SH", molecules = ["acetate", "methanethiol"] },
 ]
 
 [[paths]]
@@ -63,6 +77,7 @@ levels = [
   { label = "CH₃CO₂CH₃ + OH⁻", molecules = ["methyl_acetate", "hydroxide"] },
   { label = "tetrahedral alkoxide", molecules = ["TI_ester"] },
   { label = "CH₃CO₂H + CH₃O⁻", molecules = ["acetic_acid", "methoxide"] },
+  { label = "CH₃CO₂⁻ + CH₃OH", molecules = ["acetate", "methanol"] },
 ]
 
 [[paths]]
@@ -70,13 +85,14 @@ name = "amide"
 levels = [
   { label = "CH₃CONH₂ + OH⁻", molecules = ["acetamide", "hydroxide"] },
   { label = "tetrahedral alkoxide", molecules = ["TI_amide"] },
-  { label = "CH₃CO₂H + NH₂⁻", molecules = ["acetic_acid", "amide_ion"] },
+  { label = "CH₃CO₂H + NH₂⁻ (formal)", molecules = ["acetic_acid", "amide_ion"] },
+  { label = "CH₃CO₂⁻ + NH₃", molecules = ["acetate", "ammonia"] },
 ]
 
 [[orbitals]]
 molecule = "acetyl_chloride"
 orbital = "LUMO"
-caption = "Acetyl chloride’s LUMO, the C=O π* a nucleophile fills"
+caption = "Acetyl chloride’s LUMO, the C=O π* a nucleophile fills: the lowest of the series"
 
 [[orbitals]]
 molecule = "methyl_acetate"
@@ -86,4 +102,4 @@ caption = "Methyl acetate’s LUMO: raised by the ester oxygen’s lone pair"
 [[orbitals]]
 molecule = "acetamide"
 orbital = "LUMO"
-caption = "Acetamide’s LUMO: the highest of the series"
+caption = "Acetamide’s LUMO: the highest of the series, with 14 % of its weight on nitrogen"

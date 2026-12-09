@@ -1,0 +1,64 @@
+title = "Bromination of p-methylphenol: OH against CH₃"
+chapter = 16
+section = "16.5"
+section_title = "Trisubstituted Benzenes: Additivity of Effects"
+openstax = "16-5-trisubstituted-benzenes-additivity-of-effects"
+order = 1
+schemes = []
+question = "In p-methylphenol, –OH directs to C2 and –CH₃ to C3, so the two groups disagree. Bromination gives mainly 2-bromo-4-methylphenol. How much more stable is the σ complex for attack ortho to OH than for attack ortho to CH₃?"
+book = "Section 16.5 (Rule 2) says that when two groups direct to different positions the more powerful activator dominates, so bromination of p-methylphenol gives mainly 2-bromo-4-methylphenol, because –OH is a stronger activator than –CH₃."
+stages = ["p-methylphenol + Br₂", "σ complex + Br⁻", "product + HBr"]
+conformers = 6
+predict = "Which σ complex is more stable?"
+winner = "ortho to OH"
+
+takeaway = "Decided by the stronger activator: attack ortho to OH gives a σ complex 6.4 kcal/mol below attack ortho to CH₃, while the products are about equal."
+limits = "Br₂ gives up Br⁺ here into a water continuum, and the σ complexes, Br⁻ and H₃O⁺ are separate ions. The barriers and the product ratio are not calculated."
+answer = """
+The σ complex for attack ortho to OH is 6.4 kcal/mol (ΔG) more stable than for attack ortho to CH₃. From p-methylphenol + Br₂ in water they lie at +12.7 and +19.1. The products are about equal and lean slightly the other way: 2-bromo-4-methylphenol at −15.0 and 3-bromo-4-methylphenol at −16.0. The book’s Rule 2 holds in the intermediates.
+
+Attack ortho to OH puts the positive charge on the oxygen-bearing carbon, where an oxygen lone pair can share it. The LUMO has 25 % of its weight on that carbon and 10 % on oxygen, and the C–O bond shortens to 1.28 Å. Attack ortho to CH₃ puts the charge on the methyl-bearing carbon instead (27 %), a tertiary carbocation, with under 1 % of the LUMO on oxygen and a C–O bond of 1.34 Å. Oxygen’s resonance donation beats methyl’s inductive donation, as in the nitration lessons of §16.4.
+
+By the Hammond postulate (§7.10) the book takes the more stable σ complex to form faster. The book also warns that opposing groups often give mixtures; the calculation does not give the ratio.
+"""
+
+[check]
+question = "Where would you expect p-chlorotoluene to brominate, and why?"
+answer = "Mainly ortho to CH₃: both groups direct ortho and para, but methyl activates and chlorine deactivates, so by Rule 2 the methyl group dominates."
+
+[molecules]
+cresol = { smiles = "Cc1ccc(O)cc1", label = "p-methylphenol" }
+Br2 = { smiles = "BrBr", label = "Br₂" }
+bromide = { smiles = "[Br-]", label = "Br⁻" }
+water = { smiles = "O", label = "H₂O" }
+hydronium = { smiles = "[OH3+]", label = "H₃O⁺" }
+sigma_OH = { smiles = "O[C+]1C(Br)C=C(C)C=C1", label = "σ complex, ortho to OH" }
+sigma_Me = { smiles = "C[C+]1C(Br)C=C(O)C=C1", label = "σ complex, ortho to CH₃" }
+product_OH = { smiles = "Oc1ccc(C)cc1Br", label = "2-bromo-4-methylphenol" }
+product_Me = { smiles = "Cc1ccc(O)cc1Br", label = "3-bromo-4-methylphenol" }
+
+[[paths]]
+name = "ortho to OH"
+levels = [
+  { label = "p-methylphenol + Br₂ + H₂O", molecules = ["cresol", "Br2", "water"] },
+  { label = "σ complex (ortho to OH) + Br⁻ + H₂O", molecules = ["sigma_OH", "bromide", "water"] },
+  { label = "2-bromo-4-methylphenol + Br⁻ + H₃O⁺", molecules = ["product_OH", "bromide", "hydronium"] },
+]
+
+[[paths]]
+name = "ortho to CH₃"
+levels = [
+  { label = "p-methylphenol + Br₂ + H₂O", molecules = ["cresol", "Br2", "water"] },
+  { label = "σ complex (ortho to CH₃) + Br⁻ + H₂O", molecules = ["sigma_Me", "bromide", "water"] },
+  { label = "3-bromo-4-methylphenol + Br⁻ + H₃O⁺", molecules = ["product_Me", "bromide", "hydronium"] },
+]
+
+[[orbitals]]
+molecule = "sigma_OH"
+orbital = "LUMO"
+caption = "LUMO of the σ complex ortho to OH"
+
+[[orbitals]]
+molecule = "sigma_Me"
+orbital = "LUMO"
+caption = "LUMO of the σ complex ortho to CH₃"

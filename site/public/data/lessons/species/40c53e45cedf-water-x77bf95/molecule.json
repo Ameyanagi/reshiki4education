@@ -1,0 +1,29 @@
+{
+ "smiles": "COC(=O)[C@@H]1CCCN1C(C)=O",
+ "input_smiles": "CC(=O)N1[C@H](C(=O)OC)CCC1",
+ "fragment": false,
+ "formula": "C8H13NO3",
+ "charge": 0,
+ "atoms": 25,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.1740673346882886,
+ "imaginary": 0,
+ "lowest_cm1": 31.9,
+ "energy_hartree": -593.1649565498018,
+ "dipole_debye": 4.6,
+ "homo_ev": -9.4616,
+ "lumo_ev": 0.8605,
+ "gap_ev": 10.32,
+ "view": [
+  0.233328,
+  0.952589,
+  -0.1801,
+  0.07547
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "methyl (2S)-1-acetylpyrrolidine-2-carboxylate"
+}

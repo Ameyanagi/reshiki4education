@@ -6,21 +6,29 @@
  "openstax": "31-1-chain-growth-polymers",
  "order": 1,
  "schemes": [],
- "question": "A growing radical could add to either end of styrene or propene. Adding to the CH₂ end gives a secondary (for styrene, benzylic) radical; adding to the CH end gives a primary one. How much more stable is the radical that forms?",
- "answer": "For styrene the choice is clear. A methyl radical adding to the CH₂ end gives the benzylic radical PhCH•CH₂CH₃ at −36.9 kcal/mol. Adding to the CH end gives a primary radical at −22.9. The benzylic radical is 14.0 kcal/mol more stable, because its unpaired electron is shared with the ring: its singly occupied orbital is 46 % on the benzylic carbon and 44 % on the ring (17 % para, 14 % and 13 % ortho). The primary radical keeps 72 % on its CH₂. Every chain step therefore puts the phenyl group on alternating carbons, head-to-tail.\n\nFor propene the difference is much smaller. Adding to CH₂ gives the secondary radical at −26.5 kcal/mol, and adding to CH gives the primary radical at −24.6. The secondary radical is 1.9 kcal/mol more stable, the direction Section 8.10 states, but close to \"about equal\" at this level. Here the real selectivity also comes from the transition state: the unsubstituted CH₂ end is easier for the radical to reach. That is a barrier this lesson does not calculate. Section 31.2 adds that radical polymerization of propylene does not work well in practice, which is why it is made with Ziegler–Natta catalysts.\n\nThese are gas-phase electronic energies, appropriate for neutral radicals. The large negative values say that adding a radical to a C=C, making a C–C σ bond from a π bond, is strongly downhill, which is why chain growth keeps going once it starts.\n",
+ "question": "A radical could add to either end of styrene or propene. Adding to the CH₂ end gives a secondary (for styrene, benzylic) radical; adding to the CH end gives a primary one. How much more stable is the radical that forms?",
  "book": "Section 8.10, which Section 31.1 builds on, says that radical addition to propylene or styrene could give a primary or a secondary radical but, as in electrophilic additions, only the more substituted, secondary radical is formed, so substituents end up on alternating carbons.",
+ "takeaway": "Decided by the radical formed: for styrene the benzylic radical is 12.6 kcal/mol lower, for propene the secondary radical only 2.2.",
+ "predict": "Which end of styrene does a radical add to?",
+ "winner": "styrene: to CH₂",
+ "limits": "CH₃• stands in for the growing chain end, which is a larger secondary or benzylic radical. The barriers for adding to each end are not calculated.",
+ "answer": "For styrene the radical that forms decides it clearly. CH₃• adding to the CH₂ end gives the benzylic radical PhCH•CH₂CH₃, 12.6 kcal/mol lower in free energy than the primary radical from adding to the CH end (14.0 kcal/mol in electronic energy). For propene the secondary radical is favored by only 2.2 kcal/mol.\n\nThe benzylic radical’s unpaired electron is shared with the ring: its singly occupied orbital is 46 % on the benzylic carbon and 44 % on the ring (17 % para, 14 % and 13 % ortho). The primary radical keeps 72 % on its CH₂.\n\nThese are energies of the radicals, not of the barriers to forming them. By the Hammond postulate (Section 7.10), the book takes the more stable radical to form faster, which puts the phenyl groups on alternating carbons. For propene, with only 2.2 kcal/mol between the radicals, how easily the radical reaches each end also matters, and that is a barrier question. Section 31.2 notes that radical polymerization of propylene does not work well in practice; polypropylene is made with Ziegler–Natta catalysts.\n\nEach addition joins two molecules into one, so the free energies are 14–16 kcal/mol less negative than the electronic energies; the gap between the two radicals changes by little more than 1 kcal/mol. The calculation is in the gas phase, which suits neutral radicals.\n",
  "solvent": "gas",
  "zero": "each",
+ "check": {
+  "question": "Vinyl chloride, CH₂=CHCl, polymerizes head to tail. When a radical adds to its CH₂ end, which radical forms, and why is that end favored?",
+  "answer": "Adding to CH₂ puts the unpaired electron on the CHCl carbon, a secondary radical. Adding to the CHCl end would give a primary radical, which is less stable, so the Cl atoms end up on alternating carbons."
+ },
  "orbitals": [
   {
    "molecule": "benzylic",
    "orbital": "HOMO",
-   "caption": "The benzylic radical’s singly occupied orbital: spread into the ring"
+   "caption": "The benzylic radical’s SOMO: spread into the ring"
   },
   {
    "molecule": "styrene_primary",
    "orbital": "HOMO",
-   "caption": "The primary radical’s singly occupied orbital: held on one CH₂"
+   "caption": "The primary radical’s SOMO: held on one CH₂"
   }
  ],
  "id": "radical-addition-head-to-tail",
@@ -33,6 +41,15 @@
   "propene": "352be92276f6-gas",
   "secondary": "9a3a8b65895b-gas",
   "propene_primary": "274ba608eeb2-gas"
+ },
+ "labels": {
+  "methyl": "CH₃•",
+  "styrene": "styrene",
+  "benzylic": "benzylic radical",
+  "styrene_primary": "1° radical (styrene)",
+  "propene": "propene",
+  "secondary": "2° radical",
+  "propene_primary": "1° radical (propene)"
  },
  "failed": [],
  "paths": [
@@ -50,7 +67,8 @@
       "5bdf773e4226-gas",
       "c702554cc4a5-gas"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "PhCH•CH₂CH₃",
@@ -60,7 +78,8 @@
      "keys": [
       "77849eca0963-gas"
      ],
-     "kcal": -36.9
+     "kcal": -36.9,
+     "g": -21.2
     }
    ],
    "profile": "profile-1"
@@ -79,7 +98,8 @@
       "5bdf773e4226-gas",
       "c702554cc4a5-gas"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "•CH₂CH(CH₃)Ph",
@@ -89,7 +109,8 @@
      "keys": [
       "5c3c2c8ac958-gas"
      ],
-     "kcal": -22.9
+     "kcal": -22.9,
+     "g": -8.6
     }
    ],
    "profile": "profile-2"
@@ -108,7 +129,8 @@
       "352be92276f6-gas",
       "c702554cc4a5-gas"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "CH₃CH•CH₂CH₃",
@@ -118,7 +140,8 @@
      "keys": [
       "9a3a8b65895b-gas"
      ],
-     "kcal": -26.5
+     "kcal": -26.5,
+     "g": -12.8
     }
    ],
    "profile": "profile-3"
@@ -137,7 +160,8 @@
       "352be92276f6-gas",
       "c702554cc4a5-gas"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "•CH₂CH(CH₃)₂",
@@ -147,7 +171,8 @@
      "keys": [
       "274ba608eeb2-gas"
      ],
-     "kcal": -24.6
+     "kcal": -24.6,
+     "g": -10.6
     }
    ],
    "profile": "profile-4"

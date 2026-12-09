@@ -1,0 +1,211 @@
+{
+ "title": "Pyridine: why substitution at C3?",
+ "chapter": 24,
+ "section": "24.9",
+ "section_title": "Heterocyclic Amines",
+ "openstax": "24-9-heterocyclic-amines",
+ "order": 2,
+ "schemes": [],
+ "question": "Pyridine reacts with electrophiles only with difficulty, and then at C3. Which of the C2, C3 and C4 σ complexes is most stable, how do they compare with benzene’s, and what does NO₂⁺ gain by bonding to the nitrogen instead?",
+ "book": "Section 24.9 says pyridine undergoes electrophilic substitution with difficulty, usually at C3, because the electrophile complexes with the basic nitrogen and because the electronegative nitrogen withdraws electron density from the ring; Problem 24-22 asks for the C2, C3 and C4 intermediates to explain the C3 result.",
+ "takeaway": "Decided by keeping the positive charge off nitrogen: the C3 σ complex lies 6.5 and 11.9 kcal/mol below the C2 and C4 ones, and all three far above benzene’s.",
+ "answer": "C3 gives the most stable σ complex: +2.0 kcal/mol (ΔG) from pyridine + NO₂⁺, against +8.5 at C2 and +13.9 at C4. All three are uphill and 10–21 kcal/mol above benzene’s σ complex (−7.6), the difficulty Section 24.9 describes.\n\nThe LUMOs show why C3 is preferred. After attack at C3, the cation is spread over C2, C4 and C6 (33, 25 and 24 % of the LUMO’s weight), with almost none on nitrogen. After attack at C4 or C2, nitrogen carries 25 % or 18 % of the LUMO: these are the cations with a resonance form that puts the positive charge on the electronegative nitrogen.\n\nNO₂⁺ gains most by bonding to the lone pair. N-Nitropyridinium is at −25.0 kcal/mol, 27.0 below the best σ complex. This is the acid–base complexation the book names first: it puts a positive charge on the ring and deactivates it further. By the Hammond postulate the book takes the more stable σ complex to form faster; the barriers are not calculated.\n",
+ "limits": "Under nitrating conditions most pyridine is protonated, so the real substrate is largely the pyridinium ion; here neutral pyridine meets free NO₂⁺ in water, the case Problem 24-22 asks about.",
+ "zero": "each",
+ "predict": "Which ring carbon gives the most stable σ complex?",
+ "winner": "C3",
+ "check": {
+  "question": "Quinoline, a benzene ring fused to a pyridine ring, undergoes electrophilic substitution on the benzene ring. Why, from this lesson?",
+  "answer": "A σ complex on the pyridine ring lies well above one on a benzene ring (here 10–21 kcal/mol above benzene’s), and the nitrogen withdraws electron density or is complexed by the electrophile. The benzene ring offers the more stable intermediate."
+ },
+ "orbitals": [
+  {
+   "molecule": "c3",
+   "orbital": "LUMO",
+   "caption": "The C3 σ complex’s LUMO: on C2, C4 and C6, with almost none on nitrogen"
+  },
+  {
+   "molecule": "c4",
+   "orbital": "LUMO",
+   "caption": "The C4 σ complex’s LUMO: 25 % on nitrogen, the resonance form with N⁺ carrying only six electrons"
+  }
+ ],
+ "id": "pyridine-substitution-site",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "nitronium": "98ac9cb4e7c1-water",
+  "pyridine": "75c7a4b0b41e-water",
+  "c2": "bb3fd24aef2f-water",
+  "c3": "cd10de71436b-water",
+  "c4": "e9bf9fec9a7c-water",
+  "n_nitro": "0d608247daaf-water",
+  "benzene": "13cad05ca8f4-water",
+  "benzene_sigma": "13e5d7091d03-water"
+ },
+ "labels": {
+  "nitronium": "NO₂⁺",
+  "pyridine": "pyridine",
+  "c2": "C2 σ complex",
+  "c3": "C3 σ complex",
+  "c4": "C4 σ complex",
+  "n_nitro": "N-nitropyridinium",
+  "benzene": "benzene",
+  "benzene_sigma": "benzene σ complex"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "C2",
+   "levels": [
+    {
+     "label": "pyridine + NO₂⁺",
+     "molecules": [
+      "pyridine",
+      "nitronium"
+     ],
+     "keys": [
+      "75c7a4b0b41e-water",
+      "98ac9cb4e7c1-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "C2 σ complex",
+     "molecules": [
+      "c2"
+     ],
+     "keys": [
+      "bb3fd24aef2f-water"
+     ],
+     "kcal": 0.6,
+     "g": 8.5
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "C3",
+   "levels": [
+    {
+     "label": "pyridine + NO₂⁺",
+     "molecules": [
+      "pyridine",
+      "nitronium"
+     ],
+     "keys": [
+      "75c7a4b0b41e-water",
+      "98ac9cb4e7c1-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "C3 σ complex",
+     "molecules": [
+      "c3"
+     ],
+     "keys": [
+      "cd10de71436b-water"
+     ],
+     "kcal": -5.8,
+     "g": 2.0
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "C4",
+   "levels": [
+    {
+     "label": "pyridine + NO₂⁺",
+     "molecules": [
+      "pyridine",
+      "nitronium"
+     ],
+     "keys": [
+      "75c7a4b0b41e-water",
+      "98ac9cb4e7c1-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "C4 σ complex",
+     "molecules": [
+      "c4"
+     ],
+     "keys": [
+      "e9bf9fec9a7c-water"
+     ],
+     "kcal": 6.5,
+     "g": 13.9
+    }
+   ],
+   "profile": "profile-3"
+  },
+  {
+   "name": "at N",
+   "note": "NO₂⁺ on the lone pair",
+   "levels": [
+    {
+     "label": "pyridine + NO₂⁺",
+     "molecules": [
+      "pyridine",
+      "nitronium"
+     ],
+     "keys": [
+      "75c7a4b0b41e-water",
+      "98ac9cb4e7c1-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "N-nitropyridinium",
+     "molecules": [
+      "n_nitro"
+     ],
+     "keys": [
+      "0d608247daaf-water"
+     ],
+     "kcal": -35.3,
+     "g": -25.0
+    }
+   ],
+   "profile": "profile-4"
+  },
+  {
+   "name": "benzene",
+   "note": "for comparison",
+   "levels": [
+    {
+     "label": "benzene + NO₂⁺",
+     "molecules": [
+      "benzene",
+      "nitronium"
+     ],
+     "keys": [
+      "13cad05ca8f4-water",
+      "98ac9cb4e7c1-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "σ complex",
+     "molecules": [
+      "benzene_sigma"
+     ],
+     "keys": [
+      "13e5d7091d03-water"
+     ],
+     "kcal": -15.1,
+     "g": -7.6
+    }
+   ],
+   "profile": "profile-5"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

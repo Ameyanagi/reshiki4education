@@ -19,6 +19,7 @@ const ok = l.failed.length === 0;
 const energies = l.energies !== false;
 const hasG = l.paths.every((p) => p.levels.every((v) => v.g != null));
 const water = !l.level.includes("gas");
+const first = hasG && l.metric !== "kcal" ? "g" : "kcal"; // the energy Figure 1 opens on
 
 // The molecules, once each, in the order the paths meet them; each with the short name the lesson gives it.
 const keys = [...new Set(l.paths.flatMap((p) => p.levels.flatMap((v) => v.keys)))];
@@ -98,19 +99,19 @@ const sectionLink = `/chapters/${l.chapter}/#s${l.section.replace(".", "-")}`;
           <figure class="fig" id="figure-1">
             {hasG && (
               <div class="seg metric" role="group" aria-label="Energy shown">
-                <button type="button" data-metric-pick="g" aria-pressed="true">Free energy ΔG</button>
-                <button type="button" data-metric-pick="kcal" aria-pressed="false">Energy ΔE</button>
+                <button type="button" data-metric-pick="g" aria-pressed={first === "g" ? "true" : "false"}>Free energy ΔG</button>
+                <button type="button" data-metric-pick="kcal" aria-pressed={first === "kcal" ? "true" : "false"}>Energy ΔE</button>
               </div>
             )}
             <div class="fig-body">
-              {hasG && <LessonFigure l={l} metric="g" pick={pick} />}
-              <LessonFigure l={l} metric="kcal" pick={pick} hidden={hasG} />
+              {hasG && <LessonFigure l={l} metric="g" pick={pick} hidden={first !== "g"} />}
+              <LessonFigure l={l} metric="kcal" pick={pick} hidden={first !== "kcal"} />
             </div>
             <figcaption>
               {l.paths.length > 1 && !(l.zero === "each" || l.paths.every((p) => p.levels.length === 1)) && (
                 <ul class="lesson-legend">{l.paths.map((p, k) => <li class={`lp-${k}`}><i aria-hidden="true" /><b set:html={chemTitle(p.name)} />{p.note && <> — <span set:html={chemTitle(p.note)} /></>}</li>)}</ul>
               )}
-              <p><b>Figure 1.</b> {hasG ? "Free energies ΔG at 298 K" : "Electronic energies ΔE"} in kcal/mol, <span set:html={chemTitle(from)} />: calculated minima only (reactants, intermediates, products), so no barriers. g-xTB, {l.level.replace("g-xTB, ", "")}. Tap a level to see its molecule.</p>
+              <p><b>Figure 1.</b> {hasG ? "Free energies ΔG at 298 K (or electronic energies ΔE, with the switch above)" : "Electronic energies ΔE"} in kcal/mol, <span set:html={chemTitle(from)} />: calculated minima only (reactants, intermediates, products), so no barriers. g-xTB, {l.level.replace("g-xTB, ", "")}. Tap a level to see its molecule.</p>
             </figcaption>
           </figure>
         </div>

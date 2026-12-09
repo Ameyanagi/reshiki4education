@@ -1,0 +1,29 @@
+{
+ "smiles": "OCCO",
+ "input_smiles": "OCCO",
+ "fragment": false,
+ "formula": "C2H6O2",
+ "charge": 0,
+ "atoms": 10,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.058031149989346886,
+ "imaginary": 0,
+ "lowest_cm1": 154.7,
+ "energy_hartree": -230.28234148759705,
+ "dipole_debye": 3.16,
+ "homo_ev": -10.1043,
+ "lumo_ev": 5.3194,
+ "gap_ev": 15.42,
+ "view": [
+  0.076134,
+  0.078243,
+  0.775517,
+  0.621815
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "ethane-1,2-diol"
+}

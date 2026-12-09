@@ -1,0 +1,29 @@
+{
+ "smiles": "CC(C)(C)[C@H]1CC[C@@H](C)CC1",
+ "input_smiles": "C[C@H]1CC[C@H](CC1)C(C)(C)C",
+ "fragment": false,
+ "formula": "C11H22",
+ "charge": 0,
+ "atoms": 33,
+ "level": "g-xTB, gas phase",
+ "tried": 10,
+ "gibbs_correction_hartree": 0.280955747830717,
+ "imaginary": 0,
+ "lowest_cm1": 35.2,
+ "energy_hartree": -432.36783907009055,
+ "dipole_debye": 0.1,
+ "homo_ev": -9.7902,
+ "lumo_ev": 6.3061,
+ "gap_ev": 16.1,
+ "view": [
+  0.131376,
+  -0.026623,
+  -0.020766,
+  -0.990757
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "(1s,4s)-1-(tert-butyl)-4-methylcyclohexane"
+}

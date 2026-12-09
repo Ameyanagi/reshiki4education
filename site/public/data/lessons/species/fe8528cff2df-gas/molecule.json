@@ -1,0 +1,29 @@
+{
+ "smiles": "C1=CCCCC1",
+ "input_smiles": "C1=CCCCC1",
+ "fragment": false,
+ "formula": "C6H10",
+ "charge": 0,
+ "atoms": 16,
+ "level": "g-xTB, gas phase",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.12179093453278256,
+ "imaginary": 0,
+ "lowest_cm1": 171.8,
+ "energy_hartree": -234.61142654147704,
+ "dipole_debye": 0.28,
+ "homo_ev": -9.3152,
+ "lumo_ev": 1.7303,
+ "gap_ev": 11.05,
+ "view": [
+  0.700898,
+  -0.636282,
+  0.308721,
+  0.092619
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "cyclohexene"
+}

@@ -5,30 +5,41 @@ section_title = "Nucleophilic Addition of H₂O: Hydration"
 openstax = "19-5-nucleophilic-addition-of-h2o-hydration"
 order = 1
 schemes = ["19-7-chloral-hydrate"]
-question = "Formaldehyde in water is 99.9 % gem diol, acetone only 0.1 %, and chloral is almost all hydrate. How much does adding water to each C=O release or cost?"
+question = "Formaldehyde in water is 99.9 % gem diol, acetone only 0.1 %, and chloral is mostly hydrate. How much does adding water to each C=O release or cost?"
+takeaway = "Decided by the groups on the C=O: each methyl in place of an H makes hydration 3.6–4.7 kcal/mol less favorable; CCl₃ in place of CH₃ makes it 6.8 more favorable."
+predict = "Which of the four stays mostly carbonyl in water?"
+winner = "acetone"
 answer = """
-The calculated order is the book’s order. Adding water releases 12.9 kcal/mol for chloral, 10.6 for formaldehyde, 6.4 for acetaldehyde and only 3.3 for acetone. Each methyl group in place of an H makes hydration about 3–4 kcal/mol less favorable, while three chlorines on the methyl group make chloral’s hydration 6.5 kcal/mol more favorable than acetaldehyde’s.
+The order is the book’s. In ΔG, hydration is −2.5 kcal/mol for chloral, −0.4 for formaldehyde, +4.3 for acetaldehyde and +7.9 for acetone. Each methyl in place of an H costs 3.6–4.7 kcal/mol; three chlorines on the methyl make chloral’s hydration 6.8 kcal/mol more favorable than acetaldehyde’s.
 
-All four are downhill here, yet acetone in water is 99.9 % ketone. These are electronic energies, and they leave out the entropy lost when a free water molecule is tied into the diol, which costs several kcal/mol at room temperature. Shift every bar up by that much and acetone ends up uphill, while formaldehyde and chloral stay well downhill, as the hydrate percentages in Section 19.5 say.
+Water is the solvent here, so ΔG compares diol and carbonyl directly: zero would mean half and half. The percentages in Section 19.5 put formaldehyde at about −4.1 kcal/mol (99.9 % diol) and acetone at about +4.1 (0.1 %). The model is about 4 kcal/mol too high for both, but the 8.3 kcal/mol between them matches the measured 8.2. Compare the carbonyls with each other, not with zero.
 
-The LUMO energies follow the same order. Chloral’s is −1.41 eV, formaldehyde’s −0.32, acetaldehyde’s −0.11 and acetone’s −0.06 eV. A lower π* is easier for a nucleophile’s electrons to enter. Formaldehyde’s LUMO is 61 % on the carbonyl carbon; acetone’s is 52 %, with some of the rest on the methyl hydrogens. That is the electron donation from alkyl groups that Section 19.4 compares to carbocation stability. In chloral, a quarter of the LUMO sits on the three chlorines, which pull the orbital down. Acetaldehyde and acetone have almost the same LUMO energy, though, so much of the 3.1 kcal/mol between them comes from the product side: two methyls crowd the diol carbon, the steric reason Section 19.4 gives.
+In ΔE every hydration is downhill, by 3.3 to 12.9 kcal/mol. Tying a free water molecule into the diol puts ΔG 10–11 kcal/mol above ΔE, mostly the entropy the water loses.
+
+The LUMO energies follow the same order: chloral −1.41 eV, formaldehyde −0.32, acetaldehyde −0.11, acetone −0.05. A lower π* is easier for a nucleophile’s electrons to enter. A quarter of chloral’s LUMO weight sits on two of its chlorines, which pull the orbital down. The alkyl groups do the opposite: they donate electrons to the carbonyl carbon, the effect Section 19.4 compares to carbocation stability.
 """
 book = "Section 19.4 says aldehydes are more reactive than ketones for steric reasons and because one alkyl group stabilizes the partial positive charge on the carbonyl carbon less than two; Section 19.5 gives the hydrate percentages and Problem 19-7 credits chloral’s three chlorines."
+limits = "Every ΔG sits about 4 kcal/mol above the value from the measured percentages, probably because the continuum misses the hydrogen bonds water makes to the diol’s two OH groups."
 zero = "each"
 
+[check]
+question = "Hexafluoroacetone, (CF₃)₂C=O, is almost entirely hydrated in water, while acetone is not. Why?"
+answer = "The CF₃ groups withdraw electrons, like chloral’s CCl₃, so the carbonyl carbon is more electron-poor and the C=O less stabilized. Acetone’s methyl groups donate electrons instead, and stabilize the carbonyl."
+
 [molecules]
-water = "O"
-formaldehyde = "C=O"
-formaldehyde_hydrate = "OCO"
-acetaldehyde = "CC=O"
-acetaldehyde_hydrate = "CC(O)O"
-acetone = "CC(C)=O"
-acetone_hydrate = "CC(C)(O)O"
-chloral = "O=CC(Cl)(Cl)Cl"
-chloral_hydrate = "OC(O)C(Cl)(Cl)Cl"
+water = { smiles = "O", label = "water" }
+formaldehyde = { smiles = "C=O", label = "formaldehyde" }
+formaldehyde_hydrate = { smiles = "OCO", label = "methanediol" }
+acetaldehyde = { smiles = "CC=O", label = "acetaldehyde" }
+acetaldehyde_hydrate = { smiles = "CC(O)O", label = "ethane-1,1-diol" }
+acetone = { smiles = "CC(C)=O", label = "acetone" }
+acetone_hydrate = { smiles = "CC(C)(O)O", label = "propane-2,2-diol" }
+chloral = { smiles = "O=CC(Cl)(Cl)Cl", label = "chloral" }
+chloral_hydrate = { smiles = "OC(O)C(Cl)(Cl)Cl", label = "chloral hydrate" }
 
 [[paths]]
 name = "formaldehyde"
+note = "99.9 % diol"
 levels = [
   { label = "H₂C=O + H₂O", molecules = ["formaldehyde", "water"] },
   { label = "methanediol", molecules = ["formaldehyde_hydrate"] },
@@ -43,6 +54,7 @@ levels = [
 
 [[paths]]
 name = "acetone"
+note = "0.1 % diol"
 levels = [
   { label = "acetone + H₂O", molecules = ["acetone", "water"] },
   { label = "propane-2,2-diol", molecules = ["acetone_hydrate"] },
@@ -50,6 +62,7 @@ levels = [
 
 [[paths]]
 name = "chloral"
+note = "mostly hydrate"
 levels = [
   { label = "Cl₃CCHO + H₂O", molecules = ["chloral", "water"] },
   { label = "chloral hydrate", molecules = ["chloral_hydrate"] },
@@ -63,9 +76,9 @@ caption = "Formaldehyde’s LUMO, the C=O π*: the orbital a nucleophile fills"
 [[orbitals]]
 molecule = "acetone"
 orbital = "LUMO"
-caption = "Acetone’s π*: higher in energy, and shared with the two methyl groups"
+caption = "Acetone’s π*: higher in energy than formaldehyde’s"
 
 [[orbitals]]
 molecule = "chloral"
 orbital = "LUMO"
-caption = "Chloral’s LUMO: the lowest of the four"
+caption = "Chloral’s LUMO: the lowest of the four, with a quarter of its weight on two chlorines"

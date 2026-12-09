@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
  ],
- "name": "(2Z)-but-2-ene"
+ "name": "(2Z)-but-2-ene",
+ "gibbs_correction_hartree": 0.08259442177620713,
+ "imaginary": 0,
+ "lowest_cm1": 135.8
 }

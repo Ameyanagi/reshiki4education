@@ -1,0 +1,73 @@
+title = "Conjugated, isolated, cumulated: which diene is most stable?"
+chapter = 14
+section = "14.1"
+section_title = "Stability of Conjugated Dienes: Molecular Orbital Theory"
+openstax = "14-1-stability-of-conjugated-dienes-molecular-orbital-theory"
+order = 1
+schemes = []
+question = "(E)-1,3-Pentadiene, 1,4-pentadiene and 1,2-pentadiene all take up two H₂ to give pentane. Which releases the least energy, and so is the most stable diene?"
+predict = "Which pentadiene is the most stable?"
+winner = "conjugated"
+takeaway = "Conjugation lowers the diene: (E)-1,3-pentadiene releases 5.7 kcal/mol less than 1,4-pentadiene on hydrogenation, and the cumulated 1,2-pentadiene 8.1 more."
+answer = """
+The conjugated diene is the most stable and the cumulated one the least, the order of Section 14.1 and Problem 14-1. Taking up two H₂ to give pentane releases ΔE −71.3 kcal/mol for (E)-1,3-pentadiene, −77.0 for 1,4-pentadiene and −85.1 for 1,2-pentadiene. All three end at the same pentane, so these gaps are gaps between the dienes themselves: the conjugated diene lies 5.7 below the isolated one, and the cumulated diene 8.1 above it. The free energies give the same picture, 6.2 and 7.2.
+
+Part of the 5.7 is substitution: one double bond of (E)-1,3-pentadiene carries two carbons, worth about 1.7 kcal/mol by Table 14.1. The rest is of the size of the 3.8 the book finds for 1,3-butadiene. The HOMO of the conjugated diene spreads over all four π carbons (28 % and 27 % on the end carbons, 21 % and 12 % on the inner ones), like ψ₂ in Figure 14.3. In the allene the two π bonds stay apart: its HOMO is on C2=C3, its HOMO−1 on C1=C2, and the CH₂ plane at one end is turned 90° from the plane at the other.
+
+These are electronic energies, not the heats of hydrogenation in Table 14.1: −77.0 for 1,4-pentadiene against the book’s −60.5. Compare the gaps, not the totals. The free energies are much less negative (−37.6 to −51.0) because three molecules become one.
+"""
+book = "Section 14.1 (Table 14.1) reads stability from heats of hydrogenation: 1,4-pentadiene −60.5 kcal/mol, twice a monosubstituted alkene, but 1,3-butadiene −56.4, about 3.8 kcal/mol more stable than expected; Problem 14-1 adds allene at −71.3."
+limits = "Gas-phase electronic and free energies of the lowest conformer found, not the measured enthalpies of Table 14.1."
+solvent = "gas"
+zero = "each"
+conformers = 6
+
+[check]
+question = "Which releases more energy on hydrogenation to cyclohexane, 1,3-cyclohexadiene or 1,4-cyclohexadiene?"
+answer = "1,4-Cyclohexadiene. Its two double bonds are isolated, so it lacks the conjugation that lowers 1,3-cyclohexadiene, starts higher and releases more."
+
+[molecules]
+conjugated = { smiles = "C/C=C/C=C", label = "(E)-1,3-pentadiene" }
+isolated = { smiles = "C=CCC=C", label = "1,4-pentadiene" }
+cumulated = { smiles = "CCC=C=C", label = "1,2-pentadiene" }
+H2 = { smiles = "[H][H]", label = "H₂" }
+pentane = { smiles = "CCCCC", label = "pentane" }
+
+[[paths]]
+name = "conjugated"
+note = "(E)-1,3-pentadiene: C=C–C=C"
+levels = [
+  { label = "(E)-1,3-pentadiene + 2 H₂", molecules = ["conjugated", "H2", "H2"] },
+  { label = "pentane", molecules = ["pentane"] },
+]
+
+[[paths]]
+name = "isolated"
+note = "1,4-pentadiene: C=C–C–C=C"
+levels = [
+  { label = "1,4-pentadiene + 2 H₂", molecules = ["isolated", "H2", "H2"] },
+  { label = "pentane", molecules = ["pentane"] },
+]
+
+[[paths]]
+name = "cumulated"
+note = "1,2-pentadiene: C=C=C"
+levels = [
+  { label = "1,2-pentadiene + 2 H₂", molecules = ["cumulated", "H2", "H2"] },
+  { label = "pentane", molecules = ["pentane"] },
+]
+
+[[orbitals]]
+molecule = "conjugated"
+orbital = "HOMO"
+caption = "The conjugated diene’s HOMO, over all four π carbons: 28 % and 27 % on the ends, 21 % and 12 % inside"
+
+[[orbitals]]
+molecule = "cumulated"
+orbital = "HOMO"
+caption = "The allene’s HOMO: the C2=C3 π bond (35 % on C3, 27 % on C2)"
+
+[[orbitals]]
+molecule = "cumulated"
+orbital = "HOMO-1"
+caption = "The allene’s HOMO−1: the C1=C2 π bond (44 % on C1, 27 % on C2), at right angles to the other"

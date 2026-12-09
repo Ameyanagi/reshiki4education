@@ -9,9 +9,18 @@
   "23-10-cyclodecanedione-intramolecular-aldol"
  ],
  "question": "2,5-Hexanedione could close a five-membered ring or a three-membered one, and 2,6-heptanedione a six- or a four-membered ring. How much more stable is the product that actually forms? And what choice does 1,6-cyclodecanedione have?",
- "answer": "The strained alternatives are far uphill. From 2,5-hexanedione, the five-membered aldol is at −3.2 kcal/mol and 3-methyl-2-cyclopentenone + water at −0.6, while the three-membered aldol is at +12.8 and the cyclopropene + water at +48.1. The two enones are 48.7 kcal/mol apart. From 2,6-heptanedione, the six-membered aldol (−6.4) and 3-methyl-2-cyclohexenone + water (−1.7) lie 19.8 and 26.2 kcal/mol below the four-membered aldol (+13.4) and the acylcyclobutene (+24.5).\n\nThese gaps are ring strain, and they are much larger than any difference in how fast the enolates form. Every step of the intramolecular aldol is reversible, as Section 23.6 says, so a three- or four-membered aldol that forms simply opens again, and the mixture ends up as the five- or six-membered ring. Ring closure is one molecule to one, so electronic energy is a fair guide here. The dehydration step releases a water molecule, which entropy favors, so the enones are more favorable than these electronic numbers alone suggest.\n\n1,6-Cyclodecanedione (Problem 23-10) has no real choice. Its four α carbons are equivalent, and each can only reach the other carbonyl across the ring, closing a five-membered ring fused to a seven-membered one. That aldol is at −3.5 kcal/mol and the bicyclic enone + water at +2.6, much like 2,5-hexanedione, with the heat and loss of water carrying the dehydration.\n",
+ "takeaway": "Decided by ring strain at equilibrium: the five- and six-membered enones lie 45 and 23 kcal/mol below their three- and four-membered alternatives.",
+ "predict": "Which ring does 2,5-hexanedione close?",
+ "winner": "5-ring",
+ "answer": "The strained alternatives lie far uphill. From 2,5-hexanedione, 3-methyl-2-cyclopentenone + water is at −8.6 kcal/mol (ΔG) and the cyclopropene + water at +36.6, 45.2 kcal/mol higher. From 2,6-heptanedione, 3-methyl-2-cyclohexenone + water is at −8.9 and the acylcyclobutene + water at +13.6, 22.5 higher.\n\nThe aldols already differ by 14–16 kcal/mol: the five- and six-membered ones are at +0.3 and −2.2, the three- and four-membered ones both at +14.1. That is ring strain (cyclopropane and cyclobutane carry about 27 kcal/mol, Chapter 4), and it grows when dehydration puts a double bond into the small ring. Section 23.6 says every step is reversible, so the mixture settles at the most stable product. That is an equilibrium argument; the rates of the competing ring closures are not calculated.\n\nDehydration turns one molecule into two. In electronic energy it is slightly uphill for the five-membered ring (−3.3 → −0.6), but in ΔG it is downhill by 8.9 kcal/mol.\n\n1,6-Cyclodecanedione (Problem 23-10) has no real choice. Its four α carbons are equivalent, and each reaches the other carbonyl only across the ring, closing a five-membered ring fused to a seven-membered one. That aldol is at −2.5 and the bicyclic enone + water at −8.3, much like the open-chain diketones.\n",
  "book": "Section 23.6 says all steps of the intramolecular aldol are reversible, so the strain-free cyclopentenone from 2,5-hexanedione forms rather than the strained cyclopropene, and 1,5-diketones give cyclohexenones rather than acylcyclobutenes.",
+ "limits": "Only the neutral diketones, aldols and enones are calculated; the base and the enolates are left out.",
  "zero": "each",
+ "conformers": 6,
+ "check": {
+  "question": "2,8-Nonanedione can close a six-membered or an eight-membered ring by intramolecular aldol. Which product would you expect?",
+  "answer": "The six-membered ring, 1-acetyl-2-methylcyclohexene. The steps are reversible, and a six-membered ring is nearly strain-free while an eight-membered ring is not, so the equilibrium favors the cyclohexene."
+ },
  "id": "intramolecular-aldol-rings",
  "level": "g-xTB, water (ALPB)",
  "molecules": {
@@ -30,10 +39,27 @@
   "aldol_57": "7eafc1980245-water",
   "enone_57": "c0dbe70d4a53-water"
  },
+ "labels": {
+  "water": "water",
+  "hexanedione": "2,5-hexanedione",
+  "aldol_5": "5-ring aldol",
+  "enone_5": "3-methyl-2-cyclopentenone",
+  "aldol_3": "3-ring aldol",
+  "enone_3": "cyclopropene",
+  "heptanedione": "2,6-heptanedione",
+  "aldol_6": "6-ring aldol",
+  "enone_6": "3-methyl-2-cyclohexenone",
+  "aldol_4": "4-ring aldol",
+  "enone_4": "acylcyclobutene",
+  "cyclodecanedione": "1,6-cyclodecanedione",
+  "aldol_57": "bicyclic aldol",
+  "enone_57": "bicyclic enone"
+ },
  "failed": [],
  "paths": [
   {
-   "name": "1,4-dione: 5-ring",
+   "name": "5-ring",
+   "note": "2,5-hexanedione",
    "levels": [
     {
      "label": "2,5-hexanedione",
@@ -43,7 +69,8 @@
      "keys": [
       "132d3833ff05-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "aldol",
@@ -53,7 +80,8 @@
      "keys": [
       "56ea607b1828-water"
      ],
-     "kcal": -3.2
+     "kcal": -3.3,
+     "g": 0.3
     },
     {
      "label": "3-methyl-2-cyclopentenone + H₂O",
@@ -65,13 +93,15 @@
       "de09b53ec6d5-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": -0.6
+     "kcal": -0.6,
+     "g": -8.6
     }
    ],
    "profile": "profile-1"
   },
   {
-   "name": "1,4-dione: 3-ring",
+   "name": "3-ring",
+   "note": "2,5-hexanedione",
    "levels": [
     {
      "label": "2,5-hexanedione",
@@ -81,7 +111,8 @@
      "keys": [
       "132d3833ff05-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "aldol",
@@ -91,7 +122,8 @@
      "keys": [
       "0951de44e321-water"
      ],
-     "kcal": 12.8
+     "kcal": 12.8,
+     "g": 14.1
     },
     {
      "label": "acetylmethylcyclopropene + H₂O",
@@ -103,13 +135,15 @@
       "b5a632575c1d-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 48.1
+     "kcal": 48.1,
+     "g": 36.6
     }
    ],
    "profile": "profile-2"
   },
   {
-   "name": "1,5-dione: 6-ring",
+   "name": "6-ring",
+   "note": "2,6-heptanedione",
    "levels": [
     {
      "label": "2,6-heptanedione",
@@ -119,7 +153,8 @@
      "keys": [
       "294183344d5a-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "aldol",
@@ -129,7 +164,8 @@
      "keys": [
       "71f3428c05ed-water"
      ],
-     "kcal": -6.4
+     "kcal": -6.4,
+     "g": -2.2
     },
     {
      "label": "3-methyl-2-cyclohexenone + H₂O",
@@ -141,13 +177,15 @@
       "7aa2262c615f-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": -1.7
+     "kcal": -1.7,
+     "g": -8.9
     }
    ],
    "profile": "profile-3"
   },
   {
-   "name": "1,5-dione: 4-ring",
+   "name": "4-ring",
+   "note": "2,6-heptanedione",
    "levels": [
     {
      "label": "2,6-heptanedione",
@@ -157,7 +195,8 @@
      "keys": [
       "294183344d5a-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "aldol",
@@ -167,7 +206,8 @@
      "keys": [
       "2128e7b5e590-water"
      ],
-     "kcal": 13.4
+     "kcal": 12.1,
+     "g": 14.1
     },
     {
      "label": "acetylmethylcyclobutene + H₂O",
@@ -179,7 +219,8 @@
       "06bbe4b09fac-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 24.5
+     "kcal": 24.4,
+     "g": 13.6
     }
    ],
    "profile": "profile-4"
@@ -196,7 +237,8 @@
      "keys": [
       "4ce4115bd018-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "aldol",
@@ -206,7 +248,8 @@
      "keys": [
       "7eafc1980245-water"
      ],
-     "kcal": -3.5
+     "kcal": -3.5,
+     "g": -2.5
     },
     {
      "label": "bicyclic enone + H₂O",
@@ -218,7 +261,8 @@
       "c0dbe70d4a53-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 2.6
+     "kcal": 2.6,
+     "g": -8.3
     }
    ],
    "profile": "profile-5"

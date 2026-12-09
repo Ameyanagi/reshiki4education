@@ -9,18 +9,26 @@
   "7-2-hcl-1-ethylcyclopentene"
  ],
  "question": "HCl adds to 1-ethylcyclopentene with the Cl on the ring carbon that carries the ethyl group. Is that because that product is more stable, or because its carbocation forms more easily?",
- "answer": "The two cations are far apart. Putting H⁺ on the ring CH gives the tertiary cation, 12.0 kcal/mol above alkene + HCl; putting it on the other alkene carbon gives a secondary cation at 21.9 kcal/mol, almost 10 kcal/mol higher. Every step that has to pass through the secondary cation starts that much further uphill, so by the Hammond postulate its barrier is higher too, and the reaction goes through the tertiary cation.\n\nThe products are not far apart at all. 1-Chloro-1-ethylcyclopentane (−13.9 kcal/mol) and the anti-Markovnikov trans-1-chloro-2-ethylcyclopentane (−14.3) differ by less than half a kcal/mol, which at this level means “about equal”. So Markovnikov’s rule here is not about which product is more stable: it is about which cation forms more easily. The product is decided in the first step, by the intermediate, and the second step only completes it.\n\nCompare the two cations’ LUMOs below: the empty p orbital on the cationic carbon leaks onto the C–H and C–C bonds next to it. That is the hyperconjugation of Section 7.9, and a tertiary carbon has more such neighbours than a secondary one.\n",
- "book": "Section 7.8 explains the rule through the intermediate: H⁺ adds so that the more substituted, more stable carbocation forms (Section 7.9), and the Hammond postulate (7.10) ties that stability to a lower barrier.",
+ "predict": "Which carbocation forms?",
+ "winner": "Markovnikov",
+ "takeaway": "Decided by the intermediate: the two cations differ by 9.8 kcal/mol, the two products by 0.3 (ΔG).",
+ "answer": "The cations differ and the products do not. H⁺ on the ring CH gives the tertiary cation, 16.3 kcal/mol above alkene + HCl in ΔG; H⁺ on the ethyl-bearing carbon gives a secondary cation at 26.1, 9.8 kcal/mol higher. The products are within 0.3 kcal/mol: 1-chloro-1-ethylcyclopentane at −0.3 and trans-1-chloro-2-ethylcyclopentane at −0.6.\n\nBoth protonations start from the same alkene + HCl, and one ends 9.8 kcal/mol higher than the other. By the Hammond postulate (Section 7.10), the book takes the more stable cation to form through the lower barrier, so the reaction goes through the tertiary cation and gives the Markovnikov product. The calculation gives the cation energies, not the barriers.\n\nThe products are near zero in ΔG because two molecules become one; in ΔE they lie 13.9 and 14.3 kcal/mol below the start. Either way they are about equal, so Markovnikov’s rule here is not about which product is more stable.\n\nThe tertiary cation’s LUMO has 63 % of its weight on the cationic carbon, the rest spread onto the C–H and C–C bonds next to it; the secondary cation’s has 68 % on its cationic carbon. That spreading is the hyperconjugation of Section 7.9, and a tertiary carbon has more neighbouring bonds to spread onto.\n",
+ "book": "Section 7.8 explains the rule through the intermediate: H⁺ adds so that the more substituted, more stable carbocation forms (Section 7.9), and the Hammond postulate (Section 7.10) ties that stability to a lower barrier.",
+ "limits": "HCl is a neutral molecule, and each cation and Cl⁻ are separated ions in a continuum model of water. Of the anti-Markovnikov product, only the trans isomer is calculated.",
+ "check": {
+  "question": "Which way does HBr add to 1-methylcyclohexene, and why?",
+  "answer": "H adds to C2 and Br to C1, giving 1-bromo-1-methylcyclohexane. H⁺ on C2 gives a tertiary cation, H⁺ on C1 a secondary one, and the book takes the more stable cation to form faster."
+ },
  "orbitals": [
   {
    "molecule": "cation_3",
    "orbital": "LUMO",
-   "caption": "The empty p orbital of the tertiary cation, spread onto the C–H and C–C bonds next to it (hyperconjugation)"
+   "caption": "The tertiary cation’s empty p orbital, 63 % of its weight on the cationic carbon, the rest spread onto the C–H and C–C bonds next to it (hyperconjugation)"
   },
   {
    "molecule": "cation_2",
    "orbital": "LUMO",
-   "caption": "The secondary cation’s empty p orbital: fewer neighbouring bonds to share the charge with"
+   "caption": "The secondary cation’s empty p orbital, 68 % on the cationic carbon: fewer neighbouring bonds to spread onto"
   }
  ],
  "id": "markovnikov-1-ethylcyclopentene",
@@ -32,8 +40,16 @@
   "cation_3": "ec986eb6a180-water",
   "cation_2": "29be94beb0bc-water",
   "product_M": "5c39b5204549-water",
-  "product_anti_trans": "a60ed5fed63f-water",
-  "product_anti_cis": "bad77c9e3bf8-water"
+  "product_anti_trans": "a60ed5fed63f-water"
+ },
+ "labels": {
+  "alkene": "1-ethylcyclopentene",
+  "HCl": "HCl",
+  "chloride": "chloride",
+  "cation_3": "3° cation",
+  "cation_2": "2° cation",
+  "product_M": "Markovnikov product",
+  "product_anti_trans": "anti-Markovnikov product"
  },
  "failed": [],
  "paths": [
@@ -51,7 +67,8 @@
       "4529525c308f-water",
       "68bd1bd95ba4-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "3° cation + Cl⁻",
@@ -63,7 +80,8 @@
       "ec986eb6a180-water",
       "21c8d3368677-water"
      ],
-     "kcal": 12.0
+     "kcal": 12.0,
+     "g": 16.3
     },
     {
      "label": "1-chloro-1-ethylcyclopentane",
@@ -73,7 +91,8 @@
      "keys": [
       "5c39b5204549-water"
      ],
-     "kcal": -13.9
+     "kcal": -13.9,
+     "g": -0.3
     }
    ],
    "profile": "profile-1"
@@ -92,7 +111,8 @@
       "4529525c308f-water",
       "68bd1bd95ba4-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "2° cation + Cl⁻",
@@ -104,7 +124,8 @@
       "29be94beb0bc-water",
       "21c8d3368677-water"
      ],
-     "kcal": 21.9
+     "kcal": 21.9,
+     "g": 26.1
     },
     {
      "label": "trans-1-chloro-2-ethylcyclopentane",
@@ -114,7 +135,8 @@
      "keys": [
       "a60ed5fed63f-water"
      ],
-     "kcal": -14.3
+     "kcal": -14.3,
+     "g": -0.6
     }
    ],
    "profile": "profile-2"

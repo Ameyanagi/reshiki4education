@@ -1,0 +1,29 @@
+{
+ "smiles": "Cn1cnc2c(=O)[nH]c(N)nc21",
+ "input_smiles": "Cn1cnc2c(=O)[nH]c(N)nc21",
+ "fragment": false,
+ "formula": "C6H7N5O",
+ "charge": 0,
+ "atoms": 19,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.1083585806342171,
+ "imaginary": 0,
+ "lowest_cm1": 86.9,
+ "energy_hartree": -581.954809810913,
+ "dipole_debye": 8.29,
+ "homo_ev": -8.9266,
+ "lumo_ev": 0.4206,
+ "gap_ev": 9.35,
+ "view": [
+  0.460445,
+  0.82005,
+  -0.307245,
+  0.14529
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "2-amino-9-methyl-1,9-dihydro-6H-purin-6-one"
+}

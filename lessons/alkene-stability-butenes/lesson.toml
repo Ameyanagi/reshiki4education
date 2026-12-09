@@ -6,21 +6,29 @@ openstax = "7-6-stability-of-alkenes"
 order = 1
 schemes = []
 question = "1-Butene, cis-2-butene, trans-2-butene and 2-methylpropene are all C₄H₈. Which is most stable, and does more substitution on the double bond always mean more stable?"
+predict = "Which butene is most stable?"
+winner = "2-methylpropene"
+takeaway = "More alkyl groups on the C=C, more stable alkene: 2-methylpropene is 3.6 kcal/mol below 1-butene, and trans-2-butene 0.7 below cis (ΔG)."
 answer = """
-The order the book gives holds. Taking 1-butene as zero, cis-2-butene is −1.3 kcal/mol, trans-2-butene −2.1 and 2-methylpropene −3.4. One substituent is less stable than two, and trans is lower than cis by 0.8 kcal/mol, close to the book’s 0.9 (from heats of hydrogenation) and 0.66 (from the equilibrium). That gap is under 2 kcal/mol, so this level can call it “about equal” but still gets the order right.
+2-Methylpropene is the most stable of the four, then trans-2-butene, cis-2-butene and 1-butene. Taking 1-butene as zero, ΔG is −1.5 kcal/mol for cis-2-butene, −2.2 for trans-2-butene and −3.6 for 2-methylpropene; ΔE is within 0.2 of each.
 
-2-Methylpropene comes out the most stable of the four. Table 7.2’s heat of hydrogenation for a 1,1-disubstituted alkene (−28.2 kcal/mol) is more negative than trans-2-butene’s (−27.4), which would suggest the opposite. But a heat of hydrogenation compares alkenes fairly only when they give the same alkane. The 2-butenes and 1-butene all give butane, but 2-methylpropene gives isobutane, which is itself lower in energy than butane. Comparing the isomers directly, as here, avoids that problem, and measured heats of formation agree that 2-methylpropene is the lowest of the four.
+All three disubstituted alkenes lie below monosubstituted 1-butene, as Table 7.2 says. Trans-2-butene is 0.7 kcal/mol below cis, close to the book’s 0.66 kcal/mol from the cis–trans equilibrium; Section 7.6 puts that down to steric strain between the two methyl groups on the same side. A gap this small is “about equal” at this level, so the close agreement is partly luck, though the order is right.
 
-These are gas-phase electronic energies of single structures. Differences of 1–2 kcal/mol between the 2-butenes and 1-butene are at the edge of what g-xTB resolves; the 3.4 kcal/mol for 2-methylpropene is clearer.
+Table 7.2 would seem to rank 2-methylpropene below trans-2-butene in stability: its heat of hydrogenation, −28.2 kcal/mol, is more negative than −27.4. But heats of hydrogenation compare alkenes fairly only when they give the same alkane. The 2-butenes give butane, while 2-methylpropene gives isobutane, which is itself lower in energy. Comparing the four isomers directly avoids that problem, and measured gas-phase heats of formation also put 2-methylpropene lowest.
 """
-book = "Section 7.6 ranks alkenes by heats of hydrogenation (Table 7.2): stability rises with substitution on the C=C, and a trans alkene is more stable than its cis isomer by about 1 kcal/mol, from hyperconjugation (Figure 7.7) and stronger sp²–sp³ bonds."
+book = "Section 7.6 ranks alkenes by heats of hydrogenation (Table 7.2): stability rises with substitution on the C=C, explained by hyperconjugation (Figure 7.7) and stronger sp²–sp³ bonds, and a trans alkene is more stable than its cis isomer (0.66 kcal/mol from the equilibrium) because of steric strain between the cis substituents."
+limits = "Each alkene is its single lowest structure found in the gas phase; 1-butene’s other conformers are not counted."
 solvent = "gas"
 
+[check]
+question = "Which is more stable, 2-methyl-1-butene or 2-methyl-2-butene, and can Table 7.2’s heats of hydrogenation compare them fairly?"
+answer = "2-Methyl-2-butene, whose C=C carries three alkyl groups against two. Here the heats of hydrogenation do compare them fairly, because both give the same alkane, 2-methylbutane."
+
 [molecules]
-butene_1 = "C=CCC"
-cis_2 = "C/C=C\\C"
-trans_2 = "C/C=C/C"
-methylpropene = "C=C(C)C"
+butene_1 = { smiles = "C=CCC", label = "1-butene" }
+cis_2 = { smiles = "C/C=C\\C", label = "cis-2-butene" }
+trans_2 = { smiles = "C/C=C/C", label = "trans-2-butene" }
+methylpropene = { smiles = "C=C(C)C", label = "2-methylpropene" }
 
 [[paths]]
 name = "1-butene"

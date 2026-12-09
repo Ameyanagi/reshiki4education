@@ -1,0 +1,140 @@
+{
+ "title": "Longer conjugation, smaller HOMO–LUMO gap",
+ "chapter": 14,
+ "section": "14.8",
+ "section_title": "Interpreting Ultraviolet Spectra: The Effect of Conjugation",
+ "openstax": "14-8-interpreting-ultraviolet-spectra-the-effect-of-conjugation",
+ "order": 1,
+ "schemes": [],
+ "question": "Butadiene absorbs at 217 nm, hexatriene at 258 nm and octatetraene at 290 nm. How does the gap between HOMO and LUMO change as the conjugated chain grows from ethylene to octatetraene?",
+ "predict": "Which has the smallest HOMO–LUMO gap?",
+ "winner": "octatetraene",
+ "takeaway": "Each added C=C narrows the HOMO–LUMO gap, by 2.5, then 1.3, then 0.8 eV: the HOMO rises and the LUMO falls.",
+ "answer": "The gap shrinks as the chain grows, as Section 14.8 says. Ethylene’s HOMO–LUMO gap is 12.4 eV, butadiene’s 9.9, hexatriene’s 8.6 and octatetraene’s 7.7. Each added C=C both raises the HOMO (−10.5, −9.6, −9.0, −8.6 eV) and lowers the LUMO (+1.9, +0.3, −0.4, −0.9 eV).\n\nThe narrowing slows down: 2.5 eV from ethylene to butadiene, then 1.3 and 0.8. The book’s absorptions do the same. As photon energies, 217, 258 and 290 nm are 5.7, 4.8 and 4.3 eV, steps of 0.9 and 0.5, in about the same proportion as the calculated 1.3 and 0.8.\n\nThe sizes do not match, and are not expected to. A HOMO–LUMO gap is a difference of orbital energies, not the energy of the excited state; these gaps run 3.5–4.2 eV above the photon energies. Read the trend, not the size. Both frontier orbitals spread over the whole chain, as Figure 14.3 shows for butadiene: in octatetraene the HOMO and the LUMO each have weight on all eight carbons.\n",
+ "book": "Section 14.8 says the wavelength of the π → π* absorption is set by the HOMO–LUMO gap, which shrinks as conjugation grows: 1,3-butadiene 217 nm, 1,3,5-hexatriene 258 nm, 1,3,5,7-octatetraene 290 nm (Table 14.2).",
+ "limits": "Orbital energies of single gas-phase molecules, each planar, all-trans and s-trans; no excited state is calculated.",
+ "solvent": "gas",
+ "zero": "each",
+ "energies": false,
+ "check": {
+  "question": "β-Carotene has 11 conjugated C=C bonds and absorbs at 455 nm. How does that fit the trend?",
+  "answer": "Each added C=C narrows the gap a little less than the one before, but the gap keeps shrinking. With 11 conjugated double bonds it is small enough that the absorption moves from the UV into the visible, which is why β-carotene is orange (Section 14.9)."
+ },
+ "orbitals": [
+  {
+   "molecule": "ethylene",
+   "orbital": "LUMO",
+   "caption": "Ethylene’s π* LUMO at +1.9 eV, 12.4 eV above its π HOMO"
+  },
+  {
+   "molecule": "butadiene",
+   "orbital": "HOMO",
+   "caption": "Butadiene’s HOMO (ψ₂) at −9.6 eV: 32 % on each end carbon, 18 % on each inner one"
+  },
+  {
+   "molecule": "butadiene",
+   "orbital": "LUMO",
+   "caption": "Butadiene’s LUMO (ψ₃*) at +0.3 eV: a gap of 9.9 eV"
+  },
+  {
+   "molecule": "octatetraene",
+   "orbital": "HOMO",
+   "caption": "Octatetraene’s HOMO at −8.6 eV, with weight on all eight carbons"
+  },
+  {
+   "molecule": "octatetraene",
+   "orbital": "LUMO",
+   "caption": "Octatetraene’s LUMO at −0.9 eV: a gap of 7.7 eV"
+  }
+ ],
+ "id": "uv-conjugation-homo-lumo",
+ "level": "g-xTB, gas phase",
+ "molecules": {
+  "ethylene": "baeb1d1ab825-gas",
+  "butadiene": "139765536cd3-gas",
+  "hexatriene": "313da780ef96-gas",
+  "octatetraene": "fa685cd4729b-gas"
+ },
+ "labels": {
+  "ethylene": "ethylene",
+  "butadiene": "butadiene",
+  "hexatriene": "hexatriene",
+  "octatetraene": "octatetraene"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "ethylene",
+   "note": "one C=C",
+   "levels": [
+    {
+     "label": "ethylene",
+     "molecules": [
+      "ethylene"
+     ],
+     "keys": [
+      "baeb1d1ab825-gas"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    }
+   ],
+   "profile": null
+  },
+  {
+   "name": "butadiene",
+   "note": "two conjugated C=C",
+   "levels": [
+    {
+     "label": "1,3-butadiene",
+     "molecules": [
+      "butadiene"
+     ],
+     "keys": [
+      "139765536cd3-gas"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    }
+   ],
+   "profile": null
+  },
+  {
+   "name": "hexatriene",
+   "note": "three conjugated C=C",
+   "levels": [
+    {
+     "label": "(E)-1,3,5-hexatriene",
+     "molecules": [
+      "hexatriene"
+     ],
+     "keys": [
+      "313da780ef96-gas"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    }
+   ],
+   "profile": null
+  },
+  {
+   "name": "octatetraene",
+   "note": "four conjugated C=C",
+   "levels": [
+    {
+     "label": "(3E,5E)-1,3,5,7-octatetraene",
+     "molecules": [
+      "octatetraene"
+     ],
+     "keys": [
+      "fa685cd4729b-gas"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    }
+   ],
+   "profile": null
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

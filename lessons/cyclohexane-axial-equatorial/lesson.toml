@@ -1,0 +1,49 @@
+title = "Axial or equatorial: what a substituent pays"
+chapter = 4
+section = "4.7"
+section_title = "Conformations of Monosubstituted Cyclohexanes"
+openstax = "4-7-conformations-of-monosubstituted-cyclohexanes"
+order = 1
+schemes = []
+question = "Methylcyclohexane prefers its methyl group equatorial, and Table 4.1 makes an axial tert-butyl group far more costly. How much does each group pay to sit axial?"
+predict = "Which group pays more to sit axial?"
+winner = "tert-butyl"
+takeaway = "Decided by 1,3-diaxial crowding: an axial methyl costs 1.8 kcal/mol and an axial tert-butyl 5.8 (ΔG), close to the book’s 1.8 and 5.4."
+answer = """
+An axial methyl costs 1.8 kcal/mol in ΔG (1.5 in ΔE), the same as the book’s 1.8. An axial tert-butyl costs 5.8 (4.9 in ΔE), against 2 × 2.7 = 5.4 from Table 4.1.
+
+A SMILES cannot say axial or equatorial, and methylcyclohexane would simply relax to its lower chair. So each comparison uses a pair of cis–trans isomers whose ring cannot flip to escape. For methyl, a tert-butyl group at C4 holds the chair with itself equatorial, as in Worked Example 4.3: the trans isomer then has the methyl equatorial and the cis isomer has it axial. For tert-butyl, cis-1,3-di-tert-butylcyclohexane has both groups equatorial, while the trans isomer must put one axial, facing only axial H atoms, as in tert-butylcyclohexane. Each optimized structure was checked to be the intended chair.
+
+The axial methyl hardly changes the chair. The axial tert-butyl does: the ring flattens (torsion angles down to 48°, against 57° in a normal chair), and the group leans 23° off the axis. A twist-boat of the same isomer, optimized separately, lies only 0.1 kcal/mol higher in ΔE, so an axial tert-butyl is costly enough to make the twist-boat competitive.
+"""
+book = "Section 4.7 puts equatorial methylcyclohexane 1.8 kcal/mol below the axial chair, from two 1,3-diaxial interactions like gauche butane (0.9 kcal/mol each); Table 4.1 gives 2.7 kcal/mol per interaction for tert-butyl, 5.4 in all, and Worked Example 4.3 uses a tert-butyl group to settle which chair a ring adopts."
+limits = "Each comparison is a pair of ring-locked isomers, not the two chairs of methylcyclohexane or tert-butylcyclohexane themselves; the extra equatorial tert-butyl group is taken to cancel between them. Each isomer is its single lowest structure found, in the gas phase; the twist-boat’s ΔG was not calculated."
+solvent = "gas"
+zero = "each"
+conformers = 10
+
+[check]
+question = "Table 4.1 gives 1.1 kcal/mol per 1,3-diaxial interaction for an isopropyl group. Roughly what fraction of isopropylcyclohexane molecules have it axial at room temperature?"
+answer = "Two interactions make about 2.2 kcal/mol, so K ≈ e^(2.2/0.59) ≈ 40 in favour of equatorial: only about 2 % of the molecules have the isopropyl group axial (Figure 4.13)."
+
+[molecules]
+me_eq = { smiles = "C[C@H]1CC[C@@H](CC1)C(C)(C)C", label = "methyl equatorial" }
+me_ax = { smiles = "C[C@H]1CC[C@H](CC1)C(C)(C)C", label = "methyl axial" }
+tbu_eq = { smiles = "CC(C)(C)[C@H]1CCC[C@H](C1)C(C)(C)C", label = "both tert-butyl equatorial" }
+tbu_ax = { smiles = "CC(C)(C)[C@H]1CCC[C@@H](C1)C(C)(C)C", label = "one tert-butyl axial" }
+
+[[paths]]
+name = "methyl"
+note = "4-tert-butyl-1-methylcyclohexane: the tert-butyl group holds the chair; trans puts the methyl equatorial, cis puts it axial"
+levels = [
+  { label = "trans: methyl equatorial", molecules = ["me_eq"] },
+  { label = "cis: methyl axial", molecules = ["me_ax"] },
+]
+
+[[paths]]
+name = "tert-butyl"
+note = "1,3-di-tert-butylcyclohexane: cis has both groups equatorial, trans must put one axial"
+levels = [
+  { label = "cis: both equatorial", molecules = ["tbu_eq"] },
+  { label = "trans: one axial", molecules = ["tbu_ax"] },
+]

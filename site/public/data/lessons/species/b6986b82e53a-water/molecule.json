@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "phenylmethylium"
+ "name": "phenylmethylium",
+ "gibbs_correction_hartree": 0.08940186045612109,
+ "imaginary": 0,
+ "lowest_cm1": 137.8
 }

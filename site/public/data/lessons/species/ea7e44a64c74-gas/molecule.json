@@ -1,0 +1,29 @@
+{
+ "smiles": "[H][H]",
+ "input_smiles": "[H][H]",
+ "fragment": false,
+ "formula": "H2",
+ "charge": 0,
+ "atoms": 2,
+ "level": "g-xTB, gas phase",
+ "tried": 6,
+ "gibbs_correction_hartree": -0.0024966477317101,
+ "imaginary": 0,
+ "lowest_cm1": 3935.7,
+ "energy_hartree": -1.1630831217226778,
+ "dipole_debye": 0.0,
+ "homo_ev": -10.8926,
+ "lumo_ev": 8.8286,
+ "gap_ev": 19.72,
+ "view": [
+  0.047093,
+  -0.028338,
+  0.684138,
+  0.727278
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": null
+}

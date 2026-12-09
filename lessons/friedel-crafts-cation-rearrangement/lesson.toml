@@ -5,40 +5,51 @@ section_title = "Alkylation and Acylation of Aromatic Rings: The Friedel–Craft
 openstax = "16-3-alkylation-and-acylation-of-aromatic-rings-the-friedel-crafts-reaction"
 order = 1
 schemes = ["we16-1-friedel-crafts-rearrangement"]
-question = "AlCl₃ pulls Cl⁻ off 2-chloro-3-methylbutane to give a secondary carbocation, but benzene ends up carrying the rearranged tert-pentyl group. How much lower is the tertiary cation that a hydride shift gives?"
-answer = """
-The rearranged cation is much more stable. Taking 2-chloro-3-methylbutane + benzene as zero, the secondary cation + Cl⁻ lies at 37.0 kcal/mol and the tertiary cation that a hydride shift gives at 26.9, 10.1 kcal/mol lower. A shift of H⁻ from C3 to C2 turns a secondary carbocation into a tertiary one, exactly the driving force of Section 7.11.
-
-The products are not the reason. (3-Methylbutan-2-yl)benzene, from the unrearranged cation, lies at −9.7 kcal/mol, and (2-methylbutan-2-yl)benzene, the observed product, at −8.4; the two are about equal, the observed one even slightly higher. As with Markovnikov’s rule, the product is decided by the cation, not by product stability.
-
-Two cautions. The secondary cation is still a minimum here, so g-xTB in water puts a small barrier on the hydride shift; in the real reaction the shift is fast compared with attack on benzene. And AlCl₃ could not be included, because the pipeline cannot yet check bonds to aluminium; the cations are formed here by losing Cl⁻ into water, not by giving it to AlCl₃. The comparison between the two cations, which share the same counter-ion, does not depend on that choice.
-"""
+question = "AlCl₃ pulls Cl⁻ off 2-chloro-3-methylbutane to give a secondary carbocation, yet benzene ends up carrying the rearranged tert-pentyl group (Worked Example 16.1). How much more stable is the tertiary cation that a hydride shift gives, and is the rearranged product more stable too?"
 book = "Section 16.3 (Worked Example 16.1) says the secondary carbocation from 2-chloro-3-methylbutane rearranges by a hydride shift to the more stable tertiary cation before it alkylates the ring (Section 7.11)."
+stages = ["R–Cl + AlCl₃", "2° cation", "3° cation", "product + HCl"]
+takeaway = "Decided by the cation: the tertiary cation is 10.2 kcal/mol below the secondary one, while the two products are within 1.6."
+predict = "Which way does the cation go before it reaches the ring?"
+winner = "hydride shift"
+limits = "AlCl₃ is a free monomer here and every ion is separate in a water continuum; the real reaction runs with AlCl₃ in benzene, where ions pair. The σ complex between cation and product is not calculated."
+answer = """
+The tertiary cation is 10.2 kcal/mol (ΔG) more stable. Taking 2-chloro-3-methylbutane + AlCl₃ + benzene as zero, the secondary cation + AlCl₄⁻ lies at −22.2 kcal/mol and the tertiary one at −32.4. The products are about equal: unrearranged (3-methylbutan-2-yl)benzene at −10.6 and the observed (2-methylbutan-2-yl)benzene at −9.0, the observed one even 1.6 higher.
+
+So the product follows the cation, not product stability, as in Section 7.11. A hydride moving from C3 to C2 turns a secondary carbocation into a tertiary one, and the tertiary carbon is what bonds to the ring. The calculation gives the cation energies, not the rate of the shift; the book’s argument is that the shift happens before the cation meets benzene.
+
+One feature of the figure comes from the model. AlCl₃ is calculated as a free monomer in water, where it binds Cl⁻ very strongly, so both cations + AlCl₄⁻ lie below the start and even below the products. Read the gap between the two cations and the gap between the two products; their heights against each other depend on how AlCl₃ is modelled.
+"""
+
+[check]
+question = "Benzene with 1-chlorobutane and AlCl₃ gives mostly sec-butylbenzene (§16.3). Which cation does that point to?"
+answer = "The secondary butyl cation, formed when a hydride moves from C2 to C1 of the primary one. The book reports about 2 : 1 rearranged to unrearranged product at 0 °C, so the shift does not always win completely."
 
 [molecules]
-RCl = "CC(C)C(C)Cl"
-chloride = "[Cl-]"
-benzene = "c1ccccc1"
-HCl = "Cl"
-cation_2 = "CC(C)[CH+]C"
-cation_3 = "CC[C+](C)C"
-product_2 = "CC(C)C(C)c1ccccc1"
-product_3 = "CCC(C)(C)c1ccccc1"
+RCl = { smiles = "CC(C)C(C)Cl", label = "2-chloro-3-methylbutane" }
+AlCl3 = { smiles = "Cl[Al](Cl)Cl", label = "AlCl₃" }
+AlCl4 = { smiles = "Cl[Al-](Cl)(Cl)Cl", label = "AlCl₄⁻" }
+benzene = { smiles = "c1ccccc1", label = "benzene" }
+HCl = { smiles = "Cl", label = "HCl" }
+cation_2 = { smiles = "CC(C)[CH+]C", label = "2° cation" }
+cation_3 = { smiles = "CC[C+](C)C", label = "3° cation" }
+product_2 = { smiles = "CC(C)C(C)c1ccccc1", label = "unrearranged product" }
+product_3 = { smiles = "CCC(C)(C)c1ccccc1", label = "rearranged product" }
 
 [[paths]]
 name = "no shift"
-note = "The secondary cation alkylates the ring as it forms"
+note = "The secondary cation alkylates the ring"
 levels = [
-  { label = "R–Cl + benzene", molecules = ["RCl", "benzene"] },
-  { label = "2° cation + Cl⁻ + benzene", molecules = ["cation_2", "chloride", "benzene"] },
-  { label = "(3-methylbutan-2-yl)benzene + HCl", molecules = ["product_2", "HCl"] },
+  { label = "R–Cl + AlCl₃ + benzene", molecules = ["RCl", "AlCl3", "benzene"] },
+  { label = "2° cation + AlCl₄⁻ + benzene", molecules = ["cation_2", "AlCl4", "benzene"] },
+  { label = "(3-methylbutan-2-yl)benzene + HCl + AlCl₃", molecules = ["product_2", "HCl", "AlCl3"] },
 ]
 
 [[paths]]
 name = "hydride shift"
 note = "H⁻ moves from C3 to C2: a tertiary cation"
 levels = [
-  { label = "R–Cl + benzene", molecules = ["RCl", "benzene"] },
-  { label = "3° cation + Cl⁻ + benzene", molecules = ["cation_3", "chloride", "benzene"] },
-  { label = "(2-methylbutan-2-yl)benzene + HCl", molecules = ["product_3", "HCl"] },
+  { label = "R–Cl + AlCl₃ + benzene", molecules = ["RCl", "AlCl3", "benzene"] },
+  { label = "2° cation + AlCl₄⁻ + benzene", molecules = ["cation_2", "AlCl4", "benzene"] },
+  { label = "3° cation + AlCl₄⁻ + benzene", molecules = ["cation_3", "AlCl4", "benzene"] },
+  { label = "(2-methylbutan-2-yl)benzene + HCl + AlCl₃", molecules = ["product_3", "HCl", "AlCl3"] },
 ]

@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "(2S)-2-methylcyclohexan-1-one"
+ "name": "(2S)-2-methylcyclohexan-1-one",
+ "gibbs_correction_hartree": 0.15130183155338273,
+ "imaginary": 0,
+ "lowest_cm1": 85.2
 }

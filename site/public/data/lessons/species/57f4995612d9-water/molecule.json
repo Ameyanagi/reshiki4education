@@ -1,0 +1,29 @@
+{
+ "smiles": "COc1ccc([O-])cc1",
+ "input_smiles": "COc1ccc([O-])cc1",
+ "fragment": false,
+ "formula": "C7H7O2-",
+ "charge": -1,
+ "atoms": 16,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.09205659551923873,
+ "imaginary": 0,
+ "lowest_cm1": 55.3,
+ "energy_hartree": -421.5305910065971,
+ "dipole_debye": null,
+ "homo_ev": -2.9916,
+ "lumo_ev": 5.5976,
+ "gap_ev": 8.59,
+ "view": [
+  0.056518,
+  0.053417,
+  0.77839,
+  -0.622945
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "4-methoxyphenoxide"
+}

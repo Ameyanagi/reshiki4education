@@ -1,0 +1,74 @@
+title = "Acetals: why ethylene glycol works better"
+chapter = 19
+section = "19.10"
+section_title = "Nucleophilic Addition of Alcohols: Acetal Formation"
+openstax = "19-10-nucleophilic-addition-of-alcohols-acetal-formation"
+order = 1
+schemes = ["we-19-2-2-pentanone-propanediol-acetal"]
+question = "A ketone can be protected with 2 equivalents of methanol or with 1 equivalent of ethylene glycol. How do the two compare, step by step, from ketone to hemiacetal to acetal?"
+takeaway = "Decided by entropy: for acetone the glycol acetal is 6.5 kcal/mol better in ΔG, though 4.1 worse in ΔE, because closing the ring releases water without using up another molecule."
+predict = "From acetone, which gives the more favorable acetal?"
+winner = "acetone, glycol"
+limits = "Water is the solvent (55.5 M) and the alcohols are solutes at 1 M; the acid catalyst is left out. The real reactions run in the alcohol or with water removed, so only the comparisons carry over."
+answer = """
+Ethylene glycol wins, but only in free energy. For acetone, the dimethyl acetal + H₂O lies at ΔG +10.3 kcal/mol from acetone + 2 CH₃OH, while the cyclic acetal + H₂O from glycol lies at +3.8: 6.5 kcal/mol better. For acetaldehyde the gap is 5.0 (+6.3 against +1.3). In ΔE it is the other way round: the methanol acetals are 4–5 kcal/mol lower.
+
+The difference is molecule counting. Both hemiacetals cost about the same (+8.9 and +9.0 for acetone), because each joins two molecules into one. The second step differs. With methanol, another molecule of alcohol joins and water leaves: two molecules in, two out. With glycol, the second OH is already attached, so the hemiacetal closes the ring on its own and releases water: one molecule in, two out. ΔG counts the entropy of that freed molecule; ΔE does not.
+
+All four acetals are uphill because this is water: water is the solvent (55.5 M) and the alcohols are at 1 M. That is the equilibrium Section 19.10 uses to remove an acetal with aqueous acid; forming one needs the water taken away. The same model puts carbonyl hydrates about 4 kcal/mol too high (Section 19.5 lesson), so read these values as comparisons. The aldehyde is 2.5–4.5 kcal/mol more favorable than the ketone at every stage, as in hydration.
+"""
+book = "Section 19.10 says acetal formation runs through a hemiacetal and an oxonium ion, that every step is reversible, so water must be removed to make an acetal and aqueous acid removes it again, and that 1 equivalent of ethylene glycol is often used in place of 2 equivalents of methanol to make a cyclic acetal (Worked Example 19.2)."
+zero = "each"
+conformers = 6
+stages = ["carbonyl + alcohol", "hemiacetal", "acetal + H₂O"]
+
+[check]
+question = "Glucose exists mainly as a cyclic hemiacetal, yet acetaldehyde + methanol gives little hemiacetal. Why the difference?"
+answer = "Glucose’s OH and C=O are in the same molecule, so closing the ring joins nothing: one molecule in, one out. Acetaldehyde + methanol joins two molecules into one, which costs entropy; here ΔG is 13.5 kcal/mol above ΔE for that step."
+
+[molecules]
+water = { smiles = "O", label = "water" }
+methanol = { smiles = "CO", label = "methanol" }
+glycol = { smiles = "OCCO", label = "ethylene glycol" }
+acetone = { smiles = "CC(C)=O", label = "acetone" }
+acetone_hemi_Me = { smiles = "CC(C)(O)OC", label = "hemiacetal (MeOH)" }
+acetone_acetal_Me = { smiles = "CC(C)(OC)OC", label = "2,2-dimethoxypropane" }
+acetone_hemi_gly = { smiles = "CC(C)(O)OCCO", label = "hemiacetal (glycol)" }
+acetone_dioxolane = { smiles = "CC1(C)OCCO1", label = "cyclic acetal" }
+acetaldehyde = { smiles = "CC=O", label = "acetaldehyde" }
+ald_hemi_Me = { smiles = "CC(O)OC", label = "hemiacetal (MeOH)" }
+ald_acetal_Me = { smiles = "CC(OC)OC", label = "1,1-dimethoxyethane" }
+ald_hemi_gly = { smiles = "CC(O)OCCO", label = "hemiacetal (glycol)" }
+ald_dioxolane = { smiles = "CC1OCCO1", label = "cyclic acetal" }
+
+[[paths]]
+name = "acetone, 2 MeOH"
+levels = [
+  { label = "acetone + 2 CH₃OH", molecules = ["acetone", "methanol", "methanol"] },
+  { label = "hemiacetal + CH₃OH", molecules = ["acetone_hemi_Me", "methanol"] },
+  { label = "dimethyl acetal + H₂O", molecules = ["acetone_acetal_Me", "water"] },
+]
+
+[[paths]]
+name = "acetone, glycol"
+levels = [
+  { label = "acetone + glycol", molecules = ["acetone", "glycol"] },
+  { label = "hemiacetal", molecules = ["acetone_hemi_gly"] },
+  { label = "cyclic acetal + H₂O", molecules = ["acetone_dioxolane", "water"] },
+]
+
+[[paths]]
+name = "CH₃CHO, 2 MeOH"
+levels = [
+  { label = "CH₃CHO + 2 CH₃OH", molecules = ["acetaldehyde", "methanol", "methanol"] },
+  { label = "hemiacetal + CH₃OH", molecules = ["ald_hemi_Me", "methanol"] },
+  { label = "dimethyl acetal + H₂O", molecules = ["ald_acetal_Me", "water"] },
+]
+
+[[paths]]
+name = "CH₃CHO, glycol"
+levels = [
+  { label = "CH₃CHO + glycol", molecules = ["acetaldehyde", "glycol"] },
+  { label = "hemiacetal", molecules = ["ald_hemi_gly"] },
+  { label = "cyclic acetal + H₂O", molecules = ["ald_dioxolane", "water"] },
+]

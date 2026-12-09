@@ -10,9 +10,15 @@
   "9-6-hydroboration-phenylacetylene"
  ],
  "question": "Hydrating an alkyne gives an enol, but the product isolated is a ketone or an aldehyde. How much lower is the carbonyl form than the enol it comes from?",
- "answer": "All three enols are downhill to the carbonyl, as the book says. (E)-4-Octen-4-ol → 4-octanone releases 11.0 kcal/mol, and 1-phenylethenol → acetophenone 11.9. In both, a C=C and an O–H become a C=O and a C–H, and the C=O bond is the much stronger one.\n\nThe aldehyde path is different: (E)-2-phenylethenol → phenylacetaldehyde releases only 3.0 kcal/mol. In that enol the C=C is conjugated with the benzene ring, and in the aldehyde that conjugation is lost, because the CH₂ separates the ring from the C=O. For acetophenone the ring is conjugated in both forms, so the difference stays large.\n\nSo the equilibrium lies on the carbonyl side in every case, though by different amounts. These are electronic energies in water (ALPB), not free energies, but tautomers have nearly the same entropy, so the comparison carries over well.\n",
+ "takeaway": "Decided by the bonds: C=O + C–H lies about 10 kcal/mol below C=C + O–H, unless the enol’s C=C is conjugated with a ring that the carbonyl form loses.",
+ "answer": "All three enols lie above their carbonyl forms, as the book says. (E)-4-Octen-4-ol → 4-octanone is downhill by ΔG −10.4 kcal/mol, and 1-phenylethenol → acetophenone by −11.4. In both, a C=C and an O–H become a C=O and a C–H.\n\nThe aldehyde path is different: (E)-2-phenylethenol → phenylacetaldehyde is downhill by only −2.9. In that enol the C=C is conjugated with the benzene ring; in the aldehyde the CH₂ separates the ring from the C=O, so that conjugation is lost. In the acetophenone path the ring is conjugated with the C=C of the enol and with the C=O of the ketone, so nothing is lost and the gap stays large.\n\nFree and electronic energies agree here to within 0.6 kcal/mol, as expected for a reaction that keeps the number of molecules. Even 2.9 kcal/mol puts the equilibrium on the aldehyde side, roughly 100 : 1, but it is the gap the method’s errors could change most.\n",
  "book": "Section 9.4 says the enol from Hg²⁺ hydration or hydroboration–oxidation rearranges at once by keto–enol tautomerism, and that the equilibrium lies on the carbonyl side (Section 22.1).",
+ "limits": "Each tautomer is one molecule in a water continuum; the acid or base that catalyses the tautomerism is not included, and only the lowest conformer found of each is used.",
  "zero": "each",
+ "check": {
+  "question": "2,4-Pentanedione exists mostly as its enol. What does that enol have that the enol of 4-octanone lacks?",
+  "answer": "Its C=C is conjugated with the remaining C=O, and its O–H forms a hydrogen bond to that C=O in a six-membered ring. Both lower the enol, much as the ring conjugation narrows the phenylacetaldehyde gap here, and enough to tip the balance."
+ },
  "id": "enol-keto-tautomers",
  "level": "g-xTB, water (ALPB)",
  "molecules": {
@@ -22,6 +28,14 @@
   "phenylacetaldehyde": "cc84234a9370-water",
   "styrenol_1": "5641e85ff496-water",
   "acetophenone": "7c5909777124-water"
+ },
+ "labels": {
+  "octenol": "(E)-4-octen-4-ol",
+  "octanone": "4-octanone",
+  "styrenol_2": "(E)-2-phenylethenol",
+  "phenylacetaldehyde": "phenylacetaldehyde",
+  "styrenol_1": "1-phenylethenol",
+  "acetophenone": "acetophenone"
  },
  "failed": [],
  "paths": [
@@ -37,7 +51,8 @@
      "keys": [
       "d571bca1e289-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "4-octanone",
@@ -47,7 +62,8 @@
      "keys": [
       "88d0f0204f07-water"
      ],
-     "kcal": -11.0
+     "kcal": -11.0,
+     "g": -10.4
     }
    ],
    "profile": "profile-1"
@@ -64,7 +80,8 @@
      "keys": [
       "b0342839a320-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "phenylacetaldehyde",
@@ -74,7 +91,8 @@
      "keys": [
       "cc84234a9370-water"
      ],
-     "kcal": -3.0
+     "kcal": -3.0,
+     "g": -2.9
     }
    ],
    "profile": "profile-2"
@@ -91,7 +109,8 @@
      "keys": [
       "5641e85ff496-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "acetophenone",
@@ -101,7 +120,8 @@
      "keys": [
       "7c5909777124-water"
      ],
-     "kcal": -11.9
+     "kcal": -11.9,
+     "g": -11.4
     }
    ],
    "profile": "profile-3"

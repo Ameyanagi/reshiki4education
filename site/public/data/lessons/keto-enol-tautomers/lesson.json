@@ -9,9 +9,17 @@
   "22-20-butenol-tautomerization"
  ],
  "question": "Acetone is almost entirely keto, but 2,4-pentanedione is about 76 % enol. How much does each enol cost or gain, and what does the internal hydrogen bond contribute?",
- "answer": "Simple ketones are almost entirely keto, as Section 22.1 says. Acetone’s enol lies 9.2 kcal/mol above the ketone, and 2-butanone’s (the enol of Problem 22-20) 9.8 kcal/mol above. That is the right size: the book’s 0.0001 % enol for cyclohexanone corresponds to about 8 kcal/mol.\n\n2,4-Pentanedione is different. Its Z enol, with the O–H hydrogen-bonded to the other C=O (O···O 2.58 Å), is 3.0 kcal/mol below the diketone. The E enol, which is just as conjugated but cannot form that hydrogen bond, is 5.1 kcal/mol above. So the internal hydrogen bond is worth about 8 kcal/mol here, and conjugation alone is not enough to make the enol win.\n\nThe book’s 76 % enol is for 2,4-pentanedione on its own. In water the keto form is the larger part, because water hydrogen-bonds to both C=O groups of the diketone and competes with the internal hydrogen bond. A continuum model of water cannot form those hydrogen bonds, so the −3.0 kcal/mol here is closer to the neat liquid or a nonpolar solvent than to an aqueous solution.\n",
+ "takeaway": "Decided by the internal hydrogen bond: 2,4-pentanedione’s hydrogen-bonded enol is 3.8 kcal/mol below the diketone; the enol without it is 4.0 above.",
+ "predict": "Which of these is mostly enol?",
+ "winner": "pentanedione",
+ "answer": "Simple ketones are almost entirely keto. Acetone’s enol lies 9.4 kcal/mol (ΔG) above the ketone, and (Z)-but-2-en-2-ol, the enol of 2-butanone in Problem 22-20, 9.5 above. The book’s 0.0001 % enol for cyclohexanone corresponds to about 8 kcal/mol, so the size is right.\n\n2,4-Pentanedione is different. Its Z enol, with the O–H hydrogen-bonded to the other C=O (O···O 2.58 Å), is 3.8 kcal/mol below the diketone. The E enol, just as conjugated but unable to form that hydrogen bond, is 4.0 above. The two enols differ by 7.8 kcal/mol. Most of that is the internal hydrogen bond, though their shapes and solvation differ too. Conjugation alone does not make the enol win.\n\nThe disagreement is with water. The book’s 76 % is close to the value for the pure liquid; in water, 2,4-pentanedione is mostly keto, because water hydrogen-bonds to both C=O groups and competes with the internal hydrogen bond. A continuum model of water cannot form those hydrogen bonds, so its −3.8 kcal/mol is closer to a nonpolar solvent than to an aqueous solution.\n",
  "book": "Section 22.1 says most monocarbonyl compounds are almost entirely keto (cyclohexanone has about 0.0001 % enol) and that an enol can predominate only when stabilized by conjugation or an internal hydrogen bond, as in 2,4-pentanedione (76 % enol).",
+ "limits": "Continuum water: no water molecule hydrogen-bonds to the diketone’s C=O groups, which is why the calculation favors the enol where real water favors the keto form.",
  "zero": "each",
+ "check": {
+  "question": "Which is more enolized at equilibrium, 2,4-pentanedione or 2,5-hexanedione? Why?",
+  "answer": "2,4-Pentanedione. Its enol is conjugated with the second C=O and closes a six-membered ring through an internal hydrogen bond. In 2,5-hexanedione the carbonyls are separated by two CH₂ groups, so its enol has neither, and it is almost entirely keto, like acetone."
+ },
  "id": "keto-enol-tautomers",
  "level": "g-xTB, water (ALPB)",
  "molecules": {
@@ -22,6 +30,15 @@
   "pentanedione": "f992fc62b91b-water",
   "enol_Hbond": "cca614a0e436-water",
   "enol_open": "d4bc5d781de9-water"
+ },
+ "labels": {
+  "acetone": "acetone",
+  "acetone_enol": "acetone enol",
+  "butanone": "2-butanone",
+  "butanone_enol": "(Z)-but-2-en-2-ol",
+  "pentanedione": "2,4-pentanedione",
+  "enol_Hbond": "H-bonded enol",
+  "enol_open": "E enol"
  },
  "failed": [],
  "paths": [
@@ -36,7 +53,8 @@
      "keys": [
       "de84a3a5e7d8-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "propen-2-ol",
@@ -46,7 +64,8 @@
      "keys": [
       "2131ca7b785f-water"
      ],
-     "kcal": 9.2
+     "kcal": 9.2,
+     "g": 9.4
     }
    ],
    "profile": "profile-1"
@@ -63,17 +82,19 @@
      "keys": [
       "a6d7f82acf05-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
-     "label": "(E)-but-2-en-2-ol",
+     "label": "(Z)-but-2-en-2-ol",
      "molecules": [
       "butanone_enol"
      ],
      "keys": [
       "61eb639ee9b8-water"
      ],
-     "kcal": 9.8
+     "kcal": 9.8,
+     "g": 9.5
     }
    ],
    "profile": "profile-2"
@@ -90,7 +111,8 @@
      "keys": [
       "f992fc62b91b-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "H-bonded enol",
@@ -100,7 +122,8 @@
      "keys": [
       "cca614a0e436-water"
      ],
-     "kcal": -3.0
+     "kcal": -3.0,
+     "g": -3.8
     }
    ],
    "profile": "profile-3"
@@ -117,7 +140,8 @@
      "keys": [
       "f992fc62b91b-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "E enol",
@@ -127,7 +151,8 @@
      "keys": [
       "d4bc5d781de9-water"
      ],
-     "kcal": 5.1
+     "kcal": 5.1,
+     "g": 4.0
     }
    ],
    "profile": "profile-4"

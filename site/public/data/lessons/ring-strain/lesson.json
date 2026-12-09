@@ -1,16 +1,25 @@
 {
- "title": "Ring strain: how much does each CH₂ pay?",
+ "title": "Ring strain: how much does each ring hold?",
+ "metric": "kcal",
  "chapter": 4,
  "section": "4.3",
  "section_title": "Stability of Cycloalkanes: Ring Strain",
  "openstax": "4-3-stability-of-cycloalkanes-ring-strain",
  "order": 1,
  "schemes": [],
- "question": "Cyclopropane, cyclobutane, cyclopentane and cyclohexane are all (CH₂)ₙ. Moved from a strain-free open chain into each ring, how much energy does a CH₂ group gain?",
- "answer": "Each path takes n CH₂ groups out of n propanes (a strain-free chain, like the book’s acyclic reference) and closes them into a ring, leaving n ethanes. Its energy is the ring’s strain. Cyclopropane costs 28.2 kcal/mol, cyclobutane 28.5, cyclopentane 9.0 and cyclohexane 1.1, close to the book’s 27.5, 26.4, 6.2 and 0 in Figure 4.4.\n\nPer CH₂ the order is clearer: 9.4 kcal/mol in cyclopropane, 7.1 in cyclobutane, 1.8 in cyclopentane and 0.2 in cyclohexane. Taking two cyclopropanes instead of one cyclohexane (the same six CH₂ groups) costs about 55 kcal/mol. Cyclohexane, with nearly tetrahedral angles and no eclipsed bonds in its chair, is strain-free within the 2 kcal/mol this level can resolve.\n\nThe calculated values run 1 to 3 kcal/mol above the book’s for cyclobutane and cyclopentane. Part of that is method (g-xTB), and part is that these are electronic energies of single structures, while the book’s values come from heats of combustion. The order, and the big step between the small rings and the rest, are the same.\n",
- "book": "Section 4.3 measures strain as the heat of combustion per CH₂ minus that of a strain-free acyclic alkane (Figure 4.4: cyclopropane 27.5, cyclobutane 26.4, cyclopentane 6.2, cyclohexane 0 kcal/mol), and Section 4.4 traces it to angle and torsional strain.",
+ "question": "Cyclopropane, cyclobutane, cyclopentane and cyclohexane are all (CH₂)ₙ. How much strain does each ring hold, compared with the same CH₂ groups in a strain-free open chain, and how much is that per CH₂?",
+ "predict": "Which ring is strain-free?",
+ "winner": "cyclohexane",
+ "takeaway": "Small rings are strained and cyclohexane is not: per CH₂, cyclopropane holds 9.4 kcal/mol, cyclobutane 7.1, cyclopentane 1.8 and cyclohexane 0.2 (ΔE).",
+ "answer": "Each path takes n CH₂ groups out of n propanes, a strain-free chain like the book’s acyclic reference, and closes them into a ring, leaving n ethanes. Its ΔE is the ring’s strain: cyclopropane 28.2 kcal/mol, cyclobutane 28.5, cyclopentane 9.0 and cyclohexane 1.1, against the book’s 27.5, 26.4, 6.2 and 0 in Figure 4.4.\n\nPer CH₂, the book’s order holds clearly: 9.4 kcal/mol in cyclopropane, 7.1 in cyclobutane, 1.8 in cyclopentane and 0.2 in cyclohexane. In total, cyclobutane comes out 0.3 kcal/mol above cyclopropane, while the book has it 1.1 kcal/mol below. Both gaps are well under the 2 kcal/mol this level can resolve, so here the two small rings hold about equal total strain. Cyclohexane, with near-tetrahedral angles and no eclipsed bonds in its chair, is strain-free within that margin.\n\nRead ΔE here, not ΔG. Strain is defined from energies, and the book measures it from heats of combustion. ΔG also counts entropy, and each of these reactions makes one more molecule than it uses, so ΔG comes out 5 to 11 kcal/mol lower than ΔE (17.0, 19.3, 0.6 and −3.8). That difference is not strain.\n\nThe calculated strains of cyclobutane and cyclopentane run 2 to 3 kcal/mol above the book’s. Part of that is g-xTB, and part is that these are single gas-phase structures, while the book’s values are measured heats.\n",
+ "book": "Section 4.3 takes each cycloalkane’s heat of combustion per CH₂, subtracts that of a strain-free acyclic alkane and multiplies by the number of CH₂ groups to get the ring’s total strain (Figure 4.4: cyclopropane 27.5, cyclobutane 26.4, cyclopentane 6.2, cyclohexane 0 kcal/mol); Section 4.4 traces it to angle and torsional strain.",
+ "limits": "Strain is read from ΔE. ΔG also counts the entropy of turning n molecules into n + 1, which is not strain.",
  "solvent": "gas",
  "zero": "each",
+ "check": {
+  "question": "Which releases more heat per CH₂ when it burns, cyclopropane or cyclohexane, and why?",
+  "answer": "Cyclopropane. Its strain, about 9 kcal/mol per CH₂ here, is extra energy stored in the ring, and burning releases it along with the ordinary heat of combustion. Cyclohexane stores almost none."
+ },
  "id": "ring-strain",
  "level": "g-xTB, gas phase",
  "molecules": {
@@ -20,6 +29,14 @@
   "cyclobutane": "20396b751bf2-gas",
   "cyclopentane": "8c2e3ed84f92-gas",
   "cyclohexane": "a21c4f64dcc5-gas"
+ },
+ "labels": {
+  "ethane": "ethane",
+  "propane": "propane",
+  "cyclopropane": "cyclopropane",
+  "cyclobutane": "cyclobutane",
+  "cyclopentane": "cyclopentane",
+  "cyclohexane": "cyclohexane"
  },
  "failed": [],
  "paths": [
@@ -39,7 +56,8 @@
       "8c55ff95a660-gas",
       "8c55ff95a660-gas"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "cyclopropane + 3 ethane",
@@ -55,7 +73,8 @@
       "a56362a10c81-gas",
       "a56362a10c81-gas"
      ],
-     "kcal": 28.2
+     "kcal": 28.2,
+     "g": 17.0
     }
    ],
    "profile": "profile-1"
@@ -77,7 +96,8 @@
       "8c55ff95a660-gas",
       "8c55ff95a660-gas"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "cyclobutane + 4 ethane",
@@ -95,7 +115,8 @@
       "a56362a10c81-gas",
       "a56362a10c81-gas"
      ],
-     "kcal": 28.5
+     "kcal": 28.5,
+     "g": 19.3
     }
    ],
    "profile": "profile-2"
@@ -119,7 +140,8 @@
       "8c55ff95a660-gas",
       "8c55ff95a660-gas"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "cyclopentane + 5 ethane",
@@ -139,7 +161,8 @@
       "a56362a10c81-gas",
       "a56362a10c81-gas"
      ],
-     "kcal": 9.0
+     "kcal": 9.0,
+     "g": 0.6
     }
    ],
    "profile": "profile-3"
@@ -165,7 +188,8 @@
       "8c55ff95a660-gas",
       "8c55ff95a660-gas"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "cyclohexane + 6 ethane",
@@ -187,7 +211,8 @@
       "a56362a10c81-gas",
       "a56362a10c81-gas"
      ],
-     "kcal": 1.1
+     "kcal": 1.1,
+     "g": -3.8
     }
    ],
    "profile": "profile-4"

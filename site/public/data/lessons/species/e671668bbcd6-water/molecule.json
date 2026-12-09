@@ -1,0 +1,29 @@
+{
+ "smiles": "CCOC(=O)/C=C(\\C)[O-]",
+ "input_smiles": "CCOC(=O)/C=C(\\C)[O-]",
+ "fragment": false,
+ "formula": "C6H9O3-",
+ "charge": -1,
+ "atoms": 18,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.10871099271912499,
+ "imaginary": 0,
+ "lowest_cm1": 48.6,
+ "energy_hartree": -459.9054113051172,
+ "dipole_debye": null,
+ "homo_ev": -3.8737,
+ "lumo_ev": 5.1601,
+ "gap_ev": 9.03,
+ "view": [
+  0.425198,
+  -0.895211,
+  0.034438,
+  0.128907
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(1E)-1-(ethoxycarbonyl)prop-1-en-2-olate"
+}

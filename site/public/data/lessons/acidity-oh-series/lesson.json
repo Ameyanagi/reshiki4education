@@ -6,25 +6,33 @@
  "openstax": "2-8-acid-and-base-strength",
  "order": 1,
  "schemes": [],
- "question": "Table 2.3 ranks ethanol, HCN and acetic acid by pKa, and the chapter’s problems add phenol. If each acid hands its proton to hydroxide, how much energy does each reaction release, and does the order match the table?",
- "answer": "Table 2.3 makes ethanol (pKa 16.00) the weakest of these acids, then phenol (9.9), HCN (9.31) and acetic acid (4.76). The calculated proton transfers to hydroxide come out in the same order. Ethanol + OH⁻ is −4.8 kcal/mol, phenol −18.0, HCN −25.2 and acetic acid −29.4. The stronger the acid, the further downhill its reaction with OH⁻.\n\nThe sizes are not the experimental ones. From the pKa values, these reactions should be about +0.4, −8.0, −8.8 and −15.0 kcal/mol. The numbers here are electronic energies in a continuum model of water. The continuum cannot give the small hydroxide ion the strong hydrogen bonds real water gives it, so every reaction that uses up OH⁻ looks too favorable, and the gaps between acids come out roughly twice as large as they should. HCN also lands closer to acetic acid than its pKa says. Read the order, not the size of each step.\n\nThe orbitals show why the conjugate bases differ. Ethoxide’s HOMO is 78 % on its oxygen: the charge has nowhere else to go. In phenoxide only 42 % stays on oxygen; the rest spreads onto the two ortho carbons (17 % each) and the para carbon (21 %), the positions where the resonance forms of Problem 2-61 put the charge. Acetate’s HOMO is split almost evenly between its two oxygens (52 % and 46 %). A spread-out charge is a more stable charge, so the acid that forms it gives up H⁺ more easily.\n",
+ "question": "Table 2.3 ranks ethanol, HCN and acetic acid by pKa, and the chapter’s problems add phenol. If each acid hands its proton to hydroxide, how far downhill is each reaction, and does the order match the table?",
+ "predict": "Which acid gives up H⁺ to hydroxide most easily?",
+ "winner": "acetic acid",
+ "takeaway": "Same order as the pKa table: acetic acid gives up H⁺ to OH⁻ most easily (ΔG −26.9 kcal/mol), ethanol least (−3.5). The order holds; the sizes do not.",
+ "answer": "Table 2.3 makes ethanol (pKa 16.00) the weakest of these acids, then phenol (9.9), HCN (9.31) and acetic acid (4.76). The calculated proton transfers to hydroxide fall in the same order: ΔG is −3.5 kcal/mol for ethanol, −16.0 for phenol, −23.0 for HCN and −26.9 for acetic acid.\n\nThe sizes are not the experimental ones. From the pKa values (water’s taken as 15.74), ΔG° should be about +0.4, −8.0, −8.8 and −15.0 kcal/mol. Every calculated value is more favourable, by 4 to 14 kcal/mol, and by uneven amounts: phenol and HCN, almost equal in pKa, come out 7.0 kcal/mol apart. Hydroxide and water are the same in every row, so the unevenness comes from the acids and their anions. The likely reason is that a continuum model of water leaves out the hydrogen bonds each anion makes, and misses them by a different amount for each anion. Read the order, not the size of each step.\n\nThe resonance forms of Problem 2-61 explain the order: phenoxide’s negative charge can move onto the ring and acetate’s onto both oxygens, while ethoxide’s stays on one oxygen. The HOMOs show the same spreading. Ethoxide’s HOMO has 78 % of its weight on oxygen. Phenoxide’s has 42 % on oxygen and most of the rest on the ortho (17 % each) and para (21 %) carbons, the carbons that carry the charge in the resonance forms. Acetate’s is split about evenly between its two oxygens.\n",
  "book": "Section 2.8 ranks acids by pKa in Table 2.3 and explains the inverse link: a strong acid has a weak conjugate base that holds H⁺ loosely; Section 2.10 credits resonance for acetate’s extra stability, and Problems 2-54 and 2-61 give phenol’s pKa (9.9) and ask why phenoxide’s resonance makes phenol more acidic than an alcohol.",
+ "limits": "Each ion is bare in a continuum model of water; the hydrogen bonds real water makes to OH⁻ and to each anion are not included, which is why the sizes are off.",
  "zero": "each",
+ "check": {
+  "question": "4-Nitrophenol has pKa 7.2. Does it give up H⁺ to hydroxide more or less easily than phenol, and why?",
+  "answer": "More easily. In 4-nitrophenoxide the negative charge can move through the ring onto the nitro group’s oxygens, one more resonance form than phenoxide has. A more stable conjugate base means a stronger acid."
+ },
  "orbitals": [
   {
    "molecule": "ethoxide",
    "orbital": "HOMO",
-   "caption": "Ethoxide’s HOMO: the negative charge stays on its oxygen"
+   "caption": "Ethoxide’s HOMO: 78 % of its weight on the oxygen"
   },
   {
    "molecule": "phenoxide",
    "orbital": "HOMO",
-   "caption": "Phenoxide’s HOMO: the charge spreads from oxygen into the ring"
+   "caption": "Phenoxide’s HOMO: 42 % on oxygen, most of the rest on the ortho and para carbons"
   },
   {
    "molecule": "acetate",
    "orbital": "HOMO",
-   "caption": "Acetate’s HOMO: shared equally by the two oxygens"
+   "caption": "Acetate’s HOMO, split about evenly between the two oxygens"
   }
  ],
  "id": "acidity-oh-series",
@@ -40,6 +48,18 @@
   "cyanide": "ac6249efc8b3-water",
   "acetic_acid": "b00014bedbab-water",
   "acetate": "5549c0cf909d-water"
+ },
+ "labels": {
+  "water": "water",
+  "hydroxide": "hydroxide",
+  "ethanol": "ethanol",
+  "ethoxide": "ethoxide",
+  "phenol": "phenol",
+  "phenoxide": "phenoxide",
+  "HCN": "HCN",
+  "cyanide": "cyanide",
+  "acetic_acid": "acetic acid",
+  "acetate": "acetate"
  },
  "failed": [],
  "paths": [
@@ -57,7 +77,8 @@
       "ab1de819ede9-water",
       "dd4c3d37c6d9-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "ethoxide + H₂O",
@@ -69,7 +90,8 @@
       "0fec382c819d-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": -4.8
+     "kcal": -4.8,
+     "g": -3.5
     }
    ],
    "profile": "profile-1"
@@ -88,7 +110,8 @@
       "82b0491cd469-water",
       "dd4c3d37c6d9-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "phenoxide + H₂O",
@@ -100,7 +123,8 @@
       "07758f818ad2-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": -18.0
+     "kcal": -18.0,
+     "g": -16.0
     }
    ],
    "profile": "profile-2"
@@ -119,7 +143,8 @@
       "2e683ad43b0a-water",
       "dd4c3d37c6d9-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "CN⁻ + H₂O",
@@ -131,7 +156,8 @@
       "ac6249efc8b3-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": -25.2
+     "kcal": -25.2,
+     "g": -23.0
     }
    ],
    "profile": "profile-3"
@@ -150,7 +176,8 @@
       "b00014bedbab-water",
       "dd4c3d37c6d9-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "acetate + H₂O",
@@ -162,7 +189,8 @@
       "5549c0cf909d-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": -29.4
+     "kcal": -29.4,
+     "g": -26.9
     }
    ],
    "profile": "profile-4"

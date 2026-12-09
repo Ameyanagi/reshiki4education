@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "(2Z)-but-2-en-2-ol"
+ "name": "(2Z)-but-2-en-2-ol",
+ "gibbs_correction_hartree": 0.08389142266858585,
+ "imaginary": 0,
+ "lowest_cm1": 138.0
 }

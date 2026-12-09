@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "propane-2,2-diol"
+ "name": "propane-2,2-diol",
+ "gibbs_correction_hartree": 0.08441973778934653,
+ "imaginary": 0,
+ "lowest_cm1": 220.7
 }

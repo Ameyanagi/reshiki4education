@@ -10,14 +10,23 @@
   "19-10-cyclohexanone-diethylamine-enamine"
  ],
  "question": "Methylamine and 3-pentanone give the imine, not its enamine tautomer; dimethylamine gives an enamine. Is the imine simply more stable, and why does a secondary amine end up as an enamine?",
- "answer": "With methylamine, the imine is the more stable tautomer. 3-Pentanone + CH₃NH₂ → imine + H₂O is −1.9 kcal/mol, while the same reaction ending in the enamine tautomer (CH₃CH=C(NHCH₃)CH₂CH₃) is +1.4 kcal/mol, 3.3 kcal/mol higher. Both form from the same iminium ion, by losing the N–H proton or an α C–H proton, and they can interconvert. So the product that accumulates is the imine.\n\nDimethylamine has no choice at all. Its iminium ion has no N–H left, so the only neutral product it can reach is the enamine, which Section 19.8 explains. That enamine is +4.7 kcal/mol above ketone + amine in electronic energy. Both sides have two molecules, so entropy changes little, and the equilibrium does not favor it on its own. That is why enamine formation is usually pushed forward by removing water as it forms.\n\nThe enamine’s HOMO shows what the product is good for. It is 47 % on nitrogen and 16 % on the alkene carbon not bonded to nitrogen: the nitrogen lone pair is conjugated with the C=C, which makes that carbon nucleophilic. The Stork reaction of Section 23.11 uses exactly that carbon.\n",
+ "takeaway": "Decided by the N–H: with CH₃NH₂ the imine is 3.5 kcal/mol below its enamine tautomer; (CH₃)₂NH has no N–H left and can only give the enamine.",
+ "predict": "What does methylamine give with 3-pentanone?",
+ "winner": "imine",
+ "answer": "With methylamine, the imine is the more stable tautomer. 3-Pentanone + CH₃NH₂ → imine + H₂O has ΔG +0.1 kcal/mol, while the same reaction ending at the enamine tautomer, (E)-CH₃CH=C(NHCH₃)CH₂CH₃, is +3.6: 3.5 kcal/mol higher. Both come from the same iminium ion, by loss of the N–H proton or of an α C–H proton, and they interconvert, so the imine is what accumulates.\n\nDimethylamine has no such choice. Its iminium ion has no N–H, so the only neutral product it can reach is the enamine (Section 19.8). Its ΔG is +5.7 kcal/mol: in water, this equilibrium lies on the ketone side, and removing the water as it forms pulls it toward the enamine.\n\nThe enamine’s HOMO shows what the product is good for. It has 40 % of its weight on nitrogen and 25 % on the β carbon, the alkene carbon not bonded to N. The nitrogen lone pair is conjugated with the C=C, which makes that carbon nucleophilic; the Stork reaction of Section 23.11 uses it.\n",
  "book": "Section 19.8 says a primary amine’s iminium ion loses its N–H proton to give an imine, while a secondary amine’s iminium ion has no N–H left and loses an α C–H proton instead, giving an enamine.",
+ "limits": "Neutral molecules in water, without the acid catalyst; Section 19.8 runs these reactions near pH 4–5. Both enamines are the E isomers.",
  "zero": "each",
+ "conformers": 6,
+ "check": {
+  "question": "Cyclohexanone reacts with pyrrolidine and an acid catalyst. Imine or enamine?",
+  "answer": "An enamine, 1-(cyclohex-1-en-1-yl)pyrrolidine. Pyrrolidine is a secondary amine, so its iminium ion has no N–H to lose, and an α C–H proton leaves instead."
+ },
  "orbitals": [
   {
    "molecule": "enamine_NMe2",
    "orbital": "HOMO",
-   "caption": "The enamine’s HOMO: the nitrogen lone pair conjugated with the C=C"
+   "caption": "The enamine’s HOMO: the nitrogen lone pair conjugated with the C=C, 40 % of its weight on N and 25 % on the β carbon"
   }
  ],
  "id": "imine-vs-enamine",
@@ -28,8 +37,17 @@
   "dimethylamine": "047aaa859de4-water",
   "water": "c4694f2e93d5-water",
   "imine": "7ca1d4460ef5-water",
-  "enamine_NH": "193bc0b8e021-water",
-  "enamine_NMe2": "4d949bc4844b-water"
+  "enamine_NH": "dddf108c9e76-water",
+  "enamine_NMe2": "95dc271e799d-water"
+ },
+ "labels": {
+  "ketone": "3-pentanone",
+  "methylamine": "methylamine",
+  "dimethylamine": "dimethylamine",
+  "water": "water",
+  "imine": "imine",
+  "enamine_NH": "enamine (NHCH₃)",
+  "enamine_NMe2": "enamine (N(CH₃)₂)"
  },
  "failed": [],
  "paths": [
@@ -47,7 +65,8 @@
       "5c60918aba5f-water",
       "9fc450823894-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "imine + H₂O",
@@ -59,7 +78,8 @@
       "7ca1d4460ef5-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": -1.9
+     "kcal": -1.9,
+     "g": 0.1
     }
    ],
    "profile": "profile-1"
@@ -78,7 +98,8 @@
       "5c60918aba5f-water",
       "9fc450823894-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "enamine + H₂O",
@@ -87,10 +108,11 @@
       "water"
      ],
      "keys": [
-      "193bc0b8e021-water",
+      "dddf108c9e76-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 1.4
+     "kcal": 1.9,
+     "g": 3.6
     }
    ],
    "profile": "profile-2"
@@ -109,7 +131,8 @@
       "5c60918aba5f-water",
       "047aaa859de4-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "enamine + H₂O",
@@ -118,10 +141,11 @@
       "water"
      ],
      "keys": [
-      "4d949bc4844b-water",
+      "95dc271e799d-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 4.7
+     "kcal": 3.8,
+     "g": 5.7
     }
    ],
    "profile": "profile-3"

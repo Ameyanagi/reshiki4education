@@ -1,0 +1,148 @@
+{
+ "title": "Pyrrole: why substitution at C2?",
+ "chapter": 24,
+ "section": "24.9",
+ "section_title": "Heterocyclic Amines",
+ "openstax": "24-9-heterocyclic-amines",
+ "order": 1,
+ "schemes": [],
+ "question": "NO₂⁺ can attack pyrrole at C2, next to nitrogen, or at C3. Which σ complex is more stable, and how do both compare with benzene’s?",
+ "book": "Section 24.9 says electrophilic substitution of pyrrole normally occurs at C2 because attack there gives a cation with three resonance forms, while attack at C3 gives one with only two (Figure 24.8), and that pyrrole is more reactive toward electrophiles than benzene.",
+ "takeaway": "Decided by the σ complex: attack at C2 gives an intermediate 5.6 kcal/mol more stable than attack at C3, and both lie far below benzene’s.",
+ "answer": "C2 wins, as Section 24.9 says. With NO₂⁺, the C2 σ complex is at −34.8 kcal/mol (ΔG) from pyrrole + NO₂⁺ and the C3 one at −29.2, 5.6 kcal/mol higher. Both lie far below benzene’s σ complex (−7.6), which fits the book’s statement that pyrrole is much more reactive toward electrophiles than benzene.\n\nThe LUMOs show how far each cation spreads. After attack at C2, the LUMO is spread over three atoms, C5 (34 %), C3 (26 %) and N (20 %), the three resonance forms of Figure 24.8. After attack at C3, it is concentrated on C2 (45 %) and N (22 %), the two resonance forms the book draws.\n\nBy the Hammond postulate the book takes the more stable σ complex to form faster. The calculation gives the intermediates, not the barriers.\n",
+ "limits": "NO₂⁺ is a free ion in water here; real nitrations of pyrrole use milder reagents at low temperature. All three levels share that reference, so the gaps compare like with like.",
+ "zero": "each",
+ "predict": "Which σ complex is the most stable?",
+ "winner": "C2",
+ "check": {
+  "question": "Indole substitutes at C3, not C2 (Problem 24-24). How does that fit the σ-complex argument?",
+  "answer": "Attack at C3 leaves the positive charge on C2, next to nitrogen, which can share its lone pair while the benzene ring stays intact. Attack at C2 puts the charge on C3, which nitrogen can reach only through forms that disrupt the benzene ring, so that σ complex is less stable."
+ },
+ "orbitals": [
+  {
+   "molecule": "c2",
+   "orbital": "LUMO",
+   "caption": "The C2 σ complex’s LUMO: spread over C5 (34 %), C3 (26 %) and N (20 %)"
+  },
+  {
+   "molecule": "c3",
+   "orbital": "LUMO",
+   "caption": "The C3 σ complex’s LUMO: concentrated on C2 (45 %) and N (22 %)"
+  }
+ ],
+ "id": "pyrrole-substitution-site",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "nitronium": "98ac9cb4e7c1-water",
+  "pyrrole": "f996e37e5a4b-water",
+  "c2": "0a143028dbf9-water",
+  "c3": "bd99e499a165-water",
+  "benzene": "13cad05ca8f4-water",
+  "benzene_sigma": "13e5d7091d03-water"
+ },
+ "labels": {
+  "nitronium": "NO₂⁺",
+  "pyrrole": "pyrrole",
+  "c2": "C2 σ complex",
+  "c3": "C3 σ complex",
+  "benzene": "benzene",
+  "benzene_sigma": "benzene σ complex"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "C2",
+   "note": "three resonance forms",
+   "levels": [
+    {
+     "label": "pyrrole + NO₂⁺",
+     "molecules": [
+      "pyrrole",
+      "nitronium"
+     ],
+     "keys": [
+      "f996e37e5a4b-water",
+      "98ac9cb4e7c1-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "C2 σ complex",
+     "molecules": [
+      "c2"
+     ],
+     "keys": [
+      "0a143028dbf9-water"
+     ],
+     "kcal": -44.7,
+     "g": -34.8
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "C3",
+   "note": "two resonance forms",
+   "levels": [
+    {
+     "label": "pyrrole + NO₂⁺",
+     "molecules": [
+      "pyrrole",
+      "nitronium"
+     ],
+     "keys": [
+      "f996e37e5a4b-water",
+      "98ac9cb4e7c1-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "C3 σ complex",
+     "molecules": [
+      "c3"
+     ],
+     "keys": [
+      "bd99e499a165-water"
+     ],
+     "kcal": -38.9,
+     "g": -29.2
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "benzene",
+   "note": "for comparison",
+   "levels": [
+    {
+     "label": "benzene + NO₂⁺",
+     "molecules": [
+      "benzene",
+      "nitronium"
+     ],
+     "keys": [
+      "13cad05ca8f4-water",
+      "98ac9cb4e7c1-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "σ complex",
+     "molecules": [
+      "benzene_sigma"
+     ],
+     "keys": [
+      "13e5d7091d03-water"
+     ],
+     "kcal": -15.1,
+     "g": -7.6
+    }
+   ],
+   "profile": "profile-3"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

@@ -1,0 +1,29 @@
+{
+ "smiles": "C/C=C(\\CC)N(C)C",
+ "input_smiles": "C/C=C(\\CC)N(C)C",
+ "fragment": false,
+ "formula": "C7H15N",
+ "charge": 0,
+ "atoms": 23,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.1775956496207982,
+ "imaginary": 0,
+ "lowest_cm1": 59.0,
+ "energy_hartree": -330.44690955600237,
+ "dipole_debye": 0.96,
+ "homo_ev": -8.3921,
+ "lumo_ev": 1.9602,
+ "gap_ev": 10.35,
+ "view": [
+  0.805418,
+  -0.446179,
+  0.115651,
+  0.372627
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(2E)-N,N-dimethylpent-2-en-3-amine"
+}

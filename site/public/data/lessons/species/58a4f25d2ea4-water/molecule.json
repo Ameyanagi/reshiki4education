@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "1-oxaspiro[2.5]octan-1-ium"
+ "name": "1-oxaspiro[2.5]octan-1-ium",
+ "gibbs_correction_hartree": 0.16566887102680994,
+ "imaginary": 0,
+ "lowest_cm1": 125.9
 }

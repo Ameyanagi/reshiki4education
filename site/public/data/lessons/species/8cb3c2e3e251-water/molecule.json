@@ -1,0 +1,29 @@
+{
+ "smiles": "C=C[CH-]C=C",
+ "input_smiles": "C=C[CH-]C=C",
+ "fragment": false,
+ "formula": "C5H7-",
+ "charge": -1,
+ "atoms": 12,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.07043057337324399,
+ "imaginary": 0,
+ "lowest_cm1": 114.7,
+ "energy_hartree": -194.74744512407867,
+ "dipole_debye": null,
+ "homo_ev": -1.726,
+ "lumo_ev": 6.7638,
+ "gap_ev": 8.49,
+ "view": [
+  0.29577,
+  0.953563,
+  -0.054203,
+  -0.017322
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "penta-1,4-dien-3-ide"
+}

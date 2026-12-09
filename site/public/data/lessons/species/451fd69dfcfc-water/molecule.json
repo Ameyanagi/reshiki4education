@@ -1,0 +1,29 @@
+{
+ "smiles": "CC(C)(O)OCCO",
+ "input_smiles": "CC(C)(O)OCCO",
+ "fragment": false,
+ "formula": "C5H12O3",
+ "charge": 0,
+ "atoms": 20,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.14123750757261178,
+ "imaginary": 0,
+ "lowest_cm1": 54.2,
+ "energy_hartree": -423.44278728754244,
+ "dipole_debye": 2.58,
+ "homo_ev": -9.9084,
+ "lumo_ev": 4.4175,
+ "gap_ev": 14.33,
+ "view": [
+  0.841796,
+  -0.49918,
+  -0.171748,
+  0.112702
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "2-(2-hydroxyethoxy)propan-2-ol"
+}

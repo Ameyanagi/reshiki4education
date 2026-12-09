@@ -1,0 +1,219 @@
+{
+ "title": "Tropylium and cyclopentadienyl cations: 6 π against 4 π",
+ "chapter": 15,
+ "section": "15.4",
+ "section_title": "Aromatic Ions",
+ "openstax": "15-4-aromatic-ions",
+ "order": 2,
+ "schemes": [],
+ "question": "The cycloheptatrienyl (tropylium) cation has 6 π electrons and is extraordinarily stable; the cyclopentadienyl cation has 4 and is hard to make. How easily does each chloride give up Cl⁻, compared with open-chain chlorides whose cations have the same π electrons but no ring?",
+ "book": "Section 15.4 (Figures 15.7 and 15.8) applies the 4n + 2 rule to the cations from 1,3,5-cycloheptatriene and 1,3-cyclopentadiene: the six-π-electron cycloheptatrienyl cation is aromatic and extraordinarily stable, while the four-π-electron cyclopentadienyl cation is highly reactive and shows no aromatic stability.",
+ "zero": "each",
+ "conformers": 6,
+ "predict": "Which chloride gives up Cl⁻ most easily?",
+ "winner": "tropylium",
+ "takeaway": "Decided by Hückel’s count: closing the ring makes 6 π electrons 16.3 kcal/mol easier to reach, and 4 π electrons 26.2 kcal/mol harder.",
+ "limits": "Cl⁻ leaves into a water continuum, and the cations and Cl⁻ are separate, not ion pairs. The singlet and triplet of C₅H₅⁺ lie close, and g-xTB is not a reliable judge of which is lower.",
+ "answer": "The ring helps 6 π electrons and hurts 4. Losing Cl⁻ in water has ΔG −8.0 kcal/mol for 7-chlorocycloheptatriene: the chloride falls apart into tropylium and Cl⁻ on its own. The open-chain heptatrienyl cation, with the same 6 π electrons, costs +8.3, 16.3 kcal/mol more. With 4 π electrons it goes the other way: the cyclopentadienyl cation costs +41.1, 26.2 kcal/mol more than the open-chain pentadienyl cation (+14.9).\n\nThe structures agree. Tropylium is a regular heptagon, all C–C bonds 1.386 Å. The singlet cyclopentadienyl cation is not regular: its bonds alternate between 1.34 and 1.54 Å. Placing its four π electrons as in Problem 15-8 leaves one in each of a pair of equal-energy orbitals, which makes it a triplet; that triplet is a regular pentagon (1.412 Å) and lies 1.1 kcal/mol (ΔG) below the singlet, which is about equal.\n\nEach chloride has its Cl on a carbon between two C=C groups, so the four reactions differ mainly in the cation’s π system: ring or chain, 6 or 4 π electrons.\n",
+ "check": {
+  "question": "Which would you expect to lose Cl⁻ more easily: 3-chlorocyclopropene or 5-chlorocyclopentadiene?",
+  "answer": "3-Chlorocyclopropene: its cation has 2 π electrons (4n + 2, n = 0) and is aromatic, while the cyclopentadienyl cation has 4. The cyclopropenyl lesson gives ΔG 9.0 kcal/mol for losing Cl⁻ in water, against 41.1 here."
+ },
+ "orbitals": [
+  {
+   "molecule": "cp_triplet",
+   "orbital": "HOMO",
+   "caption": "Triplet C₅H₅⁺: one of its two singly occupied orbitals (SOMO), at the same energy as the other (HOMO−1)"
+  },
+  {
+   "molecule": "tropylium",
+   "orbital": "HOMO-2",
+   "caption": "Tropylium’s highest filled π orbital, one of a pair at the same energy (HOMO−2; the HOMO and HOMO−1 just above are σ orbitals)"
+  }
+ ],
+ "id": "tropylium-vs-cyclopentadienyl-cation",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "chloride": "21c8d3368677-water",
+  "cht_cl": "218d8cbfb6d4-water",
+  "tropylium": "6bb03bde4a61-water",
+  "chain7_cl": "8034f2e4afb4-water",
+  "heptatrienyl": "faa290c5c604-water",
+  "cp_cl": "aff8d54c5e7d-water",
+  "cp_cation": "aed59f6298db-water",
+  "cp_triplet": "aed59f6298db-water-u2",
+  "chain5_cl": "02d654c72fe3-water",
+  "pentadienyl": "4fff29e05b42-water"
+ },
+ "labels": {
+  "chloride": "Cl⁻",
+  "cht_cl": "7-chlorocycloheptatriene",
+  "tropylium": "C₇H₇⁺ (6 π, ring)",
+  "chain7_cl": "3-chloroheptatriene",
+  "heptatrienyl": "heptatrienyl⁺ (6 π, chain)",
+  "cp_cl": "5-chlorocyclopentadiene",
+  "cp_cation": "C₅H₅⁺ singlet (4 π)",
+  "cp_triplet": "C₅H₅⁺ triplet (4 π)",
+  "chain5_cl": "3-chloro-1,4-pentadiene",
+  "pentadienyl": "pentadienyl⁺ (4 π, chain)"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "tropylium",
+   "note": "6 π electrons in a ring",
+   "levels": [
+    {
+     "label": "7-chlorocycloheptatriene",
+     "molecules": [
+      "cht_cl"
+     ],
+     "keys": [
+      "218d8cbfb6d4-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "tropylium + Cl⁻",
+     "molecules": [
+      "tropylium",
+      "chloride"
+     ],
+     "keys": [
+      "6bb03bde4a61-water",
+      "21c8d3368677-water"
+     ],
+     "kcal": -3.0,
+     "g": -8.0
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "heptatrienyl",
+   "note": "6 π electrons in an open chain",
+   "levels": [
+    {
+     "label": "3-chlorohepta-1,4,6-triene",
+     "molecules": [
+      "chain7_cl"
+     ],
+     "keys": [
+      "8034f2e4afb4-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "heptatrienyl cation + Cl⁻",
+     "molecules": [
+      "heptatrienyl",
+      "chloride"
+     ],
+     "keys": [
+      "faa290c5c604-water",
+      "21c8d3368677-water"
+     ],
+     "kcal": 14.7,
+     "g": 8.3
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "C₅H₅⁺ singlet",
+   "note": "4 π electrons in a ring, paired",
+   "levels": [
+    {
+     "label": "5-chlorocyclopentadiene",
+     "molecules": [
+      "cp_cl"
+     ],
+     "keys": [
+      "aff8d54c5e7d-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "C₅H₅⁺ (singlet) + Cl⁻",
+     "molecules": [
+      "cp_cation",
+      "chloride"
+     ],
+     "keys": [
+      "aed59f6298db-water",
+      "21c8d3368677-water"
+     ],
+     "kcal": 51.0,
+     "g": 42.2
+    }
+   ],
+   "profile": "profile-3"
+  },
+  {
+   "name": "C₅H₅⁺ triplet",
+   "note": "4 π electrons in a ring, two unpaired",
+   "levels": [
+    {
+     "label": "5-chlorocyclopentadiene",
+     "molecules": [
+      "cp_cl"
+     ],
+     "keys": [
+      "aff8d54c5e7d-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "C₅H₅⁺ (triplet) + Cl⁻",
+     "molecules": [
+      "cp_triplet",
+      "chloride"
+     ],
+     "keys": [
+      "aed59f6298db-water-u2",
+      "21c8d3368677-water"
+     ],
+     "kcal": 47.5,
+     "g": 41.1
+    }
+   ],
+   "profile": "profile-4"
+  },
+  {
+   "name": "pentadienyl",
+   "note": "4 π electrons in an open chain",
+   "levels": [
+    {
+     "label": "3-chloro-1,4-pentadiene",
+     "molecules": [
+      "chain5_cl"
+     ],
+     "keys": [
+      "02d654c72fe3-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "pentadienyl cation + Cl⁻",
+     "molecules": [
+      "pentadienyl",
+      "chloride"
+     ],
+     "keys": [
+      "4fff29e05b42-water",
+      "21c8d3368677-water"
+     ],
+     "kcal": 21.5,
+     "g": 14.9
+    }
+   ],
+   "profile": "profile-5"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

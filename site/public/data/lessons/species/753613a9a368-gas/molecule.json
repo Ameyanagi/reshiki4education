@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
  ],
- "name": "hydrogen bromide"
+ "name": "hydrogen bromide",
+ "gibbs_correction_hartree": -0.013199884610912704,
+ "imaginary": 0,
+ "lowest_cm1": 2650.7
 }

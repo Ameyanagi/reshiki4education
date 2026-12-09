@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "(tert-butyl)(propyl)oxidanium"
+ "name": "(tert-butyl)(propyl)oxidanium",
+ "gibbs_correction_hartree": 0.20207792889681286,
+ "imaginary": 0,
+ "lowest_cm1": 34.4
 }

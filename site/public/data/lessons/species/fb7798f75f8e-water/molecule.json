@@ -1,0 +1,29 @@
+{
+ "smiles": "O=C1CCCN1",
+ "input_smiles": "O=C1CCCN1",
+ "fragment": false,
+ "formula": "C4H7NO",
+ "charge": 0,
+ "atoms": 13,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.08356074607274877,
+ "imaginary": 0,
+ "lowest_cm1": 149.1,
+ "energy_hartree": -286.6457221841705,
+ "dipole_debye": 4.88,
+ "homo_ev": -9.6854,
+ "lumo_ev": 1.3081,
+ "gap_ev": 10.99,
+ "view": [
+  0.248092,
+  -0.093526,
+  0.530894,
+  0.804894
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "pyrrolidin-2-one"
+}

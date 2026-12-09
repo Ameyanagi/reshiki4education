@@ -1,0 +1,203 @@
+{
+ "title": "Why do β-keto acids lose CO₂?",
+ "chapter": 22,
+ "section": "22.7",
+ "section_title": "Alkylation of Enolate Ions",
+ "openstax": "22-7-alkylation-of-enolate-ions",
+ "order": 2,
+ "schemes": [
+  "we-22-3-acetoacetic-2-pentanone",
+  "we-22-2-malonic-heptanoic-acid"
+ ],
+ "question": "Heating a β-keto acid drives off CO₂, but acetic acid does not lose CO₂ to give methane. Is the β-keto acid’s decarboxylation more downhill, or is the difference in what is left behind when CO₂ leaves?",
+ "takeaway": "Decided by what CO₂ leaves behind, not by the overall energy: both acids lose CO₂ downhill, but an enolate is 37.7 kcal/mol easier to leave than a bare CH₃⁻.",
+ "predict": "Which acid loses CO₂ on heating?",
+ "winner": "β-keto acid",
+ "answer": "Both decarboxylations are downhill overall, so the end point is not the difference. Acetic acid → methane + CO₂ is −10.3 kcal/mol (ΔG), and acetoacetic acid → acetone + CO₂ is −13.3. What differs is what CO₂ leaves behind.\n\nSection 22.7’s cyclic mechanism takes the β-keto acid first to the enol of acetone, −3.9 kcal/mol below the acid. In electronic energy that step is uphill (+6.2); releasing CO₂ as a second molecule brings it down. Acetic acid has no second carbonyl to take up the electrons, so losing CO₂ would leave the electron pair on a bare CH₃ carbon. The anions show the cost: acetate → CH₃⁻ + CO₂ is +51.9 kcal/mol, and acetoacetate → acetone enolate + CO₂ is +14.2, 37.7 kcal/mol less.\n\nThe HOMOs show why. The enolate’s HOMO is shared between the CH₂ carbon (50 %) and the oxygen (45 %); CH₃⁻’s is 92 % on its carbon. These are energies of what forms, not barriers: the book’s argument, that an easier intermediate makes an easier reaction, is the Hammond postulate’s.\n",
+ "book": "Section 22.7 says decarboxylation is not a general reaction of carboxylic acids: only malonic acids and β-keto acids lose CO₂ on heating, by a cyclic mechanism that first gives an enol, which is why a second carbonyl group two atoms away is needed.",
+ "limits": "The book heats the acid in aqueous acid; here everything is at 25 °C in water. CH₃⁻ stands in for the carbanion a simple acid would have to form; it is not a species found in water.",
+ "zero": "each",
+ "conformers": 6,
+ "check": {
+  "question": "Malonic acid, HO₂CCH₂CO₂H, loses CO₂ on heating, but succinic acid, HO₂CCH₂CH₂CO₂H, does not. Why?",
+  "answer": "In malonic acid the second carbonyl is two atoms from the CO₂H, so CO₂ can leave through the cyclic mechanism to give an enol, as from the β-keto acid. In succinic acid it is one atom further away, so losing CO₂ would leave a carbanion with no carbonyl next to it to share the charge."
+ },
+ "orbitals": [
+  {
+   "molecule": "enolate",
+   "orbital": "HOMO",
+   "caption": "The acetone enolate’s HOMO: shared by the CH₂ carbon (50 %) and oxygen (45 %)"
+  },
+  {
+   "molecule": "methyl_anion",
+   "orbital": "HOMO",
+   "caption": "CH₃⁻’s HOMO: 92 % on carbon, with nothing to share it"
+  }
+ ],
+ "id": "beta-keto-acid-decarboxylation",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "acetic_acid": "b00014bedbab-water",
+  "methane": "6b23c0d5f35d-water",
+  "co2": "3c0ce9eb489b-water",
+  "keto_acid": "120e0f0e9ca2-water",
+  "enol": "2131ca7b785f-water",
+  "acetone": "de84a3a5e7d8-water",
+  "acetate": "5549c0cf909d-water",
+  "methyl_anion": "c15f10058056-water",
+  "keto_carboxylate": "5926aec7703a-water",
+  "enolate": "dade971c67c1-water"
+ },
+ "labels": {
+  "acetic_acid": "acetic acid",
+  "methane": "methane",
+  "co2": "CO₂",
+  "keto_acid": "acetoacetic acid",
+  "enol": "acetone enol",
+  "acetone": "acetone",
+  "acetate": "acetate",
+  "methyl_anion": "CH₃⁻",
+  "keto_carboxylate": "acetoacetate",
+  "enolate": "acetone enolate"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "acetic acid",
+   "levels": [
+    {
+     "label": "CH₃CO₂H",
+     "molecules": [
+      "acetic_acid"
+     ],
+     "keys": [
+      "b00014bedbab-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "CH₄ + CO₂",
+     "molecules": [
+      "methane",
+      "co2"
+     ],
+     "keys": [
+      "6b23c0d5f35d-water",
+      "3c0ce9eb489b-water"
+     ],
+     "kcal": -2.4,
+     "g": -10.3
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "β-keto acid",
+   "note": "acetoacetic acid, through the enol",
+   "levels": [
+    {
+     "label": "acetoacetic acid",
+     "molecules": [
+      "keto_acid"
+     ],
+     "keys": [
+      "120e0f0e9ca2-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "enol + CO₂",
+     "molecules": [
+      "enol",
+      "co2"
+     ],
+     "keys": [
+      "2131ca7b785f-water",
+      "3c0ce9eb489b-water"
+     ],
+     "kcal": 6.2,
+     "g": -3.9
+    },
+    {
+     "label": "acetone + CO₂",
+     "molecules": [
+      "acetone",
+      "co2"
+     ],
+     "keys": [
+      "de84a3a5e7d8-water",
+      "3c0ce9eb489b-water"
+     ],
+     "kcal": -3.0,
+     "g": -13.3
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "acetate",
+   "note": "CO₂ leaves a bare carbanion",
+   "levels": [
+    {
+     "label": "CH₃CO₂⁻",
+     "molecules": [
+      "acetate"
+     ],
+     "keys": [
+      "5549c0cf909d-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "CH₃⁻ + CO₂",
+     "molecules": [
+      "methyl_anion",
+      "co2"
+     ],
+     "keys": [
+      "c15f10058056-water",
+      "3c0ce9eb489b-water"
+     ],
+     "kcal": 63.7,
+     "g": 51.9
+    }
+   ],
+   "profile": "profile-3"
+  },
+  {
+   "name": "β-keto anion",
+   "note": "CO₂ leaves an enolate",
+   "levels": [
+    {
+     "label": "acetoacetate",
+     "molecules": [
+      "keto_carboxylate"
+     ],
+     "keys": [
+      "5926aec7703a-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "enolate + CO₂",
+     "molecules": [
+      "enolate",
+      "co2"
+     ],
+     "keys": [
+      "dade971c67c1-water",
+      "3c0ce9eb489b-water"
+     ],
+     "kcal": 24.8,
+     "g": 14.2
+    }
+   ],
+   "profile": "profile-4"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

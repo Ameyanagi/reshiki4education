@@ -9,14 +9,22 @@
   "8-5-nbs-water-cyclopentene",
   "8-38-bromoetherification-4-penten-1-ol"
  ],
- "question": "Br₂ and water add to propene with OH on the more substituted carbon (1-bromo-2-propanol). Is that product lower, or does the bromonium ion steer water there?",
- "answer": "The products do not decide it. 1-Bromo-2-propanol (OH on the CH carbon) and 2-bromo-1-propanol (OH on the CH₂ carbon), each with HBr, both lie at −19.8 kcal/mol. The difference must come from the intermediate, the bromonium ion at 2.8 kcal/mol (with Br⁻ and H₂O).\n\nThat bromonium ion is lopsided. Its C–Br bond to the CH carbon is 2.15 Å, against 1.99 Å to the CH₂ carbon. Its LUMO, the orbital a water lone pair fills when it attacks, is 46 % on the CH carbon and 45 % on Br, but under 1 % on the CH₂ carbon. Water therefore attacks the more substituted carbon, from the back, opening the longer, weaker bond: OH ends up on C2 and Br on C1, as Problem 8-6 says. The same lopsided bromonium explains Problem 8-38, where the molecule’s own OH closes on the more substituted carbon.\n\nThe open secondary cation, Br on C1 and + on C2, is not a minimum: started from three structures, the bromine always swings over and bonds to C2, giving the bromonium ion again. So at this level the bridged ion is the only intermediate, but it behaves partly like the secondary cation it nearly is. HBr is treated as a molecule, so only the comparison between the two products is meaningful, not their height below the start.\n",
+ "question": "Br₂ and water add to propene with OH on the more substituted carbon (1-bromo-2-propanol). Is that product lower, or does the bromonium ion point water there?",
+ "predict": "Where does the OH end up?",
+ "winner": "OH on C2",
+ "takeaway": "Not decided by the products, which are 0.1 kcal/mol apart (ΔG). The bromonium ion is lopsided: a longer C–Br bond and most of its LUMO on the CH carbon, where water attacks.",
+ "answer": "The products do not decide it: 1-bromo-2-propanol + HBr and 2-bromo-1-propanol + HBr lie at −11.0 and −10.9 kcal/mol in ΔG, 0.1 apart. Section 8.3 puts the choice in the step where water opens the bromonium ion, and the calculated bromonium ion is lopsided in the way Problem 8-6 needs.\n\nIts C–Br bond to the CH carbon is 2.15 Å, against 1.99 Å to the CH₂ carbon, so Br is held more loosely by the more substituted carbon. Its LUMO, the empty orbital a water lone pair would fill, has 46 % of its weight on the CH carbon and 45 % on Br, but under 1 % on the CH₂ carbon. Both fit water attacking the more substituted carbon from the back, which puts OH on C2 and Br on C1. The same picture fits Problem 8-38, where the molecule’s own OH closes on the more substituted carbon. Which carbon water actually attacks is set by the two ring-opening barriers, which are not calculated.\n\nThe open secondary cation, Br on C1 and + on C2, was also tried. From all three starts the bromine swung over and bonded to C2, giving the bromonium ion again, so at this level the open cation is not a minimum. The bromonium ion + Br⁻ lies 6.5 kcal/mol above propene + Br₂ + water.\n",
  "book": "Section 8.3 has water open the bromonium ion of Section 8.2 from the back; Problem 8-6 asks why Br ends up on the less substituted carbon, and Problem 8-38 has an OH group of the same molecule open it at the more substituted carbon.",
+ "limits": "Water is a single molecule and HBr is neutral, both in a continuum model of water; in real water HBr is ionized. The ring-opening barriers that set where water attacks are not calculated.",
+ "check": {
+  "question": "NBS and water add to 2-methylpropene. Which bromohydrin forms?",
+  "answer": "1-Bromo-2-methyl-2-propanol, with Br on the CH₂ carbon and OH on the tertiary carbon. The bromonium ion holds the tertiary carbon more loosely, and water opens it there from the back."
+ },
  "orbitals": [
   {
    "molecule": "bromonium",
    "orbital": "LUMO",
-   "caption": "The bromonium ion’s LUMO: 46 % on the CH carbon, 45 % on Br, under 1 % on the CH₂ carbon. Water attacks where it is"
+   "caption": "The bromonium ion’s LUMO: 46 % of its weight on the CH carbon, 45 % on Br, under 1 % on the CH₂ carbon"
   }
  ],
  "id": "bromohydrin-regiochemistry",
@@ -30,6 +38,16 @@
   "bromonium": "bd24ad597aa2-water",
   "product_M": "0a12c59786f2-water",
   "product_anti": "cee622caee92-water"
+ },
+ "labels": {
+  "propene": "propene",
+  "Br2": "Br₂",
+  "water": "water",
+  "bromide": "bromide",
+  "HBr": "HBr",
+  "bromonium": "bromonium ion",
+  "product_M": "1-bromo-2-propanol",
+  "product_anti": "2-bromo-1-propanol"
  },
  "failed": [],
  "paths": [
@@ -49,7 +67,8 @@
       "ece4250f156f-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "bromonium ion + Br⁻ + H₂O",
@@ -63,7 +82,8 @@
       "e6da0df46fdf-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 2.8
+     "kcal": 2.8,
+     "g": 6.5
     },
     {
      "label": "1-bromo-2-propanol + HBr",
@@ -75,7 +95,8 @@
       "0a12c59786f2-water",
       "753613a9a368-water"
      ],
-     "kcal": -19.8
+     "kcal": -19.8,
+     "g": -11.0
     }
    ],
    "profile": "profile-1"
@@ -96,7 +117,8 @@
       "ece4250f156f-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "bromonium ion + Br⁻ + H₂O",
@@ -110,7 +132,8 @@
       "e6da0df46fdf-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 2.8
+     "kcal": 2.8,
+     "g": 6.5
     },
     {
      "label": "2-bromo-1-propanol + HBr",
@@ -122,7 +145,8 @@
       "cee622caee92-water",
       "753613a9a368-water"
      ],
-     "kcal": -19.8
+     "kcal": -19.8,
+     "g": -10.9
     }
    ],
    "profile": "profile-2"

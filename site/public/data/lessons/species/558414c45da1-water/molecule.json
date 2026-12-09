@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "methylidenecyclohexane"
+ "name": "methylidenecyclohexane",
+ "gibbs_correction_hartree": 0.14828486525220796,
+ "imaginary": 0,
+ "lowest_cm1": 127.8
 }

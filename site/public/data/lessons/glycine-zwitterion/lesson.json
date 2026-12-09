@@ -7,13 +7,21 @@
  "order": 1,
  "schemes": [],
  "question": "Glycine can be drawn as H₂NCH₂CO₂H or as the dipolar ion ⁺H₃NCH₂CO₂⁻. Which form is more stable in water, and by how much?",
- "answer": "In water the zwitterion is the more stable form, as Section 26.1 says. ⁺H₃NCH₂CO₂⁻ lies 4.2 kcal/mol below H₂NCH₂CO₂H. Moving the proton from the carboxyl group to the amino group puts the acid’s H⁺ on the stronger base (glycine’s ammonium group has a pKa near 9.6, its carboxyl group near 2.3), and water stabilizes the two separated charges.\n\nThe solvent decides this. A free glycine molecule in the gas phase has nothing to stabilize the charges, and there the neutral form is far more stable. Calculations generally find that the zwitterion is not even a minimum without solvent: the proton slides back from nitrogen to oxygen. Here, in a continuum model of water, it is a minimum, with one N–H pointing at a carboxylate oxygen (2.01 Å). The zwitterion’s HOMO is on the carboxylate oxygens (76 % on the oxygen without that hydrogen bond, 14 % on the other), where the negative charge sits.\n\n4.2 kcal/mol corresponds to about 1000 zwitterions per neutral molecule. Experiment puts the ratio higher in water, because real water molecules hydrogen-bond directly to the NH₃⁺ and CO₂⁻ groups, which a continuum model only partly captures. The direction is clear.\n",
  "book": "Section 26.1 says that in water the carboxyl group is deprotonated and the amino group protonated, so amino acids exist mainly as zwitterions, internal salts with large dipole moments and salt-like properties.",
+ "takeaway": "Decided by water: the proton moves to the stronger base and water holds the separated charges, putting the zwitterion 3.1 kcal/mol lower.",
+ "predict": "Which form of glycine is more stable in water?",
+ "winner": "zwitterion",
+ "limits": "Only water is calculated. The gas-phase comparison described in the answer comes from the literature, not from this lesson.",
+ "answer": "In water the zwitterion is the more stable form, as Section 26.1 says: ⁺H₃NCH₂CO₂⁻ lies 3.1 kcal/mol below H₂NCH₂CO₂H in free energy (4.2 kcal/mol in electronic energy). The proton has moved from the carboxyl group (pKa 2.3) to the far more basic amino group (its ammonium ion has pKa 9.6), and water stabilizes the two separated charges.\n\nThe direction is right, but the size is too small. Experiment puts the zwitterion about 7 kcal/mol below the neutral form in water, of order 10⁵ zwitterions per neutral molecule. The likely reason is that a continuum model of water cannot form the hydrogen bonds that real water makes to NH₃⁺ and CO₂⁻, and those favor the zwitterion most.\n\nThe solvent decides this. A free glycine molecule in the gas phase has nothing to stabilize its charges, and there the neutral form is far more stable; calculations generally find that the zwitterion is not even a minimum without solvent. In the continuum model here it is a minimum, with one N–H pointing at a carboxylate oxygen (2.01 Å). Its HOMO is on the carboxylate oxygens: 76 % on the oxygen without that hydrogen bond and 14 % on the other.\n",
+ "check": {
+  "question": "Amino acids are insoluble in hydrocarbons (Section 26.1). If glycine could be dissolved in hexane, which form would you expect, and why?",
+  "answer": "The neutral form. Hexane cannot stabilize separated charges, so moving the proton to the stronger base no longer pays for separating + from −, as in the gas phase."
+ },
  "orbitals": [
   {
    "molecule": "zwitterion",
    "orbital": "HOMO",
-   "caption": "The zwitterion’s HOMO: on the carboxylate oxygens"
+   "caption": "The zwitterion’s HOMO: on the carboxylate oxygens, mostly the one without a hydrogen bond"
   }
  ],
  "id": "glycine-zwitterion",
@@ -21,6 +29,10 @@
  "molecules": {
   "neutral": "30fe3809efbe-water",
   "zwitterion": "48746745df82-water"
+ },
+ "labels": {
+  "neutral": "neutral glycine",
+  "zwitterion": "zwitterion"
  },
  "failed": [],
  "paths": [
@@ -35,7 +47,8 @@
      "keys": [
       "30fe3809efbe-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     }
    ],
    "profile": null
@@ -51,7 +64,8 @@
      "keys": [
       "48746745df82-water"
      ],
-     "kcal": -4.2
+     "kcal": -4.2,
+     "g": -3.1
     }
    ],
    "profile": null

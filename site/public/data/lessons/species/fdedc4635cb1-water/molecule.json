@@ -1,0 +1,29 @@
+{
+ "smiles": "[H]/[O+]=C(\\C)C(C)(C)C",
+ "input_smiles": "[H]/[O+]=C(\\C)C(C)(C)C",
+ "fragment": false,
+ "formula": "C6H13O+",
+ "charge": 1,
+ "atoms": 20,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.15157582984460305,
+ "imaginary": 0,
+ "lowest_cm1": 62.0,
+ "energy_hartree": -311.4905994866975,
+ "dipole_debye": null,
+ "homo_ev": -15.2272,
+ "lumo_ev": -6.6795,
+ "gap_ev": 8.55,
+ "view": [
+  0.069475,
+  0.319823,
+  -0.12457,
+  0.936679
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": null
+}

@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "hydrogen fluoride"
+ "name": "hydrogen fluoride",
+ "gibbs_correction_hartree": -0.007914968479269646,
+ "imaginary": 0,
+ "lowest_cm1": 3731.4
 }

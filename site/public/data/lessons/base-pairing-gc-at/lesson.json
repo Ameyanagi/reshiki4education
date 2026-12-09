@@ -1,0 +1,105 @@
+{
+ "title": "Base pairs: how much stronger is G·C than A·T?",
+ "chapter": 28,
+ "section": "28.2",
+ "section_title": "Base Pairing in DNA",
+ "openstax": "28-2-base-pairing-in-dna",
+ "order": 1,
+ "schemes": [],
+ "question": "Figure 28.3 pairs G with C through three hydrogen bonds and A with T through two. How much does each pair gain over its two separated bases, and is G·C really the stronger pair?",
+ "book": "Section 28.2 says the two strands are held together by hydrogen bonds between specific pairs of bases, A with T and C with G, and Figure 28.3 shows three hydrogen bonds in G–C and two in A–T, with oppositely charged edge regions brought together.",
+ "takeaway": "Decided by the third hydrogen bond: G·C gains 18.2 kcal/mol in energy and A·T 11.8; after the cost of joining two molecules, G·C stays bound (ΔG −4.3) and A·T does not (+0.6).",
+ "predict": "Which pair holds together more strongly?",
+ "winner": "G·C",
+ "zero": "each",
+ "limits": "Each pair is two bases in a continuum of water, with no stacking, sugar–phosphate backbone or neighbouring pairs; methyl groups stand in for the sugars. The continuum misses the hydrogen bonds water makes to the separated bases.",
+ "answer": "G·C is the stronger pair. Joining 9-methylguanine and 1-methylcytosine lowers the energy by 18.2 kcal/mol and the free energy by 4.3. Joining 9-methyladenine and 1-methylthymine lowers the energy by 11.8, but the free energy rises by 0.6. Both pairs kept the Watson–Crick geometry of Figure 28.3, with three and two N–H···O or N–H···N hydrogen bonds of 1.7–2.0 Å.\n\nThe gap between ΔE and ΔG, about 14 kcal/mol for G·C and 12 for A·T, is the entropy lost when two molecules become one. It is similar for both pairs, so the third hydrogen bond decides: G·C is ahead by 6.4 kcal/mol in energy and 4.9 in free energy. This kind of ΔG is the least reliable, so trust the gap between the pairs more than the sign of each.\n\nThese are two bases in a continuum of water. Real water also hydrogen-bonds to the free bases’ edges, which a continuum cannot, so both ΔG values are probably too favorable: free bases in water are not seen to pair to any useful extent. In chloroform, which cannot hydrogen-bond, they do pair, and G·C much more strongly than A·U.\n\nIn DNA, many pairs act at once and the flat bases stack inside the helix; this lesson leaves both out. The extra hydrogen bond is consistent with G·C-rich DNA needing a higher temperature to separate, though stacking also contributes.\n",
+ "check": {
+  "question": "Some bacterial viruses replace adenine with 2-aminoadenine, which has an extra NH₂ at C2. How would its pair with thymine compare with A·T?",
+  "answer": "It should be stronger, closer to G·C. The C2 NH₂ can donate a third hydrogen bond to thymine’s O2, just as guanine’s NH₂ does to cytosine’s O2."
+ },
+ "id": "base-pairing-gc-at",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "guanine": "4f1f32f72314-water",
+  "cytosine": "01bacd0194a7-water",
+  "adenine": "65b7ec544359-water",
+  "thymine": "235b32c27d46-water",
+  "gc": "672cdf52e47a-water-xa7ff71",
+  "at": "0ce30a895f4d-water-x669024"
+ },
+ "labels": {
+  "guanine": "9-methylguanine",
+  "cytosine": "1-methylcytosine",
+  "adenine": "9-methyladenine",
+  "thymine": "1-methylthymine",
+  "gc": "G·C pair",
+  "at": "A·T pair"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "G·C",
+   "note": "three hydrogen bonds",
+   "levels": [
+    {
+     "label": "G + C, separated",
+     "molecules": [
+      "guanine",
+      "cytosine"
+     ],
+     "keys": [
+      "4f1f32f72314-water",
+      "01bacd0194a7-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "G·C pair",
+     "molecules": [
+      "gc"
+     ],
+     "keys": [
+      "672cdf52e47a-water-xa7ff71"
+     ],
+     "kcal": -18.2,
+     "g": -4.3
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "A·T",
+   "note": "two hydrogen bonds",
+   "levels": [
+    {
+     "label": "A + T, separated",
+     "molecules": [
+      "adenine",
+      "thymine"
+     ],
+     "keys": [
+      "65b7ec544359-water",
+      "235b32c27d46-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "A·T pair",
+     "molecules": [
+      "at"
+     ],
+     "keys": [
+      "0ce30a895f4d-water-x669024"
+     ],
+     "kcal": -11.8,
+     "g": 0.6
+    }
+   ],
+   "profile": "profile-2"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

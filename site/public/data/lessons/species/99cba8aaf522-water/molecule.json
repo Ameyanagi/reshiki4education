@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "(1R,2R)-1-bromo-2-methylcyclohexane"
+ "name": "(1R,2R)-1-bromo-2-methylcyclohexane",
+ "gibbs_correction_hartree": 0.15918636110927764,
+ "imaginary": 0,
+ "lowest_cm1": 99.0
 }

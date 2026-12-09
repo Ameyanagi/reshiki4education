@@ -1,0 +1,29 @@
+{
+ "smiles": "Cc1ccc(O)cc1Br",
+ "input_smiles": "Cc1ccc(O)cc1Br",
+ "fragment": false,
+ "formula": "C7H7BrO",
+ "charge": 0,
+ "atoms": 16,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.08862098991949097,
+ "imaginary": 0,
+ "lowest_cm1": 126.4,
+ "energy_hartree": -2920.2157023823825,
+ "dipole_debye": 3.19,
+ "homo_ev": -9.2749,
+ "lumo_ev": -0.6653,
+ "gap_ev": 8.61,
+ "view": [
+  0.509968,
+  0.858475,
+  0.035155,
+  -0.041456
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "3-bromo-4-methylphenol"
+}

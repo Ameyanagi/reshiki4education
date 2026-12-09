@@ -1,0 +1,29 @@
+{
+ "smiles": "O=C1C[C@H]2SCCN12",
+ "input_smiles": "O=C1C[C@H]2SCCN12",
+ "fragment": false,
+ "formula": "C5H7NOS",
+ "charge": 0,
+ "atoms": 15,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.08834759824219418,
+ "imaginary": 0,
+ "lowest_cm1": 91.4,
+ "energy_hartree": -722.907181623373,
+ "dipole_debye": 2.58,
+ "homo_ev": -9.5969,
+ "lumo_ev": -0.7306,
+ "gap_ev": 8.87,
+ "view": [
+  0.675477,
+  -0.488972,
+  0.201208,
+  0.513958
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(1R)-2-thia-5-azabicyclo[3.2.0]heptan-6-one"
+}

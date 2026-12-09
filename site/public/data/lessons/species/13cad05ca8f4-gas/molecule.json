@@ -1,0 +1,29 @@
+{
+ "smiles": "c1ccccc1",
+ "input_smiles": "c1ccccc1",
+ "fragment": false,
+ "formula": "C6H6",
+ "charge": 0,
+ "atoms": 12,
+ "level": "g-xTB, gas phase",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.07637195152358345,
+ "imaginary": 0,
+ "lowest_cm1": 394.8,
+ "energy_hartree": -232.22773854668748,
+ "dipole_debye": 0.0,
+ "homo_ev": -9.9727,
+ "lumo_ev": 0.8897,
+ "gap_ev": 10.86,
+ "view": [
+  0.079087,
+  -0.052529,
+  0.541275,
+  0.835468
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "benzene"
+}

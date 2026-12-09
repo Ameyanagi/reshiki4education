@@ -6,40 +6,53 @@
  "openstax": "24-3-basicity-of-amines",
  "order": 1,
  "schemes": [],
- "question": "Methylamine is a stronger base than ammonia, aniline and pyridine are much weaker, pyrrole is weaker still, and amides are not basic at all. If each takes a proton from NH₄⁺, how much energy does it gain or cost?",
- "answer": "The large differences of Table 24.1 come out. Taking a proton from NH₄⁺ is about thermoneutral for methylamine (+0.6 kcal/mol), uphill for pyridine (+11.8) and aniline (+11.2), and much further uphill for pyrrole and acetamide. The table puts methylamine slightly above ammonia (pKa 10.64 against 9.26, about 1.9 kcal/mol); here the two are about equal. Pyridine and aniline also come out about equal, as their pKa’s (5.25 and 4.63) say. All the gaps are roughly twice the experimental ones, the same exaggeration seen for every ion series in a continuum model of water.\n\nThe HOMOs show where each lone pair is. Methylamine’s HOMO is 70 % on nitrogen. Pyridine’s HOMO is its lone pair (58 % on N), in the ring plane and outside the aromatic sextet, so protonation does not disturb the ring; the sp² lone pair is simply held more tightly. Aniline’s HOMO is only 34 % on nitrogen and 22 % on the para carbon: the lone pair is shared with the ring, and protonation takes that away (Section 24.4).\n\nIn pyrrole the nitrogen lone pair is part of the aromatic sextet (HOMO−1, 37 % on N), and the HOMO has no nitrogen in it at all: it is 37 % on each carbon next to nitrogen. Protonating nitrogen costs +36.0 kcal/mol, while protonating C2 costs +24.0, so pyrrole is protonated on carbon when it is protonated at all. Acetamide follows the same logic. Its N–C=O π orbital is shared between O (50 %) and N (48 %), so the nitrogen lone pair is tied up with the carbonyl. Protonation at oxygen (+20.1) beats protonation at nitrogen (+28.6), and both are far worse than for an amine, which is why Section 24.3 calls amides nonbasic.\n",
+ "question": "Methylamine is a stronger base than ammonia, aniline and pyridine are much weaker, pyrrole is weaker still, and amides are nonbasic. How much does each cost to protonate with NH₄⁺, and where does the proton go on pyrrole and on an amide?",
+ "takeaway": "Decided by where the lone pair is: free on an alkylamine N, shared with the ring or the carbonyl in aniline and acetamide, part of the aromatic sextet in pyrrole.",
+ "predict": "Which is the strongest base?",
+ "winner": "methylamine",
+ "answer": "The order of Table 24.1 comes out, with larger gaps. Taking a proton from NH₄⁺ costs +0.7 kcal/mol (ΔG) for methylamine, +10.4 for aniline, +10.7 for pyridine, +19.0 for acetamide (on O) and +22.1 for pyrrole (on C2). The table’s pKa’s give −1.9, +6.3 and +5.5 for the first three. The model puts methylamine just below ammonia instead of just above, and makes aniline and pyridine 4–5 kcal/mol too costly and about tied, where the table puts pyridine 0.6 pKa unit ahead.\n\nPyrrole and acetamide each have two sites. Pyrrole takes the proton on C2 (+22.1) rather than N (+34.6): protonating N would take its lone pair out of the aromatic sextet (Section 24.9). Table 24.1’s pKa of 0.4 corresponds to +12.1; the value usually quoted for C-protonated pyrrole, about −3.8, to +17.8. Acetamide takes it on O (+19.0) rather than N (+27.3).\n\nThe orbitals show where each lone pair is. Methylamine’s HOMO has 70 % of its weight on N; aniline’s HOMO has only 34 % on N and 22 % on the para carbon, a lone pair shared with the ring (Section 24.4). Acetamide’s HOMO is the in-plane oxygen lone pair (76 % on O), and its N–C=O π orbital is shared about equally by O (50 %) and N (48 %). Putting the proton on N gives up that sharing, the amide resonance the book describes; putting it on O does not.\n",
  "book": "Section 24.3 (Table 24.1) gives ammonium-ion pKa’s of 10.64 for methylamine, 9.26 for ammonia, 4.63 for aniline, 5.25 for pyridine and 0.4 for pyrrole, and says amides are nonbasic because the nitrogen lone pair is delocalized into the carbonyl; Section 24.4 blames delocalization into the ring for aniline, and Section 24.9 says protonating pyrrole’s nitrogen would destroy its aromatic sextet.",
+ "limits": "Each level is separated ions in water, with NH₄⁺ as the acid. A continuum model misses the hydrogen bonds an ammonium ion makes with water, the likely reason the weaker bases come out 4–5 kcal/mol too weak.",
  "zero": "each",
+ "check": {
+  "question": "Which is the stronger base, cyclohexylamine or aniline? Why?",
+  "answer": "Cyclohexylamine. Its lone pair sits on nitrogen alone, like methylamine’s. Aniline’s is shared with the ring, and protonation takes that sharing away, so aniline holds a proton less tightly (anilinium pKa 4.63 against about 10.6 for alkylammonium ions)."
+ },
  "orbitals": [
   {
    "molecule": "methylamine",
    "orbital": "HOMO",
-   "caption": "Methylamine’s HOMO: the nitrogen lone pair, free to take a proton"
+   "caption": "Methylamine’s HOMO: the nitrogen lone pair, 70 % of its weight on N"
   },
   {
    "molecule": "pyridine",
    "orbital": "HOMO",
-   "caption": "Pyridine’s HOMO: the sp² lone pair in the ring plane, outside the aromatic sextet"
+   "caption": "Pyridine’s HOMO: the sp² lone pair in the ring plane (58 % on N), outside the aromatic sextet"
   },
   {
    "molecule": "aniline",
    "orbital": "HOMO",
-   "caption": "Aniline’s HOMO: the nitrogen lone pair, shared with the ring"
+   "caption": "Aniline’s HOMO: only 34 % on N and 22 % on the para carbon; the lone pair is shared with the ring"
   },
   {
    "molecule": "pyrrole",
    "orbital": "HOMO-1",
-   "caption": "Pyrrole’s HOMO−1: the nitrogen lone pair is part of the aromatic π system"
+   "caption": "Pyrrole’s HOMO−1: a π orbital with 37 % of its weight on N; the nitrogen lone pair is part of the aromatic sextet"
   },
   {
    "molecule": "pyrrole",
    "orbital": "HOMO",
-   "caption": "Pyrrole’s HOMO: on C2 and C5, not on nitrogen, so the proton goes to carbon"
+   "caption": "Pyrrole’s HOMO: 37 % on each of C2 and C5, none on N"
+  },
+  {
+   "molecule": "acetamide",
+   "orbital": "HOMO",
+   "caption": "Acetamide’s HOMO: the in-plane oxygen lone pair, 76 % of its weight on O"
   },
   {
    "molecule": "acetamide",
    "orbital": "HOMO-1",
-   "caption": "Acetamide’s N–C=O π orbital: the nitrogen lone pair shared with the carbonyl oxygen"
+   "caption": "Acetamide’s N–C=O π orbital: shared by O (50 %) and N (48 %), the nitrogen lone pair delocalized into the carbonyl"
   }
  ],
  "id": "amine-basicity",
@@ -58,7 +71,23 @@
   "pyrrolium_C2": "009161117e21-water",
   "acetamide": "a73c29e3e916-water",
   "acetamide_N": "f8b159c0a74b-water",
-  "acetamide_O": "d6a82dcb2cf8-water"
+  "acetamide_O": "1e96750c94e4-water"
+ },
+ "labels": {
+  "ammonia": "NH₃",
+  "ammonium": "NH₄⁺",
+  "methylamine": "methylamine",
+  "methylammonium": "methylammonium",
+  "aniline": "aniline",
+  "anilinium": "anilinium",
+  "pyridine": "pyridine",
+  "pyridinium": "pyridinium",
+  "pyrrole": "pyrrole",
+  "pyrrolium_N": "N-protonated pyrrole",
+  "pyrrolium_C2": "C2-protonated pyrrole",
+  "acetamide": "acetamide",
+  "acetamide_N": "N-protonated amide",
+  "acetamide_O": "O-protonated amide"
  },
  "failed": [],
  "paths": [
@@ -76,7 +105,8 @@
       "9fc450823894-water",
       "b262b2b94c0e-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "CH₃NH₃⁺ + NH₃",
@@ -88,7 +118,8 @@
       "6da39e332aa7-water",
       "8ce86a6ae65d-water"
      ],
-     "kcal": 0.6
+     "kcal": 0.6,
+     "g": 0.7
     }
    ],
    "profile": "profile-1"
@@ -107,7 +138,8 @@
       "75c7a4b0b41e-water",
       "b262b2b94c0e-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "pyridinium + NH₃",
@@ -119,7 +151,8 @@
       "8eb2bbb7e55a-water",
       "8ce86a6ae65d-water"
      ],
-     "kcal": 11.8
+     "kcal": 11.8,
+     "g": 10.7
     }
    ],
    "profile": "profile-2"
@@ -138,7 +171,8 @@
       "21e9e6150c40-water",
       "b262b2b94c0e-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "anilinium + NH₃",
@@ -150,7 +184,8 @@
       "47c2fe298140-water",
       "8ce86a6ae65d-water"
      ],
-     "kcal": 11.2
+     "kcal": 11.2,
+     "g": 10.4
     }
    ],
    "profile": "profile-3"
@@ -169,7 +204,8 @@
       "f996e37e5a4b-water",
       "b262b2b94c0e-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "2H-pyrrolium + NH₃",
@@ -181,7 +217,8 @@
       "009161117e21-water",
       "8ce86a6ae65d-water"
      ],
-     "kcal": 24.0
+     "kcal": 24.0,
+     "g": 22.1
     }
    ],
    "profile": "profile-4"
@@ -199,7 +236,8 @@
       "f996e37e5a4b-water",
       "b262b2b94c0e-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "1H-pyrrolium + NH₃",
@@ -211,7 +249,8 @@
       "81e67bf650a1-water",
       "8ce86a6ae65d-water"
      ],
-     "kcal": 36.0
+     "kcal": 36.0,
+     "g": 34.6
     }
    ],
    "profile": "profile-5"
@@ -229,7 +268,8 @@
       "a73c29e3e916-water",
       "b262b2b94c0e-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "O-protonated + NH₃",
@@ -238,10 +278,11 @@
       "ammonia"
      ],
      "keys": [
-      "d6a82dcb2cf8-water",
+      "1e96750c94e4-water",
       "8ce86a6ae65d-water"
      ],
-     "kcal": 20.1
+     "kcal": 20.1,
+     "g": 19.0
     }
    ],
    "profile": "profile-6"
@@ -259,7 +300,8 @@
       "a73c29e3e916-water",
       "b262b2b94c0e-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "N-protonated + NH₃",
@@ -271,7 +313,8 @@
       "f8b159c0a74b-water",
       "8ce86a6ae65d-water"
      ],
-     "kcal": 28.6
+     "kcal": 28.6,
+     "g": 27.3
     }
    ],
    "profile": "profile-7"

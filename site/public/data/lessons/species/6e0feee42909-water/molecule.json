@@ -1,0 +1,29 @@
+{
+ "smiles": "c1cc[cH-]c1",
+ "input_smiles": "[CH-]1C=CC=C1",
+ "fragment": false,
+ "formula": "C5H5-",
+ "charge": -1,
+ "atoms": 10,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.05545890064320247,
+ "imaginary": 0,
+ "lowest_cm1": 656.0,
+ "energy_hartree": -193.6019614288031,
+ "dipole_debye": null,
+ "homo_ev": -2.7185,
+ "lumo_ev": 9.5233,
+ "gap_ev": 12.24,
+ "view": [
+  0.398851,
+  0.602635,
+  0.589936,
+  -0.360173
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "cyclopenta-2,4-dien-1-ide"
+}

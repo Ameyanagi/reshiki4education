@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "2-bromopropan-1-ol"
+ "name": "2-bromopropan-1-ol",
+ "gibbs_correction_hartree": 0.06878459099152678,
+ "imaginary": 0,
+ "lowest_cm1": 134.5
 }

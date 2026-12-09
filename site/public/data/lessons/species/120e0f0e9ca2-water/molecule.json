@@ -1,0 +1,29 @@
+{
+ "smiles": "CC(=O)CC(=O)O",
+ "input_smiles": "CC(=O)CC(=O)O",
+ "fragment": false,
+ "formula": "C4H6O3",
+ "charge": 0,
+ "atoms": 13,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.06818401816877895,
+ "imaginary": 0,
+ "lowest_cm1": 42.3,
+ "energy_hartree": -381.7789595923463,
+ "dipole_debye": 1.94,
+ "homo_ev": -10.0843,
+ "lumo_ev": -0.689,
+ "gap_ev": 9.4,
+ "view": [
+  0.937685,
+  -0.256205,
+  0.234323,
+  0.01412
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "3-oxobutanoic acid"
+}

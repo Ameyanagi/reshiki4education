@@ -1,0 +1,29 @@
+{
+ "smiles": "CCCCC",
+ "input_smiles": "CCCCC",
+ "fragment": false,
+ "formula": "C5H12",
+ "charge": 0,
+ "atoms": 17,
+ "level": "g-xTB, gas phase",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.13444897627917385,
+ "imaginary": 0,
+ "lowest_cm1": 119.7,
+ "energy_hartree": -197.715955879294,
+ "dipole_debye": 0.02,
+ "homo_ev": -10.0834,
+ "lumo_ev": 7.3794,
+ "gap_ev": 17.46,
+ "view": [
+  0.860641,
+  -0.498626,
+  0.101828,
+  -0.01732
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "pentane"
+}

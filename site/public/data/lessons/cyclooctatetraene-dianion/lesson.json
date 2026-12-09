@@ -4,24 +4,41 @@
  "section": "15.4",
  "section_title": "Aromatic Ions",
  "openstax": "15-4-aromatic-ions",
- "order": 2,
+ "order": 4,
  "schemes": [
   "15-7-cyclooctatetraene-dianion"
  ],
- "question": "Cyclooctatetraene, with 8 π electrons, is a nonplanar tub. What changes when it takes two more electrons from potassium?",
- "answer": "This lesson has no energy to compare, because the two species differ by two electrons; it is about shape and orbitals. Cyclooctatetraene comes out as a tub: alternating C=C (1.32 Å) and C–C (1.47 Å) bonds, with a C=C–C=C dihedral of 58°, so its π bonds are not conjugated around the ring. With 8 π electrons (4n, n = 2) it has no reason to be flat.\n\nThe dianion comes out planar, with all eight C–C bonds 1.403 Å, between a single and a double bond, as in benzene (1.39 Å). Its 10 π electrons (4n + 2, n = 2) fill a pair of equal-energy orbitals that were empty in the neutral molecule; the HOMO shown below spreads over all eight carbons. That is the Hückel picture of Section 15.4: two extra electrons complete an aromatic set.\n\nOne caution about the numbers on the orbital diagram: g-xTB gives the dianion’s filled orbitals positive energies (the HOMO at +2.8 eV), as for a doubly charged ion without its potassium counter-ions. Compare shapes and the filling pattern, not those absolute values.\n",
- "book": "Section 15.3 shows cyclooctatetraene as a nonaromatic tub with 4n π electrons, and Section 15.4 (Problem 15-7) has it take up two electrons to give a planar, aromatic dianion with 10 π electrons.",
+ "question": "Cyclooctatetraene, with 8 π electrons, is a nonplanar tub. Why does it take two electrons from potassium so readily, and what shape does the dianion have (Problem 15-7)?",
+ "book": "Section 15.3 shows cyclooctatetraene as a nonaromatic tub with 4n π electrons, and Section 15.4 (Problem 15-7) has it take up two electrons from potassium to give a dianion with 10 π electrons.",
  "zero": "each",
+ "energies": false,
+ "takeaway": "Decided by the electron count: 8 π electrons would half-fill a pair of orbitals in a flat ring, so the ring puckers; 10 fill the pair, and the ring goes flat.",
+ "limits": "The dianion is calculated alone in a water continuum, without its two K⁺ ions. The two species differ by two electrons, so their energies are not compared.",
+ "answer": "Two extra electrons flatten the ring. Cyclooctatetraene comes out as a tub with alternating bonds (C=C 1.32 Å, C–C 1.47 Å) and a 58° twist about each single bond, so its double bonds are not conjugated around the ring. The dianion comes out as a flat octagon with all eight C–C bonds 1.403 Å, close to benzene’s 1.39 Å.\n\nThe orbitals show why. In a flat ring of eight p orbitals, Hückel’s picture has a pair of nonbonding orbitals at the same energy, and 8 π electrons would leave that pair half-filled, one electron in each. The tub avoids this: bending splits the pair into a filled HOMO (−8.9 eV) and an empty LUMO (−0.1 eV). With 10 π electrons (4n + 2, n = 2), the dianion fills the pair completely: its HOMO and HOMO−1 have the same energy, and between them cover all eight carbons.\n\ng-xTB gives the dianion’s filled orbitals positive energies (+2.8 eV), as for a doubly charged ion without its K⁺ counter-ions. Compare the pattern of the orbitals, not those values.\n",
+ "check": {
+  "question": "Would you expect the cyclooctatetraene dication, C₈H₈²⁺, to be flat?",
+  "answer": "Yes, by the same count: removing two electrons leaves 6 π electrons (4n + 2, n = 1) and empties the nonbonding pair, so Hückel’s rule predicts a flat, aromatic octagon."
+ },
  "orbitals": [
   {
    "molecule": "COT",
+   "orbital": "HOMO",
+   "caption": "The tub’s HOMO (filled, −8.9 eV)"
+  },
+  {
+   "molecule": "COT",
    "orbital": "LUMO",
-   "caption": "The tub’s LUMO: the empty orbital that the two extra electrons go into"
+   "caption": "The tub’s LUMO (empty, −0.1 eV): the orbital the two extra electrons go into"
   },
   {
    "molecule": "dianion",
    "orbital": "HOMO",
-   "caption": "The dianion’s HOMO, one of a filled pair of equal energy, over all eight carbons of the flat ring"
+   "caption": "The dianion’s HOMO, one of a filled pair at the same energy: 15 % of its weight on each of four alternate carbons"
+  },
+  {
+   "molecule": "dianion",
+   "orbital": "HOMO-1",
+   "caption": "The dianion’s HOMO−1, the other of the pair: 15 % on each of the other four carbons"
   }
  ],
  "id": "cyclooctatetraene-dianion",
@@ -29,6 +46,10 @@
  "molecules": {
   "COT": "d41a566644ec-water",
   "dianion": "bee72c6d1acf-water"
+ },
+ "labels": {
+  "COT": "cyclooctatetraene",
+  "dianion": "C₈H₈²⁻"
  },
  "failed": [],
  "paths": [
@@ -43,7 +64,8 @@
      "keys": [
       "d41a566644ec-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     }
    ],
    "profile": null
@@ -59,7 +81,8 @@
      "keys": [
       "bee72c6d1acf-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     }
    ],
    "profile": null

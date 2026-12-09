@@ -1,0 +1,29 @@
+{
+ "smiles": "COC(C)OC",
+ "input_smiles": "CC(OC)OC",
+ "fragment": false,
+ "formula": "C4H10O2",
+ "charge": 0,
+ "atoms": 16,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.11019757311680678,
+ "imaginary": 0,
+ "lowest_cm1": 63.7,
+ "energy_hartree": -308.859917746972,
+ "dipole_debye": 3.05,
+ "homo_ev": -9.7318,
+ "lumo_ev": 5.0909,
+ "gap_ev": 14.82,
+ "view": [
+  0.026576,
+  0.994953,
+  -0.091416,
+  -0.031718
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1,1-dimethoxyethane"
+}

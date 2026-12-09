@@ -1,0 +1,29 @@
+{
+ "smiles": "c1ccc2ccccc2c1",
+ "input_smiles": "c1ccc2ccccc2c1",
+ "fragment": false,
+ "formula": "C10H8",
+ "charge": 0,
+ "atoms": 18,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.11876872111344028,
+ "imaginary": 0,
+ "lowest_cm1": 164.1,
+ "energy_hartree": -385.8701855237948,
+ "dipole_debye": 0.0,
+ "homo_ev": -9.0299,
+ "lumo_ev": -0.3088,
+ "gap_ev": 8.72,
+ "view": [
+  0.105737,
+  -0.060038,
+  0.524736,
+  0.842536
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "naphthalene"
+}

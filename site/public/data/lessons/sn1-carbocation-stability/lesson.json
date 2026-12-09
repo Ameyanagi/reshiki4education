@@ -10,9 +10,17 @@
   "11-2-sn1-1-chloro-1-phenylpropane-acetate"
  ],
  "question": "The SN1 rate-limiting step is R–Cl → R⁺ + Cl⁻. How much does that step cost for methyl, primary, secondary, tertiary, allylic and benzylic chlorides, and is a primary benzylic cation really about as stable as a secondary one?",
- "answer": "The book’s order holds, and by wide margins. Pulling Cl⁻ off in water costs 72.1 kcal/mol for CH₃Cl, 45.8 for ethyl chloride (primary), 36.2 for 2-chloropropane (secondary) and 28.1 for 2-chloro-2-methylpropane (tertiary). Each methyl group on the cationic carbon makes ionization cheaper, by 26 kcal/mol for the first and about 8–10 for each one after. By the Hammond postulate the barrier of this rate-limiting step follows the same order, and so does the SN1 rate.\n\nThe resonance-stabilized cations land where the book puts them. The allyl (37.8) and benzyl (35.6) cations are primary, yet they sit within about 2 kcal/mol of the secondary isopropyl cation (36.2), so they are “about as stable as a secondary alkyl cation”. The secondary benzylic 1-phenylpropyl cation of Worked Example 11.2 (29.5) is within 1.4 kcal/mol of tert-butyl (28.1), so it is “about as stable as a tertiary” one.\n\nThe LUMOs show where the positive charge goes. The benzyl cation’s empty orbital is 44 % on the CH₂ carbon, 22 % on the para carbon, 17 % on each ortho carbon and nothing on the meta carbons: exactly the carbons that carry “+” in the resonance forms of Figure 11.13. The tert-butyl cation’s is 64 % on the central carbon and 8 % on each of three hydrogens, one per methyl group, whose C–H bond lines up with the empty p orbital: that is hyperconjugation.\n\nRead the numbers as a ranking, not as barriers. They are electronic energies with water as a continuum; real ionization also gains entropy and specific hydrogen bonds to Cl⁻. The primary ethyl cation is also not quite a normal cation here: one C–H of the CH₃ leans over toward the cationic carbon (H 1.57 Å from it, C–C shortened to 1.38 Å), part way to a bridged ion. Primary cations hardly form in solution, which is why primary substrates react by SN2 instead.\n",
+ "predict": "Which chloride ionizes most easily?",
+ "winner": "tert-butyl (3°)",
+ "takeaway": "Decided by the cation: each methyl on the cationic carbon lowers the ionization cost by about 10 kcal/mol, and resonance puts primary allyl and benzyl next to secondary.",
+ "answer": "The book’s order holds, by wide margins. Ionizing to separated ions in water costs ΔG 63.7 kcal/mol for CH₃Cl, 36.9 for ethyl chloride (primary), 27.1 for 2-chloropropane (secondary) and 17.4 for 2-chloro-2-methylpropane (tertiary): about 27 for the first methyl group and 10 for each one after.\n\nThe resonance-stabilized cations land near where the book puts them. Primary benzyl (28.5) is within 1.4 of secondary isopropyl (27.1), and primary allyl (30.6) is 3.5 above it; both are far below the primary ethyl cation. The secondary benzylic 1-phenylpropyl cation of Worked Example 11.2 (21.3) is 3.9 above tert-butyl, between secondary and tertiary. In electronic energy those gaps are smaller (allyl 1.6 above isopropyl, 1-phenylpropyl 1.4 above tert-butyl), closer to the book’s “about as stable as”.\n\nThe LUMOs match the resonance pictures. The benzyl cation’s is 44 % on CH₂, 22 % on the para carbon, 17 % on each ortho carbon and none on meta: the carbons that carry “+” in the resonance forms of Figure 11.13. The tert-butyl cation’s is 64 % on the central carbon and 8 % on each of three hydrogens whose C–H bond lines up with the empty p orbital: hyperconjugation.\n\nBy the Hammond postulate (Section 7.10), the book takes this ionization order to be the SN1 rate order. The calculation gives the cation energies, not the barriers.\n",
  "book": "Section 11.5 orders SN1 reactivity by carbocation stability, 3° > 2° > 1° > methyl (Section 7.9), adds that allylic and benzylic cations are resonance-stabilized so that a primary one is about as stable as a secondary alkyl cation, and ties stability to rate by the Hammond postulate (Section 7.10).",
+ "limits": "Separated ions in water: no ion pair and no hydrogen bonds to Cl⁻. Each step also contains its own C–Cl bond, so it is not the cation alone. The primary ethyl cation is partly bridged here (one C–H leans toward the cationic carbon, 1.57 Å).",
  "zero": "each",
+ "check": {
+  "question": "3-Bromo-1-butene and 1-bromo-2-butene undergo SN1 reaction at nearly the same rate, though one is secondary and the other primary. Why?",
+  "answer": "Both lose Br⁻ to give the same allylic cation, CH₃CH=CH–CH₂⁺ ↔ CH₃CH⁺–CH=CH₂, with the positive charge shared by two carbons. With one cation for both, their ionizations cost about the same."
+ },
  "orbitals": [
   {
    "molecule": "benzyl",
@@ -44,6 +52,23 @@
   "phenylpropylCl": "8cb5df370e3c-water",
   "phenylpropyl": "0572379d89d1-water"
  },
+ "labels": {
+  "chloride": "Cl⁻",
+  "MeCl": "CH₃Cl",
+  "methyl": "methyl cation",
+  "EtCl": "ethyl chloride",
+  "ethyl": "1° ethyl cation",
+  "iPrCl": "2-chloropropane",
+  "isopropyl": "2° isopropyl cation",
+  "tBuCl": "tert-butyl chloride",
+  "tert_butyl": "3° tert-butyl cation",
+  "allylCl": "allyl chloride",
+  "allyl": "allyl cation",
+  "benzylCl": "benzyl chloride",
+  "benzyl": "benzyl cation",
+  "phenylpropylCl": "(1-chloropropyl)benzene",
+  "phenylpropyl": "1-phenylpropyl cation"
+ },
  "failed": [],
  "paths": [
   {
@@ -57,7 +82,8 @@
      "keys": [
       "6626fa114cb4-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "CH₃⁺ + Cl⁻",
@@ -69,7 +95,8 @@
       "e0a647cc2e2e-water",
       "21c8d3368677-water"
      ],
-     "kcal": 72.1
+     "kcal": 72.1,
+     "g": 63.7
     }
    ],
    "profile": "profile-1"
@@ -85,7 +112,8 @@
      "keys": [
       "4a080a2a20ba-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "CH₃CH₂⁺ + Cl⁻",
@@ -97,7 +125,8 @@
       "b661998be114-water",
       "21c8d3368677-water"
      ],
-     "kcal": 45.8
+     "kcal": 45.8,
+     "g": 36.9
     }
    ],
    "profile": "profile-2"
@@ -113,7 +142,8 @@
      "keys": [
       "98fb4631ce22-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "(CH₃)₂CH⁺ + Cl⁻",
@@ -125,7 +155,8 @@
       "08781fdb8c3a-water",
       "21c8d3368677-water"
      ],
-     "kcal": 36.2
+     "kcal": 36.2,
+     "g": 27.1
     }
    ],
    "profile": "profile-3"
@@ -141,7 +172,8 @@
      "keys": [
       "756e941070b6-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "(CH₃)₃C⁺ + Cl⁻",
@@ -153,7 +185,8 @@
       "99bbf5f25e79-water",
       "21c8d3368677-water"
      ],
-     "kcal": 28.1
+     "kcal": 28.1,
+     "g": 17.4
     }
    ],
    "profile": "profile-4"
@@ -169,7 +202,8 @@
      "keys": [
       "e19d9ad75946-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "allyl cation + Cl⁻",
@@ -181,7 +215,8 @@
       "bf3ca3520bdd-water",
       "21c8d3368677-water"
      ],
-     "kcal": 37.8
+     "kcal": 37.8,
+     "g": 30.6
     }
    ],
    "profile": "profile-5"
@@ -197,7 +232,8 @@
      "keys": [
       "188a599d7441-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "benzyl cation + Cl⁻",
@@ -209,7 +245,8 @@
       "b6986b82e53a-water",
       "21c8d3368677-water"
      ],
-     "kcal": 35.6
+     "kcal": 35.6,
+     "g": 28.5
     }
    ],
    "profile": "profile-6"
@@ -226,7 +263,8 @@
      "keys": [
       "8cb5df370e3c-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "1-phenylpropyl cation + Cl⁻",
@@ -238,7 +276,8 @@
       "0572379d89d1-water",
       "21c8d3368677-water"
      ],
-     "kcal": 29.5
+     "kcal": 29.5,
+     "g": 21.3
     }
    ],
    "profile": "profile-7"

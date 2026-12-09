@@ -9,8 +9,16 @@
   "11-4-e2-1s-2s-dibromo-diphenylethane"
  ],
  "question": "(1S,2S)-1,2-Dibromo-1,2-diphenylethane gives only (Z)-1-bromo-1,2-diphenylethylene on E2 elimination. Is the Z alkene simply the more stable one?",
- "answer": "No: the two alkenes are about equally stable. (Z)-1-Bromo-1,2-diphenylethylene + H₂O + Br⁻ lies at −44.6 kcal/mol and the (E) isomer at −45.2; the E isomer, which does not form, is even 0.6 kcal/mol lower. A difference that small cannot explain why the reaction gives only one of the two.\n\nBoth alkenes are crowded. In the Z isomer the two phenyls are on opposite sides but the Br sits next to a phenyl; in the E isomer the two phenyls sit next to each other. Each isomer twists its phenyl rings out of the double-bond plane (by 39–57° here) to relieve the crowding, so neither has a clear advantage.\n\nThe product is fixed by the mechanism, not by stability. E2 needs the H and the Br that leave to be anti periplanar. In the (1S,2S) isomer, that conformation puts the remaining Br and the phenyl on the other carbon on the same side, so only the Z alkene can form; the meso isomer gives only the E alkene for the same reason (Section 11.8). The reaction is stereospecific: each stereoisomer of the reactant gives one stereoisomer of the product, whichever is more stable.\n",
+ "predict": "Which alkene does the (1S,2S) dibromide give?",
+ "winner": "Z alkene",
+ "takeaway": "Decided by geometry, not stability: the two alkenes are within 1 kcal/mol, and the E isomer is even the lower one, but anti-periplanar loss of H and Br can only give Z.",
+ "answer": "No: the two alkenes are about equally stable. (Z)-1-Bromo-1,2-diphenylethylene + H₂O + Br⁻ lies at ΔG −50.6 kcal/mol and the (E) isomer at −51.3, so the E isomer, which does not form, is even 0.7 lower. A difference that small cannot explain why the reaction gives only one of the two.\n\nBoth alkenes are crowded. In the Z isomer the two phenyls are on opposite sides but the Br sits next to a phenyl; in the E isomer the two phenyls sit next to each other. Each isomer twists its phenyl rings out of the double-bond plane (by 39–57° here), so neither has a clear advantage.\n\nThe product is fixed by the mechanism. E2 needs the H and the Br that leave to be anti periplanar. In the (1S,2S) isomer, that conformation puts the remaining Br and the phenyl on the other carbon on the same side, so only the Z alkene can form; the meso isomer gives only the E alkene for the same reason (Section 11.8). The reaction is stereospecific: each stereoisomer of the reactant gives one stereoisomer of the product, regardless of which is more stable.\n",
  "book": "Section 11.8 (Worked Example 11.4) derives the product from anti-periplanar geometry: H and Br leave from opposite sides, so the configuration of the starting material fixes the alkene geometry.",
+ "limits": "HO⁻ in water stands for the base. The substrate is its lowest conformer found, not necessarily the anti-periplanar one that reacts.",
+ "check": {
+  "question": "Which alkene does meso-1,2-dibromo-1,2-diphenylethane give by E2?",
+  "answer": "(E)-1-Bromo-1,2-diphenylethylene. With H and Br anti periplanar, the meso isomer places the two phenyls on opposite sides of the forming double bond, so it gives the E alkene, again regardless of which is more stable."
+ },
  "id": "e2-dibromostilbene-stereospecific",
  "level": "g-xTB, water (ALPB)",
  "molecules": {
@@ -21,11 +29,19 @@
   "Z": "d372083d58de-water",
   "E": "d68c75c19be9-water"
  },
+ "labels": {
+  "substrate": "(1S,2S)-dibromide",
+  "hydroxide": "HO⁻",
+  "water": "H₂O",
+  "bromide": "Br⁻",
+  "Z": "Z alkene",
+  "E": "E alkene"
+ },
  "failed": [],
  "paths": [
   {
-   "name": "Z (observed)",
-   "note": "Anti-periplanar H and Br in the (S,S) isomer",
+   "name": "Z alkene",
+   "note": "anti-periplanar H and Br in the (S,S) isomer",
    "levels": [
     {
      "label": "(1S,2S)-dibromide + HO⁻",
@@ -37,7 +53,8 @@
       "02a54cb0fa37-water",
       "dd4c3d37c6d9-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "(Z)-alkene + H₂O + Br⁻",
@@ -51,14 +68,15 @@
       "c4694f2e93d5-water",
       "e6da0df46fdf-water"
      ],
-     "kcal": -44.6
+     "kcal": -44.6,
+     "g": -50.6
     }
    ],
    "profile": "profile-1"
   },
   {
-   "name": "E (not formed)",
-   "note": "Would need syn-periplanar H and Br",
+   "name": "E alkene",
+   "note": "would need syn-periplanar H and Br",
    "levels": [
     {
      "label": "(1S,2S)-dibromide + HO⁻",
@@ -70,7 +88,8 @@
       "02a54cb0fa37-water",
       "dd4c3d37c6d9-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "(E)-alkene + H₂O + Br⁻",
@@ -84,7 +103,8 @@
       "c4694f2e93d5-water",
       "e6da0df46fdf-water"
      ],
-     "kcal": -45.2
+     "kcal": -45.2,
+     "g": -51.3
     }
    ],
    "profile": "profile-2"

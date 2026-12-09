@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "1-ethoxyethen-1-olate"
+ "name": "1-ethoxyethen-1-olate",
+ "gibbs_correction_hartree": 0.0738427347134234,
+ "imaginary": 0,
+ "lowest_cm1": 60.1
 }

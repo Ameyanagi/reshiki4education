@@ -1,0 +1,29 @@
+{
+ "smiles": "O=[N+]([O-])c1cccc(O)c1",
+ "input_smiles": "Oc1cccc(c1)[N+](=O)[O-]",
+ "fragment": false,
+ "formula": "C6H5NO3",
+ "charge": 0,
+ "atoms": 15,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.07451078963788405,
+ "imaginary": 0,
+ "lowest_cm1": 32.6,
+ "energy_hartree": -512.0430299576427,
+ "dipole_debye": 4.34,
+ "homo_ev": -10.1416,
+ "lumo_ev": -1.9225,
+ "gap_ev": 8.22,
+ "view": [
+  0.092781,
+  -0.07592,
+  -0.733654,
+  0.668865
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "3-nitrophenol"
+}

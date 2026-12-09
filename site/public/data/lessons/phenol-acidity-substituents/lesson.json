@@ -1,0 +1,237 @@
+{
+ "title": "Phenols: how much does a nitro group help?",
+ "chapter": 17,
+ "section": "17.2",
+ "section_title": "Properties of Alcohols and Phenols",
+ "openstax": "17-2-properties-of-alcohols-and-phenols",
+ "order": 1,
+ "schemes": [],
+ "question": "Phenols are about a million times more acidic than alcohols, and a nitro group makes them more acidic still, most of all at the para position. If each one hands its proton to hydroxide, how far downhill is it?",
+ "takeaway": "Decided by where the phenoxide’s charge can spread: a para nitro group shares the HOMO and helps most. The order is right; the gaps are two to three times too large.",
+ "predict": "Which is the strongest acid?",
+ "winner": "p-nitrophenol",
+ "limits": "Proton transfer to hydroxide in a continuum model of water, which misses specific hydrogen bonds to the anions. The pKa values of m-nitrophenol and p-methoxyphenol are literature values, not from Table 17.1.",
+ "answer": "The order is the book’s. Handing its proton to hydroxide, p-nitrophenol is −26.3 kcal/mol (ΔG), m-nitrophenol −21.5, phenol −16.0, p-methoxyphenol −14.7, and cyclohexanol only −1.1. A nitro group makes phenol more acidic, more at para than at meta; a methoxy group makes it slightly less acidic; and every phenol is far more acidic than the alcohol.\n\nThe phenoxide HOMOs show why para matters. Phenoxide’s HOMO has 42 % of its weight on oxygen, 21 % on the para carbon and 17 % on each ortho carbon, the positions Section 17.2 puts the charge on. In p-nitrophenoxide the nitro group sits on that para carbon: 12 % of the HOMO weight moves onto its two oxygens, and the phenoxide oxygen keeps only 29 %. In m-nitrophenoxide the nitro group sits on a carbon the HOMO hardly touches, and under 1 % reaches it; there it can only withdraw electrons inductively.\n\nThe gaps are too large. Each pKa unit is 1.36 kcal/mol, so against phenol the pKa values put p-nitrophenol 3.7 kcal/mol more favorable, m-nitrophenol 2.1 (pKa 8.4), p-methoxyphenol 0.4 less (pKa 10.2), and an alcohol of pKa 16 about 8.3 less. The model gives 10.3, 5.5, 1.3 and 14.9: the right direction every time, but two to three times too large, as for the carboxylic acids of Section 20.4.\n",
+ "book": "Section 17.2 says phenols are about a million times more acidic than alcohols because the phenoxide ion is resonance-stabilized over the ortho and para positions, and that electron-withdrawing groups, a nitro group at ortho or para especially, make a phenol more acidic while donating groups make it less acidic (Table 17.1: p-nitrophenol 7.15, phenol 9.89).",
+ "zero": "each",
+ "check": {
+  "question": "Is p-cyanophenol more or less acidic than phenol, and would m-cyanophenol be affected more or less?",
+  "answer": "More acidic, and the para isomer more so. The cyano group withdraws electrons like a nitro group; at the para position it sits where phenoxide’s HOMO has weight and shares the charge by resonance, while at meta it can act only inductively."
+ },
+ "orbitals": [
+  {
+   "molecule": "phenoxide",
+   "orbital": "HOMO",
+   "caption": "Phenoxide’s HOMO: 42 % of its weight on O, 21 % on the para carbon, 17 % on each ortho carbon"
+  },
+  {
+   "molecule": "p_nitrophenoxide",
+   "orbital": "HOMO",
+   "caption": "p-Nitrophenoxide’s HOMO: 29 % on the phenoxide O, 12 % on the two nitro oxygens at the para position"
+  },
+  {
+   "molecule": "m_nitrophenoxide",
+   "orbital": "HOMO",
+   "caption": "m-Nitrophenoxide’s HOMO: 41 % on O, under 1 % on the nitro group, which sits where the HOMO has no weight"
+  }
+ ],
+ "id": "phenol-acidity-substituents",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "hydroxide": "dd4c3d37c6d9-water",
+  "water": "c4694f2e93d5-water",
+  "p_nitrophenol": "45b4bf14191c-water",
+  "p_nitrophenoxide": "7a8bd77dc8fa-water",
+  "m_nitrophenol": "0a4d3fb899ff-water",
+  "m_nitrophenoxide": "9bab6d301dec-water",
+  "phenol": "82b0491cd469-water",
+  "phenoxide": "07758f818ad2-water",
+  "p_methoxyphenol": "0e8a5ebce8ce-water",
+  "p_methoxyphenoxide": "57f4995612d9-water",
+  "cyclohexanol": "e36b66a9146e-water",
+  "cyclohexoxide": "f7e2471d9740-water"
+ },
+ "labels": {
+  "hydroxide": "hydroxide",
+  "water": "water",
+  "p_nitrophenol": "p-nitrophenol",
+  "p_nitrophenoxide": "p-nitrophenoxide",
+  "m_nitrophenol": "m-nitrophenol",
+  "m_nitrophenoxide": "m-nitrophenoxide",
+  "phenol": "phenol",
+  "phenoxide": "phenoxide",
+  "p_methoxyphenol": "p-methoxyphenol",
+  "p_methoxyphenoxide": "p-methoxyphenoxide",
+  "cyclohexanol": "cyclohexanol",
+  "cyclohexoxide": "cyclohexoxide"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "p-nitrophenol",
+   "note": "pKa 7.15",
+   "levels": [
+    {
+     "label": "ArOH + OH⁻",
+     "molecules": [
+      "p_nitrophenol",
+      "hydroxide"
+     ],
+     "keys": [
+      "45b4bf14191c-water",
+      "dd4c3d37c6d9-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "ArO⁻ + H₂O",
+     "molecules": [
+      "p_nitrophenoxide",
+      "water"
+     ],
+     "keys": [
+      "7a8bd77dc8fa-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": -28.5,
+     "g": -26.3
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "m-nitrophenol",
+   "note": "pKa 8.4",
+   "levels": [
+    {
+     "label": "ArOH + OH⁻",
+     "molecules": [
+      "m_nitrophenol",
+      "hydroxide"
+     ],
+     "keys": [
+      "0a4d3fb899ff-water",
+      "dd4c3d37c6d9-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "ArO⁻ + H₂O",
+     "molecules": [
+      "m_nitrophenoxide",
+      "water"
+     ],
+     "keys": [
+      "9bab6d301dec-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": -23.2,
+     "g": -21.5
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "phenol",
+   "note": "pKa 9.89",
+   "levels": [
+    {
+     "label": "PhOH + OH⁻",
+     "molecules": [
+      "phenol",
+      "hydroxide"
+     ],
+     "keys": [
+      "82b0491cd469-water",
+      "dd4c3d37c6d9-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "PhO⁻ + H₂O",
+     "molecules": [
+      "phenoxide",
+      "water"
+     ],
+     "keys": [
+      "07758f818ad2-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": -18.0,
+     "g": -16.0
+    }
+   ],
+   "profile": "profile-3"
+  },
+  {
+   "name": "p-methoxyphenol",
+   "note": "pKa 10.2",
+   "levels": [
+    {
+     "label": "ArOH + OH⁻",
+     "molecules": [
+      "p_methoxyphenol",
+      "hydroxide"
+     ],
+     "keys": [
+      "0e8a5ebce8ce-water",
+      "dd4c3d37c6d9-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "ArO⁻ + H₂O",
+     "molecules": [
+      "p_methoxyphenoxide",
+      "water"
+     ],
+     "keys": [
+      "57f4995612d9-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": -16.3,
+     "g": -14.7
+    }
+   ],
+   "profile": "profile-4"
+  },
+  {
+   "name": "cyclohexanol",
+   "note": "pKa about 16–18, like the alcohols of Table 17.1",
+   "levels": [
+    {
+     "label": "ROH + OH⁻",
+     "molecules": [
+      "cyclohexanol",
+      "hydroxide"
+     ],
+     "keys": [
+      "e36b66a9146e-water",
+      "dd4c3d37c6d9-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "RO⁻ + H₂O",
+     "molecules": [
+      "cyclohexoxide",
+      "water"
+     ],
+     "keys": [
+      "f7e2471d9740-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": -2.1,
+     "g": -1.1
+    }
+   ],
+   "profile": "profile-5"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

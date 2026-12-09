@@ -1,0 +1,58 @@
+title = "Bredt’s rule: a double bond at a bridgehead"
+chapter = 4
+section = "4.9"
+section_title = "Conformations of Polycyclic Molecules"
+openstax = "4-9-conformations-of-polycyclic-molecules"
+order = 2
+schemes = []
+question = "Problem 4-57 quotes Bredt’s rule: a bicycloalkene such as 1-norbornene, with its double bond at a bridgehead carbon, is too strained to exist. How much more energy does 1-norbornene hold than 2-norbornene, whose double bond is away from the bridgeheads, and why?"
+predict = "Which norbornene is more stable?"
+winner = "2-norbornene"
+takeaway = "Decided by the bridgehead: 1-norbornene holds 48.9 kcal/mol more than 2-norbornene (ΔG), because the cage keeps its C=C far from planar."
+answer = """
+Both alkenes add H₂ to give the same norbornane, so the difference in their hydrogenation energies is the difference between the alkenes, as with the heats of hydrogenation of Section 7.6. 2-Norbornene + H₂ is −25.6 kcal/mol in ΔG and 1-norbornene + H₂ is −74.5, so 1-norbornene lies 48.9 kcal/mol above 2-norbornene (50.2 in ΔE). That is far more than cyclopropane’s whole ring strain.
+
+The geometry shows why. A C=C bond is best with both carbons and their four neighbours in one plane, so the two p orbitals line up. In 2-norbornene they nearly are: the torsion angles across the C=C are 0° and 174°. In 1-norbornene the cage holds the bridgehead’s bonds, and the torsion angles are 22°, 52°, −92° and 165° instead of 0° and 180°. The bridgehead carbon is pyramidal: its three bond angles add up to 324°, near the 328° of a tetrahedral carbon rather than the 360° of a planar one. Its p orbital can overlap only poorly with its neighbour’s.
+
+The orbitals fit a weakened π bond: 1-norbornene’s HOMO is 1.0 eV higher and its LUMO 2.3 eV lower than 2-norbornene’s. 1-Norbornene is a minimum here, so the structure can exist, but with about 49 kcal/mol of extra strain. That strain is what Bredt’s “too strained to exist” refers to; the calculation does not say how short-lived the molecule would be.
+"""
+book = "Problem 4-57 gives Bredt’s 1935 proposal that bicycloalkenes with a double bond to a bridgehead carbon, such as 1-norbornene, are too strained to exist, and asks why; Section 4.9 describes norbornane (bicyclo[2.2.1]heptane) as a locked boat cyclohexane bridged by a CH₂ group."
+limits = "1-Norbornene is calculated as a closed-shell molecule; a π bond this twisted may have some diradical character, which is not included. Gas phase."
+solvent = "gas"
+zero = "each"
+
+[check]
+question = "Bicyclo[3.3.1]non-1-ene also has its double bond at a bridgehead, but in a larger cage. Would you expect it to be more or less strained than 1-norbornene, and why?"
+answer = "Less strained. With longer bridges, the cage lets the bridgehead carbon and its neighbours come much closer to one plane, so the p orbitals overlap better. Bridgehead alkenes in large enough rings can be isolated."
+
+[molecules]
+norbornene_2 = { smiles = "C1=C[C@H]2CC[C@@H]1C2", label = "2-norbornene" }
+norbornene_1 = { smiles = "C12=CCC(CC1)C2", label = "1-norbornene" }
+H2 = { smiles = "[H][H]", label = "H₂" }
+norbornane = { smiles = "C1C[C@H]2CC[C@@H]1C2", label = "norbornane" }
+
+[[paths]]
+name = "2-norbornene"
+note = "C=C away from the bridgeheads"
+levels = [
+  { label = "2-norbornene + H₂", molecules = ["norbornene_2", "H2"] },
+  { label = "norbornane", molecules = ["norbornane"] },
+]
+
+[[paths]]
+name = "1-norbornene"
+note = "C=C at a bridgehead (anti-Bredt)"
+levels = [
+  { label = "1-norbornene + H₂", molecules = ["norbornene_1", "H2"] },
+  { label = "norbornane", molecules = ["norbornane"] },
+]
+
+[[orbitals]]
+molecule = "norbornene_1"
+orbital = "HOMO"
+caption = "1-Norbornene’s π bond (HOMO): 35 % and 30 % of its weight on the two alkene carbons, whose p orbitals the cage twists apart"
+
+[[orbitals]]
+molecule = "norbornene_2"
+orbital = "HOMO"
+caption = "2-Norbornene’s π bond (HOMO), 35 % on each alkene carbon"

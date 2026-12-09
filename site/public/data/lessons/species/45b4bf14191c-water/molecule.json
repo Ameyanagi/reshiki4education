@@ -1,0 +1,29 @@
+{
+ "smiles": "O=[N+]([O-])c1ccc(O)cc1",
+ "input_smiles": "Oc1ccc(cc1)[N+](=O)[O-]",
+ "fragment": false,
+ "formula": "C6H5NO3",
+ "charge": 0,
+ "atoms": 15,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.07456206295881884,
+ "imaginary": 0,
+ "lowest_cm1": 57.3,
+ "energy_hartree": -512.0467555383494,
+ "dipole_debye": 6.39,
+ "homo_ev": -10.1644,
+ "lumo_ev": -1.7881,
+ "gap_ev": 8.38,
+ "view": [
+  0.453409,
+  0.885775,
+  -0.08396,
+  0.052664
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "4-nitrophenol"
+}

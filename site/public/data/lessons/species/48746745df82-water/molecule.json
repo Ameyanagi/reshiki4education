@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "azaniumylacetate"
+ "name": "azaniumylacetate",
+ "gibbs_correction_hartree": 0.05251408212421893,
+ "imaginary": 0,
+ "lowest_cm1": 76.5
 }

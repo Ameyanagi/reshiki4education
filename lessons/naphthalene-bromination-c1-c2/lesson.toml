@@ -1,0 +1,63 @@
+title = "Bromination of naphthalene: C1 or C2?"
+chapter = 15
+section = "15.6"
+section_title = "Polycyclic Aromatic Compounds"
+openstax = "15-6-polycyclic-aromatic-compounds"
+order = 1
+schemes = []
+question = "Naphthalene reacts with Br₂ by substitution, and the bromine goes to C1, not C2. Is the C1 carbocation intermediate the more stable one, and is 1-bromonaphthalene the more stable product?"
+book = "Section 15.6 says naphthalene reacts with electrophiles such as Br₂ by substitution rather than addition, and Problem 16-67 asks students to explain, from the resonance structures of the two carbocation intermediates, why substitution occurs at C1 rather than C2."
+stages = ["naphthalene + Br₂", "σ complex + Br⁻", "product + HBr"]
+predict = "Which σ complex is more stable?"
+winner = "C1"
+
+takeaway = "Decided by the intermediate: the C1 σ complex is 4.3 kcal/mol below the C2 one, while the two products are about equal."
+limits = "Br₂ gives up Br⁺ here with no catalyst, into a water continuum; the σ complexes, Br⁻ and H₃O⁺ are separate ions. The barriers are not calculated."
+answer = """
+The C1 σ complex is 4.3 kcal/mol (ΔG) more stable than the C2 one. From naphthalene + Br₂ in water, the C1 complex + Br⁻ lies at +11.4 kcal/mol and the C2 complex at +15.7. The products lean slightly the other way: 1-bromonaphthalene at −16.6 and 2-bromonaphthalene at −17.5, about equal. The preference for C1 is in the intermediate, not the product.
+
+Problem 16-67 asks for the resonance forms. Attack at C1 gives two that keep the other ring a complete benzene ring, with the charge on C2 or C4; attack at C2 gives only one, with the charge on C1. The LUMOs agree. The C1 complex’s has 53 % of its weight on C2 and C4. The C2 complex’s has 31 % on C1 and more on the other ring: 38 % on C4a, C6 and C8, against 25 % on that ring in the C1 complex.
+
+By the Hammond postulate (§7.10) the book takes the more stable σ complex to form faster; the calculation gives the intermediates, not the barriers.
+"""
+
+[check]
+question = "Nitration of naphthalene also goes mainly to C1. Does the same argument cover it?"
+answer = "Yes: whatever the electrophile, attack at C1 gives a σ complex with two resonance forms that keep the second ring benzenoid, and attack at C2 only one."
+
+[molecules]
+naphthalene = { smiles = "c1ccc2ccccc2c1", label = "naphthalene" }
+Br2 = { smiles = "BrBr", label = "Br₂" }
+bromide = { smiles = "[Br-]", label = "Br⁻" }
+water = { smiles = "O", label = "H₂O" }
+hydronium = { smiles = "[OH3+]", label = "H₃O⁺" }
+sigma1 = { smiles = "BrC1C=C[CH+]c2ccccc21", label = "C1 σ complex" }
+sigma2 = { smiles = "BrC1C=Cc2ccccc2[CH+]1", label = "C2 σ complex" }
+product1 = { smiles = "Brc1cccc2ccccc12", label = "1-bromonaphthalene" }
+product2 = { smiles = "Brc1ccc2ccccc2c1", label = "2-bromonaphthalene" }
+
+[[paths]]
+name = "C1"
+levels = [
+  { label = "naphthalene + Br₂ + H₂O", molecules = ["naphthalene", "Br2", "water"] },
+  { label = "C1 σ complex + Br⁻ + H₂O", molecules = ["sigma1", "bromide", "water"] },
+  { label = "1-bromonaphthalene + Br⁻ + H₃O⁺", molecules = ["product1", "bromide", "hydronium"] },
+]
+
+[[paths]]
+name = "C2"
+levels = [
+  { label = "naphthalene + Br₂ + H₂O", molecules = ["naphthalene", "Br2", "water"] },
+  { label = "C2 σ complex + Br⁻ + H₂O", molecules = ["sigma2", "bromide", "water"] },
+  { label = "2-bromonaphthalene + Br⁻ + H₃O⁺", molecules = ["product2", "bromide", "hydronium"] },
+]
+
+[[orbitals]]
+molecule = "sigma1"
+orbital = "LUMO"
+caption = "The C1 σ complex’s LUMO"
+
+[[orbitals]]
+molecule = "sigma2"
+orbital = "LUMO"
+caption = "The C2 σ complex’s LUMO"

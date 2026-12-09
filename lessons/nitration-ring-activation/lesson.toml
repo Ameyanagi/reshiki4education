@@ -1,35 +1,44 @@
-title = "Activating and deactivating groups: nitration rates"
+title = "Activating and deactivating groups: the σ complex of nitration"
 chapter = 16
 section = "16.4"
 section_title = "Substituent Effects in Electrophilic Substitutions"
 openstax = "16-4-substituent-effects-in-electrophilic-substitutions"
 order = 6
 schemes = ["16-54-nitration-benzoic-acid"]
-question = "In nitration, an –OH group makes the ring 1000 times more reactive than benzene and an –NO₂ group more than 10 million times less reactive. How much easier or harder is the step that forms the carbocation intermediate, for each ring at its preferred position?"
-answer = """
-The calculation reproduces the book’s ranking of substituents. Forming the σ complex from the arene and NO₂⁺ releases 15.1 kcal/mol for benzene. Activating groups make it more favourable: −21.5 for toluene (para) and −31.7 for anisole (para), 6.4 and 16.6 kcal/mol beyond benzene. Deactivating groups make it less favourable: −11.3 for chlorobenzene (para), −5.8 for benzoic acid (meta) and +1.7 for nitrobenzene (meta), 3.8, 9.3 and 16.8 kcal/mol short of benzene.
-
-The order is the one in Figure 16.12: –OCH₃ ≫ –CH₃ > H > –Cl > –CO₂H > –NO₂. Electron donors stabilize the cationic intermediate; electron withdrawers destabilize it. Chlorine comes out mildly deactivating even at its best position, para, as the book explains: its inductive withdrawal outweighs its resonance donation.
-
-The spread is larger than the rates alone would suggest. A factor of 10 million in rate, as for nitrobenzene, corresponds to about 10 kcal/mol in the barrier at room temperature, while the σ complexes differ by 16.8. That is expected: by the Hammond postulate the transition state resembles the intermediate but feels only part of its stabilization. These are also electronic energies against a free NO₂⁺ ion in water, so read them as a ranking.
-"""
+question = "In nitration, an –OH group makes the ring 1000 times more reactive than benzene and an –NO₂ group more than 10 million times less reactive. How much more or less favourable is forming the σ complex from each ring and NO₂⁺, at the ring’s preferred position?"
 book = "Section 16.4 says activating groups donate electrons to the ring, stabilizing the carbocation intermediate and lowering the activation energy for its formation, while deactivating groups withdraw electrons and do the opposite (Figure 16.12)."
 zero = "each"
+conformers = 6
+takeaway = "Decided by the σ complex: donors lower it (phenol 12.2 kcal/mol below benzene), withdrawers raise it (nitrobenzene 17.4 above)."
+predict = "Which ring forms its σ complex most easily?"
+winner = "phenol"
+limits = "Each row is free NO₂⁺ and the σ complex as separate ions in a water continuum; the reaction runs in concentrated HNO₃/H₂SO₄. One position is calculated per ring, while a measured rate counts every position."
+answer = """
+The calculation gives the book’s order of substituents (Figure 16.12). Forming the σ complex from the arene and NO₂⁺ has ΔG −7.6 kcal/mol for benzene; −12.3 for toluene and −19.8 for phenol (both para); −2.6 for chlorobenzene (para); and +2.7 for benzoic acid and +9.8 for nitrobenzene (both meta). Against benzene that is −4.7, −12.2, +5.0, +10.3 and +17.4 kcal/mol. ΔE gives the same order.
+
+Electron donors stabilize the cationic intermediate and withdrawers destabilize it. Chlorine comes out deactivating even at para, its best position. In the book’s terms, its inductive withdrawal outweighs its resonance donation.
+
+These are not rates. The book’s factors, 1000 for –OH and 10 million for –NO₂, correspond to barrier differences of roughly 4 and 10 kcal/mol at 25 °C, smaller than the σ-complex differences here (12.2 and 17.4). By the Hammond postulate (§7.10) the book takes the order of the intermediates to carry over to the barriers; nothing here says by how much.
+"""
+
+[check]
+question = "Where would you expect aniline (–NH₂) to fall in this series, and why?"
+answer = "Near phenol or beyond it: nitrogen’s lone pair donates to the ring even more readily than oxygen’s, stabilizing the para σ complex, and Figure 16.12 lists –NH₂ among the strongest activators. (In strong acid, though, aniline is protonated to –NH₃⁺, which deactivates.)"
 
 [molecules]
-nitronium = "O=[N+]=O"
-benzene = "c1ccccc1"
-benzene_sigma = "[CH+]1C=CC([N+](=O)[O-])C=C1"
-toluene = "Cc1ccccc1"
-toluene_sigma = "C[C+]1C=CC([N+](=O)[O-])C=C1"
-anisole = "COc1ccccc1"
-anisole_sigma = "CO[C+]1C=CC([N+](=O)[O-])C=C1"
-chlorobenzene = "Clc1ccccc1"
-chlorobenzene_sigma = "Cl[C+]1C=CC([N+](=O)[O-])C=C1"
-benzoic_acid = "OC(=O)c1ccccc1"
-benzoic_acid_sigma = "OC(=O)C1=CC([N+](=O)[O-])[CH+]C=C1"
-nitrobenzene = "[O-][N+](=O)c1ccccc1"
-nitrobenzene_sigma = "[O-][N+](=O)C1=CC([N+](=O)[O-])[CH+]C=C1"
+nitronium = { smiles = "O=[N+]=O", label = "NO₂⁺" }
+benzene = { smiles = "c1ccccc1", label = "benzene" }
+benzene_sigma = { smiles = "[CH+]1C=CC([N+](=O)[O-])C=C1", label = "σ complex (benzene)" }
+toluene = { smiles = "Cc1ccccc1", label = "toluene" }
+toluene_sigma = { smiles = "C[C+]1C=CC([N+](=O)[O-])C=C1", label = "σ complex (toluene)" }
+phenol = { smiles = "Oc1ccccc1", label = "phenol" }
+phenol_sigma = { smiles = "O[C+]1C=CC([N+](=O)[O-])C=C1", label = "σ complex (phenol)" }
+chlorobenzene = { smiles = "Clc1ccccc1", label = "chlorobenzene" }
+chlorobenzene_sigma = { smiles = "Cl[C+]1C=CC([N+](=O)[O-])C=C1", label = "σ complex (chlorobenzene)" }
+benzoic_acid = { smiles = "OC(=O)c1ccccc1", label = "benzoic acid" }
+benzoic_acid_sigma = { smiles = "OC(=O)C1=CC([N+](=O)[O-])[CH+]C=C1", label = "σ complex (benzoic acid)" }
+nitrobenzene = { smiles = "[O-][N+](=O)c1ccccc1", label = "nitrobenzene" }
+nitrobenzene_sigma = { smiles = "[O-][N+](=O)C1=CC([N+](=O)[O-])[CH+]C=C1", label = "σ complex (nitrobenzene)" }
 
 [[paths]]
 name = "benzene"
@@ -46,10 +55,10 @@ levels = [
 ]
 
 [[paths]]
-name = "anisole"
+name = "phenol"
 levels = [
-  { label = "anisole + NO₂⁺", molecules = ["anisole", "nitronium"] },
-  { label = "σ complex (anisole, para)", molecules = ["anisole_sigma"] },
+  { label = "phenol + NO₂⁺", molecules = ["phenol", "nitronium"] },
+  { label = "σ complex (phenol, para)", molecules = ["phenol_sigma"] },
 ]
 
 [[paths]]

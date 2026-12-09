@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
  ],
- "name": "ethenylbenzene"
+ "name": "ethenylbenzene",
+ "gibbs_correction_hartree": 0.10307663032421033,
+ "imaginary": 1,
+ "lowest_cm1": -11.1
 }

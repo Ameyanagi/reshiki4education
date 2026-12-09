@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "1-hydroxy-1-(methylsulfanyl)ethan-1-olate"
+ "name": "1-hydroxy-1-(methylsulfanyl)ethan-1-olate",
+ "gibbs_correction_hartree": 0.06744532001607695,
+ "imaginary": 0,
+ "lowest_cm1": 35.6
 }

@@ -8,9 +8,17 @@
  "schemes": [
   "we18-2-hbr-tert-butyl-propyl-ether"
  ],
- "question": "Protonated tert-butyl propyl ether can lose a cation from either side of the oxygen. How much easier is it to break the tert-butyl–O bond than the propyl–O bond?",
- "answer": "Only the tertiary side can leave as a cation. Protonating the ether with HBr releases 9.7 kcal/mol. Breaking the tert-butyl–O bond from there gives (CH₃)₃C⁺ + 1-propanol + Br⁻ at +7.1 kcal/mol, 16.8 above the protonated ether, an ordinary SN1 ionization. Breaking the propyl–O bond the same way is not possible: the primary propyl cation is not a minimum, and on optimization it rearranges. So on the propyl side Br⁻ would have to push the propyl group off directly by SN2.\n\nProduct stability is not the reason. tert-Butyl bromide + 1-propanol lies at −13.2 kcal/mol and 1-bromopropane + tert-butyl alcohol at −15.0, about equal, with the observed pair even slightly higher. The protonated ether already leans the right way: its tert-butyl–O bond is 1.51 Å and its propyl–O bond 1.48 Å (1.43 and 1.41 Å in the neutral ether).\n\nSo the outcome follows the mechanism of Section 18.3: a tertiary group leaves as a stable carbocation (SN1), and the primary group stays on oxygen as 1-propanol. With two primary or secondary groups, Br⁻ would attack the less hindered side by SN2 instead.\n",
+ "question": "HBr cleaves tert-butyl propyl ether to tert-butyl bromide and 1-propanol. Is that the more stable pair of products, and what can each C–O bond of the protonated ether do?",
+ "takeaway": "Not decided by the products: tert-butyl bromide + 1-propanol is 2.9 kcal/mol less stable than the other pair; only the tert-butyl side can leave as a cation.",
+ "predict": "Which C–O bond of the protonated ether breaks?",
+ "winner": "t-Bu–O breaks",
+ "answer": "The observed products are not the more stable pair. tert-Butyl bromide + 1-propanol lies at −12.8 kcal/mol (ΔG, from ether + HBr) and 1-bromopropane + tert-butyl alcohol at −15.7, so the observed pair is 2.9 kcal/mol higher. The choice is made by the mechanism, as Worked Example 18.2 says.\n\nProtonation by HBr gives the oxonium ion + Br⁻ at −3.2, as separated ions in water. From there the tert-butyl–O bond can break on its own: (CH₃)₃C⁺ + 1-propanol + Br⁻ lies at −2.8, only 0.4 above. In ΔE the same step costs 16.8 kcal/mol; one ion becoming two molecules gains most of that back as entropy. The propyl side has no such option: optimized from ten starts, no 1-propyl cation stayed one. There, Br⁻ has to push the propyl group off directly, by SN2.\n\nThe protonated ether already leans the SN1 way. Its tert-butyl–O bond is 1.51 Å and its propyl–O bond 1.48 Å, against 1.43 and 1.41 Å in the neutral ether.\n\nThese are minima only. Neither the SN1 nor the SN2 barrier is calculated, so the lesson does not say how much faster one bond breaks than the other.\n",
  "book": "Section 18.3 (Worked Example 18.2) says ethers with tertiary groups cleave by SN1 because they give stable carbocations, so HBr gives tert-butyl bromide and 1-propanol, while primary and secondary groups react by SN2 at the less hindered side.",
+ "limits": "Charged levels are separated ions in water. No barrier is calculated, and E1 loss of H⁺ from the tert-butyl cation to 2-methylpropene is left out.",
+ "check": {
+  "question": "HBr cleaves cyclohexyl methyl ether. Which alkyl bromide forms, and by which mechanism?",
+  "answer": "Bromomethane, with cyclohexanol. Neither group gives a stable carbocation, so Br⁻ attacks the protonated ether by SN2 at the less hindered carbon, the methyl group."
+ },
  "id": "ether-cleavage-hbr-tert-butyl-propyl",
  "level": "g-xTB, water (ALPB)",
  "molecules": {
@@ -24,10 +32,22 @@
   "tBuOH": "baf10c626307-water",
   "PrBr": "3ce6173f5159-water"
  },
+ "labels": {
+  "ether": "tert-butyl propyl ether",
+  "HBr": "HBr",
+  "bromide": "Br⁻",
+  "protonated": "protonated ether",
+  "tert_butyl": "tert-butyl cation",
+  "propanol": "1-propanol",
+  "tBuBr": "tert-butyl bromide",
+  "tBuOH": "tert-butyl alcohol",
+  "PrBr": "1-bromopropane"
+ },
  "failed": [],
  "paths": [
   {
    "name": "t-Bu–O breaks",
+   "note": "SN1: the tert-butyl cation leaves",
    "levels": [
     {
      "label": "ether + HBr",
@@ -39,7 +59,8 @@
       "7776d6f30528-water",
       "753613a9a368-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "protonated ether + Br⁻",
@@ -51,7 +72,8 @@
       "b675b4e74df1-water",
       "e6da0df46fdf-water"
      ],
-     "kcal": -9.7
+     "kcal": -9.7,
+     "g": -3.2
     },
     {
      "label": "(CH₃)₃C⁺ + 1-propanol + Br⁻",
@@ -65,7 +87,8 @@
       "462b618a7419-water",
       "e6da0df46fdf-water"
      ],
-     "kcal": 7.1
+     "kcal": 7.1,
+     "g": -2.8
     },
     {
      "label": "tert-butyl bromide + 1-propanol",
@@ -77,7 +100,8 @@
       "205589a18857-water",
       "462b618a7419-water"
      ],
-     "kcal": -13.2
+     "kcal": -13.2,
+     "g": -12.8
     }
    ],
    "profile": "profile-1"
@@ -96,7 +120,8 @@
       "7776d6f30528-water",
       "753613a9a368-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "protonated ether + Br⁻",
@@ -108,7 +133,8 @@
       "b675b4e74df1-water",
       "e6da0df46fdf-water"
      ],
-     "kcal": -9.7
+     "kcal": -9.7,
+     "g": -3.2
     },
     {
      "label": "1-bromopropane + tert-butyl alcohol",
@@ -120,7 +146,8 @@
       "3ce6173f5159-water",
       "baf10c626307-water"
      ],
-     "kcal": -15.0
+     "kcal": -15.0,
+     "g": -15.7
     }
    ],
    "profile": "profile-2"

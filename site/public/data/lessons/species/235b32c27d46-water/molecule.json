@@ -1,0 +1,29 @@
+{
+ "smiles": "Cc1cn(C)c(=O)[nH]c1=O",
+ "input_smiles": "Cn1cc(C)c(=O)[nH]c1=O",
+ "fragment": false,
+ "formula": "C6H8N2O2",
+ "charge": 0,
+ "atoms": 18,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.1078052666270537,
+ "imaginary": 0,
+ "lowest_cm1": 73.1,
+ "energy_hartree": -493.4973271636473,
+ "dipole_debye": 5.37,
+ "homo_ev": -9.6286,
+ "lumo_ev": -0.4726,
+ "gap_ev": 9.16,
+ "view": [
+  0.407126,
+  0.876874,
+  0.197903,
+  -0.161788
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1,5-dimethylpyrimidine-2,4(1H,3H)-dione"
+}

@@ -1,0 +1,29 @@
+{
+ "smiles": "C1CC[C@H]2CCCC[C@H]2C1",
+ "input_smiles": "C1CC[C@H]2CCCC[C@H]2C1",
+ "fragment": false,
+ "formula": "C10H18",
+ "charge": 0,
+ "atoms": 28,
+ "level": "g-xTB, gas phase",
+ "tried": 10,
+ "gibbs_correction_hartree": 0.2394852502550293,
+ "imaginary": 0,
+ "lowest_cm1": 149.9,
+ "energy_hartree": -391.87388250653316,
+ "dipole_debye": 0.1,
+ "homo_ev": -9.6173,
+ "lumo_ev": 6.7908,
+ "gap_ev": 16.41,
+ "view": [
+  0.890086,
+  -0.412059,
+  -0.139885,
+  -0.135596
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "(4as,8as)-decahydronaphthalene"
+}

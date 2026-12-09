@@ -6,30 +6,40 @@ openstax = "17-6-reactions-of-alcohols"
 order = 2
 schemes = ["17-13-pocl3-trans-2-methylcyclohexanol"]
 question = "POCl₃ in pyridine dehydrates trans-2-methylcyclohexanol to 3-methylcyclohexene, not 1-methylcyclohexene. Which of the two alkenes is more stable?"
+takeaway = "Decided by geometry, not stability: 1-methylcyclohexene is 2.5 kcal/mol more stable, but only the CH₂ side has an H trans diaxial to the leaving group."
+predict = "Which alkene does POCl₃ give from trans-2-methylcyclohexanol?"
+winner = "3-methyl alkene"
 answer = """
-Again the observed alkene is the less stable one. From trans-2-methylcyclohexanol, 1-methylcyclohexene + H₂O lies at 8.7 kcal/mol and the observed 3-methylcyclohexene + H₂O at 10.7: the Zaitsev alkene is 2.0 kcal/mol more stable, the same gap as in the E2 of the bromide (Section 11.9). Both steps are uphill here because these are electronic energies; the entropy of releasing a molecule and the POCl₃ reagent, which turns OH into a leaving group, drive the real reaction.
+The observed alkene is the less stable one. Written as alcohol → alkene + H₂O, 1-methylcyclohexene (the Zaitsev alkene) lies at −3.1 kcal/mol (ΔG) and the observed 3-methylcyclohexene at −0.6. The Zaitsev alkene is 2.5 kcal/mol more stable (2.0 in ΔE).
 
-Since product stability favours 1-methylcyclohexene, it cannot explain the result. POCl₃ dehydration is E2, so the H and the leaving group must be trans diaxial. In trans-2-methylcyclohexanol the H on the methyl-bearing carbon is cis to the OH, never anti to it, so the only anti-periplanar H is on the other neighbouring CH₂, and 3-methylcyclohexene forms.
+So product stability cannot explain the result. POCl₃ dehydration is E2, and the H and the leaving group must be trans diaxial. In trans-2-methylcyclohexanol, the H on the methyl-bearing carbon is on the same face of the ring as the OH, so it can never be anti to it. The only anti-periplanar H is on the other neighbouring CH₂, and 3-methylcyclohexene forms.
 
-The real leaving group is –OPOCl₂, not –OH, and the base is pyridine; neither changes which alkene is more stable, which is all this lesson calculates.
+The levels are a formal dehydration. In ΔE both alkenes + water are 9–11 kcal/mol uphill; ΔG brings both to about zero because one molecule becomes two. Neither describes the real reaction, in which –OH becomes –OPOCl₂ and pyridine removes the proton. Only the comparison of the two alkenes carries over.
 """
 book = "Section 17.6 says POCl₃ dehydration is an E2 reaction, so, as for alkyl halides (Section 11.9), the H and the leaving group must be anti periplanar (trans diaxial in a cyclohexane)."
+limits = "A formal dehydration in water: POCl₃, the dichlorophosphate leaving group and pyridine are left out, so only the gap between the two alkenes means anything."
+
+[check]
+question = "Which alkene would POCl₃ in pyridine give from cis-2-methylcyclohexanol?"
+answer = "Mainly 1-methylcyclohexene. With its OH axial, the cis isomer has the methyl equatorial and the H on the methyl-bearing carbon axial, anti to the leaving group, so the H that gives the more stable Zaitsev alkene can leave."
 
 [molecules]
-alcohol = "O[C@@H]1CCCC[C@H]1C"
-water = "O"
-alkene_3 = "C1=CCCC[C@H]1C"
-alkene_1 = "CC1=CCCCC1"
+alcohol = { smiles = "O[C@@H]1CCCC[C@H]1C", label = "trans-2-methylcyclohexanol" }
+water = { smiles = "O", label = "water" }
+alkene_3 = { smiles = "C1=CCCC[C@H]1C", label = "3-methylcyclohexene" }
+alkene_1 = { smiles = "CC1=CCCCC1", label = "1-methylcyclohexene" }
 
 [[paths]]
-name = "observed"
+name = "3-methyl alkene"
+note = "observed: H removed from the CH₂ side"
 levels = [
   { label = "trans-2-methylcyclohexanol", molecules = ["alcohol"] },
   { label = "3-methylcyclohexene + H₂O", molecules = ["alkene_3", "water"] },
 ]
 
 [[paths]]
-name = "Zaitsev"
+name = "1-methyl alkene"
+note = "Zaitsev: H removed from the methyl-bearing carbon"
 levels = [
   { label = "trans-2-methylcyclohexanol", molecules = ["alcohol"] },
   { label = "1-methylcyclohexene + H₂O", molecules = ["alkene_1", "water"] },

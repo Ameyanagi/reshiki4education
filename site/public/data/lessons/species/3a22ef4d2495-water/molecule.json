@@ -1,0 +1,29 @@
+{
+ "smiles": "CS",
+ "input_smiles": "CS",
+ "fragment": false,
+ "formula": "CH4S",
+ "charge": 0,
+ "atoms": 6,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.02204939136061057,
+ "imaginary": 0,
+ "lowest_cm1": 260.9,
+ "energy_hartree": -438.6739748284912,
+ "dipole_debye": 1.57,
+ "homo_ev": -9.4821,
+ "lumo_ev": 0.0833,
+ "gap_ev": 9.57,
+ "view": [
+  0.731784,
+  -0.643576,
+  0.11365,
+  0.193352
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "methanethiol"
+}

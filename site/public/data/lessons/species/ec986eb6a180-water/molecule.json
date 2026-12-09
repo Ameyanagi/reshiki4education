@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "1-ethylcyclopentylium"
+ "name": "1-ethylcyclopentylium",
+ "gibbs_correction_hartree": 0.1558145942461806,
+ "imaginary": 0,
+ "lowest_cm1": 62.8
 }

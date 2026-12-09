@@ -1,0 +1,29 @@
+{
+ "smiles": "[CH-]=C",
+ "input_smiles": "C=[CH-]",
+ "fragment": false,
+ "formula": "C2H3-",
+ "charge": -1,
+ "atoms": 5,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.014477502265009434,
+ "imaginary": 0,
+ "lowest_cm1": 903.7,
+ "energy_hartree": -78.0117346795293,
+ "dipole_debye": null,
+ "homo_ev": -0.8714,
+ "lumo_ev": 9.4734,
+ "gap_ev": 10.34,
+ "view": [
+  0.819871,
+  -0.551664,
+  0.013597,
+  0.152621
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "ethenide"
+}

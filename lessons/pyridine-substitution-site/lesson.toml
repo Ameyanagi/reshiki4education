@@ -1,0 +1,82 @@
+title = "Pyridine: why substitution at C3?"
+chapter = 24
+section = "24.9"
+section_title = "Heterocyclic Amines"
+openstax = "24-9-heterocyclic-amines"
+order = 2
+schemes = []
+question = "Pyridine reacts with electrophiles only with difficulty, and then at C3. Which of the C2, C3 and C4 σ complexes is most stable, how do they compare with benzene’s, and what does NO₂⁺ gain by bonding to the nitrogen instead?"
+book = "Section 24.9 says pyridine undergoes electrophilic substitution with difficulty, usually at C3, because the electrophile complexes with the basic nitrogen and because the electronegative nitrogen withdraws electron density from the ring; Problem 24-22 asks for the C2, C3 and C4 intermediates to explain the C3 result."
+takeaway = "Decided by keeping the positive charge off nitrogen: the C3 σ complex lies 6.5 and 11.9 kcal/mol below the C2 and C4 ones, and all three far above benzene’s."
+answer = """
+C3 gives the most stable σ complex: +2.0 kcal/mol (ΔG) from pyridine + NO₂⁺, against +8.5 at C2 and +13.9 at C4. All three are uphill and 10–21 kcal/mol above benzene’s σ complex (−7.6), the difficulty Section 24.9 describes.
+
+The LUMOs show why C3 is preferred. After attack at C3, the cation is spread over C2, C4 and C6 (33, 25 and 24 % of the LUMO’s weight), with almost none on nitrogen. After attack at C4 or C2, nitrogen carries 25 % or 18 % of the LUMO: these are the cations with a resonance form that puts the positive charge on the electronegative nitrogen.
+
+NO₂⁺ gains most by bonding to the lone pair. N-Nitropyridinium is at −25.0 kcal/mol, 27.0 below the best σ complex. This is the acid–base complexation the book names first: it puts a positive charge on the ring and deactivates it further. By the Hammond postulate the book takes the more stable σ complex to form faster; the barriers are not calculated.
+"""
+limits = "Under nitrating conditions most pyridine is protonated, so the real substrate is largely the pyridinium ion; here neutral pyridine meets free NO₂⁺ in water, the case Problem 24-22 asks about."
+zero = "each"
+predict = "Which ring carbon gives the most stable σ complex?"
+winner = "C3"
+
+[check]
+question = "Quinoline, a benzene ring fused to a pyridine ring, undergoes electrophilic substitution on the benzene ring. Why, from this lesson?"
+answer = "A σ complex on the pyridine ring lies well above one on a benzene ring (here 10–21 kcal/mol above benzene’s), and the nitrogen withdraws electron density or is complexed by the electrophile. The benzene ring offers the more stable intermediate."
+
+[molecules]
+nitronium = { smiles = "O=[N+]=O", label = "NO₂⁺" }
+pyridine = { smiles = "c1ccncc1", label = "pyridine" }
+c2 = { smiles = "[O-][N+](=O)C1N=CC=C[CH+]1", label = "C2 σ complex" }
+c3 = { smiles = "[O-][N+](=O)C1C=CC=N[CH+]1", label = "C3 σ complex" }
+c4 = { smiles = "[O-][N+](=O)C1C=CN=C[CH+]1", label = "C4 σ complex" }
+n_nitro = { smiles = "[O-][N+](=O)[n+]1ccccc1", label = "N-nitropyridinium" }
+benzene = { smiles = "c1ccccc1", label = "benzene" }
+benzene_sigma = { smiles = "[O-][N+](=O)C1C=CC=C[CH+]1", label = "benzene σ complex" }
+
+[[paths]]
+name = "C2"
+levels = [
+  { label = "pyridine + NO₂⁺", molecules = ["pyridine", "nitronium"] },
+  { label = "C2 σ complex", molecules = ["c2"] },
+]
+
+[[paths]]
+name = "C3"
+levels = [
+  { label = "pyridine + NO₂⁺", molecules = ["pyridine", "nitronium"] },
+  { label = "C3 σ complex", molecules = ["c3"] },
+]
+
+[[paths]]
+name = "C4"
+levels = [
+  { label = "pyridine + NO₂⁺", molecules = ["pyridine", "nitronium"] },
+  { label = "C4 σ complex", molecules = ["c4"] },
+]
+
+[[paths]]
+name = "at N"
+note = "NO₂⁺ on the lone pair"
+levels = [
+  { label = "pyridine + NO₂⁺", molecules = ["pyridine", "nitronium"] },
+  { label = "N-nitropyridinium", molecules = ["n_nitro"] },
+]
+
+[[paths]]
+name = "benzene"
+note = "for comparison"
+levels = [
+  { label = "benzene + NO₂⁺", molecules = ["benzene", "nitronium"] },
+  { label = "σ complex", molecules = ["benzene_sigma"] },
+]
+
+[[orbitals]]
+molecule = "c3"
+orbital = "LUMO"
+caption = "The C3 σ complex’s LUMO: on C2, C4 and C6, with almost none on nitrogen"
+
+[[orbitals]]
+molecule = "c4"
+orbital = "LUMO"
+caption = "The C4 σ complex’s LUMO: 25 % on nitrogen, the resonance form with N⁺ carrying only six electrons"

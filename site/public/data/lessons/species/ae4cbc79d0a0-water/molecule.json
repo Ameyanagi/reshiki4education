@@ -1,0 +1,29 @@
+{
+ "smiles": "CC[C@@H](O)[C@H](C)C=O",
+ "input_smiles": "CC[C@@H](O)[C@H](C)C=O",
+ "fragment": false,
+ "formula": "C6H12O2",
+ "charge": 0,
+ "atoms": 20,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.14318624853729034,
+ "imaginary": 0,
+ "lowest_cm1": 85.7,
+ "energy_hartree": -386.3068283798817,
+ "dipole_debye": 3.54,
+ "homo_ev": -9.818,
+ "lumo_ev": -0.1918,
+ "gap_ev": 9.63,
+ "view": [
+  0.140191,
+  0.279557,
+  0.688919,
+  -0.6539
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(2S,3R)-3-hydroxy-2-methylpentanal"
+}

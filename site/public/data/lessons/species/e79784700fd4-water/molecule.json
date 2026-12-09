@@ -1,0 +1,29 @@
+{
+ "smiles": "CC1(C)[C@H]2CC[C@]1(C)[C@@H]([OH2+])C2",
+ "input_smiles": "CC1(C)[C@H]2CC[C@]1(C)[C@@H]([OH2+])C2",
+ "fragment": false,
+ "formula": "C10H19O+",
+ "charge": 1,
+ "atoms": 30,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.24790030978687128,
+ "imaginary": 0,
+ "lowest_cm1": 115.7,
+ "energy_hartree": -467.5212650324471,
+ "dipole_debye": null,
+ "homo_ev": -13.7077,
+ "lumo_ev": -2.4395,
+ "gap_ev": 11.27,
+ "view": [
+  0.652968,
+  0.122603,
+  -0.666075,
+  -0.339036
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "[(1S,2S,4S)-1,7,7-trimethylbicyclo[2.2.1]heptan-2-yl]oxidanium"
+}

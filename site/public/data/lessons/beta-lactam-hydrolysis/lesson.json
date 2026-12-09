@@ -1,0 +1,177 @@
+{
+ "title": "Why does a β-lactam open so easily?",
+ "chapter": 21,
+ "section": "21.7",
+ "section_title": "Chemistry of Amides",
+ "openstax": "21-7-chemistry-of-amides",
+ "order": 1,
+ "schemes": [
+  "21-20a-n-ethylbenzamide-hydrolysis"
+ ],
+ "question": "Amides are the least reactive acid derivatives, yet the four-membered amide ring of penicillin opens readily. How much more does hydrolysis gain for a β-lactam than for a five-membered lactam or an open-chain amide?",
+ "takeaway": "Decided by ring strain: hydrolyzing the β-lactam is 20.4 kcal/mol more favorable than hydrolyzing the five-membered lactam.",
+ "answer": "Opening the four-membered ring gains far more than opening the five-membered one. β-Lactam + water → β-alanine is −8.2 kcal/mol (ΔG); 2-pyrrolidinone + water → 4-aminobutanoic acid is +12.2, 20.4 kcal/mol less favorable. Both turn two molecules into one, so the gap is ring strain, close to the 20 kcal/mol by which cyclobutane is more strained than cyclopentane (26.4 against 6.2, Chapter 4).\n\nThe open-chain amide is uphill too: N-methylacetamide + water → acetic acid + methylamine is +8.0. An unstrained amide is stable in water, as Section 21.7 says. That reaction makes two molecules from two, so compare it with the lactams by ΔE as well: −18.3 (β), +3.4 (γ), +9.4 (open chain), the same order.\n\nDoes the small ring also cost the amide its resonance? In the simple β-lactam, hardly: its nitrogen is planar (bond angles summing to 360.0°) and its C–N bond (1.352 Å) is barely longer than the γ-lactam’s (1.344 Å). In the penam, the β-lactam fused to a sulfur ring as in penicillin, the nitrogen is pyramidal (331°, near the 328.5° of a tetrahedral atom), the C–N bond is longer (1.386 Å) and the C=O shorter (1.205 against 1.217 Å): an amide that has lost much of its resonance. Its hydrolysis, −8.8, is nonetheless close to the simple β-lactam’s. The penicillin’s reactivity toward the enzyme is a question of barriers, which this lesson does not calculate.\n",
+ "book": "Section 21.7 says amides are the least reactive acid derivatives and hydrolyze only on heating with acid or base; the chapter’s Chemistry Matters says the biological activity of penicillins and cephalosporins comes from the strained β-lactam ring, which reacts with and deactivates the transpeptidase enzyme.",
+ "limits": "The products are shown as neutral molecules. In water they ionize (zwitterions, or acetate and methylammonium), which makes every hydrolysis more favorable; the continuum model describes those ions poorly, so they are left out. The penam lacks penicillin’s side chain and carboxylate.",
+ "zero": "each",
+ "check": {
+  "question": "Caprolactam, a seven-membered lactam, is opened by water to start nylon 6 (Section 21.9). Would you expect its hydrolysis to be more like the β-lactam’s or the γ-lactam’s?",
+  "answer": "Much more like the γ-lactam’s. A seven-membered ring carries little strain compared with a four-membered one, so opening it gains little; only a small amount of caprolactam is hydrolyzed when nylon 6 is made."
+ },
+ "id": "beta-lactam-hydrolysis",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "water": "c4694f2e93d5-water",
+  "azetidinone": "5e891572d778-water",
+  "beta_alanine": "ebfc15aa53f0-water",
+  "penam": "e74fefc166b8-water",
+  "penam_acid": "420e87764bc6-water",
+  "pyrrolidinone": "fb7798f75f8e-water",
+  "gaba": "27b4ab76df9e-water",
+  "nma": "f3943e36607a-water",
+  "acetic_acid": "b00014bedbab-water",
+  "methylamine": "9fc450823894-water"
+ },
+ "labels": {
+  "water": "water",
+  "azetidinone": "β-lactam",
+  "beta_alanine": "β-alanine",
+  "penam": "penam",
+  "penam_acid": "ring-opened penam",
+  "pyrrolidinone": "γ-lactam",
+  "gaba": "4-aminobutanoic acid",
+  "nma": "N-methylacetamide",
+  "acetic_acid": "acetic acid",
+  "methylamine": "methylamine"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "β-lactam",
+   "note": "azetidin-2-one, a four-membered ring",
+   "levels": [
+    {
+     "label": "β-lactam + H₂O",
+     "molecules": [
+      "azetidinone",
+      "water"
+     ],
+     "keys": [
+      "5e891572d778-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "β-alanine",
+     "molecules": [
+      "beta_alanine"
+     ],
+     "keys": [
+      "ebfc15aa53f0-water"
+     ],
+     "kcal": -18.3,
+     "g": -8.2
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "penam",
+   "note": "the β-lactam fused to a thiazolidine, as in penicillin",
+   "levels": [
+    {
+     "label": "penam + H₂O",
+     "molecules": [
+      "penam",
+      "water"
+     ],
+     "keys": [
+      "e74fefc166b8-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "thiazolidinylacetic acid",
+     "molecules": [
+      "penam_acid"
+     ],
+     "keys": [
+      "420e87764bc6-water"
+     ],
+     "kcal": -18.4,
+     "g": -8.8
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "γ-lactam",
+   "note": "2-pyrrolidinone, a five-membered ring",
+   "levels": [
+    {
+     "label": "γ-lactam + H₂O",
+     "molecules": [
+      "pyrrolidinone",
+      "water"
+     ],
+     "keys": [
+      "fb7798f75f8e-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "4-aminobutanoic acid",
+     "molecules": [
+      "gaba"
+     ],
+     "keys": [
+      "27b4ab76df9e-water"
+     ],
+     "kcal": 3.4,
+     "g": 12.2
+    }
+   ],
+   "profile": "profile-3"
+  },
+  {
+   "name": "open-chain amide",
+   "note": "N-methylacetamide",
+   "levels": [
+    {
+     "label": "CH₃CONHCH₃ + H₂O",
+     "molecules": [
+      "nma",
+      "water"
+     ],
+     "keys": [
+      "f3943e36607a-water",
+      "c4694f2e93d5-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "CH₃CO₂H + CH₃NH₂",
+     "molecules": [
+      "acetic_acid",
+      "methylamine"
+     ],
+     "keys": [
+      "b00014bedbab-water",
+      "9fc450823894-water"
+     ],
+     "kcal": 9.4,
+     "g": 8.0
+    }
+   ],
+   "profile": "profile-4"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

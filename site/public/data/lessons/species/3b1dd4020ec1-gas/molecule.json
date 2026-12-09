@@ -1,0 +1,29 @@
+{
+ "smiles": "C1=CCCC=C1",
+ "input_smiles": "C1=CC=CCC1",
+ "fragment": false,
+ "formula": "C6H8",
+ "charge": 0,
+ "atoms": 14,
+ "level": "g-xTB, gas phase",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.09713408374463484,
+ "imaginary": 0,
+ "lowest_cm1": 190.3,
+ "energy_hartree": -233.39155440007852,
+ "dipole_debye": 0.53,
+ "homo_ev": -8.8228,
+ "lumo_ev": 0.2731,
+ "gap_ev": 9.1,
+ "view": [
+  0.341985,
+  -0.208742,
+  -0.548872,
+  -0.73363
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "cyclohexa-1,3-diene"
+}

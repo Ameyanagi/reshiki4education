@@ -1,0 +1,29 @@
+{
+ "smiles": "CNC(C)=O",
+ "input_smiles": "CNC(C)=O",
+ "fragment": false,
+ "formula": "C3H7NO",
+ "charge": 0,
+ "atoms": 12,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.07229084821869947,
+ "imaginary": 0,
+ "lowest_cm1": 64.6,
+ "energy_hartree": -248.53196250508918,
+ "dipole_debye": 4.88,
+ "homo_ev": -9.7254,
+ "lumo_ev": 1.2498,
+ "gap_ev": 10.98,
+ "view": [
+  0.050449,
+  0.024454,
+  -0.085086,
+  0.994795
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "N-methylacetamide"
+}

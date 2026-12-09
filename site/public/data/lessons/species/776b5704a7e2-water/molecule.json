@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "1-(2-chloropropan-2-yl)-1-methylcyclopentane"
+ "name": "1-(2-chloropropan-2-yl)-1-methylcyclopentane",
+ "gibbs_correction_hartree": 0.21427397432273665,
+ "imaginary": 0,
+ "lowest_cm1": 95.2
 }

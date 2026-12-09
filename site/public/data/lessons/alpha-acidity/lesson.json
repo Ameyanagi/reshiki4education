@@ -10,20 +10,28 @@
   "we-22-3-acetoacetic-2-pentanone",
   "we-22-4-lda-methylation-ester"
  ],
- "question": "Table 22.1 puts a 1,3-diketone at pKa 9, a ketone at 19, and an ester or nitrile at 25. If hydroxide pulls the α proton off each, which reactions run downhill?",
- "answer": "The order of Table 22.1 comes out. Hydroxide takes an α proton from 2,4-pentanedione with −25.2 kcal/mol, from acetone with −5.2 and from ethyl acetate with −2.0, while acetonitrile is uphill at +4.3. A proton between two carbonyls is far more acidic than one next to a single carbonyl, and the ester and the nitrile are the weakest.\n\nThe HOMOs show why. Acetone’s enolate HOMO is 50 % on the α carbon and 45 % on oxygen: both resonance forms of Figure 22.5 count about equally. In the 2,4-pentanedione anion the HOMO is 47 % on the central carbon and 25 % and 22 % on the two oxygens, so two electronegative atoms share the charge. The ester enolate keeps more on carbon (57 %, against 30 % on its carbonyl oxygen), because the OEt oxygen already pushes electrons into that carbonyl. The acetonitrile anion keeps 66 % on carbon and 33 % on nitrogen.\n\nOne comparison does not survive. In the same model, ethanol + OH⁻ is −4.8 kcal/mol (see the acid-strength lesson of Section 2.8), about the same as acetone’s −5.2, while in water acetone (pKa 19.3) is about 4.5 kcal/mol weaker than ethanol. Real water hydrogen-bonds strongly to small, localized anions such as ethoxide and hydroxide, and a continuum model underestimates that, so it flatters the delocalized enolate. In the gas phase acetone really is the stronger acid. Within the carbon acids, which all form delocalized anions, the order is reliable; the sizes are exaggerated, as in every hydroxide lesson here.\n",
+ "question": "Table 22.1 puts a 1,3-diketone at pKa 9, a ketone at 19, and an ester or nitrile at 25. If hydroxide pulls the α proton off each, how do the four reactions compare?",
+ "takeaway": "Decided by delocalization onto oxygen: a second carbonyl makes deprotonation 20.8 kcal/mol easier than for acetone. The order is right; every value is too favorable.",
+ "predict": "Which compound gives up an α proton most easily?",
+ "winner": "2,4-pentanedione",
+ "answer": "The order of Table 22.1 comes out. Hydroxide takes an α proton from 2,4-pentanedione with ΔG −24.5 kcal/mol, from acetone with −3.7, from ethyl acetate with −1.0 and from acetonitrile with +2.6. A proton between two carbonyls is far more acidic than one next to a single carbonyl.\n\nThe sizes are not reliable. Each pKa unit is 1.36 kcal/mol, so against acetone the table puts 2,4-pentanedione 14.0 kcal/mol more favorable and the ester and the nitrile each 7.8 less. The model gives 20.8, 2.7 and 6.3, and so separates the ester and the nitrile, which Table 22.1 puts at the same pKa. Every reaction is also too favorable. Section 22.5 says ethoxide converts only about 0.1 % of acetone to its enolate, yet hydroxide is downhill here. Real water hydrogen-bonds strongly to a small anion like hydroxide; the continuum misses that, probably the main reason hydroxide looks too eager.\n\nThe HOMOs show where the electron pair goes. In acetone’s enolate the HOMO has 50 % of its weight on the α carbon and 45 % on oxygen. In the 2,4-pentanedione anion it has 47 % on the central carbon and 47 % on the two oxygens together. These are weights of one orbital, not of the resonance forms in Figure 22.5, but they show the pair spread onto oxygen, and in the diketone onto two of them.\n",
  "book": "Section 22.5 says the α proton is acidic because the enolate’s charge is shared by the α carbon and the electronegative oxygen, that a proton between two carbonyls is more acidic still because both oxygens share the charge, and that hydroxide or ethoxide only partly deprotonates a simple ketone (hence LDA).",
+ "limits": "Free enolates and hydroxide in a continuum model of water; the LDA reactions of Worked Example 22.4 (lithium enolates in THF) are not modeled. Compare the four with each other, not with zero.",
  "zero": "each",
+ "check": {
+  "question": "Ethoxide removes one proton from ethyl acetoacetate, CH₃COCH₂CO₂CH₂CH₃. Which one, and why?",
+  "answer": "A proton of the CH₂ between the two carbonyls (pKa 11, Table 22.1). Its anion spreads the electron pair onto both carbonyl oxygens, as in 2,4-pentanedione; the CH₃ next to the ketone gives an enolate stabilized by one carbonyl only."
+ },
  "orbitals": [
   {
    "molecule": "acetone_enolate",
    "orbital": "HOMO",
-   "caption": "Acetone enolate’s HOMO: shared by the α carbon and the oxygen"
+   "caption": "Acetone enolate’s HOMO: 50 % of its weight on the α carbon, 45 % on oxygen"
   },
   {
    "molecule": "pentanedione_anion",
    "orbital": "HOMO",
-   "caption": "The 2,4-pentanedione anion’s HOMO: spread over both oxygens and the central carbon"
+   "caption": "The 2,4-pentanedione anion’s HOMO: 47 % on the central carbon, 47 % on the two oxygens together"
   }
  ],
  "id": "alpha-acidity",
@@ -32,13 +40,25 @@
   "hydroxide": "dd4c3d37c6d9-water",
   "water": "c4694f2e93d5-water",
   "pentanedione": "f992fc62b91b-water",
-  "pentanedione_anion": "32c4eb9a5444-water",
+  "pentanedione_anion": "36f7b857def2-water",
   "acetone": "de84a3a5e7d8-water",
   "acetone_enolate": "dade971c67c1-water",
   "ethyl_acetate": "aa776d017a74-water",
   "ester_enolate": "ae591c39022b-water",
   "acetonitrile": "fdd689a8c945-water",
   "nitrile_anion": "68cf0e706b93-water"
+ },
+ "labels": {
+  "hydroxide": "OH⁻",
+  "water": "water",
+  "pentanedione": "2,4-pentanedione",
+  "pentanedione_anion": "diketone anion",
+  "acetone": "acetone",
+  "acetone_enolate": "acetone enolate",
+  "ethyl_acetate": "ethyl acetate",
+  "ester_enolate": "ester enolate",
+  "acetonitrile": "acetonitrile",
+  "nitrile_anion": "⁻CH₂CN"
  },
  "failed": [],
  "paths": [
@@ -56,7 +76,8 @@
       "f992fc62b91b-water",
       "dd4c3d37c6d9-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "enolate + H₂O",
@@ -65,10 +86,11 @@
       "water"
      ],
      "keys": [
-      "32c4eb9a5444-water",
+      "36f7b857def2-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": -25.2
+     "kcal": -25.2,
+     "g": -24.5
     }
    ],
    "profile": "profile-1"
@@ -87,7 +109,8 @@
       "de84a3a5e7d8-water",
       "dd4c3d37c6d9-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "enolate + H₂O",
@@ -99,7 +122,8 @@
       "dade971c67c1-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": -5.2
+     "kcal": -5.2,
+     "g": -3.7
     }
    ],
    "profile": "profile-2"
@@ -118,7 +142,8 @@
       "aa776d017a74-water",
       "dd4c3d37c6d9-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "enolate + H₂O",
@@ -130,7 +155,8 @@
       "ae591c39022b-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": -2.0
+     "kcal": -2.0,
+     "g": -1.0
     }
    ],
    "profile": "profile-3"
@@ -149,7 +175,8 @@
       "fdd689a8c945-water",
       "dd4c3d37c6d9-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "⁻CH₂CN + H₂O",
@@ -161,7 +188,8 @@
       "68cf0e706b93-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 4.3
+     "kcal": 2.6,
+     "g": 2.6
     }
    ],
    "profile": "profile-4"

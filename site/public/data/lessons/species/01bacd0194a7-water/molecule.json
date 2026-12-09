@@ -1,0 +1,29 @@
+{
+ "smiles": "Cn1ccc(N)nc1=O",
+ "input_smiles": "Cn1ccc(N)nc1=O",
+ "fragment": false,
+ "formula": "C5H7N3O",
+ "charge": 0,
+ "atoms": 16,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.09183879809813789,
+ "imaginary": 0,
+ "lowest_cm1": 84.3,
+ "energy_hartree": -434.2940096298127,
+ "dipole_debye": 7.69,
+ "homo_ev": -9.421,
+ "lumo_ev": -0.0578,
+ "gap_ev": 9.36,
+ "view": [
+  0.988467,
+  0.138227,
+  0.061839,
+  -0.001683
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "4-amino-1-methylpyrimidin-2(1H)-one"
+}

@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "hydrogen iodide"
+ "name": "hydrogen iodide",
+ "gibbs_correction_hartree": -0.01480353639101395,
+ "imaginary": 0,
+ "lowest_cm1": 2332.4
 }

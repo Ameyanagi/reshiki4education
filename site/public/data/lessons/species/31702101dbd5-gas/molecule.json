@@ -22,5 +22,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --uhf 1 input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --uhf 1 structure.xyz"
  ],
- "name": "propan-2-yl"
+ "name": "propan-2-yl",
+ "gibbs_correction_hartree": 0.06282504120635224,
+ "imaginary": 0,
+ "lowest_cm1": 82.6
 }

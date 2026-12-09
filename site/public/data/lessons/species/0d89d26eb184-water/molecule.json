@@ -1,0 +1,29 @@
+{
+ "smiles": "C1=CCC=C1",
+ "input_smiles": "C1=CCC=C1",
+ "fragment": false,
+ "formula": "C5H6",
+ "charge": 0,
+ "atoms": 11,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.06796855486544473,
+ "imaginary": 0,
+ "lowest_cm1": 355.3,
+ "energy_hartree": -194.0846974601697,
+ "dipole_debye": 0.73,
+ "homo_ev": -9.2666,
+ "lumo_ev": 0.2949,
+ "gap_ev": 9.56,
+ "view": [
+  0.348994,
+  0.562605,
+  -0.62035,
+  0.420531
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "cyclopenta-1,3-diene"
+}

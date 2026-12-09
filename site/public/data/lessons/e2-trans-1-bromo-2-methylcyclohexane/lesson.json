@@ -9,23 +9,41 @@
   "11-61-e2-trans-1-bromo-2-methylcyclohexane"
  ],
  "question": "E2 elimination of trans-1-bromo-2-methylcyclohexane gives 3-methylcyclohexene, not the Zaitsev product 1-methylcyclohexene. Is 3-methylcyclohexene perhaps the more stable alkene here?",
- "answer": "No: the product that forms is the less stable one. 1-Methylcyclohexene + H₂O + Br⁻ lies at −41.3 kcal/mol and the observed 3-methylcyclohexene at −39.2, so the Zaitsev alkene is 2.1 kcal/mol more stable, about what Zaitsev’s rule expects for a trisubstituted vs a disubstituted double bond. If product stability decided, 1-methylcyclohexene would win.\n\nWhat decides is geometry. The calculated substrate sits in the chair with both Br and CH₃ equatorial (Br anti to a ring C–C bond, dihedral 179°). There no hydrogen is anti periplanar to Br. Only after a ring flip are Br and CH₃ both axial, and then the H on the methyl-bearing carbon is equatorial, not anti to Br. The only trans-diaxial H is on the other neighbouring CH₂, so 3-methylcyclohexene forms, as with menthyl chloride in Figure 11.21. As Section 11.9 says, the anti-periplanar requirement overrides Zaitsev’s rule.\n\nThe diaxial chair could not be calculated here, because a SMILES string fixes the configuration but not the chair; the calculation keeps the lowest conformer it finds. That the reacting chair is the higher-energy one is also why this E2 is slow, as for menthyl chloride.\n",
+ "predict": "Which H leaves with the Br?",
+ "winner": "H from ring CH₂",
+ "takeaway": "Decided by chair geometry: the Zaitsev alkene is 2.5 kcal/mol more stable, but an H is anti to Br only after a 1.7 kcal/mol ring flip, and that H is on the ring CH₂.",
+ "answer": "No: the product that forms is the less stable one. 1-Methylcyclohexene + H₂O + Br⁻ lies at ΔG −47.7 kcal/mol and the observed 3-methylcyclohexene at −45.2, so the Zaitsev alkene is 2.5 more stable. If product stability decided, 1-methylcyclohexene would win.\n\nWhat decides is geometry. In the lowest chair, Br and CH₃ are both equatorial, and no hydrogen is anti to Br: each neighbouring C–H sits about 60° from the C–Br bond. The ring flip to the chair with Br and CH₃ both axial costs 1.7 kcal/mol in free energy (1.3 in energy). In that chair one H on the ring CH₂ is anti periplanar to Br (169°), while the H on the methyl-bearing carbon is equatorial, only 45° from Br. So the only trans-diaxial H gives 3-methylcyclohexene, as with menthyl chloride in Figure 11.21. As Section 11.9 says, the anti-periplanar requirement overrides Zaitsev’s rule.\n\nA ΔG of 1.7 kcal/mol means that, roughly, only 5 % of the molecules are in the reactive chair at any moment. The book argues that menthyl chloride, which must also flip to its less stable chair, reacts slowly for this reason, and the same should hold here. The calculation gives the two chairs and the products, not the E2 barrier.\n",
  "book": "Section 11.9 says the anti-periplanar requirement overrides Zaitsev’s rule: in a cyclohexane, H and Br must be trans-diaxial, and conformation decides the product (menthyl chloride, Figure 11.21).",
+ "limits": "HO⁻ in water stands for the base. The E2 transition state from the diaxial chair is not calculated.",
+ "check": {
+  "question": "Which alkene does E2 elimination of cis-1-bromo-2-methylcyclohexane give mainly?",
+  "answer": "1-Methylcyclohexene, the Zaitsev product. In the cis isomer’s chair with Br axial, the CH₃ is equatorial and the H on its carbon is axial, trans-diaxial to Br, so the more substituted alkene can form, as with neomenthyl chloride."
+ },
  "id": "e2-trans-1-bromo-2-methylcyclohexane",
  "level": "g-xTB, water (ALPB)",
  "molecules": {
   "substrate": "99cba8aaf522-water",
+  "diaxial": "99cba8aaf522-water-x9433fd",
   "hydroxide": "dd4c3d37c6d9-water",
   "water": "c4694f2e93d5-water",
   "bromide": "e6da0df46fdf-water",
   "alkene_3": "505052346c11-water",
   "alkene_1": "3612e8cd9e45-water"
  },
+ "labels": {
+  "substrate": "diequatorial chair",
+  "diaxial": "diaxial chair",
+  "hydroxide": "HO⁻",
+  "water": "H₂O",
+  "bromide": "Br⁻",
+  "alkene_3": "3-methylcyclohexene",
+  "alkene_1": "1-methylcyclohexene"
+ },
  "failed": [],
  "paths": [
   {
-   "name": "observed",
-   "note": "The only trans-diaxial H, on the ring CH₂",
+   "name": "H from ring CH₂",
+   "note": "the only H that can be trans-diaxial to Br",
    "levels": [
     {
      "label": "substrate + HO⁻",
@@ -37,7 +55,21 @@
       "99cba8aaf522-water",
       "dd4c3d37c6d9-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "ring flip: diaxial chair + HO⁻",
+     "molecules": [
+      "diaxial",
+      "hydroxide"
+     ],
+     "keys": [
+      "99cba8aaf522-water-x9433fd",
+      "dd4c3d37c6d9-water"
+     ],
+     "kcal": 1.3,
+     "g": 1.7
     },
     {
      "label": "3-methylcyclohexene + H₂O + Br⁻",
@@ -51,14 +83,15 @@
       "c4694f2e93d5-water",
       "e6da0df46fdf-water"
      ],
-     "kcal": -39.2
+     "kcal": -39.3,
+     "g": -45.2
     }
    ],
    "profile": "profile-1"
   },
   {
-   "name": "Zaitsev",
-   "note": "The H on the CH₃-bearing carbon, never anti to Br",
+   "name": "H from CHCH₃",
+   "note": "the H on the CH₃-bearing carbon, never anti to Br",
    "levels": [
     {
      "label": "substrate + HO⁻",
@@ -70,7 +103,8 @@
       "99cba8aaf522-water",
       "dd4c3d37c6d9-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "1-methylcyclohexene + H₂O + Br⁻",
@@ -84,7 +118,8 @@
       "c4694f2e93d5-water",
       "e6da0df46fdf-water"
      ],
-     "kcal": -41.3
+     "kcal": -41.3,
+     "g": -47.7
     }
    ],
    "profile": "profile-2"

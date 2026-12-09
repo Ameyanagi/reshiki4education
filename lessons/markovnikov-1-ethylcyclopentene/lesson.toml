@@ -6,24 +6,33 @@ openstax = "7-8-orientation-of-electrophilic-additions-markovnikov-s-rule"
 order = 1
 schemes = ["7-2-hcl-1-ethylcyclopentene"]
 question = "HCl adds to 1-ethylcyclopentene with the Cl on the ring carbon that carries the ethyl group. Is that because that product is more stable, or because its carbocation forms more easily?"
+predict = "Which carbocation forms?"
+winner = "Markovnikov"
+takeaway = "Decided by the intermediate: the two cations differ by 9.8 kcal/mol, the two products by 0.3 (ΔG)."
 answer = """
-The two cations are far apart. Putting H⁺ on the ring CH gives the tertiary cation, 12.0 kcal/mol above alkene + HCl; putting it on the other alkene carbon gives a secondary cation at 21.9 kcal/mol, almost 10 kcal/mol higher. Every step that has to pass through the secondary cation starts that much further uphill, so by the Hammond postulate its barrier is higher too, and the reaction goes through the tertiary cation.
+The cations differ and the products do not. H⁺ on the ring CH gives the tertiary cation, 16.3 kcal/mol above alkene + HCl in ΔG; H⁺ on the ethyl-bearing carbon gives a secondary cation at 26.1, 9.8 kcal/mol higher. The products are within 0.3 kcal/mol: 1-chloro-1-ethylcyclopentane at −0.3 and trans-1-chloro-2-ethylcyclopentane at −0.6.
 
-The products are not far apart at all. 1-Chloro-1-ethylcyclopentane (−13.9 kcal/mol) and the anti-Markovnikov trans-1-chloro-2-ethylcyclopentane (−14.3) differ by less than half a kcal/mol, which at this level means “about equal”. So Markovnikov’s rule here is not about which product is more stable: it is about which cation forms more easily. The product is decided in the first step, by the intermediate, and the second step only completes it.
+Both protonations start from the same alkene + HCl, and one ends 9.8 kcal/mol higher than the other. By the Hammond postulate (Section 7.10), the book takes the more stable cation to form through the lower barrier, so the reaction goes through the tertiary cation and gives the Markovnikov product. The calculation gives the cation energies, not the barriers.
 
-Compare the two cations’ LUMOs below: the empty p orbital on the cationic carbon leaks onto the C–H and C–C bonds next to it. That is the hyperconjugation of Section 7.9, and a tertiary carbon has more such neighbours than a secondary one.
+The products are near zero in ΔG because two molecules become one; in ΔE they lie 13.9 and 14.3 kcal/mol below the start. Either way they are about equal, so Markovnikov’s rule here is not about which product is more stable.
+
+The tertiary cation’s LUMO has 63 % of its weight on the cationic carbon, the rest spread onto the C–H and C–C bonds next to it; the secondary cation’s has 68 % on its cationic carbon. That spreading is the hyperconjugation of Section 7.9, and a tertiary carbon has more neighbouring bonds to spread onto.
 """
-book = "Section 7.8 explains the rule through the intermediate: H⁺ adds so that the more substituted, more stable carbocation forms (Section 7.9), and the Hammond postulate (7.10) ties that stability to a lower barrier."
+book = "Section 7.8 explains the rule through the intermediate: H⁺ adds so that the more substituted, more stable carbocation forms (Section 7.9), and the Hammond postulate (Section 7.10) ties that stability to a lower barrier."
+limits = "HCl is a neutral molecule, and each cation and Cl⁻ are separated ions in a continuum model of water. Of the anti-Markovnikov product, only the trans isomer is calculated."
+
+[check]
+question = "Which way does HBr add to 1-methylcyclohexene, and why?"
+answer = "H adds to C2 and Br to C1, giving 1-bromo-1-methylcyclohexane. H⁺ on C2 gives a tertiary cation, H⁺ on C1 a secondary one, and the book takes the more stable cation to form faster."
 
 [molecules]
-alkene = "CCC1=CCCC1"
-HCl = "Cl"
-chloride = "[Cl-]"
-cation_3 = "CC[C+]1CCCC1"
-cation_2 = "CCC1CCC[CH+]1"
-product_M = "CCC1(Cl)CCCC1"
-product_anti_trans = "CC[C@@H]1CCC[C@H]1Cl"
-product_anti_cis = "CC[C@@H]1CCC[C@@H]1Cl"
+alkene = { smiles = "CCC1=CCCC1", label = "1-ethylcyclopentene" }
+HCl = { smiles = "Cl", label = "HCl" }
+chloride = { smiles = "[Cl-]", label = "chloride" }
+cation_3 = { smiles = "CC[C+]1CCCC1", label = "3° cation" }
+cation_2 = { smiles = "CCC1CCC[CH+]1", label = "2° cation" }
+product_M = { smiles = "CCC1(Cl)CCCC1", label = "Markovnikov product" }
+product_anti_trans = { smiles = "CC[C@@H]1CCC[C@H]1Cl", label = "anti-Markovnikov product" }
 
 [[paths]]
 name = "Markovnikov"
@@ -46,9 +55,9 @@ levels = [
 [[orbitals]]
 molecule = "cation_3"
 orbital = "LUMO"
-caption = "The empty p orbital of the tertiary cation, spread onto the C–H and C–C bonds next to it (hyperconjugation)"
+caption = "The tertiary cation’s empty p orbital, 63 % of its weight on the cationic carbon, the rest spread onto the C–H and C–C bonds next to it (hyperconjugation)"
 
 [[orbitals]]
 molecule = "cation_2"
 orbital = "LUMO"
-caption = "The secondary cation’s empty p orbital: fewer neighbouring bonds to share the charge with"
+caption = "The secondary cation’s empty p orbital, 68 % on the cationic carbon: fewer neighbouring bonds to spread onto"

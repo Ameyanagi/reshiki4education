@@ -1,0 +1,29 @@
+{
+ "smiles": "C=C/C=C/C=C/[CH2+]",
+ "input_smiles": "C=C/C=C/C=C/[CH2+]",
+ "fragment": false,
+ "formula": "C7H9+",
+ "charge": 1,
+ "atoms": 16,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.1061878343131184,
+ "imaginary": 0,
+ "lowest_cm1": 64.5,
+ "energy_hartree": -271.872428711143,
+ "dipole_debye": null,
+ "homo_ev": -14.3191,
+ "lumo_ev": -7.6032,
+ "gap_ev": 6.72,
+ "view": [
+  0.039094,
+  0.001972,
+  -0.689092,
+  0.723615
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": null
+}

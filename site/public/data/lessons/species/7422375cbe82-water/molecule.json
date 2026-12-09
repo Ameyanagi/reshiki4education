@@ -1,0 +1,29 @@
+{
+ "smiles": "COC(C)(C)OC",
+ "input_smiles": "CC(C)(OC)OC",
+ "fragment": false,
+ "formula": "C5H12O2",
+ "charge": 0,
+ "atoms": 19,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.13863381238093098,
+ "imaginary": 0,
+ "lowest_cm1": 117.0,
+ "energy_hartree": -348.1734036463004,
+ "dipole_debye": 0.02,
+ "homo_ev": -9.8298,
+ "lumo_ev": 4.8315,
+ "gap_ev": 14.66,
+ "view": [
+  0.709106,
+  -0.54821,
+  -0.340996,
+  -0.283469
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "2,2-dimethoxypropane"
+}

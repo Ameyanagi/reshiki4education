@@ -22,5 +22,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --uhf 1 input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --uhf 1 structure.xyz"
  ],
- "name": "butan-2-yl"
+ "name": "butan-2-yl",
+ "gibbs_correction_hartree": 0.09001483817851863,
+ "imaginary": 0,
+ "lowest_cm1": 41.7
 }

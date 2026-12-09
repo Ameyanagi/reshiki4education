@@ -6,34 +6,42 @@ openstax = "11-8-the-e2-reaction-and-the-deuterium-isotope-effect"
 order = 1
 schemes = ["11-4-e2-1s-2s-dibromo-diphenylethane"]
 question = "(1S,2S)-1,2-Dibromo-1,2-diphenylethane gives only (Z)-1-bromo-1,2-diphenylethylene on E2 elimination. Is the Z alkene simply the more stable one?"
+predict = "Which alkene does the (1S,2S) dibromide give?"
+winner = "Z alkene"
+takeaway = "Decided by geometry, not stability: the two alkenes are within 1 kcal/mol, and the E isomer is even the lower one, but anti-periplanar loss of H and Br can only give Z."
 answer = """
-No: the two alkenes are about equally stable. (Z)-1-Bromo-1,2-diphenylethylene + H₂O + Br⁻ lies at −44.6 kcal/mol and the (E) isomer at −45.2; the E isomer, which does not form, is even 0.6 kcal/mol lower. A difference that small cannot explain why the reaction gives only one of the two.
+No: the two alkenes are about equally stable. (Z)-1-Bromo-1,2-diphenylethylene + H₂O + Br⁻ lies at ΔG −50.6 kcal/mol and the (E) isomer at −51.3, so the E isomer, which does not form, is even 0.7 lower. A difference that small cannot explain why the reaction gives only one of the two.
 
-Both alkenes are crowded. In the Z isomer the two phenyls are on opposite sides but the Br sits next to a phenyl; in the E isomer the two phenyls sit next to each other. Each isomer twists its phenyl rings out of the double-bond plane (by 39–57° here) to relieve the crowding, so neither has a clear advantage.
+Both alkenes are crowded. In the Z isomer the two phenyls are on opposite sides but the Br sits next to a phenyl; in the E isomer the two phenyls sit next to each other. Each isomer twists its phenyl rings out of the double-bond plane (by 39–57° here), so neither has a clear advantage.
 
-The product is fixed by the mechanism, not by stability. E2 needs the H and the Br that leave to be anti periplanar. In the (1S,2S) isomer, that conformation puts the remaining Br and the phenyl on the other carbon on the same side, so only the Z alkene can form; the meso isomer gives only the E alkene for the same reason (Section 11.8). The reaction is stereospecific: each stereoisomer of the reactant gives one stereoisomer of the product, whichever is more stable.
+The product is fixed by the mechanism. E2 needs the H and the Br that leave to be anti periplanar. In the (1S,2S) isomer, that conformation puts the remaining Br and the phenyl on the other carbon on the same side, so only the Z alkene can form; the meso isomer gives only the E alkene for the same reason (Section 11.8). The reaction is stereospecific: each stereoisomer of the reactant gives one stereoisomer of the product, regardless of which is more stable.
 """
 book = "Section 11.8 (Worked Example 11.4) derives the product from anti-periplanar geometry: H and Br leave from opposite sides, so the configuration of the starting material fixes the alkene geometry."
+limits = "HO⁻ in water stands for the base. The substrate is its lowest conformer found, not necessarily the anti-periplanar one that reacts."
+
+[check]
+question = "Which alkene does meso-1,2-dibromo-1,2-diphenylethane give by E2?"
+answer = "(E)-1-Bromo-1,2-diphenylethylene. With H and Br anti periplanar, the meso isomer places the two phenyls on opposite sides of the forming double bond, so it gives the E alkene, again regardless of which is more stable."
 
 [molecules]
-substrate = "Br[C@@H](c1ccccc1)[C@@H](Br)c1ccccc1"
-hydroxide = "[OH-]"
-water = "O"
-bromide = "[Br-]"
-Z = 'Br/C(c1ccccc1)=C\c1ccccc1'
-E = 'Br/C(c1ccccc1)=C/c1ccccc1'
+substrate = { smiles = "Br[C@@H](c1ccccc1)[C@@H](Br)c1ccccc1", label = "(1S,2S)-dibromide" }
+hydroxide = { smiles = "[OH-]", label = "HO⁻" }
+water = { smiles = "O", label = "H₂O" }
+bromide = { smiles = "[Br-]", label = "Br⁻" }
+Z = { smiles = 'Br/C(c1ccccc1)=C\c1ccccc1', label = "Z alkene" }
+E = { smiles = 'Br/C(c1ccccc1)=C/c1ccccc1', label = "E alkene" }
 
 [[paths]]
-name = "Z (observed)"
-note = "Anti-periplanar H and Br in the (S,S) isomer"
+name = "Z alkene"
+note = "anti-periplanar H and Br in the (S,S) isomer"
 levels = [
   { label = "(1S,2S)-dibromide + HO⁻", molecules = ["substrate", "hydroxide"] },
   { label = "(Z)-alkene + H₂O + Br⁻", molecules = ["Z", "water", "bromide"] },
 ]
 
 [[paths]]
-name = "E (not formed)"
-note = "Would need syn-periplanar H and Br"
+name = "E alkene"
+note = "would need syn-periplanar H and Br"
 levels = [
   { label = "(1S,2S)-dibromide + HO⁻", molecules = ["substrate", "hydroxide"] },
   { label = "(E)-alkene + H₂O + Br⁻", molecules = ["E", "water", "bromide"] },

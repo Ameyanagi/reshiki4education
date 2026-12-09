@@ -1,0 +1,29 @@
+{
+ "smiles": "CO",
+ "input_smiles": "CO",
+ "fragment": false,
+ "formula": "CH4O",
+ "charge": 0,
+ "atoms": 6,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.02834437388722222,
+ "imaginary": 0,
+ "lowest_cm1": 318.9,
+ "energy_hartree": -115.7312357834725,
+ "dipole_debye": 2.13,
+ "homo_ev": -10.2668,
+ "lumo_ev": 6.3066,
+ "gap_ev": 16.57,
+ "view": [
+  0.468938,
+  -0.858925,
+  0.022847,
+  0.204508
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "methanol"
+}

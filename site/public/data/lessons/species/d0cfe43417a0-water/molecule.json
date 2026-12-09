@@ -1,0 +1,29 @@
+{
+ "smiles": "C[C+]1C=CC(O)=CC1Br",
+ "input_smiles": "C[C+]1C(Br)C=C(O)C=C1",
+ "fragment": false,
+ "formula": "C7H8BrO+",
+ "charge": 1,
+ "atoms": 17,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.09866139043379007,
+ "imaginary": 0,
+ "lowest_cm1": 59.6,
+ "energy_hartree": -2920.5764320878397,
+ "dipole_debye": null,
+ "homo_ev": -14.2666,
+ "lumo_ev": -8.0846,
+ "gap_ev": 6.18,
+ "view": [
+  0.400256,
+  0.915463,
+  -0.011218,
+  0.03995
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "6-bromo-4-hydroxy-1-methylcyclohexa-2,4-dien-1-ylium"
+}

@@ -1,0 +1,29 @@
+{
+ "smiles": "Cc1cn(C)c(=O)[nH]c1=O.Cn1cnc2c(N)ncnc21",
+ "input_smiles": "Cn1cnc2c(N)ncnc21.Cn1cc(C)c(=O)[nH]c1=O",
+ "fragment": false,
+ "formula": "C12H15N7O2",
+ "charge": 0,
+ "atoms": 36,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.23573693377647942,
+ "imaginary": 0,
+ "lowest_cm1": 20.8,
+ "energy_hartree": -1000.1990619365581,
+ "dipole_debye": 2.09,
+ "homo_ev": -9.0575,
+ "lumo_ev": -0.2495,
+ "gap_ev": 8.81,
+ "view": [
+  0.81572,
+  -0.392707,
+  -0.257588,
+  -0.337685
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": null
+}

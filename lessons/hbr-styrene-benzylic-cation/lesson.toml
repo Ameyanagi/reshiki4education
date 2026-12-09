@@ -5,23 +5,31 @@ section_title = "Orientation of Electrophilic Additions: Markovnikov’s Rule"
 openstax = "7-8-orientation-of-electrophilic-additions-markovnikov-s-rule"
 order = 2
 schemes = ["6-27-hbr-styrene"]
-question = "HBr adds to styrene to give (1-bromoethyl)benzene, with Br next to the ring. How much more stable is the benzylic cation than the primary one, and does the product decide it?"
+question = "HBr adds to styrene to give (1-bromoethyl)benzene, with Br next to the ring. Which cation does each orientation need, and does product stability decide it?"
+predict = "Which way does HBr add?"
+winner = "Markovnikov"
+takeaway = "Decided by the cation: the benzylic cation is a minimum, while the primary cation is not a minimum at all. The two products differ by only 0.3 kcal/mol (ΔG)."
 answer = """
-The benzylic cation is very easy to form: benzylic cation + Br⁻ lies at −2.8 kcal/mol, below styrene + HBr. The primary cation the other orientation would need is not even a minimum. Started from three structures, it never stays primary: the H on the benzylic carbon slides over to the CH₂⁺ carbon during the optimization, and the benzylic cation forms. A primary cation next to a phenyl ring is simply not an intermediate at this level.
+The orientation follows the cation. H⁺ on the CH₂ end gives the benzylic cation: benzylic cation + Br⁻, as separated ions in water, lies 2.4 kcal/mol above styrene + HBr in ΔG. The primary cation that the other orientation needs could not be calculated. From all three starts, an H moved from the ring-bearing carbon to the CH₂⁺ carbon during the optimization, and the benzylic cation formed. At this level, the primary cation is not a minimum.
 
-The two products are about equal: (1-bromoethyl)benzene at −23.0 kcal/mol and (2-bromoethyl)benzene at −22.6. So, as for 1-ethylcyclopentene, the orientation is decided by the cation formed in the first step, not by product stability.
+The two products are about equal: (1-bromoethyl)benzene at −9.8 kcal/mol and (2-bromoethyl)benzene at −9.5 in ΔG. So product stability does not decide the orientation. Section 7.8 explains it by the cation the first step forms, and this calculation shows how one-sided that is.
 
-The benzylic cation’s LUMO shows why it is so stable. It is 46 % on the cationic carbon, 17 % on the para carbon and 14 % on each ortho carbon, with almost nothing on the meta carbons. Those are exactly the carbons that carry the positive charge in the resonance forms you can draw with the ring.
+The benzylic cation’s LUMO shows the ring’s part. It has 46 % of its weight on the cationic carbon, 17 % on the para carbon and 14 % on each ortho carbon, with almost nothing on the meta carbons. Those are the carbons that carry the positive charge in the resonance forms you can draw with the ring.
 """
 book = "Problem 6-27 asks for the mechanism; Section 7.8 says H⁺ adds so that the more stable carbocation forms, and the scheme note credits resonance with the ring for the benzylic cation’s stability."
+limits = "HBr is a neutral molecule, and the cation and Br⁻ are separated ions in a continuum model of water. The primary cation was tried from three starts; none stayed primary."
+
+[check]
+question = "HBr adds to 1-phenylpropene (C₆H₅CH=CHCH₃). Where does the Br go, and why?"
+answer = "To the carbon next to the ring, giving (1-bromopropyl)benzene. H⁺ on the other alkene carbon gives a benzylic cation that the ring stabilizes by resonance; the other orientation would give a secondary cation without it."
 
 [molecules]
-styrene = "C=Cc1ccccc1"
-HBr = "Br"
-bromide = "[Br-]"
-benzylic = "C[CH+]c1ccccc1"
-product_M = "CC(Br)c1ccccc1"
-product_anti = "BrCCc1ccccc1"
+styrene = { smiles = "C=Cc1ccccc1", label = "styrene" }
+HBr = { smiles = "Br", label = "HBr" }
+bromide = { smiles = "[Br-]", label = "bromide" }
+benzylic = { smiles = "C[CH+]c1ccccc1", label = "benzylic cation" }
+product_M = { smiles = "CC(Br)c1ccccc1", label = "Markovnikov product" }
+product_anti = { smiles = "BrCCc1ccccc1", label = "anti-Markovnikov product" }
 
 [[paths]]
 name = "Markovnikov"
@@ -43,4 +51,4 @@ levels = [
 [[orbitals]]
 molecule = "benzylic"
 orbital = "LUMO"
-caption = "The benzylic cation’s empty p orbital: 46 % on the CH⁺ carbon, 17 % on the para carbon and 14 % on each ortho carbon"
+caption = "The benzylic cation’s empty p orbital: 46 % of its weight on the CH⁺ carbon, 17 % on the para carbon and 14 % on each ortho carbon"

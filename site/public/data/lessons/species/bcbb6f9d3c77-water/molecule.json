@@ -1,0 +1,29 @@
+{
+ "smiles": "COC(C)O",
+ "input_smiles": "CC(O)OC",
+ "fragment": false,
+ "formula": "C3H8O2",
+ "charge": 0,
+ "atoms": 13,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.08435359532819575,
+ "imaginary": 0,
+ "lowest_cm1": 120.5,
+ "energy_hartree": -269.5804101547516,
+ "dipole_debye": 0.46,
+ "homo_ev": -9.9963,
+ "lumo_ev": 5.2783,
+ "gap_ev": 15.27,
+ "view": [
+  0.925911,
+  -0.352595,
+  -0.110843,
+  -0.077966
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-methoxyethan-1-ol"
+}

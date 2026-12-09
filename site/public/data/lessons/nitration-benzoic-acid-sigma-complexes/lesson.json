@@ -8,19 +8,27 @@
  "schemes": [
   "16-54-nitration-benzoic-acid"
  ],
- "question": "NO₂⁺ can attack benzoic acid ortho, meta or para to the CO₂H group. Which of the three carbocation intermediates (σ complexes) is the most stable, and does that match the book’s claim that CO₂H is a deactivating meta-director?",
- "answer": "The meta σ complex is the most stable, as the book says, but only by a little. Taking the ortho complex as zero, the meta complex lies at −1.8 kcal/mol and the para complex at 0.0. At this level all three are about equal, while Table 16.1 gives 22 % ortho, 76 % meta and 2 % para.\n\nThe LUMO confirms the book’s picture of where the charge goes. In the para complex it is 29 % on the carbon that carries CO₂H; in the meta complex it is 0 % there. So ortho and para attack do put positive charge next to the positively polarized carboxyl carbon (Figure 16.17), and meta attack does not.\n\nThe calculated gap is small for two likely reasons. First, the cation does not have to accept the unfavourable form as drawn: in the ortho and para complexes the CO₂H group twists out of the ring plane (by about 43° and 32°) and so decouples itself, while in the meta complex it stays flat. Second, water as a continuum screens the repulsion between the two positive centres, which in the real reaction mixture, concentrated acid, is screened less. The barrier is set at the transition state, which this lesson does not calculate; the σ complexes are only its proxy.\n",
+ "question": "NO₂⁺ can attack benzoic acid ortho, meta or para to the –CO₂H group, and the book says –CO₂H directs meta. Which σ complex (carbocation intermediate) is the most stable, and by how much?",
  "book": "Section 16.4 explains meta direction by carbonyl groups: ortho or para attack would put the positive charge directly on the carbon next to the positively polarized carbonyl carbon, which meta attack avoids (Figure 16.17, for benzaldehyde).",
+ "takeaway": "Ortho and para attack put the charge next to the carboxyl carbon; meta is lowest, but only 1.9–2.1 kcal/mol below the others.",
+ "predict": "Which σ complex is the most stable?",
+ "winner": "meta",
+ "limits": "The σ complexes are separate cations in a water continuum; the reaction runs in concentrated HNO₃/H₂SO₄. The book takes the more stable σ complex to form faster (Hammond postulate, §7.10); the barriers and the product ratio are not calculated.",
+ "answer": "Meta is the most stable σ complex, as the book says, but not by much. Taking ortho as zero, meta lies at −2.1 kcal/mol (ΔG) and para at −0.2. Table 16.1 gives 22 % ortho, 76 % meta and 2 % para; the calculation separates meta from the others by about 2 kcal/mol and puts ortho and para level.\n\nThe para complex’s LUMO has 29 % of its weight on the carbon that carries CO₂H, next to the positively polarized carboxyl carbon (Figure 16.17); the meta complex’s has under 1 % there. The structures also show the cations avoiding that arrangement: CO₂H turns out of the ring plane by about 43° in the ortho complex and 32° in the para complex, but stays nearly flat (6°) in the meta one.\n",
+ "check": {
+  "question": "Benzaldehyde (–CHO) nitrates 72 % meta (Table 16.1). Which σ complexes put the positive charge next to the carbonyl carbon?",
+  "answer": "The ortho and para ones, as for –CO₂H (Figure 16.17): the charge reaches the ring carbon bonded to C=O. Meta attack avoids it, so –CHO directs meta."
+ },
  "orbitals": [
   {
    "molecule": "para",
    "orbital": "LUMO",
-   "caption": "The para σ complex’s LUMO, where the positive charge sits: 29 % on the carbon that carries CO₂H"
+   "caption": "The para σ complex’s LUMO: 29 % of its weight on the carbon that carries CO₂H"
   },
   {
    "molecule": "meta",
    "orbital": "LUMO",
-   "caption": "The meta σ complex’s LUMO: 0 % on the carbon that carries CO₂H"
+   "caption": "The meta σ complex’s LUMO: under 1 % on the carbon that carries CO₂H"
   }
  ],
  "id": "nitration-benzoic-acid-sigma-complexes",
@@ -29,6 +37,11 @@
   "ortho": "58b2e4de0d56-water",
   "meta": "16e14c99cbec-water",
   "para": "165361045f17-water"
+ },
+ "labels": {
+  "ortho": "ortho σ complex",
+  "meta": "meta σ complex",
+  "para": "para σ complex"
  },
  "failed": [],
  "paths": [
@@ -43,7 +56,8 @@
      "keys": [
       "58b2e4de0d56-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     }
    ],
    "profile": null
@@ -59,7 +73,8 @@
      "keys": [
       "16e14c99cbec-water"
      ],
-     "kcal": -1.8
+     "kcal": -2.0,
+     "g": -2.1
     }
    ],
    "profile": null
@@ -75,7 +90,8 @@
      "keys": [
       "165361045f17-water"
      ],
-     "kcal": -0.0
+     "kcal": 0.0,
+     "g": -0.2
     }
    ],
    "profile": null

@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "(3-hydroxy-2,3-dimethylbutan-2-yl)oxidanium"
+ "name": "(3-hydroxy-2,3-dimethylbutan-2-yl)oxidanium",
+ "gibbs_correction_hartree": 0.17833188321839089,
+ "imaginary": 0,
+ "lowest_cm1": 114.5
 }

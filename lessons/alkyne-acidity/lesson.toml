@@ -6,27 +6,35 @@ openstax = "9-7-alkyne-acidity-formation-of-acetylide-anions"
 order = 1
 schemes = ["9-31-alkylation-1-hexyne"]
 question = "Amide ion (NH₂⁻) takes H⁺ from acetylene but not from ethylene or an alkane. How much does each C–H transfer to NH₂⁻ cost?"
+predict = "Which C–H can NH₂⁻ remove downhill?"
+winner = "acetylene (sp)"
+takeaway = "Decided by s character: only the sp anion, acetylide, lies below NH₂⁻ (ΔG −23.0 kcal/mol); the sp² and sp³ anions lie above it."
 answer = """
-The order the book gives holds. With amide ion as the base, acetylene → acetylide is downhill by −24.9 kcal/mol, so NH₂⁻ deprotonates it readily. The sp² case (benzene → phenyl anion) is uphill by 2.2, methane → methyl anion by 6.1 and ethane → ethyl anion by 11.0. That is sp ≪ sp² < sp³, the order of falling s character.
+The book’s order holds. With amide ion as the base, acetylene → acetylide is downhill by ΔG −23.0 kcal/mol, while ethylene → vinyl anion is uphill by +1.5, methane → methyl anion by +5.0 and ethane → ethyl anion by +9.7. That is sp ≪ sp² < sp³, the order of falling s character (Figure 9.6). Each level is a formal proton transfer to NH₂⁻ with water as a continuum only.
 
-The lone pairs show the same thing. The acetylide’s HOMO, 83 % on the terminal carbon, lies at −2.1 eV. The phenyl anion’s, 77 % on its carbon, is at −2.0 eV, and the ethyl and methyl anions’ at −0.5 and −0.3 eV. A lone pair with more s character is held closer to the nucleus and lower in energy.
+The lone pairs follow the same order. The acetylide’s HOMO, 83 % on the terminal carbon, lies at −2.1 eV; the bent vinyl anion’s, 75 % on its CH carbon, at −0.9 eV; the ethyl anion’s at −0.5 eV. A lone pair with more s character lies lower.
 
-The sizes are compressed. The pKa values (25 for acetylene against 35 for ammonia, 44 for an alkene, 60 for an alkane) correspond to about −14, +12 and +34 kcal/mol, while the calculation gives −24.9, +2.2 and +6.1. Small anions with a concentrated charge, such as NH₂⁻ and CH₃⁻, are poorly described by a continuum solvent, these are electronic energies, and alkane pKa values are rough extrapolations. Ethylene’s own anion is not calculated: its starting structure comes out linear and the optimization stays on that symmetric, wrong geometry. Benzene (pKa about 43), whose ring holds the anion bent, stands in as the sp² case.
+The sizes are compressed. The book’s pKa values (25 for acetylene, 44 for ethylene, 60 for methane, against 35 for ammonia) correspond to about −13.6, +12.3 and +34.1 kcal/mol; the calculation gives −23.0, +1.5 and +5.0. The order is right, but the spread is far too small. Small anions with a concentrated charge, such as NH₂⁻ and CH₃⁻, are poorly described by a continuum without hydrogen bonds, and pKa values as high as 44 and 60 are themselves rough estimates.
 """
 book = "Section 9.7 (Table 9.1) gives pKa 25 for acetylene, 44 for ethylene and 60 for methane against 35 for ammonia, and explains the order by s character: 50 % for an sp anion, 33 % for sp², 25 % for sp³ (Figure 9.6)."
+limits = "The book uses sodium amide without water; real water would protonate NH₂⁻ itself. Here NH₂⁻ and the carbanions are free ions in a water continuum, with no Na⁺."
 zero = "each"
 
+[check]
+question = "Can sodium methoxide (pKa of CH₃OH 15.6) deprotonate a terminal alkyne? Can an alkyllithium, whose conjugate acid is an alkane?"
+answer = "Methoxide cannot: methanol is about 9 pKa units more acidic than the alkyne, so the equilibrium lies on the alkyne side. An alkyllithium can: its conjugate acid, an alkane (pKa about 60), is far weaker than the alkyne (25)."
+
 [molecules]
-amide = "[NH2-]"
-ammonia = "N"
-methane = "C"
-methyl_anion = "[CH3-]"
-ethane = "CC"
-ethyl_anion = "C[CH2-]"
-benzene = "c1ccccc1"
-phenyl_anion = "[c-]1ccccc1"
-acetylene = "C#C"
-acetylide = "C#[C-]"
+amide = { smiles = "[NH2-]", label = "NH₂⁻" }
+ammonia = { smiles = "N", label = "NH₃" }
+methane = { smiles = "C", label = "methane" }
+methyl_anion = { smiles = "[CH3-]", label = "methyl anion" }
+ethane = { smiles = "CC", label = "ethane" }
+ethyl_anion = { smiles = "C[CH2-]", label = "ethyl anion" }
+ethylene = { smiles = "C=C", label = "ethylene" }
+vinyl_anion = { smiles = "C=[CH-]", label = "vinyl anion" }
+acetylene = { smiles = "C#C", label = "acetylene" }
+acetylide = { smiles = "C#[C-]", label = "acetylide" }
 
 [[paths]]
 name = "methane (sp³)"
@@ -43,11 +51,10 @@ levels = [
 ]
 
 [[paths]]
-name = "benzene (sp²)"
-note = "stands in for ethylene: the vinyl anion’s start is linear and stays there"
+name = "ethylene (sp²)"
 levels = [
-  { label = "benzene + NH₂⁻", molecules = ["benzene", "amide"] },
-  { label = "phenyl anion + NH₃", molecules = ["phenyl_anion", "ammonia"] },
+  { label = "ethylene + NH₂⁻", molecules = ["ethylene", "amide"] },
+  { label = "vinyl anion + NH₃", molecules = ["vinyl_anion", "ammonia"] },
 ]
 
 [[paths]]
@@ -63,9 +70,9 @@ orbital = "HOMO"
 caption = "The acetylide lone pair, 83 % on the terminal carbon, at −2.1 eV"
 
 [[orbitals]]
-molecule = "phenyl_anion"
+molecule = "vinyl_anion"
 orbital = "HOMO"
-caption = "The phenyl anion’s lone pair, 77 % on its carbon, at −2.0 eV"
+caption = "The vinyl anion’s lone pair, 75 % on its CH carbon, at −0.9 eV; the anion is bent (H–C–C 106°)"
 
 [[orbitals]]
 molecule = "ethyl_anion"

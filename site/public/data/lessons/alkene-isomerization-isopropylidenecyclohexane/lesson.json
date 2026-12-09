@@ -8,14 +8,20 @@
  "schemes": [
   "6-25-isopropylidenecyclohexane-isomerization"
  ],
- "question": "Strong acid turns isopropylidenecyclohexane into an equilibrium mixture with about 70 % 1-isopropylcyclohexene. How far apart are the two alkenes, and how high is the carbocation that connects them?",
- "answer": "The book’s 70 : 30 equilibrium means Keq ≈ 2.3, so 1-isopropylcyclohexene should be about 0.5 kcal/mol lower than isopropylidenecyclohexane. The calculation puts it −0.5 kcal/mol below. That match is closer than this level can promise: anything under about 2 kcal/mol is “about equal”, which is what a 70 : 30 mixture means. Substitution alone would favour the starting alkene: its exocyclic C=C is tetrasubstituted and the ring C=C only trisubstituted. The likely reason it loses anyway is crowding between its two methyl groups and the ring CH₂ groups held in the same plane, which these numbers include but do not separate out.\n\nThe tertiary ring cation that connects them sits 5.2 kcal/mol above the starting alkene + H₃O⁺. Because it is shared by both alkenes, it can lose H⁺ from the isopropyl CH (back to the start) or from a ring CH₂ (to the product). That is why the result is an equilibrium mixture rather than one alkene.\n\nThe cation is only an intermediate: the transition states for adding and removing H⁺ lie above it and are not calculated here. The book’s point that the reaction is slow at room temperature means a ΔG‡ of roughly 20 kcal/mol, well above the 5.2 shown. The proton is handed to a single water molecule in a continuum solvent, so the cation’s height is only approximate.\n",
+ "question": "Strong acid turns isopropylidenecyclohexane into an equilibrium mixture with about 70 % 1-isopropylcyclohexene. How far apart are the two alkenes, and where does the carbocation that connects them sit?",
+ "takeaway": "Decided by a shared cation: both alkenes form the same tertiary cation, so acid gives a mixture. The two alkenes are within 1 kcal/mol, too close for this level to say which is ahead.",
+ "answer": "The two alkenes are about equal here. In ΔG, 1-isopropylcyclohexene lies 0.3 kcal/mol above isopropylidenecyclohexane; in ΔE it lies 0.5 below. The book’s 70 : 30 mixture means Keq ≈ 2.3 and ΔG° ≈ −0.5 kcal/mol in favour of 1-isopropylcyclohexene. All of these are well under the 2 kcal/mol this level can resolve, so the calculation confirms that neither alkene dominates, but not which one is ahead.\n\nWhat makes it an equilibrium is the cation. Protonating either alkene gives the same tertiary ring cation, 6.7 kcal/mol above the starting alkene + H₃O⁺ (cation and water as separate species in a continuum model of water). That cation can lose H⁺ from the isopropyl CH, back to the start, or from a ring CH₂, to the product, so acid connects the two alkenes in both directions.\n\nSubstitution alone would favour the start: its C=C is tetrasubstituted, the ring C=C only trisubstituted. That the book finds 70 % of the trisubstituted alkene points to crowding between the isopropylidene methyls and the ring CH₂ groups held in the same plane. The calculation includes that crowding but does not separate it out.\n\nPart (b) of the problem asks for ΔG‡. The transition states for adding and removing H⁺ are not calculated here. That the reaction is slow at room temperature suggests a barrier of roughly 20 kcal/mol or more, a textbook-style estimate, well above the 6.7 kcal/mol cation.\n",
  "book": "Problem 6-25 gives the 30 : 70 equilibrium and asks for Keq, ΔG‡ and an energy diagram, using the relation between Keq and ΔG° from Section 6.7.",
+ "limits": "H₃O⁺, the cation and water are separate species in a continuum model of water. The transition states for the proton transfers are not calculated, so the figure shows only the minima of the problem’s energy diagram.",
+ "check": {
+  "question": "Acid also isomerizes 2-methyl-1-butene. Which alkene would you expect to build up, and through which cation?",
+  "answer": "2-Methyl-2-butene. H⁺ on the CH₂ end gives the tertiary 2-methyl-2-butyl cation, which can lose H⁺ from C3 to give the trisubstituted alkene. With no crowding like that of the isopropylidene case, the more substituted alkene is the more stable (Section 7.6)."
+ },
  "orbitals": [
   {
    "molecule": "cation",
    "orbital": "LUMO",
-   "caption": "The ring cation’s empty p orbital, 64 % on the cationic carbon"
+   "caption": "The ring cation’s empty p orbital, 64 % of its weight on the cationic carbon"
   }
  ],
  "id": "alkene-isomerization-isopropylidenecyclohexane",
@@ -26,6 +32,13 @@
   "hydronium": "f14f19114c80-water",
   "water": "c4694f2e93d5-water",
   "cation": "3cfaff925d6b-water"
+ },
+ "labels": {
+  "exocyclic": "isopropylidenecyclohexane",
+  "endocyclic": "1-isopropylcyclohexene",
+  "hydronium": "H₃O⁺",
+  "water": "water",
+  "cation": "3° cation"
  },
  "failed": [],
  "paths": [
@@ -43,7 +56,8 @@
       "cfd72e69439a-water",
       "f14f19114c80-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "3° cation + H₂O",
@@ -55,7 +69,8 @@
       "3cfaff925d6b-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 5.2
+     "kcal": 5.2,
+     "g": 6.7
     },
     {
      "label": "1-isopropylcyclohexene + H₃O⁺",
@@ -67,7 +82,8 @@
       "c6c5cfe6de58-water",
       "f14f19114c80-water"
      ],
-     "kcal": -0.5
+     "kcal": -0.5,
+     "g": 0.3
     }
    ],
    "profile": "profile-1"

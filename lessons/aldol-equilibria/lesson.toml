@@ -5,31 +5,38 @@ section_title = "Carbonyl Condensations: The Aldol Reaction"
 openstax = "23-1-carbonyl-condensations-the-aldol-reaction"
 order = 1
 schemes = ["we-23-1-propanal-aldol", "we-23-2-acetaldehyde-crotonaldehyde", "23-3-cyclopentanone-aldol-condensation"]
-question = "Aldehydes give good yields of aldol, but acetone and other ketones give little. How much does joining two molecules into the aldol release for each, and how much more does losing water to the enone add?"
+question = "Aldehydes give good yields of aldol, but acetone and other ketones give little. How favorable is joining two molecules into the aldol for each, and how much does losing water to the enone add?"
+takeaway = "Decided by crowding, then by entropy: the aldehyde aldols end just downhill, the ketone aldols 2–4 kcal/mol uphill, and dehydration brings every one down."
 answer = """
-Aldehydes give the more favorable aldol additions, as Section 23.1 says. Two acetaldehydes → 3-hydroxybutanal is −15.1 kcal/mol and two propanals → the aldol of Worked Example 23.1 is −15.3, while acetone gives −11.3 and cyclopentanone −10.9. The ketone aldols lose about 4 kcal/mol because the new C–C bond is made at a carbon that already carries two carbon groups, the steric crowding the book blames.
+In free energy the four sort as Section 23.1 says. The aldehyde aldols are slightly downhill (acetaldehyde −0.9 kcal/mol, propanal −1.2) and the ketone aldols uphill (acetone +3.6, cyclopentanone +1.7). Dehydration to the conjugated enone + water then puts every condensation below its starting carbonyls: −6.3, −9.1, −0.1 and −5.7.
 
-Every aldol is downhill here, but the book says the acetone equilibrium favors acetone. These are electronic energies, and the aldol joins two molecules into one, which costs several kcal/mol of entropy at room temperature. That penalty is about the same for all four, so it pushes the ketone aldols to around zero or uphill while leaving the aldehyde aldols downhill.
+Bond making alone favors every aldol: in electronic energy all four are 11–15 kcal/mol downhill. Joining two molecules into one gives most of that back as entropy, which leaves the small ΔG values. The ketones start with less. Their aldols are 3–4 kcal/mol less favorable in ΔE (−11.2 and −12.0 against −15.1 and −15.4), because the new C–C bond forms at a carbon that already carries two carbon groups, the steric effect the book names.
 
-Dehydration goes the other way in electronic energy. Losing water from each aldol costs 5.6 (acetaldehyde), 4.1 (propanal), 8.2 (acetone) and 3.4 kcal/mol (cyclopentanone, Problem 23-3). But dehydration turns one molecule into two, which regains entropy, and removing the water as it forms pulls the equilibrium further. That is how Section 23.3 says the condensation is driven to completion, even for ketones whose aldol step alone is unfavorable.
+Dehydration splits one molecule into two, so entropy now helps. From each aldol the step is uphill in ΔE (acetaldehyde: −15.1 → −9.5) but downhill in ΔG (−0.9 → −6.3). For acetone the whole condensation only reaches −0.1. Section 23.3 says it is removing the water as it forms that drives such condensations to completion; that removal is not part of the calculation.
 """
-book = "Section 23.1 says the aldol equilibrium depends on structure: it favors the product for aldehydes with no α substituent but the reactant for disubstituted aldehydes and most ketones, steric factors being responsible; Section 23.3 says dehydration to the conjugated enone drives the overall reaction to completion."
+book = "Section 23.1 says the aldol equilibrium favors the product for aldehydes with no α substituent (RCH₂CHO) but the reactant for disubstituted aldehydes and most ketones, steric factors being responsible; Section 23.3 says removing water as the enone forms drives the condensation even when the aldol step is unfavorable."
+limits = "Only the (2S,3R) aldol of propanal is shown; its (2R,3R) diastereomer is 0.3 kcal/mol higher. The base and enolates are left out, and the ΔG of joining two molecules into one is the least certain number here, so the order of the four aldols is firmer than their signs."
 zero = "each"
+conformers = 6
+
+[check]
+question = "Would you expect the aldol equilibrium of 2-methylpropanal, (CH₃)₂CHCHO, to lie closer to propanal’s or to acetone’s? Why?"
+answer = "Closer to acetone’s. Its α carbon already carries two carbon groups, so the new C–C bond forms at a crowded carbon, as in the ketone aldols. Section 23.1 says the equilibrium favors the reactant for such disubstituted aldehydes."
 
 [molecules]
-water = "O"
-acetaldehyde = "CC=O"
-acetaldehyde_aldol = "C[C@@H](O)CC=O"
-crotonaldehyde = "C/C=C/C=O"
-propanal = "CCC=O"
-propanal_aldol = "CC[C@@H](O)[C@@H](C)C=O"
-propanal_enal = "CC/C=C(\\C)C=O"
-acetone = "CC(C)=O"
-acetone_aldol = "CC(=O)CC(C)(C)O"
-mesityl_oxide = "CC(=O)C=C(C)C"
-cyclopentanone = "O=C1CCCC1"
-cyclopentanone_aldol = "O=C1CCC[C@@H]1C1(O)CCCC1"
-cyclopentanone_enone = "O=C1CCCC1=C1CCCC1"
+water = { smiles = "O", label = "water" }
+acetaldehyde = { smiles = "CC=O", label = "acetaldehyde" }
+acetaldehyde_aldol = { smiles = "C[C@@H](O)CC=O", label = "3-hydroxybutanal" }
+crotonaldehyde = { smiles = "C/C=C/C=O", label = "crotonaldehyde" }
+propanal = { smiles = "CCC=O", label = "propanal" }
+propanal_aldol = { smiles = "CC[C@@H](O)[C@H](C)C=O", label = "propanal aldol" }
+propanal_enal = { smiles = "CC/C=C(\\C)C=O", label = "2-methyl-2-pentenal" }
+acetone = { smiles = "CC(C)=O", label = "acetone" }
+acetone_aldol = { smiles = "CC(=O)CC(C)(C)O", label = "diacetone alcohol" }
+mesityl_oxide = { smiles = "CC(=O)C=C(C)C", label = "mesityl oxide" }
+cyclopentanone = { smiles = "O=C1CCCC1", label = "cyclopentanone" }
+cyclopentanone_aldol = { smiles = "O=C1CCC[C@@H]1C1(O)CCCC1", label = "cyclopentanone aldol" }
+cyclopentanone_enone = { smiles = "O=C1CCCC1=C1CCCC1", label = "cyclopentanone enone" }
 
 [[paths]]
 name = "acetaldehyde"

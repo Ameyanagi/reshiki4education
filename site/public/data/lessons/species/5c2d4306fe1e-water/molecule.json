@@ -1,0 +1,29 @@
+{
+ "smiles": "c1c[nH]cn1",
+ "input_smiles": "c1c[nH]cn1",
+ "fragment": false,
+ "formula": "C3H4N2",
+ "charge": 0,
+ "atoms": 9,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.04534037290812876,
+ "imaginary": 0,
+ "lowest_cm1": 580.5,
+ "energy_hartree": -226.2324115464135,
+ "dipole_debye": 4.52,
+ "homo_ev": -9.6466,
+ "lumo_ev": 1.7205,
+ "gap_ev": 11.37,
+ "view": [
+  0.621804,
+  -0.384738,
+  0.458534,
+  0.505058
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1H-imidazole"
+}

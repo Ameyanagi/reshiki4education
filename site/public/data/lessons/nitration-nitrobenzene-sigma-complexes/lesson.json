@@ -6,19 +6,27 @@
  "openstax": "16-4-substituent-effects-in-electrophilic-substitutions",
  "order": 5,
  "schemes": [],
- "question": "NO₂⁺ can attack nitrobenzene ortho, meta or para to the NO₂ group. Which of the three carbocation intermediates (σ complexes) is the most stable, and does that match the book’s claim that NO₂ is a strongly deactivating meta-director?",
- "answer": "The meta σ complex is the most stable, as the book says. Taking the ortho complex as zero, the meta complex lies at −3.6 kcal/mol and the para complex at −2.5. Meta is clearly below ortho, but only 1.1 kcal/mol below para, which is about equal; Table 16.1 gives 7 % ortho, 91 % meta and 2 % para.\n\nThe LUMO shows the reason the book gives. In the para complex it is 28 % on the carbon that carries NO₂, the carbon bonded to the positively charged nitrogen; in the meta complex it is 0 % there. Ortho and para attack place positive charge right next to the nitro group, meta attack never does.\n\nThe calculation sees the unfavourable ortho complex clearly but underestimates how much worse para is. As with benzoic acid, the cation partly escapes the bad resonance form by twisting the NO₂ group out of the ring plane (about 31° in the ortho and para complexes, 10° in the meta one), and water as a continuum screens the repulsion between the ring’s positive charge and the nitrogen. The rates are set by transition states, for which the σ complexes are only a proxy.\n",
+ "question": "NO₂⁺ can attack nitrobenzene ortho, meta or para to the –NO₂ group, and the book says –NO₂ directs meta. Which σ complex (carbocation intermediate) is the most stable, and by how much?",
  "book": "Section 16.4 groups –NO₂ with the meta-directing deactivators: ortho or para attack would put the positive charge on the carbon bonded to the positively charged nitrogen, an unfavourable resonance form that meta attack avoids (Problem 16-13).",
+ "takeaway": "Ortho and para attack put the charge next to the nitro nitrogen; meta is lowest, 3.8 kcal/mol below ortho but only 0.9 below para.",
+ "predict": "Which σ complex is the most stable?",
+ "winner": "meta",
+ "limits": "The σ complexes are separate cations in a water continuum; the reaction runs in concentrated HNO₃/H₂SO₄. The book takes the more stable σ complex to form faster (Hammond postulate, §7.10); the barriers and the product ratio are not calculated.",
+ "answer": "Meta is the most stable σ complex, as the book says. Taking ortho as zero, meta lies at −3.8 kcal/mol (ΔG) and para at −2.9. Meta is clearly below ortho but only 0.9 below para, which is about equal. Table 16.1 gives 7 % ortho, 91 % meta and 2 % para, so the calculation also puts ortho and para in the wrong order.\n\nThe para complex’s LUMO has 28 % of its weight on the carbon bonded to the positively charged nitro nitrogen, the unfavourable form the book describes; the meta complex’s has under 1 % there. As with benzoic acid, the NO₂ group turns out of the ring plane by about 31–33° in the ortho and para complexes, and only 10° in the meta one.\n",
+ "check": {
+  "question": "Would you expect m-dinitrobenzene to nitrate faster or slower than nitrobenzene, and where would the third NO₂ go?",
+  "answer": "Slower: a second strongly withdrawing group destabilizes every σ complex further. Both groups direct meta to themselves, which in m-dinitrobenzene is C5, giving 1,3,5-trinitrobenzene (Rule 1 of §16.5)."
+ },
  "orbitals": [
   {
    "molecule": "para",
    "orbital": "LUMO",
-   "caption": "The para σ complex’s LUMO, where the positive charge sits: 28 % on the carbon that carries NO₂"
+   "caption": "The para σ complex’s LUMO: 28 % of its weight on the carbon that carries NO₂"
   },
   {
    "molecule": "meta",
    "orbital": "LUMO",
-   "caption": "The meta σ complex’s LUMO: 0 % on the carbon that carries NO₂"
+   "caption": "The meta σ complex’s LUMO: under 1 % on the carbon that carries NO₂"
   }
  ],
  "id": "nitration-nitrobenzene-sigma-complexes",
@@ -27,6 +35,11 @@
   "ortho": "56c58fab65fd-water",
   "meta": "74ad1dfa8a4e-water",
   "para": "7b68e30ea068-water"
+ },
+ "labels": {
+  "ortho": "ortho σ complex",
+  "meta": "meta σ complex",
+  "para": "para σ complex"
  },
  "failed": [],
  "paths": [
@@ -41,7 +54,8 @@
      "keys": [
       "56c58fab65fd-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     }
    ],
    "profile": null
@@ -57,7 +71,8 @@
      "keys": [
       "74ad1dfa8a4e-water"
      ],
-     "kcal": -3.6
+     "kcal": -3.6,
+     "g": -3.8
     }
    ],
    "profile": null
@@ -73,7 +88,8 @@
      "keys": [
       "7b68e30ea068-water"
      ],
-     "kcal": -2.5
+     "kcal": -2.5,
+     "g": -2.9
     }
    ],
    "profile": null

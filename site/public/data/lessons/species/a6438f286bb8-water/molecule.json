@@ -1,0 +1,29 @@
+{
+ "smiles": "CC(O)OCCO",
+ "input_smiles": "CC(O)OCCO",
+ "fragment": false,
+ "formula": "C4H10O3",
+ "charge": 0,
+ "atoms": 17,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.11453019962937105,
+ "imaginary": 0,
+ "lowest_cm1": 61.2,
+ "energy_hartree": -384.1318413583698,
+ "dipole_debye": 2.38,
+ "homo_ev": -10.0637,
+ "lumo_ev": 4.676,
+ "gap_ev": 14.74,
+ "view": [
+  0.061072,
+  0.979354,
+  -0.015994,
+  -0.19204
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-(2-hydroxyethoxy)ethan-1-ol"
+}

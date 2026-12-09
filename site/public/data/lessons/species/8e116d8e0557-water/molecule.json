@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "(1S,4R)-2,2-dimethyl-3-methylidenebicyclo[2.2.1]heptane"
+ "name": "(1S,4R)-2,2-dimethyl-3-methylidenebicyclo[2.2.1]heptane",
+ "gibbs_correction_hartree": 0.20875216057407897,
+ "imaginary": 0,
+ "lowest_cm1": 100.3
 }

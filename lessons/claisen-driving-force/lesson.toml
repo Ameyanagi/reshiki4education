@@ -5,24 +5,32 @@ section_title = "The Claisen Condensation Reaction"
 openstax = "23-7-the-claisen-condensation-reaction"
 order = 1
 schemes = ["we-23-3-ethyl-propanoate-claisen", "23-11-ethyl-phenylacetate-claisen"]
-question = "Ethoxide barely deprotonates ethyl acetate, and an ester enolate adding to a second ester is a reversible step. What pulls the Claisen condensation to completion?"
+question = "Ethoxide barely deprotonates ethyl acetate, and joining two esters into a β-keto ester is reversible. What pulls the Claisen condensation to completion?"
+takeaway = "Decided by the last step: the condensation is 11.5 kcal/mol uphill, and deprotonating the β-keto ester product pulls the whole sequence downhill."
+predict = "Which α hydrogen does ethoxide remove more easily?"
+winner = "β-keto ester α-H"
 answer = """
-The calculation backs Section 23.7’s argument. Ethoxide taking an α proton from ethyl acetate is uphill (+2.8 kcal/mol), so only a little ester enolate is present at any time. Joining two esters into ethyl acetoacetate + ethanol is uphill too, at +9.8 kcal/mol. On its own the condensation would go backward.
+The condensation itself is uphill, and the final deprotonation pays for it. Two ethyl acetates → ethyl acetoacetate + ethanol is +11.5 kcal/mol (ΔG). Ethoxide then removes the doubly activated hydrogen of the product, −21.8, so the whole sequence, two esters + EtO⁻ → β-keto ester enolate + two ethanols, ends at −10.3. That last step is why a full equivalent of base is needed, as Section 23.7 says.
 
-What saves it is the product’s acidity. Ethoxide deprotonates ethyl acetoacetate with −21.4 kcal/mol, 24.2 kcal/mol more easily than it deprotonates ethyl acetate. Adding that last step turns the whole sequence, two esters + ethoxide → β-keto ester enolate + two ethanols, into −11.7 kcal/mol. That is why a full equivalent of base is needed. An ester with only one α hydrogen gives a product with no hydrogen left between the two carbonyls, so it loses this last step.
+The two deprotonations differ by 24.3 kcal/mol: ethoxide taking an α proton from ethyl acetate costs +2.5, from ethyl acetoacetate it gains −21.8. Table 22.1’s pKa’s (25 and 11) put that gap at about 19 kcal/mol. The single values are off in the same direction. Against an alcohol’s pKa of 16, the table implies about +12 for the first and −7 for the second, so the model makes both enolates too stable relative to ethoxide, a small ion with its charge on one oxygen. That error cancels in the gap between the two, but it enters the overall −10.3 once, so read that number as a direction, not a size.
 
-The HOMOs show the difference between the two anions. The β-keto ester enolate’s HOMO is 49 % on the central carbon and is shared by both carbonyl oxygens (25 % on the ketone O and 15 % on the ester C=O). The simple ester enolate has one carbonyl to share with: 57 % on carbon and 30 % on its oxygen. The sizes are again too large for a continuum model of water and ethoxide (experimentally ethyl acetate, pKa 25, is far less acidic than ethanol, pKa 16), but the direction and the order are clear.
+The HOMOs show the difference between the two anions. The β-keto ester enolate’s HOMO has 49 % of its weight on the central carbon and is shared with both carbonyl oxygens (25 % on the ketone O, 15 % on the ester C=O). The simple ester enolate’s HOMO has one oxygen to share with: 57 % on carbon, 30 % on oxygen.
 """
 book = "Section 23.7 says that when the starting ester has more than one α hydrogen, the β-keto ester product has a highly acidic, doubly activated hydrogen; removing it takes a full equivalent of base and drives the reversible condensation completely to the product side."
+limits = "The book’s reaction uses sodium ethoxide in ethanol; here the ions are free in water. The tetrahedral intermediate is left out."
 zero = "each"
 
+[check]
+question = "Ethyl 2-methylpropanoate, (CH₃)₂CHCO₂Et, gives a poor Claisen condensation with sodium ethoxide. Why?"
+answer = "Its product, ethyl 2,2,4-trimethyl-3-oxopentanoate, has no hydrogen left between the two carbonyl groups. The final deprotonation that pays for the uphill condensation cannot happen, so the equilibrium stays on the reactant side."
+
 [molecules]
-ethoxide = "CC[O-]"
-ethanol = "CCO"
-ethyl_acetate = "CCOC(C)=O"
-ester_enolate = "C=C([O-])OCC"
-acetoacetate = "CCOC(=O)CC(C)=O"
-acetoacetate_enolate = "CCOC(=O)C=C(C)[O-]"
+ethoxide = { smiles = "CC[O-]", label = "ethoxide" }
+ethanol = { smiles = "CCO", label = "ethanol" }
+ethyl_acetate = { smiles = "CCOC(C)=O", label = "ethyl acetate" }
+ester_enolate = { smiles = "C=C([O-])OCC", label = "ester enolate" }
+acetoacetate = { smiles = "CCOC(=O)CC(C)=O", label = "ethyl acetoacetate" }
+acetoacetate_enolate = { smiles = "CCOC(=O)/C=C(\\C)[O-]", label = "β-keto ester enolate" }
 
 [[paths]]
 name = "ester α-H"
@@ -49,9 +57,9 @@ levels = [
 [[orbitals]]
 molecule = "acetoacetate_enolate"
 orbital = "HOMO"
-caption = "The β-keto ester enolate’s HOMO: the charge spread over two carbonyl oxygens and the central carbon"
+caption = "The β-keto ester enolate’s HOMO: 49 % on the central carbon, the rest shared with both carbonyl oxygens"
 
 [[orbitals]]
 molecule = "ester_enolate"
 orbital = "HOMO"
-caption = "The simple ester enolate’s HOMO: only one carbonyl to share the charge"
+caption = "The simple ester enolate’s HOMO: 57 % on carbon and 30 % on its one oxygen"

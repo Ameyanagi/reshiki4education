@@ -5,28 +5,34 @@ section_title = "Nucleophilic Aromatic Substitution"
 openstax = "16-6-nucleophilic-aromatic-substitution"
 order = 1
 schemes = ["16-39-4-chloropyridine-dimethylamine"]
-question = "Dimethylamine displaces Cl⁻ from 4-chloropyridine but not from 3-chloropyridine. Is the overall reaction different, or is it where the negative charge of the addition intermediate can go?"
-answer = """
-The overall reactions are similar. 4-Chloropyridine + 2 Me₂NH → 4-(dimethylamino)pyridine + Me₂NH₂⁺ + Cl⁻ releases 32.1 kcal/mol; the same reaction of 3-chloropyridine releases 29.1. Both are strongly downhill, so the 3-chloro compound does not fail for lack of driving force; the difference has to be in the path.
-
-The intermediate is where it differs. The intermediates of the real reaction could not be calculated: the zwitterion (Me₂NH⁺ on the ring carbon, negative charge in the ring) is not a minimum for either isomer, and even after losing its N–H proton the C4 adduct throws out Cl⁻ as soon as it is optimized. So the lesson uses a model, Me₂N added to a C–H carbon of pyridine, where nothing can leave. Adding at C4 costs 35.7 kcal/mol and adding at C3 49.1: the C4 intermediate is 13.4 kcal/mol more stable.
-
-The HOMOs show why. In the C4 adduct the extra electron pair is 32 % on the ring nitrogen and 25 % and 24 % on the two carbons next to the new C–N bond. In the C3 adduct it is on three carbons (33, 26 and 23 %) and only 1 % on nitrogen. Addition para (or ortho) to the ring nitrogen lets the electronegative nitrogen carry the negative charge, as a nitro group does in Figure 16.18; addition meta to it does not, and by the Hammond postulate that intermediate’s higher energy means a higher barrier.
-"""
-book = "Section 16.6 says nucleophilic aromatic substitution goes by addition to give a negatively charged intermediate and then loss of the halide, and works only when the negative charge can be delocalized onto an electron-withdrawing group ortho or para to the leaving group (Problem 16-39: here the ring nitrogen)."
+question = "Dimethylamine displaces Cl⁻ from 4-chloropyridine (Problem 16-39). By the book’s rule it should not do the same at C3. Is the overall reaction different there, or is it where the negative charge of the addition intermediate can go?"
+book = "Section 16.6 describes nucleophilic aromatic substitution as addition to give a negatively charged Meisenheimer intermediate and then loss of the halide, which needs an electron-withdrawing group ortho or para to the leaving group to take the charge by resonance (Figures 16.18 and 16.19); in Problem 16-39 the ring nitrogen plays that part."
 zero = "each"
+takeaway = "Decided by the intermediate: both overall reactions are downhill, but the model adduct at C4 is 12.9 kcal/mol below the one at C3."
+limits = "The intermediates are C–H models, not the C–Cl adducts, and every ion is separate in a water continuum. Some SNAr reactions are now known to go in one concerted step with no intermediate; this lesson follows the book’s two-step picture."
+answer = """
+The overall reactions are similar; the intermediates are not. 4-Chloropyridine + 2 Me₂NH → 4-(dimethylamino)pyridine + Me₂NH₂⁺ + Cl⁻ has ΔG −25.4 kcal/mol, and the 3-chloro reaction −21.7. Both are downhill, so the 3-isomer does not lack driving force. In a model of the addition step, the C4 adduct is 12.9 kcal/mol more stable than the C3 adduct.
+
+The real intermediates (Me₂NH⁺ and Cl on the same ring carbon, or that adduct without its N–H proton) did not keep their bonds on optimization from any start, for either isomer. So the model adds Me₂N to a C–H carbon of pyridine, with Me₂NH₂⁺ taking the proton, where nothing can leave: ΔG +48.6 at C4 and +61.5 at C3.
+
+The HOMOs show the difference the book draws. In the C4 adduct the extra electron pair has 32 % of its weight on the ring nitrogen; in the C3 adduct it has 1 % there and sits on three carbons (33, 26 and 23 %). In both, about 10–12 % is on the amino nitrogen. Addition para (or ortho) to the ring nitrogen lets that electronegative atom take the negative charge, as a nitro group does in Figure 16.19. The book takes the more stable intermediate to form faster (Hammond postulate, §7.10); the barriers are not calculated.
+"""
+
+[check]
+question = "p- and o-Chloronitrobenzene react with OH⁻ at 130 °C, but m-chloronitrobenzene does not (§16.6). Why?"
+answer = "Only when NO₂ is ortho or para to the carbon that OH⁻ adds to can the ring’s negative charge reach the nitro group by resonance (Figure 16.19). From the meta position it cannot, so the intermediate is not stabilized."
 
 [molecules]
-amine = "CNC"
-dimethylammonium = "C[NH2+]C"
-chloride = "[Cl-]"
-Cl4 = "Clc1ccncc1"
-product4 = "CN(C)c1ccncc1"
-Cl3 = "Clc1cccnc1"
-product3 = "CN(C)c1cccnc1"
-pyridine = "c1ccncc1"
-adduct4 = "CN(C)C1C=C[N-]C=C1"
-adduct3 = "CN(C)C1[CH-]C=CN=C1"
+amine = { smiles = "CNC", label = "Me₂NH" }
+dimethylammonium = { smiles = "C[NH2+]C", label = "Me₂NH₂⁺" }
+chloride = { smiles = "[Cl-]", label = "Cl⁻" }
+Cl4 = { smiles = "Clc1ccncc1", label = "4-chloropyridine" }
+product4 = { smiles = "CN(C)c1ccncc1", label = "4-(dimethylamino)pyridine" }
+Cl3 = { smiles = "Clc1cccnc1", label = "3-chloropyridine" }
+product3 = { smiles = "CN(C)c1cccnc1", label = "3-(dimethylamino)pyridine" }
+pyridine = { smiles = "c1ccncc1", label = "pyridine" }
+adduct4 = { smiles = "CN(C)C1C=C[N-]C=C1", label = "C4 adduct (model)" }
+adduct3 = { smiles = "CN(C)C1[CH-]C=CN=C1", label = "C3 adduct (model)" }
 
 [[paths]]
 name = "4-Cl overall"
@@ -61,9 +67,9 @@ levels = [
 [[orbitals]]
 molecule = "adduct4"
 orbital = "HOMO"
-caption = "The C4 adduct’s HOMO: where the extra electron pair sits"
+caption = "The C4 adduct’s HOMO: 32 % of its weight on the ring nitrogen"
 
 [[orbitals]]
 molecule = "adduct3"
 orbital = "HOMO"
-caption = "The C3 adduct’s HOMO: the same pair, kept on carbon"
+caption = "The C3 adduct’s HOMO: 1 % on the ring nitrogen, mostly on three ring carbons"

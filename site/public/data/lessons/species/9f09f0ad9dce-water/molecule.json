@@ -1,0 +1,29 @@
+{
+ "smiles": "Brc1cccc2ccccc12",
+ "input_smiles": "Brc1cccc2ccccc12",
+ "fragment": false,
+ "formula": "C10H7Br",
+ "charge": 0,
+ "atoms": 18,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.10413217512814299,
+ "imaginary": 0,
+ "lowest_cm1": 99.1,
+ "energy_hartree": -2959.2941154071646,
+ "dipole_debye": 1.9,
+ "homo_ev": -9.1932,
+ "lumo_ev": -0.8027,
+ "gap_ev": 8.39,
+ "view": [
+  0.79511,
+  -0.49883,
+  0.154041,
+  0.308609
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1-bromonaphthalene"
+}

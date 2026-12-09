@@ -1,0 +1,29 @@
+{
+ "smiles": "C[C@@H]1CCCC[C@H]1Br",
+ "input_smiles": "Br[C@@H]1CCCC[C@H]1C",
+ "fragment": false,
+ "formula": "C7H13Br",
+ "charge": 0,
+ "atoms": 21,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.15984692342090057,
+ "imaginary": 0,
+ "lowest_cm1": 120.3,
+ "energy_hartree": -2848.570017662676,
+ "dipole_debye": 2.41,
+ "homo_ev": -10.041,
+ "lumo_ev": -0.6012,
+ "gap_ev": 9.44,
+ "view": [
+  0.501363,
+  -0.746495,
+  -0.180572,
+  0.398465
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(1R,2R)-1-bromo-2-methylcyclohexane"
+}

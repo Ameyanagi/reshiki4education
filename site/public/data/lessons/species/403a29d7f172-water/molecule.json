@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "4H-pyran-4-one"
+ "name": "4H-pyran-4-one",
+ "gibbs_correction_hartree": 0.05292244767736065,
+ "imaginary": 0,
+ "lowest_cm1": 142.8
 }

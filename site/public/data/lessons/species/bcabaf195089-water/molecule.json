@@ -1,0 +1,29 @@
+{
+ "smiles": "[Cl][Al-]([Cl])([Cl])[Cl]",
+ "input_smiles": "Cl[Al-](Cl)(Cl)Cl",
+ "fragment": false,
+ "formula": "AlCl4-",
+ "charge": -1,
+ "atoms": 5,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": -0.025921801776803477,
+ "imaginary": 0,
+ "lowest_cm1": 111.3,
+ "energy_hartree": -2083.6810210326407,
+ "dipole_debye": null,
+ "homo_ev": -7.6145,
+ "lumo_ev": 5.1173,
+ "gap_ev": 12.73,
+ "view": [
+  0.111475,
+  -0.831559,
+  -0.541499,
+  -0.053502
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "tetrachloroalumanuide"
+}

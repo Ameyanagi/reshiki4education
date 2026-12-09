@@ -1,0 +1,29 @@
+{
+ "smiles": "C1=C[NH2+]C=N1",
+ "input_smiles": "C1=CN=C[NH2+]1",
+ "fragment": false,
+ "formula": "C3H5N2+",
+ "charge": 1,
+ "atoms": 10,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.05709211065226327,
+ "imaginary": 0,
+ "lowest_cm1": 401.9,
+ "energy_hartree": -226.6219859922495,
+ "dipole_debye": null,
+ "homo_ev": -16.0829,
+ "lumo_ev": -6.3021,
+ "gap_ev": 9.78,
+ "view": [
+  0.118806,
+  -0.059105,
+  0.574089,
+  0.807969
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "1H-imidazol-1-ium"
+}

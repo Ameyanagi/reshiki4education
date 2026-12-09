@@ -1,0 +1,40 @@
+title = "cis- or trans-1,2-Dimethylcyclohexane?"
+chapter = 4
+section = "4.8"
+section_title = "Conformations of Disubstituted Cyclohexanes"
+openstax = "4-8-conformations-of-disubstituted-cyclohexanes"
+order = 1
+schemes = []
+question = "cis-1,2-Dimethylcyclohexane has one methyl axial in either chair, while the trans isomer can put both equatorial. How much more stable is trans?"
+predict = "Which isomer is more stable?"
+winner = "trans"
+takeaway = "Decided by one axial methyl: trans, with both methyls equatorial, is 1.4 kcal/mol below cis (ΔG), against the book’s 2.7 − 0.9 = 1.8."
+answer = """
+trans-1,2-Dimethylcyclohexane is 1.4 kcal/mol below the cis isomer in ΔG (1.5 in ΔE). Counting strain the book’s way gives 1.8: cis carries 2.7 kcal/mol in either chair, trans only 0.9 in its diequatorial chair.
+
+The optimized structures are the chairs Section 4.8 draws. In trans, both methyl groups are equatorial, 72° from the ring’s axis. In cis, one is axial (10° from the axis) and one equatorial, as in Figure 4.16. Both isomers share the gauche interaction between the neighbouring methyls, so what separates them is the one axial methyl and its two 1,3-diaxial interactions. The 1.4 kcal/mol here is a little under the 1.8 an axial methyl costs in the Section 4.7 lesson; the two agree within what this level can resolve.
+
+The diaxial chair of trans (Figure 4.17, bottom) is not calculated. A SMILES fixes cis or trans but not which chair, and the calculation keeps the lower one, which is the diequatorial chair. The book puts the diaxial chair 2.7 kcal/mol higher, so trans-1,2-dimethylcyclohexane is almost entirely diequatorial.
+"""
+book = "Section 4.8 counts the strain in each chair: cis has one axial methyl (two 1,3-diaxial interactions) plus a gauche interaction between the methyls, 2.7 kcal/mol in either chair (Figure 4.16); trans has only the gauche interaction, 0.9 kcal/mol, in its diequatorial chair, and its diaxial chair is 2.7 kcal/mol higher (Figure 4.17)."
+limits = "Each isomer is its single lowest chair found, in the gas phase. The diaxial chair of trans cannot be selected and is not calculated."
+solvent = "gas"
+conformers = 10
+
+[check]
+question = "Which is more stable, cis- or trans-1,3-dimethylcyclohexane, and why?"
+answer = "cis. In the 1,3 pattern, cis can put both methyls equatorial, while trans must always have one axial (Table 4.2). Here the cis isomer is the more stable one."
+
+[molecules]
+cis = { smiles = "C[C@H]1CCCC[C@H]1C", label = "cis" }
+trans = { smiles = "C[C@H]1CCCC[C@@H]1C", label = "trans" }
+
+[[paths]]
+name = "cis"
+note = "one methyl axial, one equatorial in either chair"
+levels = [{ label = "cis-1,2-dimethylcyclohexane", molecules = ["cis"] }]
+
+[[paths]]
+name = "trans"
+note = "both methyls equatorial in its lower chair"
+levels = [{ label = "trans-1,2-dimethylcyclohexane", molecules = ["trans"] }]

@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "(1-chloropropyl)benzene"
+ "name": "(1-chloropropyl)benzene",
+ "gibbs_correction_hartree": 0.14322927592263568,
+ "imaginary": 0,
+ "lowest_cm1": 43.0
 }

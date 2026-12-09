@@ -218,6 +218,7 @@ export interface Lesson {
   limits?: string; // what this comparison leaves out, beyond the method's general limits
   stages?: string[]; // column names of a multi-step figure
   energies?: boolean; // false: a geometry and orbital comparison, with no energy figure or table
+  metric?: "g" | "kcal"; // the energy Figure 1 opens on (default ΔG; "kcal" for ΔE, e.g. strain)
   schemes?: string[];
   zero?: "each"; // each path measured from its own first level, not all from the first path's
   level: string;

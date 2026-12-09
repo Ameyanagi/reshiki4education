@@ -1,0 +1,29 @@
+{
+ "smiles": "O=[N+]([O-])C1C=C[NH+]=C1",
+ "input_smiles": "[O-][N+](=O)C1C=[NH+]C=C1",
+ "fragment": false,
+ "formula": "C4H5N2O2+",
+ "charge": 1,
+ "atoms": 13,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.06671398669482187,
+ "imaginary": 0,
+ "lowest_cm1": 25.6,
+ "energy_hartree": -415.1173584158571,
+ "dipole_debye": null,
+ "homo_ev": -15.3986,
+ "lumo_ev": -7.3942,
+ "gap_ev": 8.0,
+ "view": [
+  0.119737,
+  -0.1097,
+  -0.493482,
+  -0.854461
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "3-nitro-3H-pyrrol-1-ium"
+}

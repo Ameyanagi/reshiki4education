@@ -1,0 +1,29 @@
+{
+ "smiles": "C1=C2CCC(C1)C2",
+ "input_smiles": "C12=CCC(CC1)C2",
+ "fragment": false,
+ "formula": "C7H10",
+ "charge": 0,
+ "atoms": 17,
+ "level": "g-xTB, gas phase",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.12611809612747038,
+ "imaginary": 0,
+ "lowest_cm1": 263.9,
+ "energy_hartree": -272.62029119020224,
+ "dipole_debye": 1.33,
+ "homo_ev": -8.5065,
+ "lumo_ev": -0.6425,
+ "gap_ev": 7.86,
+ "view": [
+  0.060965,
+  -0.268253,
+  0.906666,
+  0.319814
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "bicyclo[2.2.1]hept-1-ene"
+}

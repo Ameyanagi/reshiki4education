@@ -5,22 +5,31 @@ section_title = "Cyclic Structures of Monosaccharides: Anomers"
 openstax = "25-5-cyclic-structures-of-monosaccharides-anomers"
 order = 1
 schemes = []
-question = "In water, glucose is a 37 : 63 mixture of the α and β pyranoses, with very little furanose or open-chain aldehyde. Do the calculated energies of these five forms put them in that order?"
-answer = """
-The two pyranoses come out about equal, with β slightly lower. β-D-Glucopyranose is 0.8 kcal/mol below the α anomer. The book’s 37 : 63 mixture corresponds to about 0.3 kcal/mol in favor of β, so the direction is right and the size is within what this level can resolve. Both calculated structures are the chair in which C1’s OH is axial in α and every substituent is equatorial in β, as Section 25.5 describes.
-
-The gap is small for a reason the book does not discuss. An axial OH on an ordinary cyclohexane ring costs roughly 1 kcal/mol, but at C1 of a pyranose an axial electronegative group is partly stabilized by the neighboring ring oxygen; this is called the anomeric effect. So the α anomer is held close to β, and both are present in large amounts.
-
-The other forms are higher, though less than experiment says. The two furanoses are at +1.5 (α) and +1.1 kcal/mol (β), and the open-chain aldehyde at +6.2. The order is right: pyranose, then furanose, with the aldehyde far behind. But glucose in water has well under 1 % furanose, which would put the furanoses at least 2–3 kcal/mol above the pyranoses. Sugars are flexible, with many ways to arrange their OH groups and their internal hydrogen bonds. Only a few starting shapes were optimized for each form here, and a continuum model of water cannot form hydrogen bonds to those OH groups, so differences of 1–2 kcal/mol between these forms are not reliable.
-"""
+conformers = 10
+question = "In water, glucose is a 37 : 63 mixture of the α and β pyranoses, with very little furanose or open-chain aldehyde. Do the calculated free energies of these five forms put them in that order?"
 book = "Section 25.5 says five- and six-membered cyclic hemiacetals are relatively strain-free and that glucose exists in water mainly as its pyranose, as a 37 : 63 α : β mixture; it credits β-D-glucopyranose’s stability to having every ring substituent equatorial."
+takeaway = "β-Pyranose comes out lowest, as the book says, but this model cannot rank the minor forms: it puts β-furanose level with α-pyranose, where experiment finds well under 1 %."
+predict = "Which form of glucose is the most stable in water?"
+winner = "β-pyranose"
+limits = "Each form is one structure, the lowest of 10 starting shapes, not an average over its many arrangements of OH groups and internal hydrogen bonds."
+answer = """
+β-D-Glucopyranose is the lowest of the five forms, 1.2 kcal/mol below the α anomer in free energy (0.8 kcal/mol in electronic energy). The book’s 37 : 63 mixture corresponds to about 0.3 kcal/mol, so the direction is right and the size somewhat too large. In both chairs every ring substituent is equatorial except C1’s OH in α, which is axial, as Section 25.5 describes.
+
+The minor forms do not match experiment. In free energy, β-glucofuranose (0.0 kcal/mol) is level with α-glucopyranose and α-glucofuranose is at +0.7; the open-chain aldehyde is at +2.9. In water, each furanose is a few tenths of a percent of glucose or less, and the aldehyde about 0.004 %, which puts the furanoses roughly 3 kcal/mol and the aldehyde about 5.4 kcal/mol above α-pyranose. The electronic energies order the forms the same way: the furanoses at +1.1 and +1.5 are still too low, while the aldehyde at +6.2 is close.
+
+The likely reasons are the flexibility of sugars and the solvent model. Each form has many arrangements of its OH groups, and only one structure per form is used here. The furanoses and the open chain are floppier than the pyranoses, so their harmonic entropies are the least reliable. And a continuum model of water cannot form the hydrogen bonds that real water makes to five OH groups. Differences of 1–3 kcal/mol between these forms are therefore not resolved at this level.
+"""
+
+[check]
+question = "D-Galactose differs from D-glucose only at C4. In the same chair, is every ring substituent of β-D-galactopyranose equatorial?"
+answer = "No. Inverting C4 makes its OH axial in the chair where the others are equatorial, so β-D-galactopyranose has one axial group, and its α anomer has two (at C1 and C4)."
 
 [molecules]
-alpha_pyranose = "C([C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)O)O)O)O)O"
-beta_pyranose = "C([C@@H]1[C@H]([C@@H]([C@H]([C@@H](O1)O)O)O)O)O"
-alpha_furanose = "OC[C@@H](O)[C@H]1O[C@H](O)[C@H](O)[C@@H]1O"
-beta_furanose = "OC[C@@H](O)[C@H]1O[C@@H](O)[C@H](O)[C@@H]1O"
-open_chain = "O=C[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO"
+alpha_pyranose = { label = "α-pyranose", smiles = "C([C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)O)O)O)O)O" }
+beta_pyranose = { label = "β-pyranose", smiles = "C([C@@H]1[C@H]([C@@H]([C@H]([C@@H](O1)O)O)O)O)O" }
+alpha_furanose = { label = "α-furanose", smiles = "OC[C@@H](O)[C@H]1O[C@H](O)[C@H](O)[C@@H]1O" }
+beta_furanose = { label = "β-furanose", smiles = "OC[C@@H](O)[C@H]1O[C@@H](O)[C@H](O)[C@@H]1O" }
+open_chain = { label = "open-chain aldehyde", smiles = "O=C[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO" }
 
 [[paths]]
 name = "α-pyranose"

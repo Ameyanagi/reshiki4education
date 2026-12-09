@@ -1,0 +1,151 @@
+{
+ "title": "Imidazole: which nitrogen is basic?",
+ "chapter": 24,
+ "section": "24.9",
+ "section_title": "Heterocyclic Amines",
+ "openstax": "24-9-heterocyclic-amines",
+ "order": 3,
+ "schemes": [],
+ "question": "Imidazole has two nitrogens, but only one is basic. How much does it cost to put a proton on the pyridine-like N3 compared with the pyrrole-like N1, and how does imidazole compare with pyridine?",
+ "book": "Section 24.9 says only one of imidazole’s two nitrogens is basic; Section 26.1 says it is the pyridine-like, doubly bonded nitrogen, because the pyrrole-like nitrogen’s lone pair is part of the aromatic sextet; Table 24.1 gives pKa 6.95 for imidazolium and 5.25 for pyridinium.",
+ "takeaway": "Decided by the aromatic sextet: protonating the pyridine-like N3 costs 6.5 kcal/mol, the pyrrole-like N1 45.4.",
+ "answer": "The pyridine-like N3 takes the proton; the pyrrole-like N1 does not. With NH₄⁺ as the acid, protonating N3 costs +6.5 kcal/mol (ΔG) and protonating N1 +45.4, 38.9 kcal/mol more.\n\nN3’s lone pair lies in the ring plane, like pyridine’s: imidazole’s HOMO−1 has 70 % of its weight on N3. Protonating it leaves the six π electrons alone. N1’s lone pair is two of the six π electrons; protonating it takes them out of the ring and destroys the aromatic sextet, as Section 24.9 says for pyrrole.\n\nImidazole is the stronger base of the two heterocycles: its protonation costs 4.2 kcal/mol less than pyridine’s (+10.7). Table 24.1’s pKa’s (6.95 and 5.25) put the gap at 2.3 kcal/mol, and the single values at +3.2 and +5.5. The model makes both cations too costly, as for the other bases of Section 24.3, but gets the order right.\n",
+ "limits": "Each level is separated ions in water, with NH₄⁺ as the acid.",
+ "zero": "each",
+ "predict": "Which nitrogen takes the proton?",
+ "winner": "pyridine-like N",
+ "check": {
+  "question": "Which nitrogen of N,N-dimethyltryptamine, an indole with a –CH₂CH₂N(CH₃)₂ side chain, is more basic (Problem 24-23)?",
+  "answer": "The side-chain dimethylamino nitrogen. Its lone pair is a free sp³ lone pair, like an alkylamine’s. The indole N–H nitrogen is pyrrole-like: its lone pair is part of the aromatic sextet, so protonating it costs aromaticity, as for imidazole’s N1."
+ },
+ "orbitals": [
+  {
+   "molecule": "imidazole",
+   "orbital": "HOMO-1",
+   "caption": "Imidazole’s HOMO−1: the in-plane lone pair of N3, 70 % of its weight, outside the aromatic sextet"
+  }
+ ],
+ "id": "imidazole-protonation-site",
+ "level": "g-xTB, water (ALPB)",
+ "molecules": {
+  "ammonium": "b262b2b94c0e-water",
+  "ammonia": "8ce86a6ae65d-water",
+  "imidazole": "5c2d4306fe1e-water",
+  "imidazolium": "597f278cbf8a-water",
+  "n1_protonated": "7e94108a7e9c-water",
+  "pyridine": "75c7a4b0b41e-water",
+  "pyridinium": "8eb2bbb7e55a-water"
+ },
+ "labels": {
+  "ammonium": "NH₄⁺",
+  "ammonia": "NH₃",
+  "imidazole": "imidazole",
+  "imidazolium": "imidazolium (N3–H)",
+  "n1_protonated": "N1-protonated",
+  "pyridine": "pyridine",
+  "pyridinium": "pyridinium"
+ },
+ "failed": [],
+ "paths": [
+  {
+   "name": "pyridine-like N",
+   "note": "N3; pKa(BH⁺) 6.95",
+   "levels": [
+    {
+     "label": "imidazole + NH₄⁺",
+     "molecules": [
+      "imidazole",
+      "ammonium"
+     ],
+     "keys": [
+      "5c2d4306fe1e-water",
+      "b262b2b94c0e-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "imidazolium + NH₃",
+     "molecules": [
+      "imidazolium",
+      "ammonia"
+     ],
+     "keys": [
+      "597f278cbf8a-water",
+      "8ce86a6ae65d-water"
+     ],
+     "kcal": 7.5,
+     "g": 6.5
+    }
+   ],
+   "profile": "profile-1"
+  },
+  {
+   "name": "pyrrole-like N",
+   "note": "N1",
+   "levels": [
+    {
+     "label": "imidazole + NH₄⁺",
+     "molecules": [
+      "imidazole",
+      "ammonium"
+     ],
+     "keys": [
+      "5c2d4306fe1e-water",
+      "b262b2b94c0e-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "N1-protonated + NH₃",
+     "molecules": [
+      "n1_protonated",
+      "ammonia"
+     ],
+     "keys": [
+      "7e94108a7e9c-water",
+      "8ce86a6ae65d-water"
+     ],
+     "kcal": 47.6,
+     "g": 45.4
+    }
+   ],
+   "profile": "profile-2"
+  },
+  {
+   "name": "pyridine",
+   "note": "pKa(BH⁺) 5.25",
+   "levels": [
+    {
+     "label": "pyridine + NH₄⁺",
+     "molecules": [
+      "pyridine",
+      "ammonium"
+     ],
+     "keys": [
+      "75c7a4b0b41e-water",
+      "b262b2b94c0e-water"
+     ],
+     "kcal": 0.0,
+     "g": 0.0
+    },
+    {
+     "label": "pyridinium + NH₃",
+     "molecules": [
+      "pyridinium",
+      "ammonia"
+     ],
+     "keys": [
+      "8eb2bbb7e55a-water",
+      "8ce86a6ae65d-water"
+     ],
+     "kcal": 11.8,
+     "g": 10.7
+    }
+   ],
+   "profile": "profile-3"
+  }
+ ],
+ "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+}

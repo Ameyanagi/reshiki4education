@@ -1,0 +1,29 @@
+{
+ "smiles": "NCCC(=O)O",
+ "input_smiles": "NCCC(=O)O",
+ "fragment": false,
+ "formula": "C3H7NO2",
+ "charge": 0,
+ "atoms": 13,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.07876455631787849,
+ "imaginary": 0,
+ "lowest_cm1": 64.2,
+ "energy_hartree": -323.78751515754317,
+ "dipole_debye": 1.46,
+ "homo_ev": -9.616,
+ "lumo_ev": 0.515,
+ "gap_ev": 10.13,
+ "view": [
+  0.611566,
+  0.781092,
+  -0.125841,
+  0.006743
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "3-aminopropanoic acid"
+}

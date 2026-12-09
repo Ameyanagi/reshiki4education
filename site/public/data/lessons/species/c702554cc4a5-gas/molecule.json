@@ -22,5 +22,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --uhf 1 input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --uhf 1 structure.xyz"
  ],
- "name": "methyl"
+ "name": "methyl",
+ "gibbs_correction_hartree": 0.012503276961567167,
+ "imaginary": 0,
+ "lowest_cm1": 623.8
 }

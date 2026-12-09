@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
  ],
- "name": "cyclobutane"
+ "name": "cyclobutane",
+ "gibbs_correction_hartree": 0.08895046833083597,
+ "imaginary": 0,
+ "lowest_cm1": 232.1
 }

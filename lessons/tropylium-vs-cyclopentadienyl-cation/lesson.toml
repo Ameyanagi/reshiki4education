@@ -1,0 +1,89 @@
+title = "Tropylium and cyclopentadienyl cations: 6 π against 4 π"
+chapter = 15
+section = "15.4"
+section_title = "Aromatic Ions"
+openstax = "15-4-aromatic-ions"
+order = 2
+schemes = []
+question = "The cycloheptatrienyl (tropylium) cation has 6 π electrons and is extraordinarily stable; the cyclopentadienyl cation has 4 and is hard to make. How easily does each chloride give up Cl⁻, compared with open-chain chlorides whose cations have the same π electrons but no ring?"
+book = "Section 15.4 (Figures 15.7 and 15.8) applies the 4n + 2 rule to the cations from 1,3,5-cycloheptatriene and 1,3-cyclopentadiene: the six-π-electron cycloheptatrienyl cation is aromatic and extraordinarily stable, while the four-π-electron cyclopentadienyl cation is highly reactive and shows no aromatic stability."
+zero = "each"
+conformers = 6
+predict = "Which chloride gives up Cl⁻ most easily?"
+winner = "tropylium"
+
+takeaway = "Decided by Hückel’s count: closing the ring makes 6 π electrons 16.3 kcal/mol easier to reach, and 4 π electrons 26.2 kcal/mol harder."
+limits = "Cl⁻ leaves into a water continuum, and the cations and Cl⁻ are separate, not ion pairs. The singlet and triplet of C₅H₅⁺ lie close, and g-xTB is not a reliable judge of which is lower."
+answer = """
+The ring helps 6 π electrons and hurts 4. Losing Cl⁻ in water has ΔG −8.0 kcal/mol for 7-chlorocycloheptatriene: the chloride falls apart into tropylium and Cl⁻ on its own. The open-chain heptatrienyl cation, with the same 6 π electrons, costs +8.3, 16.3 kcal/mol more. With 4 π electrons it goes the other way: the cyclopentadienyl cation costs +41.1, 26.2 kcal/mol more than the open-chain pentadienyl cation (+14.9).
+
+The structures agree. Tropylium is a regular heptagon, all C–C bonds 1.386 Å. The singlet cyclopentadienyl cation is not regular: its bonds alternate between 1.34 and 1.54 Å. Placing its four π electrons as in Problem 15-8 leaves one in each of a pair of equal-energy orbitals, which makes it a triplet; that triplet is a regular pentagon (1.412 Å) and lies 1.1 kcal/mol (ΔG) below the singlet, which is about equal.
+
+Each chloride has its Cl on a carbon between two C=C groups, so the four reactions differ mainly in the cation’s π system: ring or chain, 6 or 4 π electrons.
+"""
+
+[check]
+question = "Which would you expect to lose Cl⁻ more easily: 3-chlorocyclopropene or 5-chlorocyclopentadiene?"
+answer = "3-Chlorocyclopropene: its cation has 2 π electrons (4n + 2, n = 0) and is aromatic, while the cyclopentadienyl cation has 4. The cyclopropenyl lesson gives ΔG 9.0 kcal/mol for losing Cl⁻ in water, against 41.1 here."
+
+[molecules]
+chloride = { smiles = "[Cl-]", label = "Cl⁻" }
+cht_cl = { smiles = "ClC1C=CC=CC=C1", label = "7-chlorocycloheptatriene" }
+tropylium = { smiles = "[CH+]1C=CC=CC=C1", label = "C₇H₇⁺ (6 π, ring)" }
+chain7_cl = { smiles = "C=C[C@H](Cl)/C=C/C=C", label = "3-chloroheptatriene" }
+heptatrienyl = { smiles = "C=C/C=C/C=C/[CH2+]", label = "heptatrienyl⁺ (6 π, chain)" }
+cp_cl = { smiles = "ClC1C=CC=C1", label = "5-chlorocyclopentadiene" }
+cp_cation = { smiles = "[CH+]1C=CC=C1", label = "C₅H₅⁺ singlet (4 π)" }
+cp_triplet = { smiles = "[CH+]1C=CC=C1", label = "C₅H₅⁺ triplet (4 π)", unpaired = 2 }
+chain5_cl = { smiles = "C=CC(Cl)C=C", label = "3-chloro-1,4-pentadiene" }
+pentadienyl = { smiles = "C=C/C=C/[CH2+]", label = "pentadienyl⁺ (4 π, chain)" }
+
+[[paths]]
+name = "tropylium"
+note = "6 π electrons in a ring"
+levels = [
+  { label = "7-chlorocycloheptatriene", molecules = ["cht_cl"] },
+  { label = "tropylium + Cl⁻", molecules = ["tropylium", "chloride"] },
+]
+
+[[paths]]
+name = "heptatrienyl"
+note = "6 π electrons in an open chain"
+levels = [
+  { label = "3-chlorohepta-1,4,6-triene", molecules = ["chain7_cl"] },
+  { label = "heptatrienyl cation + Cl⁻", molecules = ["heptatrienyl", "chloride"] },
+]
+
+[[paths]]
+name = "C₅H₅⁺ singlet"
+note = "4 π electrons in a ring, paired"
+levels = [
+  { label = "5-chlorocyclopentadiene", molecules = ["cp_cl"] },
+  { label = "C₅H₅⁺ (singlet) + Cl⁻", molecules = ["cp_cation", "chloride"] },
+]
+
+[[paths]]
+name = "C₅H₅⁺ triplet"
+note = "4 π electrons in a ring, two unpaired"
+levels = [
+  { label = "5-chlorocyclopentadiene", molecules = ["cp_cl"] },
+  { label = "C₅H₅⁺ (triplet) + Cl⁻", molecules = ["cp_triplet", "chloride"] },
+]
+
+[[paths]]
+name = "pentadienyl"
+note = "4 π electrons in an open chain"
+levels = [
+  { label = "3-chloro-1,4-pentadiene", molecules = ["chain5_cl"] },
+  { label = "pentadienyl cation + Cl⁻", molecules = ["pentadienyl", "chloride"] },
+]
+
+[[orbitals]]
+molecule = "cp_triplet"
+orbital = "HOMO"
+caption = "Triplet C₅H₅⁺: one of its two singly occupied orbitals (SOMO), at the same energy as the other (HOMO−1)"
+
+[[orbitals]]
+molecule = "tropylium"
+orbital = "HOMO-2"
+caption = "Tropylium’s highest filled π orbital, one of a pair at the same energy (HOMO−2; the HOMO and HOMO−1 just above are σ orbitals)"

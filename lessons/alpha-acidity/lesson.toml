@@ -5,28 +5,36 @@ section_title = "Acidity of Alpha Hydrogen Atoms: Enolate Ion Formation"
 openstax = "22-5-acidity-of-alpha-hydrogen-atoms-enolate-ion-formation"
 order = 1
 schemes = ["we-22-2-malonic-heptanoic-acid", "we-22-3-acetoacetic-2-pentanone", "we-22-4-lda-methylation-ester"]
-question = "Table 22.1 puts a 1,3-diketone at pKa 9, a ketone at 19, and an ester or nitrile at 25. If hydroxide pulls the α proton off each, which reactions run downhill?"
+question = "Table 22.1 puts a 1,3-diketone at pKa 9, a ketone at 19, and an ester or nitrile at 25. If hydroxide pulls the α proton off each, how do the four reactions compare?"
+takeaway = "Decided by delocalization onto oxygen: a second carbonyl makes deprotonation 20.8 kcal/mol easier than for acetone. The order is right; every value is too favorable."
+predict = "Which compound gives up an α proton most easily?"
+winner = "2,4-pentanedione"
 answer = """
-The order of Table 22.1 comes out. Hydroxide takes an α proton from 2,4-pentanedione with −25.2 kcal/mol, from acetone with −5.2 and from ethyl acetate with −2.0, while acetonitrile is uphill at +4.3. A proton between two carbonyls is far more acidic than one next to a single carbonyl, and the ester and the nitrile are the weakest.
+The order of Table 22.1 comes out. Hydroxide takes an α proton from 2,4-pentanedione with ΔG −24.5 kcal/mol, from acetone with −3.7, from ethyl acetate with −1.0 and from acetonitrile with +2.6. A proton between two carbonyls is far more acidic than one next to a single carbonyl.
 
-The HOMOs show why. Acetone’s enolate HOMO is 50 % on the α carbon and 45 % on oxygen: both resonance forms of Figure 22.5 count about equally. In the 2,4-pentanedione anion the HOMO is 47 % on the central carbon and 25 % and 22 % on the two oxygens, so two electronegative atoms share the charge. The ester enolate keeps more on carbon (57 %, against 30 % on its carbonyl oxygen), because the OEt oxygen already pushes electrons into that carbonyl. The acetonitrile anion keeps 66 % on carbon and 33 % on nitrogen.
+The sizes are not reliable. Each pKa unit is 1.36 kcal/mol, so against acetone the table puts 2,4-pentanedione 14.0 kcal/mol more favorable and the ester and the nitrile each 7.8 less. The model gives 20.8, 2.7 and 6.3, and so separates the ester and the nitrile, which Table 22.1 puts at the same pKa. Every reaction is also too favorable. Section 22.5 says ethoxide converts only about 0.1 % of acetone to its enolate, yet hydroxide is downhill here. Real water hydrogen-bonds strongly to a small anion like hydroxide; the continuum misses that, probably the main reason hydroxide looks too eager.
 
-One comparison does not survive. In the same model, ethanol + OH⁻ is −4.8 kcal/mol (see the acid-strength lesson of Section 2.8), about the same as acetone’s −5.2, while in water acetone (pKa 19.3) is about 4.5 kcal/mol weaker than ethanol. Real water hydrogen-bonds strongly to small, localized anions such as ethoxide and hydroxide, and a continuum model underestimates that, so it flatters the delocalized enolate. In the gas phase acetone really is the stronger acid. Within the carbon acids, which all form delocalized anions, the order is reliable; the sizes are exaggerated, as in every hydroxide lesson here.
+The HOMOs show where the electron pair goes. In acetone’s enolate the HOMO has 50 % of its weight on the α carbon and 45 % on oxygen. In the 2,4-pentanedione anion it has 47 % on the central carbon and 47 % on the two oxygens together. These are weights of one orbital, not of the resonance forms in Figure 22.5, but they show the pair spread onto oxygen, and in the diketone onto two of them.
 """
 book = "Section 22.5 says the α proton is acidic because the enolate’s charge is shared by the α carbon and the electronegative oxygen, that a proton between two carbonyls is more acidic still because both oxygens share the charge, and that hydroxide or ethoxide only partly deprotonates a simple ketone (hence LDA)."
+limits = "Free enolates and hydroxide in a continuum model of water; the LDA reactions of Worked Example 22.4 (lithium enolates in THF) are not modeled. Compare the four with each other, not with zero."
 zero = "each"
 
+[check]
+question = "Ethoxide removes one proton from ethyl acetoacetate, CH₃COCH₂CO₂CH₂CH₃. Which one, and why?"
+answer = "A proton of the CH₂ between the two carbonyls (pKa 11, Table 22.1). Its anion spreads the electron pair onto both carbonyl oxygens, as in 2,4-pentanedione; the CH₃ next to the ketone gives an enolate stabilized by one carbonyl only."
+
 [molecules]
-hydroxide = "[OH-]"
-water = "O"
-pentanedione = "CC(=O)CC(C)=O"
-pentanedione_anion = "CC(=O)C=C(C)[O-]"
-acetone = "CC(C)=O"
-acetone_enolate = "C=C(C)[O-]"
-ethyl_acetate = "CCOC(C)=O"
-ester_enolate = "C=C([O-])OCC"
-acetonitrile = "CC#N"
-nitrile_anion = "[CH2-]C#N"
+hydroxide = { smiles = "[OH-]", label = "OH⁻" }
+water = { smiles = "O", label = "water" }
+pentanedione = { smiles = "CC(=O)CC(C)=O", label = "2,4-pentanedione" }
+pentanedione_anion = { smiles = "CC(=O)/C=C(/C)[O-]", label = "diketone anion" }
+acetone = { smiles = "CC(C)=O", label = "acetone" }
+acetone_enolate = { smiles = "C=C(C)[O-]", label = "acetone enolate" }
+ethyl_acetate = { smiles = "CCOC(C)=O", label = "ethyl acetate" }
+ester_enolate = { smiles = "C=C([O-])OCC", label = "ester enolate" }
+acetonitrile = { smiles = "CC#N", label = "acetonitrile" }
+nitrile_anion = { smiles = "[CH2-]C#N", label = "⁻CH₂CN" }
 
 [[paths]]
 name = "2,4-pentanedione"
@@ -63,9 +71,9 @@ levels = [
 [[orbitals]]
 molecule = "acetone_enolate"
 orbital = "HOMO"
-caption = "Acetone enolate’s HOMO: shared by the α carbon and the oxygen"
+caption = "Acetone enolate’s HOMO: 50 % of its weight on the α carbon, 45 % on oxygen"
 
 [[orbitals]]
 molecule = "pentanedione_anion"
 orbital = "HOMO"
-caption = "The 2,4-pentanedione anion’s HOMO: spread over both oxygens and the central carbon"
+caption = "The 2,4-pentanedione anion’s HOMO: 47 % on the central carbon, 47 % on the two oxygens together"

@@ -9,20 +9,28 @@
   "10-31-nbs-toluene-benzylic-bromination"
  ],
  "question": "Radical halogenation prefers tertiary over secondary over primary hydrogens, and NBS takes allylic and benzylic ones. How much does it cost to break each kind of C–H bond?",
- "answer": "The calculated C–H bond energies follow the book’s order. Methyl 111.1 kcal/mol, primary (ethyl) 108.7, secondary (isopropyl) 106.1 and tertiary (tert-butyl) 103.2. Each step from primary to tertiary is 2.6–2.9 kcal/mol, close to the book’s 101 → 98 → 96. A weaker bond means a more stable radical, so the tertiary radical forms most easily.\n\nThe allylic C–H in propene is the weakest at 93.1 kcal/mol, and the benzylic C–H in toluene is close at 95.6. Both are 13–16 kcal/mol below the primary C–H in ethane, which is why NBS takes allylic and benzylic hydrogens. The vinylic C–H in ethylene, at 120.5, is the strongest, as in Section 10.3.\n\nThe values all run about 6–10 kcal/mol above the book’s. Most of that is because these are electronic energies without zero-point energy: the C–H bond being broken loses its vibration, which would lower every value by several kcal/mol. The differences between bonds, which is what decides selectivity, are what to compare. The singly occupied orbitals show why allyl and benzyl are special. Allyl’s is 50 % on each end carbon and 0 % on the middle one, as in Figure 10.5. Benzyl’s is 46 % on the CH₂ carbon, 21 % on the para carbon and 16 % on each ortho carbon.\n",
+ "predict": "Which C–H bond is the weakest?",
+ "winner": "allyl",
+ "takeaway": "Decided by the radical: each extra alkyl group lowers the C–H cost by about 3 kcal/mol, and delocalization (allyl, benzyl) by 9–13.",
+ "answer": "The calculated C–H costs follow the book’s order. In free energy, methyl 95.3 kcal/mol, primary (ethyl) 91.2, secondary (isopropyl) 88.7 and tertiary (tert-butyl) 85.6: steps of 2.5 and 3.1 from primary to tertiary, against the book’s 101 → 98 → 96. A weaker C–H bond means a more stable radical.\n\nThe allylic C–H in propene is the weakest, 78.7, and the benzylic C–H in toluene is close, 81.9: 12.5 and 9.3 below the primary C–H of ethane. The book’s allylic 88 against primary 101 is a 13 kcal/mol gap. The vinylic C–H in ethylene, 101.4, is the strongest, 10 above ethane’s, as the book’s 111 against 101. The SOMOs show why allyl and benzyl are special: allyl’s is 50 % on each end carbon and 0 % on the middle one, as in Figure 10.5; benzyl’s is 46 % on CH₂, 21 % para and 16 % on each ortho carbon.\n\nThese free energies are not the book’s bond dissociation energies, which are enthalpies. ΔG includes the entropy gained as the H atom flies off, which puts every value 14–18 kcal/mol below its electronic energy (ΔE: 111.1, 108.7, 106.1, 103.2). The ΔE values in turn run 6–8 above the book’s. The differences between bonds are what to compare, and they agree with the book within about 1 kcal/mol for the alkyl series.\n",
  "book": "Section 10.2 explains the 3° > 2° > 1° reactivity by bond dissociation energies (Table 6.3: 96, 98 and 101 kcal/mol), and Section 10.3 adds the weak allylic C–H (about 88 kcal/mol) and the strong vinylic one (111).",
+ "limits": "Gas-phase bond energies of single molecules. The selectivity of a halogenation also depends on the H-abstraction barriers and on how many hydrogens of each kind there are (Section 10.2); neither is calculated here.",
  "solvent": "gas",
  "zero": "each",
+ "check": {
+  "question": "Which hydrogen of propylbenzene does NBS replace with Br, and why?",
+  "answer": "The benzylic one, on the CH₂ next to the ring. That C–H is the weakest because its radical is delocalized into the ring, as the benzyl SOMO here shows, and it is secondary as well."
+ },
  "orbitals": [
   {
    "molecule": "allyl",
    "orbital": "HOMO",
-   "caption": "The allyl radical’s singly occupied orbital: 50 % on each end carbon, 0 % on the middle one"
+   "caption": "The allyl radical’s SOMO: 50 % on each end carbon, 0 % on the middle one"
   },
   {
    "molecule": "benzyl",
    "orbital": "HOMO",
-   "caption": "The benzyl radical’s singly occupied orbital: 46 % on CH₂, 21 % para, 16 % on each ortho carbon"
+   "caption": "The benzyl radical’s SOMO: 46 % on CH₂, 21 % para, 16 % on each ortho carbon"
   }
  ],
  "id": "radical-stability",
@@ -44,6 +52,23 @@
   "toluene": "5da1ba726f54-gas",
   "benzyl": "67ee0bbdda62-gas"
  },
+ "labels": {
+  "H": "H•",
+  "methane": "methane",
+  "methyl": "methyl radical",
+  "ethane": "ethane",
+  "ethyl": "ethyl radical",
+  "propane": "propane",
+  "isopropyl": "isopropyl radical",
+  "isobutane": "isobutane",
+  "tert_butyl": "tert-butyl radical",
+  "ethylene": "ethylene",
+  "vinyl": "vinyl radical",
+  "propene": "propene",
+  "allyl": "allyl radical",
+  "toluene": "toluene",
+  "benzyl": "benzyl radical"
+ },
  "failed": [],
  "paths": [
   {
@@ -57,7 +82,8 @@
      "keys": [
       "6b23c0d5f35d-gas"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "methyl radical + H•",
@@ -69,7 +95,8 @@
       "c702554cc4a5-gas",
       "6e22bc4d0ecd-gas"
      ],
-     "kcal": 111.1
+     "kcal": 111.1,
+     "g": 95.3
     }
    ],
    "profile": "profile-1"
@@ -85,7 +112,8 @@
      "keys": [
       "a56362a10c81-gas"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "ethyl radical + H•",
@@ -97,7 +125,8 @@
       "cbc84a08edac-gas",
       "6e22bc4d0ecd-gas"
      ],
-     "kcal": 108.7
+     "kcal": 108.7,
+     "g": 91.2
     }
    ],
    "profile": "profile-2"
@@ -113,7 +142,8 @@
      "keys": [
       "8c55ff95a660-gas"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "isopropyl radical + H•",
@@ -125,7 +155,8 @@
       "31702101dbd5-gas",
       "6e22bc4d0ecd-gas"
      ],
-     "kcal": 106.1
+     "kcal": 106.1,
+     "g": 88.7
     }
    ],
    "profile": "profile-3"
@@ -141,7 +172,8 @@
      "keys": [
       "a4989e0f473e-gas"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "tert-butyl radical + H•",
@@ -153,7 +185,8 @@
       "2d3519d2c1aa-gas",
       "6e22bc4d0ecd-gas"
      ],
-     "kcal": 103.2
+     "kcal": 103.2,
+     "g": 85.6
     }
    ],
    "profile": "profile-4"
@@ -169,7 +202,8 @@
      "keys": [
       "baeb1d1ab825-gas"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "vinyl radical + H•",
@@ -181,7 +215,8 @@
       "abbad5bee7b5-gas",
       "6e22bc4d0ecd-gas"
      ],
-     "kcal": 120.5
+     "kcal": 117.6,
+     "g": 101.4
     }
    ],
    "profile": "profile-5"
@@ -197,7 +232,8 @@
      "keys": [
       "352be92276f6-gas"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "allyl radical + H•",
@@ -209,7 +245,8 @@
       "b795baa77c77-gas",
       "6e22bc4d0ecd-gas"
      ],
-     "kcal": 93.1
+     "kcal": 93.1,
+     "g": 78.7
     }
    ],
    "profile": "profile-6"
@@ -225,7 +262,8 @@
      "keys": [
       "5da1ba726f54-gas"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "benzyl radical + H•",
@@ -237,7 +275,8 @@
       "67ee0bbdda62-gas",
       "6e22bc4d0ecd-gas"
      ],
-     "kcal": 95.6
+     "kcal": 95.6,
+     "g": 81.9
     }
    ],
    "profile": "profile-7"

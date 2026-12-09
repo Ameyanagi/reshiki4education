@@ -5,20 +5,28 @@ section_title = "Substituent Effects in Electrophilic Substitutions"
 openstax = "16-4-substituent-effects-in-electrophilic-substitutions"
 order = 2
 schemes = []
-question = "NO₂⁺ can attack anisole ortho, meta or para to the OCH₃ group. Which of the three carbocation intermediates (σ complexes) is the most stable, and does that match the book’s claim that OCH₃ is a strongly activating ortho- and para-director?"
-answer = """
-The difference here is large. Taking the ortho σ complex as zero, the para complex lies at −3.9 kcal/mol and the meta complex at +13.7: meta attack gives a cation 14–18 kcal/mol less stable than ortho or para attack. That is why –OCH₃, like –OH (50 % ortho, 0 % meta, 50 % para in Table 16.1), directs almost entirely ortho and para.
-
-The LUMO shows the oxygen taking part. In the para complex it is 31 % on the oxygen-bearing ring carbon and 15 % on the oxygen itself; in the meta complex both are 0 %. The calculated para complex also has a short C–O bond (1.28 Å, against 1.34 Å in the meta complex) with the methyl in the ring plane: the oxygen lone pair is shared with the ring, the oxonium resonance form of Figure 16.15.
-
-The ortho complex lies 3.9 kcal/mol above the para one, probably because the OCH₃ and the new NO₂ group sit side by side; both are still far below meta.
-"""
+question = "NO₂⁺ can attack anisole ortho, meta or para to the –OCH₃ group, and the book says –OCH₃ directs ortho and para. Which σ complex (carbocation intermediate) is the least stable, and by how much?"
 book = "Section 16.4 explains ortho/para direction by –OCH₃ through resonance: after ortho or para attack, the positive charge can sit on the oxygen-bearing carbon, and an oxygen lone pair delocalizes it in an extra oxonium resonance form that meta attack lacks (Figure 16.15, for phenol)."
+takeaway = "Decided by where the charge can go: only ortho and para attack let an oxygen lone pair share it; meta lies 13.0–16.6 kcal/mol above them."
+predict = "Which σ complex is the least stable?"
+winner = "meta"
+limits = "The σ complexes are separate cations in a water continuum; the reaction runs in concentrated HNO₃/H₂SO₄. The book takes the more stable σ complex to form faster (Hammond postulate, §7.10); the barriers and the product ratio are not calculated."
+answer = """
+Meta is the least stable σ complex, by far. Taking ortho as zero, para lies at −3.6 kcal/mol (ΔG) and meta at +13.0. That meta penalty is the largest of the five nitration lessons.
+
+Only ortho and para attack let the oxygen share the charge. The para complex’s LUMO has 31 % of its weight on the oxygen-bearing carbon and 15 % on oxygen; the meta complex’s has under 1 % on either. In the para complex the C–O bond shortens to 1.28 Å (1.34 Å in meta), with the methyl in the ring plane: the oxonium form of Figure 16.15.
+
+Table 16.1 gives –OH, not –OCH₃: 50 % ortho, 0 % meta and 50 % para. Anisole is used here as a close analogue. How ortho and para share the product is not settled by these minima.
+"""
+
+[check]
+question = "Acetanilide (–NHCOCH₃) is also an ortho/para director (Table 16.1). Which atom plays the part of anisole’s oxygen?"
+answer = "The nitrogen: its lone pair can share the positive charge after ortho or para attack, as oxygen’s does here. Meta attack never puts the charge on the nitrogen-bearing carbon."
 
 [molecules]
-ortho = "CO[C+]1C([N+](=O)[O-])C=CC=C1"
-meta = "COC1=CC([N+](=O)[O-])[CH+]C=C1"
-para = "CO[C+]1C=CC([N+](=O)[O-])C=C1"
+ortho = { smiles = "CO[C+]1C([N+](=O)[O-])C=CC=C1", label = "ortho σ complex" }
+meta = { smiles = "COC1=CC([N+](=O)[O-])[CH+]C=C1", label = "meta σ complex" }
+para = { smiles = "CO[C+]1C=CC([N+](=O)[O-])C=C1", label = "para σ complex" }
 
 [[paths]]
 name = "ortho"
@@ -35,9 +43,9 @@ levels = [{ label = "para σ complex", molecules = ["para"] }]
 [[orbitals]]
 molecule = "para"
 orbital = "LUMO"
-caption = "The para σ complex’s LUMO, where the positive charge sits: 31 % on the oxygen-bearing carbon and 15 % on oxygen"
+caption = "The para σ complex’s LUMO: 31 % of its weight on the oxygen-bearing carbon and 15 % on oxygen"
 
 [[orbitals]]
 molecule = "meta"
 orbital = "LUMO"
-caption = "The meta σ complex’s LUMO: 0 % on the oxygen-bearing carbon and on oxygen"
+caption = "The meta σ complex’s LUMO: under 1 % on the oxygen-bearing carbon and on oxygen"

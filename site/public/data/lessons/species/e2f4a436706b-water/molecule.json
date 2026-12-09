@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "ethyl cyclohex-3-ene-1-carboxylate"
+ "name": "ethyl cyclohex-3-ene-1-carboxylate",
+ "gibbs_correction_hartree": 0.184396087333198,
+ "imaginary": 0,
+ "lowest_cm1": 30.3
 }

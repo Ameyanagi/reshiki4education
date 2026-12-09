@@ -1,0 +1,29 @@
+{
+ "smiles": "CC1(C)[C@@H]2C=C[C@@]1(C)CC2",
+ "input_smiles": "CC1(C)[C@H]2CC[C@]1(C)C=C2",
+ "fragment": false,
+ "formula": "C10H16",
+ "charge": 0,
+ "atoms": 26,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.20759599354983038,
+ "imaginary": 0,
+ "lowest_cm1": 162.7,
+ "energy_hartree": -390.6274348588005,
+ "dipole_debye": 0.33,
+ "homo_ev": -9.3434,
+ "lumo_ev": 1.7866,
+ "gap_ev": 11.13,
+ "view": [
+  0.388624,
+  0.705373,
+  -0.57823,
+  0.130652
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "(1R,4S)-1,7,7-trimethylbicyclo[2.2.1]hept-2-ene"
+}

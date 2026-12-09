@@ -1,0 +1,29 @@
+{
+ "smiles": "C=CCC=C",
+ "input_smiles": "C=CCC=C",
+ "fragment": false,
+ "formula": "C5H8",
+ "charge": 0,
+ "atoms": 13,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.08565040737011032,
+ "imaginary": 0,
+ "lowest_cm1": 82.7,
+ "energy_hartree": -195.26789344471018,
+ "dipole_debye": 0.29,
+ "homo_ev": -9.9313,
+ "lumo_ev": 1.3478,
+ "gap_ev": 11.28,
+ "view": [
+  0.11631,
+  0.990637,
+  -0.010326,
+  -0.070735
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "penta-1,4-diene"
+}

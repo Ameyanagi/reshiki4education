@@ -22,5 +22,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --uhf 1 input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --uhf 1 structure.xyz"
  ],
- "name": "prop-2-en-1-yl"
+ "name": "prop-2-en-1-yl",
+ "gibbs_correction_hartree": 0.042732901002111134,
+ "imaginary": 0,
+ "lowest_cm1": 429.2
 }

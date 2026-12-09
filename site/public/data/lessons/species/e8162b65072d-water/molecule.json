@@ -6,16 +6,20 @@
  "charge": 0,
  "atoms": 10,
  "level": "g-xTB, water (ALPB)",
- "energy_hartree": -193.14111371213403,
+ "tried": 6,
+ "gibbs_correction_hartree": 0.05872360908307428,
+ "imaginary": 0,
+ "lowest_cm1": 140.1,
+ "energy_hartree": -193.14111500228432,
  "dipole_debye": 3.32,
  "homo_ev": -9.7498,
- "lumo_ev": 0.0117,
+ "lumo_ev": 0.0116,
  "gap_ev": 9.76,
  "view": [
-  0.017324,
-  0.23417,
-  0.013182,
-  -0.971952
+  0.010909,
+  0.233735,
+  0.010328,
+  -0.972184
  ],
  "commands": [
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",

@@ -1,0 +1,29 @@
+{
+ "smiles": "NCCCC(=O)O",
+ "input_smiles": "NCCCC(=O)O",
+ "fragment": false,
+ "formula": "C4H9NO2",
+ "charge": 0,
+ "atoms": 16,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 3,
+ "gibbs_correction_hartree": 0.10658390323885669,
+ "imaginary": 0,
+ "lowest_cm1": 64.4,
+ "energy_hartree": -363.09240549896066,
+ "dipole_debye": 1.54,
+ "homo_ev": -9.5579,
+ "lumo_ev": 0.6085,
+ "gap_ev": 10.17,
+ "view": [
+  0.908672,
+  -0.370061,
+  0.000455,
+  -0.193315
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "4-aminobutanoic acid"
+}

@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --charge 1 --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --charge 1 --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "1-methylcyclohex-2-en-1-ylium"
+ "name": "1-methylcyclohex-2-en-1-ylium",
+ "gibbs_correction_hartree": 0.13385085261410268,
+ "imaginary": 0,
+ "lowest_cm1": 109.7
 }

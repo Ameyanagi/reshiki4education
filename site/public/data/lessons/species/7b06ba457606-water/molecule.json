@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "4-chloropyridine"
+ "name": "4-chloropyridine",
+ "gibbs_correction_hartree": 0.050963699096655546,
+ "imaginary": 0,
+ "lowest_cm1": 184.4
 }

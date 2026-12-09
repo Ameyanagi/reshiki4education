@@ -7,9 +7,15 @@
  "order": 1,
  "schemes": [],
  "question": "Good leaving groups are the conjugate bases of strong acids. How much does it cost to pull H⁺ off HF, HCl, HBr, HI, water and a sulfonic acid in water, and does that order match the order of leaving-group ability?",
- "answer": "The book’s rule, that weak bases are good leaving groups, shows up as a clear split. Handing H⁺ to water costs 57.2 kcal/mol for H₂O itself (giving HO⁻) and 19.3 for HF (giving F⁻), but only 7.5 for HCl, and it releases energy for the sulfonic acids (−2.3 for CH₃SO₃H, −4.0 for TsOH), HBr (−8.1) and HI (−11.7). The anions that are hard to make, HO⁻ and F⁻, are the strong bases, and they are the groups the book says are not displaced.\n\nAmong the good leaving groups the order is I⁻ > Br⁻ > TsO⁻ ≈ MsO⁻ > Cl⁻, which matches the halide order of Section 11.3. Tosylate’s charge is spread evenly: its HOMO is 35 %, 32 % and 32 % on the three sulfonate oxygens, which is why a sulfonate is so weakly basic although its negative charge is on oxygen.\n\nTwo cautions. First, the absolute numbers are off: HCl is fully dissociated in water, yet the calculation puts its dissociation 7.5 kcal/mol uphill, and water’s self-ionization at 57.2 is far above the real value. These are electronic energies with water as a smooth continuum, which misses the hydrogen bonds that hold small anions such as F⁻ and HO⁻; trust the order, not the size. Second, the book ranks tosylate above the halides as a leaving group, while here it falls between Cl⁻ and Br⁻. Acidity is only a proxy: in a substitution the leaving group departs from carbon, not from H⁺, and the C–O bond of a tosylate breaks more easily than the anion’s basicity alone suggests.\n",
+ "takeaway": "Acidity splits good from poor leaving groups: HO⁻ and F⁻ cost 21–54 kcal/mol to make, the halides and sulfonates −7 to +11. It does not rank tosylate above the halides.",
+ "answer": "These numbers measure acidity, the book’s proxy for leaving-group ability, and they split the anions cleanly. Handing H⁺ to water costs ΔG 53.6 kcal/mol for H₂O itself (giving HO⁻) and 21.3 for HF, but only 11.1 for HCl, and it is downhill for CH₃SO₃H (−1.8), TsOH (−4.0), HBr (−4.0) and HI (−7.0). HO⁻ and F⁻, the hard anions to make, are the strong bases the book says are not displaced (Section 11.3).\n\nAmong the good leaving groups the acidity order is I⁻ > Br⁻ ≈ TsO⁻ > MsO⁻ > Cl⁻. The halides come in the book’s order, but the book ranks tosylate above all the halides as a leaving group, while here it ties with Br⁻. A leaving group departs from carbon, not from H⁺, so acidity is only a proxy for it. Tosylate’s HOMO is spread almost equally over its three sulfonate oxygens (35, 32 and 32 %), matching its three equivalent resonance forms.\n\nThe absolute numbers are off. HCl is fully dissociated in water, yet the calculation puts its dissociation 11.1 kcal/mol uphill, and water’s self-ionization at 53.6 is well above the real value of about 24 (from Kw = 10⁻¹⁴, with water at 55.5 M). The ions here are separated in a water continuum, which misses the hydrogen bonds that hold small anions such as F⁻ and HO⁻. Trust the order, not the size.\n",
  "book": "Section 11.3 says the best leaving groups are those that best stabilize the negative charge, which are also the weakest bases (Section 2.8): Cl⁻, Br⁻, I⁻ and tosylate leave well, while F⁻, HO⁻, RO⁻ and H₂N⁻ do not.",
+ "limits": "The ions are separated in a water continuum, with no explicit water molecules around them. Acidity stands in for leaving-group ability; no C–X bond is broken here.",
  "zero": "each",
+ "check": {
+  "question": "Why must an alcohol be protonated, or turned into a tosylate, before it can undergo nucleophilic substitution?",
+  "answer": "HO⁻ is the hardest anion here to make (53.6 kcal/mol uphill): a strong base and a poor leaving group. Protonation lets neutral H₂O leave instead, and a tosylate leaves as TsO⁻, as easy to form here as Br⁻."
+ },
  "orbitals": [
   {
    "molecule": "tosylate",
@@ -36,6 +42,23 @@
   "TsOH": "bd15fd0fff66-water",
   "tosylate": "52a24e2034e1-water"
  },
+ "labels": {
+  "water": "H₂O",
+  "hydronium": "H₃O⁺",
+  "HF": "HF",
+  "fluoride": "F⁻",
+  "HCl": "HCl",
+  "chloride": "Cl⁻",
+  "HBr": "HBr",
+  "bromide": "Br⁻",
+  "HI": "HI",
+  "iodide": "I⁻",
+  "hydroxide": "HO⁻",
+  "MsOH": "CH₃SO₃H",
+  "mesylate": "mesylate",
+  "TsOH": "TsOH",
+  "tosylate": "tosylate"
+ },
  "failed": [],
  "paths": [
   {
@@ -51,7 +74,8 @@
       "c4694f2e93d5-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "HO⁻ + H₃O⁺",
@@ -63,7 +87,8 @@
       "dd4c3d37c6d9-water",
       "f14f19114c80-water"
      ],
-     "kcal": 57.2
+     "kcal": 57.3,
+     "g": 53.6
     }
    ],
    "profile": "profile-1"
@@ -81,7 +106,8 @@
       "f67ab10ad4e4-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "F⁻ + H₃O⁺",
@@ -93,7 +119,8 @@
       "c17c99684266-water",
       "f14f19114c80-water"
      ],
-     "kcal": 19.3
+     "kcal": 19.3,
+     "g": 21.3
     }
    ],
    "profile": "profile-2"
@@ -111,7 +138,8 @@
       "68bd1bd95ba4-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "Cl⁻ + H₃O⁺",
@@ -123,7 +151,8 @@
       "21c8d3368677-water",
       "f14f19114c80-water"
      ],
-     "kcal": 7.5
+     "kcal": 7.5,
+     "g": 11.1
     }
    ],
    "profile": "profile-3"
@@ -141,7 +170,8 @@
       "753613a9a368-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "Br⁻ + H₃O⁺",
@@ -153,7 +183,8 @@
       "e6da0df46fdf-water",
       "f14f19114c80-water"
      ],
-     "kcal": -8.1
+     "kcal": -8.1,
+     "g": -4.0
     }
    ],
    "profile": "profile-4"
@@ -171,7 +202,8 @@
       "a83dd0ccbffe-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "I⁻ + H₃O⁺",
@@ -183,7 +215,8 @@
       "d585322da0d3-water",
       "f14f19114c80-water"
      ],
-     "kcal": -11.7
+     "kcal": -11.7,
+     "g": -7.0
     }
    ],
    "profile": "profile-5"
@@ -201,7 +234,8 @@
       "dd1bf5d24be9-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "CH₃SO₃⁻ + H₃O⁺",
@@ -213,7 +247,8 @@
       "e41fad8142ed-water",
       "f14f19114c80-water"
      ],
-     "kcal": -2.3
+     "kcal": -2.3,
+     "g": -1.8
     }
    ],
    "profile": "profile-6"
@@ -231,7 +266,8 @@
       "bd15fd0fff66-water",
       "c4694f2e93d5-water"
      ],
-     "kcal": 0.0
+     "kcal": 0.0,
+     "g": 0.0
     },
     {
      "label": "TsO⁻ + H₃O⁺",
@@ -243,7 +279,8 @@
       "52a24e2034e1-water",
       "f14f19114c80-water"
      ],
-     "kcal": -4.0
+     "kcal": -4.0,
+     "g": -4.0
     }
    ],
    "profile": "profile-7"

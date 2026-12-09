@@ -6,27 +6,33 @@ openstax = "18-5-reactions-of-epoxides-ring-opening"
 order = 1
 schemes = ["18-12-hcl-oxaspirooctane", "we18-3-hcl-cyclohexyloxirane", "18-52-deuteride-cyclohexene-oxide"]
 question = "HCl opens 1-oxaspiro[2.5]octane with Cl on the tertiary carbon, but cyclohexyloxirane with Cl on the primary carbon. What does the protonated epoxide look like in each case, and are the observed products simply the more stable ones?"
+takeaway = "Not decided by the products: for the spiro epoxide the observed chlorohydrin is 2.4 kcal/mol less stable than the other one."
 answer = """
-The products do not decide. For 1-oxaspiro[2.5]octane, Cl at the tertiary carbon (observed) gives −19.6 kcal/mol and Cl at the primary carbon −21.8: the observed product is 2.2 kcal/mol less stable. For cyclohexyloxirane, Cl at the primary carbon (observed) gives −21.3 and at the secondary carbon −20.1, about equal. So the regiochemistry is set on the way to the products, at the protonated epoxide (11.0 and 11.2 kcal/mol above epoxide + HCl), as Section 18.5 argues.
+Product stability does not decide. For 1-oxaspiro[2.5]octane, Cl on the tertiary carbon (observed) gives −7.6 kcal/mol (ΔG, from epoxide + HCl) and Cl on the primary carbon −10.0, so the observed product is 2.4 kcal/mol less stable. For cyclohexyloxirane, the observed product, with Cl on the primary carbon, is −9.6, and Cl on the secondary carbon gives −8.2. The choice has to be made on the way, at the protonated epoxide, as Section 18.5 argues. Protonated epoxide + Cl⁻, as separated ions in water, lies at +16.4 and +16.6.
 
-The book says the positive charge of the protonated epoxide is shared by the more substituted carbon. The LUMO of the protonated spiro epoxide, the orbital the nucleophile fills as a C–O bond breaks, agrees: 45 % on oxygen, 29 % on the tertiary carbon and only 10 % on the primary one. The bond lengths barely show it: the two C–O bonds are 1.487 and 1.480 Å, both stretched from about 1.42 Å in the neutral epoxide but almost equal. The carbocation character the book describes belongs mostly to the transition state, which this lesson does not calculate. In the protonated cyclohexyloxirane the LUMO is 19 % on each epoxide carbon and the bonds are again almost equal; with no electronic preference, the less hindered primary carbon is attacked in an SN2-like way.
+The book says the positive charge of the protonated epoxide is shared by the more substituted carbon. The LUMO of the protonated spiro epoxide, the orbital a nucleophile fills as a C–O bond breaks, leans that way: 45 % of its weight on oxygen, 29 % on the tertiary carbon and 10 % on the primary one. In protonated cyclohexyloxirane the two ring carbons carry about the same weight (19 % each), and the less hindered primary carbon is attacked, SN2-like.
 
-Base opening is different: a strong nucleophile attacks the neutral epoxide by a plain SN2 at the less hindered carbon, from the side opposite the oxygen, as in LiAlD₄ + cyclohexene oxide (Problem 18-52). Only acid can make the more substituted carbon the target, and only when it is tertiary.
+The real choice is made at the two ring-opening transition states, which this lesson does not calculate; the LUMO and the book’s partial-cation picture stand in for them. Without acid, a strong nucleophile opens the neutral epoxide by plain SN2 at the less hindered carbon, as LiAlD₄ does with cyclohexene oxide (Problem 18-52).
 """
 book = "Section 18.5 says acid-catalysed opening is SN2-like when both epoxide carbons are primary or secondary but SN1-like when one is tertiary: the positive charge of the protonated epoxide is shared by the more substituted carbon, so the nucleophile attacks there from the back (Figure 18.2, Worked Example 18.3, Problem 18-12); base opening is a plain SN2 at the less hindered carbon."
+limits = "Protonated epoxide + Cl⁻ is two separated ions in water; the book’s HCl openings are often run in ether. No ring-opening transition state is calculated."
 zero = "each"
 
+[check]
+question = "2,2-Dimethyloxirane is opened by methanol with a trace of H₂SO₄, and separately by sodium methoxide. Which carbon does the methoxy group end up on in each case?"
+answer = "With acid, on the tertiary carbon (2-methoxy-2-methylpropan-1-ol): the protonated epoxide shares its positive charge with the more substituted carbon. With CH₃O⁻, on the primary carbon (1-methoxy-2-methylpropan-2-ol): a plain SN2 at the less hindered carbon."
+
 [molecules]
-HCl = "Cl"
-chloride = "[Cl-]"
-spiro = "C1CCC2(CC1)CO2"
-spiro_H = "C1CCC2(CC1)C[OH+]2"
-spiro_tert = "OCC1(Cl)CCCCC1"
-spiro_prim = "OC1(CCl)CCCCC1"
-cyc = "C1CCC(CC1)C1CO1"
-cyc_H = "C1CCC(CC1)C1C[OH+]1"
-cyc_sec = "OCC(Cl)C1CCCCC1"
-cyc_prim = "OC(CCl)C1CCCCC1"
+HCl = { smiles = "Cl", label = "HCl" }
+chloride = { smiles = "[Cl-]", label = "Cl⁻" }
+spiro = { smiles = "C1CCC2(CC1)CO2", label = "spiro epoxide" }
+spiro_H = { smiles = "C1CCC2(CC1)C[OH+]2", label = "protonated spiro epoxide" }
+spiro_tert = { smiles = "OCC1(Cl)CCCCC1", label = "Cl on 3° C" }
+spiro_prim = { smiles = "OC1(CCl)CCCCC1", label = "Cl on 1° C" }
+cyc = { smiles = "C1CCC(CC1)C1CO1", label = "cyclohexyloxirane" }
+cyc_H = { smiles = "C1CCC(CC1)C1C[OH+]1", label = "protonated cyclohexyloxirane" }
+cyc_sec = { smiles = "OCC(Cl)C1CCCCC1", label = "Cl on 2° C" }
+cyc_prim = { smiles = "OC(CCl)C1CCCCC1", label = "Cl on 1° C" }
 
 [[paths]]
 name = "spiro: 3° C"
@@ -65,9 +71,9 @@ levels = [
 [[orbitals]]
 molecule = "spiro_H"
 orbital = "LUMO"
-caption = "The protonated spiro epoxide’s LUMO: 29 % on the tertiary carbon, 10 % on the primary one"
+caption = "The protonated spiro epoxide’s LUMO: 29 % of its weight on the tertiary carbon, 10 % on the primary one"
 
 [[orbitals]]
 molecule = "cyc_H"
 orbital = "LUMO"
-caption = "The protonated cyclohexyloxirane’s LUMO: 19 % on each epoxide carbon, no preference"
+caption = "The protonated cyclohexyloxirane’s LUMO: about the same weight (19 %) on each ring carbon"

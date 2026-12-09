@@ -1,0 +1,29 @@
+{
+ "smiles": "C[C@H]1CCCC[C@@H]1C",
+ "input_smiles": "C[C@H]1CCCC[C@@H]1C",
+ "fragment": false,
+ "formula": "C8H16",
+ "charge": 0,
+ "atoms": 24,
+ "level": "g-xTB, gas phase",
+ "tried": 10,
+ "gibbs_correction_hartree": 0.2000597999646061,
+ "imaginary": 0,
+ "lowest_cm1": 115.0,
+ "energy_hartree": -314.45071478350246,
+ "dipole_debye": 0.02,
+ "homo_ev": -9.981,
+ "lumo_ev": 6.8425,
+ "gap_ev": 16.82,
+ "view": [
+  0.882271,
+  -0.470072,
+  0.007182,
+  0.02404
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+ ],
+ "name": "(1S,2S)-1,2-dimethylcyclohexane"
+}

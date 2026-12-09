@@ -1,0 +1,30 @@
+{
+ "smiles": "C1=C[CH+]C=C1",
+ "input_smiles": "[CH+]1C=CC=C1",
+ "fragment": false,
+ "formula": "C5H5+",
+ "charge": 1,
+ "atoms": 10,
+ "level": "g-xTB, water (ALPB)",
+ "tried": 6,
+ "gibbs_correction_hartree": 0.05782602764452349,
+ "imaginary": 0,
+ "lowest_cm1": 390.6,
+ "unpaired": 2,
+ "energy_hartree": -193.23346720753946,
+ "dipole_debye": null,
+ "homo_ev": -15.8394,
+ "lumo_ev": -4.0612,
+ "gap_ev": 6.43,
+ "view": [
+  0.102811,
+  0.137888,
+  -0.864088,
+  0.473042
+ ],
+ "commands": [
+  "reshiki --cli calculate --task optimize --method gxtb --charge 1 --uhf 2 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --uhf 2 --alpb water --solvent-correction gfn2 structure.xyz"
+ ],
+ "name": "cyclopenta-2,4-dien-1-ylium"
+}

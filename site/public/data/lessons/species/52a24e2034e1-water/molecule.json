@@ -21,5 +21,8 @@
   "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
   "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
  ],
- "name": "4-methylbenzene-1-sulfonate"
+ "name": "4-methylbenzene-1-sulfonate",
+ "gibbs_correction_hartree": 0.09723855857907893,
+ "imaginary": 1,
+ "lowest_cm1": -23.5
 }
