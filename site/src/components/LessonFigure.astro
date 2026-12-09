@@ -50,7 +50,7 @@ if (!series) {
   }
 }
 const barOf = (k: number, i: number) => bars.find((b) => b.col === colOf(l.paths[k].levels.length, i) && b.id === l.paths[k].levels[i].keys.join())!;
-const joins = [...new Map(l.paths.flatMap((p, k) => p.levels.slice(1).map((_, i) => {
+const joins = series ? [] : [...new Map(l.paths.flatMap((p, k) => p.levels.slice(1).map((_, i) => {
   const a = barOf(k, i), b = barOf(k, i + 1);
   return [`${a.col}${a.id}>${b.col}${b.id}`, { k, d: `M${(a.x + a.w).toFixed(1)},${a.y.toFixed(1)}L${b.x.toFixed(1)},${b.y.toFixed(1)}` }] as const;
 }))).values()];
