@@ -60,11 +60,15 @@ def charged(mol: Chem.Mol) -> bool:
 def xyz_text(mol: Chem.Mol, conf: int, nudge: float = 0.05) -> str:
     """The start as XYZ, each atom nudged by up to `nudge` Å: RDKit makes some molecules exactly linear or planar (a
     carbene, a vinyl anion), and the optimizer would stay on that symmetric saddle point."""
-    rng = random.Random(conf)
-    lines = Chem.MolToXYZBlock(mol, confId=conf).splitlines()
+    return nudged(Chem.MolToXYZBlock(mol, confId=conf), conf, nudge)
+
+
+def nudged(xyz: str, seed: int, nudge: float) -> str:
+    rng = random.Random(seed)
+    lines = xyz.strip().splitlines()
     atoms = [
-        f"{el} " + " ".join(f"{float(v) + rng.uniform(-nudge, nudge):.6f}" for v in xyz)
-        for el, *xyz in (line.split() for line in lines[2:])
+        f"{el} " + " ".join(f"{float(v) + rng.uniform(-nudge, nudge):.6f}" for v in coords)
+        for el, *coords in (line.split() for line in lines[2:])
     ]
     return "\n".join([*lines[:2], *atoms]) + "\n"
 
@@ -123,23 +127,28 @@ def calculate(
     tried: int = TRIED,
     frequencies: bool = False,
     nudge: float = 0.05,
+    start: str | None = None,
 ) -> dict:
     """The lowest g-xTB minimum of the largest fragment, its orbitals and its numbers; raises if it fails.
     `solvent`: True picks water for ions and zwitterions and the gas phase otherwise; a name or None fixes it.
     A radical is calculated with its unpaired electrons (`uhf` overrides the count, e.g. 0 for a singlet carbene);
     a single atom gets a single-point energy. `tried`: how many force-field conformers g-xTB optimizes. A start
     whose bonds or set configurations (R/S, E/Z) change on optimization is dropped. `frequencies`: add thermo(); a
-    result with an imaginary mode below −50 cm⁻¹ (a saddle point) is redone once from starts nudged by 0.3 Å."""
+    result with an imaginary mode below −50 cm⁻¹ (a saddle point) is redone once from starts nudged by 0.3 Å.
+    `start`: an XYZ to start from instead of RDKit's (a chosen chair, an amide's cis form, a hydrogen-bonded pair:
+    the SMILES may then have several parts); its own bonds are the ones that must survive."""
     work = work_root / k
     work.mkdir(parents=True, exist_ok=True)
     frags = Chem.GetMolFrags(Chem.MolFromSmiles(smiles), asMols=True)
-    mol = Chem.AddHs(max(frags, key=lambda f: f.GetNumHeavyAtoms()))
+    mol = Chem.AddHs(Chem.MolFromSmiles(smiles) if start else max(frags, key=lambda f: f.GetNumHeavyAtoms()))
     charge = Chem.GetFormalCharge(mol)
     ionic = charged(mol)
     water = ("water" if ionic else None) if solvent is True else solvent or None
     uhf = Descriptors.NumRadicalElectrons(mol) if uhf is None else uhf
     single = mol.GetNumAtoms() == 1
-    if single:
+    if start:
+        ids = [0]
+    elif single:
         conf = Chem.Conformer(1)
         ids = [mol.AddConformer(conf, assignId=True)]
     else:
@@ -150,49 +159,53 @@ def calculate(
         raise RuntimeError("RDKit could not embed it")
     energies = (
         [0.0] * len(ids)
-        if single
+        if single or start
         else [e for _, e in rdForceFieldHelpers.MMFFOptimizeMoleculeConfs(mol, maxIters=2000)]
         if rdForceFieldHelpers.MMFFHasAllMoleculeParams(mol)
         else [e for _, e in rdForceFieldHelpers.UFFOptimizeMoleculeConfs(mol, maxIters=2000)]
     )
     order = sorted(range(len(ids)), key=lambda i: energies[i])[:tried]
-    bonded = {tuple(sorted((b.GetBeginAtomIdx(), b.GetEndAtomIdx()))) for b in mol.GetBonds()}
+    bonded = (
+        bonds([line.split()[:4] for line in start.strip().splitlines()[2:]])
+        if start
+        else {tuple(sorted((b.GetBeginAtomIdx(), b.GetEndAtomIdx()))) for b in mol.GetBonds()}
+    )
     options = options_of(charge, uhf, water)
     best = None
     for n, i in enumerate(order):
-        start = work / f"start-{n}.xyz"
-        start.write_text(xyz_text(mol, ids[i], nudge))
+        first = work / f"start-{n}.xyz"
+        first.write_text(nudged(start, n, nudge) if start else xyz_text(mol, ids[i], nudge))
         if single:
-            value = json.loads(build.run(build.cli("calculate", "--task", "energy", *options, str(start))))["value"]
-            value["optimization"] = {"converged": True, "xyz": start.read_text()}
+            value = json.loads(build.run(build.cli("calculate", "--task", "energy", *options, str(first))))["value"]
+            value["optimization"] = {"converged": True, "xyz": first.read_text()}
         else:
-            value = json.loads(build.run(build.cli("calculate", "--task", "optimize", *options, str(start))))["value"]
+            value = json.loads(build.run(build.cli("calculate", "--task", "optimize", *options, str(first))))["value"]
         if not value["optimization"]["converged"]:
             continue
         atoms = [line.split()[:4] for line in value["optimization"]["xyz"].strip().splitlines()[2:]]
-        if bonds(atoms) != bonded or not stereo_kept(mol, atoms):
+        if bonds(atoms) != bonded or not (start or stereo_kept(mol, atoms)):
             continue
         if best is None or value["energy_hartree"] < best[0]["energy_hartree"]:
-            best = (value, start)
+            best = (value, first)
     if best is None:
         raise RuntimeError("no start kept its bonds and configuration on optimization")
-    value, start = best
+    value, first = best
     out = out_root / k
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
-    shutil.copy(start, out / "input.xyz")
+    shutil.copy(first, out / "input.xyz")
     atoms = molecules.parse(value["optimization"]["xyz"])
     molecules.write_xyz(out / "structure.xyz", atoms, value["energy_hartree"], "g-xTB minimum")
     freq = thermo(out / "structure.xyz", options, single) if frequencies else {}
     if freq and nudge < 0.3 and freq["lowest_cm1"] is not None and freq["lowest_cm1"] < -50:
-        return calculate(k, smiles, solvent, out_root, work_root, uhf, tried, frequencies, 0.3)
+        return calculate(k, smiles, solvent, out_root, work_root, uhf, tried, frequencies, 0.3, start)
     orb = build.orbitals(out / "structure.xyz", charge, water, uhf)
     (out / "orbitals.json").write_text(json.dumps(orb, separators=(",", ":")))
     homo = orb["homo"]
     return {
         "smiles": Chem.MolToSmiles(Chem.RemoveHs(mol)),
         "input_smiles": smiles,
-        "fragment": len(frags) > 1,
+        "fragment": len(frags) > 1 and not start,
         "formula": rdMolDescriptors.CalcMolFormula(mol),
         "charge": charge,
         "atoms": mol.GetNumAtoms(),

@@ -18,6 +18,7 @@ site/public/data/lessons/:
 - index.json: every lesson's id, title, chapter and section, for the chapter lists.
 """
 
+import hashlib
 import json
 import math
 import re
@@ -43,8 +44,12 @@ def level_of(spec: dict) -> str | None:
     return None if spec.get("solvent") == "gas" else spec.get("solvent", "water")
 
 
-def key(smiles: str, solvent: str | None, uhf: int | None = None) -> str:
-    return f"{species.key(smiles)}-{solvent or 'gas'}" + ("" if uhf is None else f"-u{uhf}")
+def key(smiles: str, solvent: str | None, uhf: int | None = None, start: str | None = None) -> str:
+    return (
+        f"{species.key(smiles)}-{solvent or 'gas'}"
+        + ("" if uhf is None else f"-u{uhf}")
+        + ("" if start is None else f"-x{hashlib.sha256(start.encode()).hexdigest()[:6]}")
+    )
 
 
 # Standard states for ΔG: g-xTB's free energies are for an ideal gas at 1 atm. A solute at 1 M is RT ln(24.46)
@@ -57,23 +62,38 @@ ORBITAL = re.compile(r"^(HOMO|LUMO)([+−-]\d+)?$")
 
 
 def molecule(entry: str | dict) -> tuple[str, int | None]:
-    """A [molecules] entry: a SMILES, or {smiles, unpaired, label}: `unpaired` sets the unpaired electrons
-    (0: a singlet carbene), `label` the short name students see (the systematic name otherwise)."""
+    """A [molecules] entry: a SMILES, or {smiles, unpaired, label, xyz}: `unpaired` sets the unpaired electrons
+    (0: a singlet carbene), `label` the short name students see (the systematic name otherwise), `xyz` a file in
+    the lesson's folder to start from instead of RDKit's structures (a chosen chair, an amide's cis form, a
+    hydrogen-bonded pair, whose SMILES then has several parts)."""
     return (entry, None) if isinstance(entry, str) else (entry["smiles"], entry.get("unpaired"))
 
 
-def calculated(todo: dict[str, tuple[str, str | None, int | None, int]], force: bool) -> dict[str, dict]:
+def start_of(entry: str | dict, lid: str) -> str | None:
+    return None if isinstance(entry, str) or "xyz" not in entry else (ROOT / "lessons" / lid / entry["xyz"]).read_text()
+
+
+def key_of(entry: str | dict, lid: str, solvent: str | None) -> str:
+    return key(*molecule(entry)[:1], solvent, molecule(entry)[1], start_of(entry, lid))
+
+
+Todo = dict[str, tuple[str, str | None, int | None, int, str | None]]  # key → smiles, solvent, uhf, tried, start
+
+
+def calculated(todo: Todo, force: bool) -> dict[str, dict]:
     """Each molecule's numbers (species.calculate), from SPECIES/<key>/molecule.json when already done from as
     many starts; a saved molecule without frequencies gets them."""
     done: dict[str, dict] = {}
 
-    def one(item: tuple[str, tuple[str, str | None, int | None, int]]) -> tuple[str, dict]:
-        k, (smiles, solvent, uhf, tried) = item
+    def one(item: tuple[str, tuple[str, str | None, int | None, int, str | None]]) -> tuple[str, dict]:
+        k, (smiles, solvent, uhf, tried, start) = item
         saved = SPECIES / k / "molecule.json"
         s = json.loads(saved.read_text()) if saved.exists() and not force else None
         try:
             if s is None or s.get("tried", species.TRIED) < tried:
-                s = species.calculate(k, smiles, solvent, SPECIES, WORK / "species", uhf, tried, frequencies=True)
+                s = species.calculate(
+                    k, smiles, solvent, SPECIES, WORK / "species", uhf, tried, frequencies=True, start=start
+                )
                 s["name"] = species.name(s["smiles"])
             elif "gibbs_correction_hartree" not in s:
                 mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
@@ -92,17 +112,25 @@ def calculated(todo: dict[str, tuple[str, str | None, int | None, int]], force: 
     return done
 
 
-def problems(spec: dict) -> list[str]:
-    """What is wrong with a spec before anything is calculated: a SMILES RDKit cannot read or with several parts,
-    an undefined or unused molecule, an orbital name the page cannot show, a configuration (E/Z, or one of two or
-    more stereocentres) left open, an unbalanced level."""
+def problems(spec: dict, lid: str) -> list[str]:
+    """What is wrong with a spec before anything is calculated: a SMILES RDKit cannot read, or with several parts
+    and no start structure; a start structure whose atoms are not the SMILES'; an undefined or unused molecule; an
+    orbital name the page cannot show; a configuration (E/Z, or one of two or more stereocentres) left open without
+    a start structure; an unbalanced level."""
     out = []
     mols = spec["molecules"]
     for n, e in mols.items():
         smiles = molecule(e)[0]
         mol = Chem.MolFromSmiles(smiles)
-        if mol is None or "." in smiles:
-            out.append(f"{n}: {smiles} is not one molecule RDKit can read")
+        xyz = None if isinstance(e, str) else e.get("xyz")
+        if mol is None or ("." in smiles and not xyz):
+            out.append(f"{n}: {smiles} is not one molecule RDKit can read (several parts need an xyz start)")
+            continue
+        if xyz:
+            path = ROOT / "lessons" / lid / xyz
+            lines = path.read_text().strip().splitlines()[2:] if path.exists() else []
+            if sorted(line.split()[0] for line in lines) != sorted(a.GetSymbol() for a in Chem.AddHs(mol).GetAtoms()):
+                out.append(f"{n}: {xyz} is missing, or its atoms are not those of {smiles} with hydrogens")
             continue
         # A ring fixes its own double bonds and a three-membered ring its two centres' relative configuration.
         found = [
@@ -158,8 +186,10 @@ def side_by_side(keys: list[str]) -> list[dict]:
 
 
 def profile(mcp: build.Mcp, levels: list[dict], mols: dict[str, dict], out, stem: str) -> None:
-    """ReShiki's placed energy profile of one path: its levels, joined in order, with a 3D model at each."""
+    """ReShiki's placed energy profile of one path: its levels, joined in order, with a 3D model at each, in ΔE
+    from the path's first level (ReShiki's profiles start at zero)."""
     last = len(levels) - 1
+    base = levels[0]["kcal"]
     states = []
     for i, lv in enumerate(levels):
         atoms = side_by_side(lv["keys"])
@@ -170,7 +200,7 @@ def profile(mcp: build.Mcp, levels: list[dict], mols: dict[str, dict], out, stem
             {
                 "kind": kind,
                 "label": lv["label"],
-                "energy_kcal": lv["kcal"],
+                "energy_kcal": round(lv["kcal"] - base, 1),
                 "geometry": drawings.model(atoms, charge, [], [], False, multiplicity),
             }
         )
@@ -191,25 +221,25 @@ def main() -> None:
         sys.exit(f"No lessons/<id>/lesson.toml for: {', '.join(sorted(unknown))}")
     chosen = {i: s for i, s in specs.items() if not only or i in only}
 
-    found = [f"{lid}: {m}" for lid, spec in chosen.items() for m in problems(spec)]
+    found = [f"{lid}: {m}" for lid, spec in chosen.items() for m in problems(spec, lid)]
     if found:
         sys.exit("Fix these first (every level must hold the same atoms and charge as its zero):\n" + "\n".join(found))
     if "--check" in sys.argv:
         print(f"{len(chosen)} lessons checked")
         return
 
-    todo: dict[str, tuple[str, str | None, int | None, int]] = {}
-    for spec in chosen.values():
+    todo: Todo = {}
+    for lid, spec in chosen.items():
         for entry in spec["molecules"].values():
             smiles, uhf = molecule(entry)
-            k = key(smiles, level_of(spec), uhf)
-            tried = max(spec.get("conformers", species.TRIED), todo.get(k, ("", None, None, 0))[3])
-            todo[k] = (smiles, level_of(spec), uhf, tried)
+            k = key_of(entry, lid, level_of(spec))
+            tried = max(spec.get("conformers", species.TRIED), todo[k][3] if k in todo else 0)
+            todo[k] = (smiles, level_of(spec), uhf, tried, start_of(entry, lid))
     print(f"{len(chosen)} lessons, {len(todo)} molecules", flush=True)
     mols = calculated(todo, force)
-    for k, (smiles, *_rest) in todo.items():
+    for k, (smiles, _solvent, _uhf, _tried, start) in todo.items():
         xyz = SPECIES / k / "structure.xyz"
-        if "error" not in mols[k] and xyz.exists():
+        if "error" not in mols[k] and xyz.exists() and start is None:
             atoms = [line.split()[:4] for line in xyz.read_text().strip().splitlines()[2:]]
             if not species.stereo_kept(Chem.AddHs(Chem.MolFromSmiles(smiles)), atoms):
                 print(
@@ -239,7 +269,7 @@ def main() -> None:
             shutil.rmtree(out, ignore_errors=True)
             out.mkdir(parents=True)
             solvent = level_of(spec)
-            names = {n: key(*molecule(e)[:1], solvent, molecule(e)[1]) for n, e in spec["molecules"].items()}
+            names = {n: key_of(e, lid, solvent) for n, e in spec["molecules"].items()}
             failed = [n for n, k in names.items() if "error" in mols[k]]
             # Each molecule's energy in kcal/mol: electronic, and free in the lesson's standard states.
             e_kcal = {n: mols[k].get("energy_hartree", 0.0) * build.HARTREE_KCAL for n, k in names.items()}
