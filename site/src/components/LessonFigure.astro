@@ -28,11 +28,14 @@ const rows = l.paths.map((p) => {
 
 // Level diagram.
 const columns = series ? 0 : Math.max(...l.paths.map((p) => p.levels.length));
-const W = 76 + 124 * columns, H = 316, L = 62, R = 14, T = 30, B = 48;
-const y = (v: number) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
-const slot = (W - L - R) / Math.max(columns, 1);
 const colOf = (n: number, i: number) => (i === n - 1 ? columns - 1 : i);
-type Bar = { col: number; id: string; paths: number[]; v: LessonLevel; x: number; w: number; y: number };
+// Distinct levels per column: a column with several side by side gets more room.
+const widest = series ? 1 : Math.max(...Array.from({ length: columns }, (_, c) =>
+  new Set(l.paths.flatMap((p) => p.levels.filter((_, i) => colOf(p.levels.length, i) === c).map((v) => v.keys.join()))).size));
+const slot = Math.max(124, 50 * widest);
+const W = 76 + slot * columns, H = 316, L = 62, R = 14, T = 30, B = 48;
+const y = (v: number) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+type Bar = { col: number; id: string; paths: number[]; v: LessonLevel; x: number; w: number; y: number; under: boolean };
 const bars: Bar[] = [];
 if (!series) {
   for (let col = 0; col < columns; col++) {
@@ -42,10 +45,11 @@ if (!series) {
       const id = v.keys.join();
       const g = groups.find((b) => b.id === id);
       if (g) g.paths.push(k);
-      else groups.push({ col, id, paths: [k], v, x: 0, w: 0, y: y(value(v)) });
+      else groups.push({ col, id, paths: [k], v, x: 0, w: 0, y: y(value(v)), under: false });
     }));
     const span = slot * 0.74, w = span / groups.length;
-    groups.forEach((g, j) => { g.x = L + slot * col + (slot - span) / 2 + w * j + 2; g.w = w - 4; });
+    // Three or more side by side: every other value goes under its bar, so neighbours' values never meet.
+    groups.forEach((g, j) => { g.x = L + slot * col + (slot - span) / 2 + w * j + 2; g.w = w - 4; g.under = groups.length > 2 && j % 2 === 1; });
     bars.push(...groups);
   }
 }
@@ -55,10 +59,10 @@ const joins = series ? [] : [...new Map(l.paths.flatMap((p, k) => p.levels.slice
   return [`${a.col}${a.id}>${b.col}${b.id}`, { k, d: `M${(a.x + a.w).toFixed(1)},${a.y.toFixed(1)}L${b.x.toFixed(1)},${b.y.toFixed(1)}` }] as const;
 }))).values()];
 // Value labels above their bar (below when the bar is crowded from above), pushed apart where they would touch.
-const labels = bars.map((b) => ({ b, y: b.y - 9 })).sort((p, q) => p.y - q.y);
+const labels = bars.map((b) => ({ b, y: b.under ? b.y + 21 : b.y - 9 })).sort((p, q) => p.y - q.y);
 labels.forEach((t, i) => {
   for (const u of labels.slice(0, i)) if (Math.abs(u.b.x + u.b.w / 2 - (t.b.x + t.b.w / 2)) < 44 && t.y - u.y < 18) t.y = u.y + 18;
-  if (t.y > t.b.y - 4) t.y = t.b.y + 21; // pushed onto its own bar: under it instead
+  if (!t.b.under && t.y > t.b.y - 4) t.y = t.b.y + 21; // pushed onto its own bar: under it instead
 });
 const stages = l.stages?.length === columns ? l.stages
   : columns === 2 ? ["start", "end"] : Array.from({ length: columns }, (_, i) => (i === 0 ? "start" : i === columns - 1 ? "end" : `step ${i}`));

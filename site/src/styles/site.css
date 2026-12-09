@@ -479,7 +479,8 @@ pre { margin: 0; padding: 0.8rem 0.9rem; background: var(--wash); border-radius:
 .seg.metric button + button { border-left: 1px solid var(--rule); }
 .seg.metric button[aria-pressed="true"] { background: var(--select); color: var(--surface); }
 /* A series: one row per path, a bar from zero */
-.lesson-bars { font-variant-numeric: tabular-nums; }
+.fig-body > [data-metric] { width: 100%; }
+.lesson-bars { width: 100%; font-variant-numeric: tabular-nums; }
 .lesson-bars ul { list-style: none; margin: 0; padding: 0; }
 .lesson-bars li, .lb-axis { display: grid; grid-template-columns: minmax(6.5rem, 34%) minmax(0, 1fr); gap: 0.6rem; align-items: center; }
 .lesson-bars li { min-height: 2.9rem; border-bottom: 1px solid var(--rule); }
