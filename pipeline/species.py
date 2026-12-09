@@ -29,7 +29,7 @@ import build
 import drawings
 import models
 from rdkit import Chem, rdBase
-from rdkit.Chem import Descriptors, rdDistGeom, rdForceFieldHelpers, rdMolDescriptors
+from rdkit.Chem import Descriptors, rdCIPLabeler, rdDistGeom, rdForceFieldHelpers, rdMolDescriptors
 
 import molecules
 
@@ -57,16 +57,60 @@ def charged(mol: Chem.Mol) -> bool:
     )
 
 
-def xyz_text(mol: Chem.Mol, conf: int) -> str:
-    """The start as XYZ, each atom nudged by up to 0.05 Å: RDKit makes some molecules exactly linear (a carbene, a
-    vinyl anion), and the optimizer would stay on that symmetric saddle point."""
+def xyz_text(mol: Chem.Mol, conf: int, nudge: float = 0.05) -> str:
+    """The start as XYZ, each atom nudged by up to `nudge` Å: RDKit makes some molecules exactly linear or planar (a
+    carbene, a vinyl anion), and the optimizer would stay on that symmetric saddle point."""
     rng = random.Random(conf)
     lines = Chem.MolToXYZBlock(mol, confId=conf).splitlines()
     atoms = [
-        f"{el} " + " ".join(f"{float(v) + rng.uniform(-0.05, 0.05):.6f}" for v in xyz)
+        f"{el} " + " ".join(f"{float(v) + rng.uniform(-nudge, nudge):.6f}" for v in xyz)
         for el, *xyz in (line.split() for line in lines[2:])
     ]
     return "\n".join([*lines[:2], *atoms]) + "\n"
+
+
+def stereo(mol: Chem.Mol) -> dict[tuple[str, int], str]:
+    """The CIP label (R/S, E/Z) of every stereocentre and double bond whose configuration is set."""
+    rdCIPLabeler.AssignCIPLabels(mol)
+    return {("atom", a.GetIdx()): a.GetProp("_CIPCode") for a in mol.GetAtoms() if a.HasProp("_CIPCode")} | {
+        ("bond", b.GetIdx()): b.GetProp("_CIPCode") for b in mol.GetBonds() if b.HasProp("_CIPCode")
+    }
+
+
+def stereo_kept(mol: Chem.Mol, atoms: list[list[str]]) -> bool:
+    """Whether a structure (atoms in `mol`'s order) still has every configuration the SMILES sets."""
+    want = stereo(Chem.Mol(mol))
+    if not want:
+        return True
+    got = Chem.Mol(mol)
+    conf = Chem.Conformer(got.GetNumAtoms())
+    for i, a in enumerate(atoms):
+        conf.SetAtomPosition(i, [float(v) for v in a[1:4]])
+    got.RemoveAllConformers()
+    got.AddConformer(conf, assignId=True)
+    Chem.AssignStereochemistryFrom3D(got)
+    found = stereo(got)
+    return all(found.get(k) == v for k, v in want.items())
+
+
+def thermo(xyz: Path, options: list[str], single: bool) -> dict:
+    """g-xTB vibrational frequencies at a minimum: the free-energy correction G − E at 298.15 K (1 atm ideal gas,
+    rigid rotor and harmonic oscillator), the imaginary modes, and the lowest frequency."""
+    task = "opt+freq" if single else "frequencies"  # an atom has no frequencies; opt+freq gives its translation
+    value = json.loads(build.run(build.cli("calculate", "--task", task, *options, str(xyz))))["value"]
+    f = value["frequencies"]
+    return {
+        "gibbs_correction_hartree": f["gibbs_hartree"] - value["energy_hartree"],
+        "imaginary": f["imaginary"],
+        "lowest_cm1": round(min(f["frequencies_cm1"]), 1) if f["frequencies_cm1"] else None,
+    }
+
+
+def options_of(charge: int, uhf: int, solvent: str | None) -> list[str]:
+    return [
+        "--method", "gxtb", "--charge", str(charge),
+        *(["--uhf", str(uhf)] if uhf else []), *(["--solvent", solvent] if solvent else []), "--threads", "2",
+    ]  # fmt: skip
 
 
 def calculate(
@@ -76,11 +120,16 @@ def calculate(
     out_root: Path = OUT,
     work_root: Path = WORK,
     uhf: int | None = None,
+    tried: int = TRIED,
+    frequencies: bool = False,
+    nudge: float = 0.05,
 ) -> dict:
     """The lowest g-xTB minimum of the largest fragment, its orbitals and its numbers; raises if it fails.
     `solvent`: True picks water for ions and zwitterions and the gas phase otherwise; a name or None fixes it.
     A radical is calculated with its unpaired electrons (`uhf` overrides the count, e.g. 0 for a singlet carbene);
-    a single atom gets a single-point energy."""
+    a single atom gets a single-point energy. `tried`: how many force-field conformers g-xTB optimizes. A start
+    whose bonds or set configurations (R/S, E/Z) change on optimization is dropped. `frequencies`: add thermo(); a
+    result with an imaginary mode below −50 cm⁻¹ (a saddle point) is redone once from starts nudged by 0.3 Å."""
     work = work_root / k
     work.mkdir(parents=True, exist_ok=True)
     frags = Chem.GetMolFrags(Chem.MolFromSmiles(smiles), asMols=True)
@@ -100,20 +149,19 @@ def calculate(
     if not ids:
         raise RuntimeError("RDKit could not embed it")
     energies = (
-        [e for _, e in rdForceFieldHelpers.MMFFOptimizeMoleculeConfs(mol, maxIters=2000)]
-        if not single and rdForceFieldHelpers.MMFFHasAllMoleculeParams(mol)
-        else [0.0] * len(ids)
+        [0.0] * len(ids)
+        if single
+        else [e for _, e in rdForceFieldHelpers.MMFFOptimizeMoleculeConfs(mol, maxIters=2000)]
+        if rdForceFieldHelpers.MMFFHasAllMoleculeParams(mol)
+        else [e for _, e in rdForceFieldHelpers.UFFOptimizeMoleculeConfs(mol, maxIters=2000)]
     )
-    order = sorted(range(len(ids)), key=lambda i: energies[i])[:TRIED]
+    order = sorted(range(len(ids)), key=lambda i: energies[i])[:tried]
     bonded = {tuple(sorted((b.GetBeginAtomIdx(), b.GetEndAtomIdx()))) for b in mol.GetBonds()}
-    options = [
-        "--method", "gxtb", "--charge", str(charge),
-        *(["--uhf", str(uhf)] if uhf else []), *(["--solvent", water] if water else []), "--threads", "2",
-    ]  # fmt: skip
+    options = options_of(charge, uhf, water)
     best = None
     for n, i in enumerate(order):
         start = work / f"start-{n}.xyz"
-        start.write_text(xyz_text(mol, ids[i]))
+        start.write_text(xyz_text(mol, ids[i], nudge))
         if single:
             value = json.loads(build.run(build.cli("calculate", "--task", "energy", *options, str(start))))["value"]
             value["optimization"] = {"converged": True, "xyz": start.read_text()}
@@ -122,12 +170,12 @@ def calculate(
         if not value["optimization"]["converged"]:
             continue
         atoms = [line.split()[:4] for line in value["optimization"]["xyz"].strip().splitlines()[2:]]
-        if bonds(atoms) != bonded:
+        if bonds(atoms) != bonded or not stereo_kept(mol, atoms):
             continue
         if best is None or value["energy_hartree"] < best[0]["energy_hartree"]:
             best = (value, start)
     if best is None:
-        raise RuntimeError("no start kept its bonds on optimization")
+        raise RuntimeError("no start kept its bonds and configuration on optimization")
     value, start = best
     out = out_root / k
     shutil.rmtree(out, ignore_errors=True)
@@ -135,6 +183,9 @@ def calculate(
     shutil.copy(start, out / "input.xyz")
     atoms = molecules.parse(value["optimization"]["xyz"])
     molecules.write_xyz(out / "structure.xyz", atoms, value["energy_hartree"], "g-xTB minimum")
+    freq = thermo(out / "structure.xyz", options, single) if frequencies else {}
+    if freq and nudge < 0.3 and freq["lowest_cm1"] is not None and freq["lowest_cm1"] < -50:
+        return calculate(k, smiles, solvent, out_root, work_root, uhf, tried, frequencies, 0.3)
     orb = build.orbitals(out / "structure.xyz", charge, water, uhf)
     (out / "orbitals.json").write_text(json.dumps(orb, separators=(",", ":")))
     homo = orb["homo"]
@@ -145,7 +196,9 @@ def calculate(
         "formula": rdMolDescriptors.CalcMolFormula(mol),
         "charge": charge,
         "atoms": mol.GetNumAtoms(),
-        "level": f"g-xTB, {'water (ALPB)' if water else 'gas phase'}",
+        "level": f"g-xTB, {f'{water} (ALPB)' if water else 'gas phase'}",
+        "tried": tried,
+        **freq,
         **({"unpaired": uhf} if uhf else {}),
         "energy_hartree": value["energy_hartree"],
         "dipole_debye": None if charge or single else round(value["dipole_debye"], 2),

@@ -18,26 +18,32 @@ export function orbitalExplorer(section) {
   const stage = createStage(el("viewer"), view); // the structure alone, when no orbital is ticked
   const panels = createPanels(el("iboGrid"), el("viewer"), view);
   bindLook(section, view);
-  // What show() was last given: url, orb (the orbitals JSON), keys (pictured orbitals, lettered), pi, view, levels.
+  // What show() was last given: url, orb (the orbitals JSON), keys (pictured orbitals, lettered), pi, view, levels,
+  // notes (index → caption, for orbitals not pictured).
   let mol = null, picked = new Set(), iso = 0.04, wanted = null;
 
   const key = (i) => mol.keys.findIndex((k) => k.index === i);
   const kind = (i) => (mol.pi ? (mol.pi[i] >= 0.8 ? "π" : "σ") : "");
-  const name = (i) => `<b>${orbitalLabel(i, mol.orb.homo)}</b>${key(i) >= 0 ? ` (${letter(key(i))})` : ""}`;
+  // A radical's highest orbital holds one electron (its α spin is shown): the SOMO.
+  const single = (i) => i === mol.orb.homo && mol.orb.occupations?.[i] === 1;
+  const label = (i) => (single(i) ? "SOMO" : orbitalLabel(i, mol.orb.homo));
+  const filled = (i) => (single(i) ? "one electron" : i <= mol.orb.homo ? "filled" : "empty");
+  const caption = (i) => (key(i) >= 0 ? mol.keys[key(i)].caption : mol.notes?.[i] ?? "");
+  const name = (i) => `<b>${label(i)}</b>${key(i) >= 0 ? ` (${letter(key(i))})` : ""}`;
   const note = () => NOTE + (mol.keys.length ? " Lettered ones are pictured above." : "");
-  const meta = (i) => `${num(mol.orb.energies_ev[i], 2)} eV, ${i <= mol.orb.homo ? "filled" : "empty"}${kind(i) ? `, ${kind(i)}` : ""}`;
+  const meta = (i) => `${num(mol.orb.energies_ev[i], 2)} eV, ${filled(i)}${kind(i) ? `, ${kind(i)}` : ""}`;
 
   async function render() {
-    const { orb, keys, url } = mol;
+    const { orb, url } = mol;
     const list = [...picked].sort((a, b) => b - a); // highest first, as in the list
     const jobs = list.map((orbital) => ({ url, orbital, iso }));
-    const stages = panels(list.map((i) => ({ key: `${url}#${i}`, label: `${orbitalLabel(i, orb.homo)} <span>${num(orb.energies_ev[i], 2)} eV</span>` })));
+    const stages = panels(list.map((i) => ({ key: `${url}#${i}`, label: `${label(i)} <span>${num(orb.energies_ev[i], 2)} eV</span>` })));
     stages.forEach((s) => { s.setAtoms(orb.atoms); s.render(); });
     el("readout").innerHTML = list.length === 1
       ? `<p class="ro-name">${name(list[0])}</p><p class="ro-meta">${meta(list[0])}</p>
-        ${key(list[0]) >= 0 ? `<p class="ro-caption">${esc(keys[key(list[0])].caption)}</p>` : ""}`
+        ${caption(list[0]) ? `<p class="ro-caption">${esc(caption(list[0]))}</p>` : ""}`
       : list.length
-        ? list.map((i) => `<p class="ro-caption">${name(i)}: ${meta(i)}${key(i) >= 0 ? `. ${esc(keys[key(i)].caption)}` : ""}</p>`).join("")
+        ? list.map((i) => `<p class="ro-caption">${name(i)}: ${meta(i)}${caption(i) ? `. ${esc(caption(i))}` : ""}</p>`).join("")
         : `<p class="ro-name"><b>Structure only</b></p><p class="ro-meta">Pick an orbital to draw it.</p>`;
     el("tracks").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(picked.has(Number(b.dataset.orbital)))));
     el("isoControl").hidden = !jobs.length;
@@ -81,8 +87,8 @@ export function orbitalExplorer(section) {
       const levels = mol.levels ?? orb.energies_ev.slice(0, top + 1).map((_, i) => i).reverse();
       el("tracks").innerHTML = levels.map((i) => `<button type="button" data-orbital="${i}" aria-pressed="false">
         <span class="lvl">${num(orb.energies_ev[i], 2)} eV</span>
-        <span><b>${key(i) >= 0 ? `<i>${letter(key(i))}</i> ` : ""}${orbitalLabel(i, orb.homo)}</b>
-        <span>${[kind(i), i <= orb.homo ? "filled" : "empty", key(i) >= 0 ? esc(keys[key(i)].caption) : ""].filter(Boolean).join(" · ")}</span></span></button>`).join("");
+        <span><b>${key(i) >= 0 ? `<i>${letter(key(i))}</i> ` : ""}${label(i)}</b>
+        <span>${[kind(i), filled(i), esc(caption(i))].filter(Boolean).join(" · ")}</span></span></button>`).join("");
       el("tracks").hidden = false;
       el("tracks").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => toggle(Number(b.dataset.orbital))));
       picked = new Set([start ?? orb.homo]);

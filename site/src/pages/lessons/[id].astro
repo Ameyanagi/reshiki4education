@@ -1,141 +1,159 @@
 ---
 // A lesson: a place where the book argues from an energy it never shows, calculated (pipeline/lessons.py). The
-// paths it weighs on one energy scale (Figure 1, drawn here; a level picks its molecule below), the answer, ReShiki's
-// energy profile of each path, the key orbitals, and every molecule with its orbitals in 3D.
+// question with the structures compared, an optional prediction, the paths on one energy scale (ΔG or ΔE; a level
+// picks its molecule below), the answer, the key orbitals, every molecule with its orbitals in 3D, and ReShiki's
+// energy profile of each path.
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import Badges from "../../components/Badges.astro";
 import Drawing from "../../components/Drawing.astro";
 import Explorer from "../../components/Explorer.astro";
+import LessonFigure from "../../components/LessonFigure.astro";
 import { BOOK } from "../../lib/chapters";
 import { examples, lessonMolecule, lessons, type Lesson, type LessonLevel } from "../../lib/data";
-import { chemTitle, dataUrl, minus, niceTicks, num, wrapCommand } from "../../scripts/chem.js";
+import { chemTitle, dataUrl, minus, num, wrapCommand } from "../../scripts/chem.js";
 
-export const getStaticPaths = () => lessons.map((l) => ({ params: { id: l.id }, props: { l } }));
-interface Props { l: Lesson }
-const { l } = Astro.props;
+export const getStaticPaths = () => lessons.map((l, i) => ({ params: { id: l.id }, props: { l, prev: lessons[i - 1], next: lessons[i + 1] } }));
+interface Props { l: Lesson; prev?: Lesson; next?: Lesson }
+const { l, prev, next } = Astro.props;
 const ok = l.failed.length === 0;
+const energies = l.energies !== false;
+const hasG = l.paths.every((p) => p.levels.every((v) => v.g != null));
+const water = !l.level.includes("gas");
 
-// The molecules, once each, in the order the paths meet them.
+// The molecules, once each, in the order the paths meet them; each with the short name the lesson gives it.
 const keys = [...new Set(l.paths.flatMap((p) => p.levels.flatMap((v) => v.keys)))];
 const nameOf = Object.fromEntries(Object.entries(l.molecules).map(([n, k]) => [k, n]));
 const mols = keys.map((key) => {
   const s = lessonMolecule(key);
-  const title = s.name || s.formula;
+  const title = l.labels?.[nameOf[key]] ?? s.name ?? s.formula;
   const charge = s.charge ? ` (${s.charge > 0 ? "+" : "−"}${Math.abs(s.charge) > 1 ? Math.abs(s.charge) : ""})` : "";
   return { key, s, title, facts: [
+    ...(l.labels?.[nameOf[key]] && s.name ? [["Name", s.name]] : []),
     ["Formula", `${s.formula}${charge}`],
     ...(s.unpaired ? [["Unpaired electrons", String(s.unpaired)]] : []),
     ["HOMO / LUMO", `${minus(num(s.homo_ev, 2))} / ${s.lumo_ev == null ? "–" : minus(num(s.lumo_ev, 2))} eV`],
     ["Energy", `${s.energy_hartree.toFixed(6)} hartree`],
+    ...(s.gibbs_correction_hartree != null ? [["G − E (298 K)", `${minus(num(s.gibbs_correction_hartree * 627.5095, 1))} kcal/mol`]] : []),
+    ...(s.lowest_cm1 != null ? [["Lowest frequency", `${minus(num(s.lowest_cm1, 0))} cm⁻¹${s.imaginary ? " (not a minimum)" : ""}`]] : []),
     ["Method", s.level],
   ] as [string, string][] };
 });
-const titleOf = (key: string) => mols.find((m) => m.key === key)?.title ?? nameOf[key];
-const file = (key: string, f: string) => `species/${key}/${f}`;
-
-// Figure 1: every path's levels on one scale. Levels shared by all paths (the same molecules) are drawn once.
-// A series (each path its own reaction, or one level per path) gets a column per path instead: its last level,
-// named under the axis.
-const series = l.zero === "each" || l.paths.every((p) => p.levels.length === 1);
-const columns = series ? l.paths.length : Math.max(...l.paths.map((p) => p.levels.length));
-const W = 76 + (series ? 96 : 130) * columns, H = series ? 340 : 300, L = 62, R = 14, T = 26, B = series ? 62 : 26;
-const all = l.paths.flatMap((p) => p.levels.map((v) => v.kcal ?? 0));
-const ticks = niceTicks(Math.min(0, ...all), Math.max(0, ...all), 5);
-const [lo, hi] = [Math.min(...ticks), Math.max(...ticks)];
-const y = (v: number) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
-const slot = (W - L - R) / columns;
-const shared = (i: number) => !series && l.paths.every((p) => p.levels[i] && p.levels[i].keys.join() === l.paths[0].levels[i]?.keys.join());
-type Bar = { k: number; i: number; x: number; w: number; v: LessonLevel; y: number; below: boolean };
-const bars: Bar[] = series
-  ? l.paths.map((p, k) => { const v = p.levels[p.levels.length - 1]; return { k, i: 0, x: L + slot * k + slot * 0.18, w: slot * 0.64, v, y: y(v.kcal ?? 0), below: (v.kcal ?? 0) < 0 }; })
-  : l.paths.flatMap((p, k) => p.levels.map((v, i) => {
-      if (k > 0 && shared(i)) return null;
-      const dx = shared(i) ? 0 : (k - (l.paths.length - 1) / 2) * 10;
-      const x = L + slot * i + slot * 0.2 + dx, w = slot * 0.6;
-      return { k, i, x, w, v, y: y(v.kcal ?? 0), below: !shared(i) && k % 2 === 1 };
-    })).filter((b) => b !== null);
-const joins = series ? [] : l.paths.map((p, k) => p.levels.slice(1).map((_, i) => {
-  if (k > 0 && shared(i) && shared(i + 1)) return ""; // drawn once, by the first path
-  const a = bars.find((b) => b.i === i && (b.k === k || shared(i)))!, b = bars.find((c) => c.i === i + 1 && (c.k === k || shared(i + 1)))!;
-  return `M${(a.x + a.w).toFixed(1)},${a.y.toFixed(1)}L${b.x.toFixed(1)},${b.y.toFixed(1)}`;
-}).join(""));
+const mol = (key: string) => mols.find((m) => m.key === key)!;
+// A level shows the molecule it is about: the largest one that is new on this path.
+const pick = (v: LessonLevel) => {
+  const start = new Set(l.paths.find((p) => p.levels.includes(v))?.levels[0].keys ?? []);
+  const fresh = v.keys.filter((k) => !start.has(k));
+  return (fresh.length ? fresh : v.keys).reduce((a, b) => (mol(b).s.atoms > mol(a).s.atoms ? b : a));
+};
+// The structures compared, under the question: the starting molecules and each path's new ones, without
+// spectators (in every path) and small molecules.
+const everyPath = (k: string) => l.paths.length > 1 && l.paths.every((p) => p.levels.some((v) => v.keys.includes(k)));
+const start = l.paths[0].levels[0].keys;
+const strip = [...start, ...keys.filter((k) => !start.includes(k) && !everyPath(k))].filter((k) => mol(k).s.atoms > 3).slice(0, 8);
+const somo = (name: string, orbital: string) => (orbital === "HOMO" && lessonMolecule(l.molecules[name]).unpaired === 1 ? "SOMO" : orbital);
 
 const paragraphs = (text?: string) => (text ?? "").split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean);
 const schemes = (l.schemes ?? []).map((id) => examples.find((e) => e.id === id)).filter((e) => e !== undefined);
+const file = (key: string, f: string) => `species/${key}/${f}`;
 const zip = [
   ...l.paths.flatMap((p) => (p.profile ? ["rsk", "svg", "png"].map((x) => `lessons/${l.id}/${p.profile}.${x}`) : [])),
   ...keys.flatMap((k) => ["input.xyz", "input.rsk", "structure.xyz", "structure.rsk", "structure.svg", "orbitals.json", "mo.rsk", "mo.svg"].map((f) => `lessons/${file(k, f)}`)),
 ];
+const from = l.zero === "each" ? "each row from its own starting level" : `from ${l.paths[0].levels[0].label}`;
+const sectionLink = `/chapters/${l.chapter}/#s${l.section.replace(".", "-")}`;
 ---
 
 <StarlightPage frontmatter={{ title: l.title, description: `${l.section} ${l.section_title}: ${l.question}`, tableOfContents: false }}>
   <div class="not-content ro reaction scheme-page lesson-page" id="page" data-id="lessons" data-zip={JSON.stringify(zip)} data-zip-from="data" data-zip-name={l.id}>
     <p class="crumb"><a href={`/chapters/${l.chapter}/`}>Chapter {l.chapter}</a> <span aria-hidden="true">/</span>
-      <a href={BOOK + l.openstax}>{l.section} {l.section_title}</a> <span aria-hidden="true">/</span> Lesson</p>
+      <a href={sectionLink}>{l.section} {l.section_title}</a> <span aria-hidden="true">/</span> Lesson</p>
     <p class="lead" set:html={chemTitle(l.question)} />
-    <p class="scheme-kinds"><Badges kinds={["compare", "energy", "orbitals"]} /></p>
-
-    <div class="figures">
-      {ok && (
-        <figure class="fig" id="figure-1">
-          <div class="fig-body">
-            <svg class="lesson-levels" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Energies of ${l.paths.map((p) => p.name).join(" and ")} on one scale`}>
-              <line class="axis" x1={L} x2={L} y1={T} y2={H - B} />
-              {ticks.map((t) => <><line class="axis" x1={L - 5} x2={L} y1={y(t)} y2={y(t)} /><text class="tick" x={L - 9} y={y(t) + 4.5}>{minus(num(t, 0))}</text></>)}
-              <line class="zero" x1={L} x2={W - R} y1={y(0)} y2={y(0)} />
-              <text class="axis-title" transform={`translate(16 ${(T + H - B) / 2}) rotate(-90)`}>ΔE (kcal/mol)</text>
-              {joins.map((d, k) => <path class={`join lp-${k}`} d={d} />)}
-              {series && bars.map((b) => <><line class="stem" x1={b.x + b.w / 2} x2={b.x + b.w / 2} y1={y(0)} y2={b.y} /><text class="name" x={b.x + b.w / 2} y={H - 14}>{l.paths[b.k].name}</text></>)}
-              {bars.map((b) => (
-                <g class={`level lp-${series ? 0 : b.k}`} data-pick={b.v.keys[0]} tabindex="0" role="button" aria-label={`${b.v.label}: ${num(b.v.kcal ?? 0)} kcal/mol. Show its molecules`}>
-                  <rect class="hit" x={b.x - 4} y={b.below ? b.y - 5 : b.y - 25} width={b.w + 8} height={30} />
-                  <line x1={b.x} x2={b.x + b.w} y1={b.y} y2={b.y} />
-                  <text x={b.x + b.w / 2} y={b.below ? b.y + 19 : b.y - 8}>{minus(num(b.v.kcal ?? 0))}</text>
-                </g>
-              ))}
-            </svg>
-          </div>
-          <figcaption>
-            {!series && <ul class="lesson-legend">{l.paths.map((p, k) => <li class={`lp-${k}`}><i aria-hidden="true" /><b>{p.name}</b>{p.note && <> — <span set:html={chemTitle(p.note)} /></>}</li>)}</ul>}
-            <p><b>Figure 1.</b> {l.zero === "each" ? <>Every path on one scale, each in kcal/mol from its own first level:</> : <>Every path on one scale, in kcal/mol from <span set:html={chemTitle(l.paths[0].levels[0].label)} />:</>} g-xTB electronic energies of each molecule’s lowest structure found, added up per level; {l.level.replace("g-xTB, ", "")}. Tap a level to see its molecules below.</p>
-          </figcaption>
-        </figure>
-      )}
-    </div>
-
-    <section class="band" aria-labelledby="answerTitle">
-      <header class="band-head"><h2 id="answerTitle">What the numbers say</h2></header>
-      <div class="lesson-text">
-        {!ok && <p>Some molecules could not be calculated ({l.failed.join(", ")}), so this lesson has no energies yet.</p>}
-        {paragraphs(l.answer).map((t) => <p set:html={chemTitle(t)} />)}
-        {l.book && <p class="aside"><b>The book’s argument.</b> <span set:html={chemTitle(l.book)} /> <a href={BOOK + l.openstax}>Read {l.section}</a>.</p>}
-      </div>
-      <table class="lesson-table">
-        <thead><tr><th scope="col">Path</th><th scope="col">Level</th><th scope="col">ΔE (kcal/mol)</th></tr></thead>
-        <tbody>{l.paths.flatMap((p, k) => p.levels.map((v, i) => (
-          <tr class={`lp-${k}`}>{i === 0 && <th scope="row" rowspan={p.levels.length}>{p.name}</th>}<td set:html={chemTitle(v.label)} /><td>{v.kcal == null ? "–" : minus(num(v.kcal))}</td></tr>
-        )))}</tbody>
-      </table>
-      <p class="aside">g-xTB is good for trends of several kcal/mol; differences under about 2 kcal/mol are “about equal” at this level. These are electronic energies (no zero-point energy or entropy), and the solvent is a continuum, so a step that hands a proton to a water molecule is only approximate.</p>
-    </section>
-
-    {ok && l.paths.some((p) => p.profile) && (
-      <div class="figures">
-        {l.paths.map((p, k) => p.profile && (
-          <figure class="fig" id={`figure-${k + 2}`}>
-            <div class="fig-body"><Drawing id="lessons" files={{ svg: `${l.id}/${p.profile}.svg`, png: `${l.id}/${p.profile}.png`, rsk: `${l.id}/${p.profile}.rsk` }} alt={`Energy profile of the ${p.name} path`} scale={4} /></div>
-            <figcaption><p><b>Figure {k + 2}.</b> The {p.name} path as ReShiki’s energy profile, with each level’s structures in 3D; open the .rsk in ReShiki to edit it.</p></figcaption>
-          </figure>
+    {strip.length > 1 && (
+      <ul class="lesson-strip" aria-label="The molecules compared">
+        {strip.map((k) => (
+          <li><button type="button" data-pick={k} data-go="molecule">
+            <span class="plate"><img src={dataUrl("lessons", file(k, "structure.svg"))} alt="" loading="lazy" /></span>
+            <span set:html={chemTitle(mol(k).title)} />
+          </button></li>
         ))}
-      </div>
+      </ul>
     )}
+    <p class="scheme-kinds"><Badges kinds={energies ? ["compare", "energy", "orbitals"] : ["compare", "orbitals"]} /></p>
+
+    {ok && energies && l.predict && l.winner && (
+      <section class="predict" id="predict" data-winner={l.winner} aria-labelledby="predictTitle">
+        <h2 id="predictTitle">Predict first</h2>
+        <p set:html={chemTitle(l.predict)} />
+        <div class="predict-choices" role="group" aria-labelledby="predictTitle">
+          {l.paths.map((p) => <button type="button" class="chip" data-choice={p.name} set:html={chemTitle(p.name)} />)}
+        </div>
+        <p class="predict-result" role="status" hidden></p>
+        <p><button type="button" class="predict-skip" data-el="skip">Just show the numbers</button></p>
+      </section>
+    )}
+
+    <div class="reveal">
+      {ok && energies && (
+        <div class="figures">
+          <figure class="fig" id="figure-1">
+            {hasG && (
+              <div class="seg metric" role="group" aria-label="Energy shown">
+                <button type="button" data-metric-pick="g" aria-pressed="true">Free energy ΔG</button>
+                <button type="button" data-metric-pick="kcal" aria-pressed="false">Energy ΔE</button>
+              </div>
+            )}
+            <div class="fig-body">
+              {hasG && <LessonFigure l={l} metric="g" pick={pick} />}
+              <LessonFigure l={l} metric="kcal" pick={pick} hidden={hasG} />
+            </div>
+            <figcaption>
+              {l.paths.length > 1 && !(l.zero === "each" || l.paths.every((p) => p.levels.length === 1)) && (
+                <ul class="lesson-legend">{l.paths.map((p, k) => <li class={`lp-${k}`}><i aria-hidden="true" /><b set:html={chemTitle(p.name)} />{p.note && <> — <span set:html={chemTitle(p.note)} /></>}</li>)}</ul>
+              )}
+              <p><b>Figure 1.</b> {hasG ? "Free energies ΔG at 298 K" : "Electronic energies ΔE"} in kcal/mol, <span set:html={chemTitle(from)} />: calculated minima only (reactants, intermediates, products), so no barriers. g-xTB, {l.level.replace("g-xTB, ", "")}. Tap a level to see its molecule.</p>
+            </figcaption>
+          </figure>
+        </div>
+      )}
+
+      <section class="band" aria-labelledby="answerTitle">
+        <header class="band-head"><h2 id="answerTitle">What the numbers say</h2></header>
+        <div class="lesson-text">
+          {!ok && <p>Some molecules could not be calculated ({l.failed.join(", ")}), so this lesson has no energies yet.</p>}
+          {l.takeaway && <p class="takeaway"><b>What decides it.</b> <span set:html={chemTitle(l.takeaway)} /></p>}
+          {paragraphs(l.answer).map((t) => <p set:html={chemTitle(t)} />)}
+          {l.book && <p class="aside"><b>The book’s argument.</b> <span set:html={chemTitle(l.book)} /> <a href={BOOK + l.openstax}>Read {l.section}</a>.</p>}
+        </div>
+        {ok && energies && (
+          <table class="lesson-table">
+            <thead><tr><th scope="col">Level</th>{hasG && <th scope="col">ΔG</th>}<th scope="col">ΔE</th></tr></thead>
+            {l.paths.map((p, k) => (
+              <tbody class={`lp-${k}`}>
+                {l.paths.length > 1 && <tr class="lt-path"><th scope="rowgroup" colspan={hasG ? 3 : 2} set:html={chemTitle(p.name)} /></tr>}
+                {p.levels.map((v) => (
+                  <tr data-pick={pick(v)} tabindex="0"><td set:html={chemTitle(v.label)} />{hasG && <td>{minus(num(v.g ?? 0))}</td>}<td>{v.kcal == null ? "–" : minus(num(v.kcal))}</td></tr>
+                ))}
+              </tbody>
+            ))}
+            <caption>kcal/mol, <span set:html={chemTitle(from)} />. Tap a row to see its molecule.</caption>
+          </table>
+        )}
+        {l.check && (
+          <details class="check">
+            <summary><b>Check yourself.</b> <span set:html={chemTitle(l.check.question)} /></summary>
+            <p set:html={chemTitle(l.check.answer)} />
+          </details>
+        )}
+        <p class="aside"><b>What these numbers are.</b> {l.limits && <><span set:html={chemTitle(l.limits)} /> </>}Calculated minima only: reactants, intermediates and products, with no transition states, so they give no barriers or rates. {hasG ? "ΔG comes from g-xTB frequencies (harmonic, 298 K; solutes at 1 M" + (water ? ", water at 55.5 M" : "") + "), and is least reliable where the number of molecules changes." : "These are electronic energies, with no zero-point energy or entropy."} {water ? "Water is a continuum (ALPB), with no hydrogen-bonded water molecules, and ions are calculated apart, not as ion pairs." : "Gas phase: no solvent."} g-xTB is good for trends of a few kcal/mol; differences under about 2 kcal/mol are “about equal”.</p>
+      </section>
+    </div>
 
     {l.orbitals && l.orbitals.length > 0 && (
       <section class="band" aria-labelledby="keyTitle">
-        <header class="band-head"><h2 id="keyTitle">Orbitals to look at</h2><p>Tap one to show it in 3D below.</p></header>
+        <header class="band-head"><h2 id="keyTitle">Orbitals to look at</h2><p>Tap one to show it in 3D.</p></header>
         <ul class="key-orbitals">{l.orbitals.map((o) => (
-          <li><button type="button" class="key-orbital" data-pick={l.molecules[o.molecule]} data-orbital={o.orbital}>
-            <b>{o.orbital}</b> of <span set:html={chemTitle(titleOf(l.molecules[o.molecule]))} /><span class="ko-caption" set:html={chemTitle(o.caption)} />
+          <li><button type="button" class="key-orbital" data-pick={l.molecules[o.molecule]} data-orbital={o.orbital} data-go="orbital">
+            <b>{somo(o.molecule, o.orbital)}</b> of <span set:html={chemTitle(mol(l.molecules[o.molecule])?.title ?? o.molecule)} /><span class="ko-caption" set:html={chemTitle(o.caption)} />
           </button></li>
         ))}</ul>
       </section>
@@ -144,7 +162,7 @@ const zip = [
     <section class="band" aria-labelledby="molTitle">
       <header class="band-head">
         <h2 id="molTitle">The molecules, calculated</h2>
-        <p>Each molecule at a g-xTB minimum ({l.level}): RDKit makes starting structures, g-xTB optimizes the lowest and keeps the lowest result. Pick one to see its orbitals.</p>
+        <p>Each molecule at a g-xTB minimum ({l.level}): RDKit makes starting structures, g-xTB optimizes the lowest and keeps the lowest result that keeps its bonds and configuration. Pick one to see its orbitals.</p>
       </header>
       <div class="species-pick" role="group" aria-label="Molecule">
         {mols.map((m, i) => (
@@ -155,7 +173,8 @@ const zip = [
         ))}
       </div>
       {mols.map((m, i) => (
-        <div class="species-detail" data-detail={m.key} data-view={JSON.stringify(m.s.view)} hidden={i > 0}>
+        <div class="species-detail" data-detail={m.key} data-view={JSON.stringify(m.s.view)} data-title={m.title}
+          data-notes={JSON.stringify((l.orbitals ?? []).filter((o) => l.molecules[o.molecule] === m.key).map((o) => [o.orbital, o.caption]))} hidden={i > 0}>
           <div class="calc-grid">
             <figure class="fig">
               <div class="fig-body"><Drawing id="lessons" files={{ svg: file(m.key, "mo.svg"), rsk: file(m.key, "mo.rsk") }} alt={`MO diagram of ${m.title}`} /></div>
@@ -178,8 +197,23 @@ const zip = [
     </section>
 
     <Explorer id="explore" mode="orbitals" title="Orbitals in 3D">
-      The chosen molecule’s orbitals, computed on the fly from ReShiki’s coefficients: tick orbitals in the list, drag to turn, pinch or Ctrl-scroll to zoom.
+      <label class="explore-mol">Molecule <select id="exploreSelect">{mols.map((m) => <option value={m.key} set:html={chemTitle(m.title)} />)}</select></label>
+      Tick orbitals in the list; drag to turn, pinch or Ctrl-scroll to zoom.
     </Explorer>
+
+    {ok && energies && l.paths.some((p) => p.profile) && (
+      <details class="band profiles">
+        <summary><h2>Energy profiles in ReShiki</h2> <span>One per path, with each level’s structures in 3D, to open and edit as .rsk</span></summary>
+        <div class="figures">
+          {l.paths.map((p, k) => p.profile && (
+            <figure class="fig" id={`figure-${k + 2}`}>
+              <div class="fig-body"><Drawing id="lessons" files={{ svg: `${l.id}/${p.profile}.svg`, png: `${l.id}/${p.profile}.png`, rsk: `${l.id}/${p.profile}.rsk` }} alt={`Energy profile of the ${p.name} path`} scale={4} /></div>
+              <figcaption><p><b>Figure {k + 2}.</b> The {p.name} path as ReShiki’s energy profile (ΔE).</p></figcaption>
+            </figure>
+          ))}
+        </div>
+      </details>
+    )}
 
     {schemes.length > 0 && (
       <section class="band" aria-labelledby="schemesTitle">
@@ -195,6 +229,12 @@ const zip = [
       </header>
       <p class="aside">Every .rsk opens in ReShiki for editing: each path’s energy profile with its menu above, each molecule’s files with it. Calculated with ReShiki {l.reshiki_version}.</p>
     </section>
+
+    <nav class="lesson-nav" aria-label="Lessons">
+      {prev ? <a href={`/lessons/${prev.id}/`} rel="prev"><span>Previous lesson · {prev.section}</span><b set:html={chemTitle(prev.title)} /></a> : <span />}
+      <a href={sectionLink} class="up"><span>Back to</span><b>{l.section} {l.section_title}</b></a>
+      {next ? <a href={`/lessons/${next.id}/`} rel="next"><span>Next lesson · {next.section}</span><b set:html={chemTitle(next.title)} /></a> : <span />}
+    </nav>
   </div>
 </StarlightPage>
 

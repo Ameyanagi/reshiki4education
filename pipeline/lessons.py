@@ -5,17 +5,22 @@ relative to the lesson's zero, the first level of the first path, so all paths s
 `zero = "each"`, each path starts from its own first level (a series of separate reactions, such as acidities).
 Every level of a path must hold the same atoms and charge as the level its energy is measured from.
 
-Usage: uv run pipeline/lessons.py [lesson-id ...] [--force]
+Usage: uv run pipeline/lessons.py [lesson-id ...] [--force] [--check]
 
 Each molecule is calculated as on the scheme pages (pipeline/species.py: RDKit starts, g-xTB minimum, orbitals), at
-the lesson's level: g-xTB in water (ALPB) unless the lesson says `solvent = "gas"`. ReShiki draws each molecule and
-its MO diagram, and one placed energy profile per path. Output, in site/public/data/lessons/:
+the lesson's level: g-xTB in water (ALPB) unless the lesson says `solvent = "gas"`, from `conformers` force-field
+starts (default 3), with g-xTB frequencies for the free energy. Each level gets ΔE (electronic) and ΔG (298.15 K;
+each solute at 1 M, water at 55.5 M in a water lesson; 1 atm in the gas phase). ReShiki draws each molecule and
+its MO diagram, and one placed energy profile per path. --check only validates the specs. Output, in
+site/public/data/lessons/:
 - species/<key>/: as species/<key>/ for the schemes; the key adds the level to the SMILES hash.
 - <id>/lesson.json: the spec with each level's energy and molecule keys; <id>/profile-<n>.rsk/.svg/.png.
 - index.json: every lesson's id, title, chapter and section, for the chapter lists.
 """
 
 import json
+import math
+import re
 import shutil
 import sys
 import tomllib
@@ -42,32 +47,81 @@ def key(smiles: str, solvent: str | None, uhf: int | None = None) -> str:
     return f"{species.key(smiles)}-{solvent or 'gas'}" + ("" if uhf is None else f"-u{uhf}")
 
 
+# Standard states for ΔG: g-xTB's free energies are for an ideal gas at 1 atm. A solute at 1 M is RT ln(24.46)
+# higher; water as the solvent (55.5 M) RT ln(1361) higher.
+RT = 0.0019872 * 298.15  # kcal/mol
+TO_1M = RT * math.log(24.46)
+TO_WATER = RT * math.log(24.46 * 55.5)
+DRAWN = ("structure.rsk", "structure.svg", "input.rsk", "mo.rsk", "mo.svg")
+ORBITAL = re.compile(r"^(HOMO|LUMO)([+−-]\d+)?$")
+
+
 def molecule(entry: str | dict) -> tuple[str, int | None]:
-    """A [molecules] entry: a SMILES, or {smiles, unpaired} to set the unpaired electrons (0: a singlet carbene)."""
+    """A [molecules] entry: a SMILES, or {smiles, unpaired, label}: `unpaired` sets the unpaired electrons
+    (0: a singlet carbene), `label` the short name students see (the systematic name otherwise)."""
     return (entry, None) if isinstance(entry, str) else (entry["smiles"], entry.get("unpaired"))
 
 
-def calculated(todo: dict[str, tuple[str, str | None, int | None]], force: bool) -> dict[str, dict]:
-    """Each molecule's numbers (species.calculate), from SPECIES/<key>/molecule.json when already done."""
+def calculated(todo: dict[str, tuple[str, str | None, int | None, int]], force: bool) -> dict[str, dict]:
+    """Each molecule's numbers (species.calculate), from SPECIES/<key>/molecule.json when already done from as
+    many starts; a saved molecule without frequencies gets them."""
     done: dict[str, dict] = {}
 
-    def one(item: tuple[str, tuple[str, str | None, int | None]]) -> tuple[str, dict]:
-        k, (smiles, solvent, uhf) = item
+    def one(item: tuple[str, tuple[str, str | None, int | None, int]]) -> tuple[str, dict]:
+        k, (smiles, solvent, uhf, tried) = item
         saved = SPECIES / k / "molecule.json"
-        if saved.exists() and not force:
-            return k, json.loads(saved.read_text())
+        s = json.loads(saved.read_text()) if saved.exists() and not force else None
         try:
-            s = species.calculate(k, smiles, solvent, SPECIES, WORK / "species", uhf)
+            if s is None or s.get("tried", species.TRIED) < tried:
+                s = species.calculate(k, smiles, solvent, SPECIES, WORK / "species", uhf, tried, frequencies=True)
+                s["name"] = species.name(s["smiles"])
+            elif "gibbs_correction_hartree" not in s:
+                mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
+                options = species.options_of(s["charge"], s.get("unpaired", 0), solvent)
+                s |= species.thermo(SPECIES / k / "structure.xyz", options, mol.GetNumAtoms() == 1)
+            else:
+                return k, s
         except RuntimeError as err:
             print(f"  ! {smiles}: {str(err)[-300:]}", flush=True)
             return k, {"input_smiles": smiles, "error": str(err).splitlines()[0][:200]}
-        s["name"] = species.name(s["smiles"])
-        (SPECIES / k / "molecule.json").write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n")
+        saved.write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n")
         return k, s
 
     with ThreadPoolExecutor(4) as pool:
         done.update(pool.map(one, todo.items()))
     return done
+
+
+def problems(spec: dict) -> list[str]:
+    """What is wrong with a spec before anything is calculated: a SMILES RDKit cannot read or with several parts,
+    an undefined or unused molecule, an orbital name the page cannot show, a configuration (E/Z, or one of two or
+    more stereocentres) left open, an unbalanced level."""
+    out = []
+    mols = spec["molecules"]
+    for n, e in mols.items():
+        smiles = molecule(e)[0]
+        mol = Chem.MolFromSmiles(smiles)
+        if mol is None or "." in smiles:
+            out.append(f"{n}: {smiles} is not one molecule RDKit can read")
+            continue
+        # A ring fixes its own double bonds and a three-membered ring its two centres' relative configuration.
+        found = [
+            f for f in Chem.FindPotentialStereo(mol)
+            if not (f.type == Chem.StereoType.Bond_Double and mol.GetBondWithIdx(f.centeredOn).IsInRing())
+            and not (f.type == Chem.StereoType.Atom_Tetrahedral and mol.GetRingInfo().IsAtomInRingOfSize(f.centeredOn, 3))
+        ]  # fmt: skip
+        open_ = [f for f in found if f.specified != Chem.StereoSpecified.Specified]
+        if any(f.type == Chem.StereoType.Bond_Double for f in open_) or (open_ and len(found) > 1):
+            out.append(f"{n}: {smiles} leaves a configuration open (give E/Z, or every stereocentre)")
+    used = {m for p in spec["paths"] for lv in p["levels"] for m in lv["molecules"]}
+    out += [f"{m}: used in a level but not in [molecules]" for m in sorted(used - set(mols))]
+    out += [f"{m}: in [molecules] but in no level" for m in sorted(set(mols) - used)]
+    for o in spec.get("orbitals", []):
+        if o["molecule"] not in mols or not ORBITAL.match(o["orbital"]):
+            out.append(f"orbital {o['molecule']} {o['orbital']}: no such molecule, or not HOMO/LUMO(±n)")
+    if spec.get("winner") and spec["winner"] not in [p["name"] for p in spec["paths"]]:
+        out.append(f"winner {spec['winner']}: not a path name")
+    return out if out else unbalanced(spec)
 
 
 def unbalanced(spec: dict) -> list[str]:
@@ -133,27 +187,46 @@ def main() -> None:
     force = "--force" in sys.argv
     only = [a for a in sys.argv[1:] if not a.startswith("--")]
     specs = {f.parent.name: tomllib.loads(f.read_text()) for f in sorted(ROOT.glob("lessons/*/lesson.toml"))}
+    if unknown := set(only) - set(specs):
+        sys.exit(f"No lessons/<id>/lesson.toml for: {', '.join(sorted(unknown))}")
     chosen = {i: s for i, s in specs.items() if not only or i in only}
 
-    problems = [f"{lid}: {m}" for lid, spec in chosen.items() for m in unbalanced(spec)]
-    if problems:
-        sys.exit(
-            "Levels that do not hold the same atoms and charge cannot share an energy scale:\n" + "\n".join(problems)
-        )
+    found = [f"{lid}: {m}" for lid, spec in chosen.items() for m in problems(spec)]
+    if found:
+        sys.exit("Fix these first (every level must hold the same atoms and charge as its zero):\n" + "\n".join(found))
+    if "--check" in sys.argv:
+        print(f"{len(chosen)} lessons checked")
+        return
 
-    todo: dict[str, tuple[str, str | None, int | None]] = {}
+    todo: dict[str, tuple[str, str | None, int | None, int]] = {}
     for spec in chosen.values():
         for entry in spec["molecules"].values():
             smiles, uhf = molecule(entry)
-            todo[key(smiles, level_of(spec), uhf)] = (smiles, level_of(spec), uhf)
+            k = key(smiles, level_of(spec), uhf)
+            tried = max(spec.get("conformers", species.TRIED), todo.get(k, ("", None, None, 0))[3])
+            todo[k] = (smiles, level_of(spec), uhf, tried)
     print(f"{len(chosen)} lessons, {len(todo)} molecules", flush=True)
     mols = calculated(todo, force)
+    for k, (smiles, *_rest) in todo.items():
+        xyz = SPECIES / k / "structure.xyz"
+        if "error" not in mols[k] and xyz.exists():
+            atoms = [line.split()[:4] for line in xyz.read_text().strip().splitlines()[2:]]
+            if not species.stereo_kept(Chem.AddHs(Chem.MolFromSmiles(smiles)), atoms):
+                print(
+                    f"  ! {smiles}: the saved structure lost a configuration of the SMILES; rerun with --force",
+                    flush=True,
+                )
+        if mols[k].get("imaginary"):
+            print(
+                f"  ! {smiles}: {mols[k]['imaginary']} imaginary frequencies (lowest {mols[k]['lowest_cm1']} cm-1)",
+                flush=True,
+            )
 
     version = json.loads(build.run(build.cli("info")))["versions"]["app"]
     mcp = build.Mcp(OUT)
     try:
         for k, s in mols.items():
-            if "error" in s or ((SPECIES / k / "mo.rsk").exists() and not force):
+            if "error" in s or (all((SPECIES / k / f).exists() for f in DRAWN) and not force):
                 continue
             try:
                 species.drawings_of(mcp, k, s["smiles"], SPECIES)
@@ -162,20 +235,30 @@ def main() -> None:
                 print(f"  ! drawing {s['smiles']}: {str(err)[-200:]}", flush=True)
 
         for lid, spec in chosen.items():
-            out = OUT / lid
+            out = OUT / f"{lid}.tmp"  # replaces OUT/<id> only once complete
             shutil.rmtree(out, ignore_errors=True)
             out.mkdir(parents=True)
             solvent = level_of(spec)
             names = {n: key(*molecule(e)[:1], solvent, molecule(e)[1]) for n, e in spec["molecules"].items()}
             failed = [n for n, k in names.items() if "error" in mols[k]]
-            hartree = {n: mols[k].get("energy_hartree", 0.0) for n, k in names.items()}
+            # Each molecule's energy in kcal/mol: electronic, and free in the lesson's standard states.
+            e_kcal = {n: mols[k].get("energy_hartree", 0.0) * build.HARTREE_KCAL for n, k in names.items()}
+            g_kcal = {
+                n: e_kcal[n] + mols[k].get("gibbs_correction_hartree", 0.0) * build.HARTREE_KCAL
+                + (0.0 if not solvent else TO_WATER if solvent == "water" and mols[k].get("smiles") == "O" else TO_1M)
+                for n, k in names.items()
+            }  # fmt: skip
+
+            def rel(energy: dict[str, float], level: list[str], first: list[str]) -> float:
+                return round(sum(energy[m] for m in level) - sum(energy[m] for m in first), 1) + 0.0  # + 0.0: no -0.0
+
             paths: list[dict] = []
             for n, path in enumerate(spec["paths"], 1):
                 first = (path if spec.get("zero") == "each" else spec["paths"][0])["levels"][0]["molecules"]
-                zero = sum(hartree[m] for m in first)
                 levels: list[dict] = [
                     {**lv, "keys": [names[m] for m in lv["molecules"]],
-                     "kcal": None if failed else round((sum(hartree[m] for m in lv["molecules"]) - zero) * build.HARTREE_KCAL, 1)}
+                     "kcal": None if failed else rel(e_kcal, lv["molecules"], first),
+                     "g": None if failed else rel(g_kcal, lv["molecules"], first)}
                     for lv in path["levels"]
                 ]  # fmt: skip
                 stem = f"profile-{n}"
@@ -189,17 +272,21 @@ def main() -> None:
             lesson = {
                 **{k: v for k, v in spec.items() if k not in ("molecules", "paths")},
                 "id": lid,
-                "level": f"g-xTB, {'water (ALPB)' if solvent else 'gas phase'}",
+                "level": f"g-xTB, {f'{solvent} (ALPB)' if solvent else 'gas phase'}",
                 "molecules": {n: names[n] for n in spec["molecules"]},
+                "labels": {n: e["label"] for n, e in spec["molecules"].items() if isinstance(e, dict) and "label" in e},
                 "failed": failed,
                 "paths": paths,
                 "reshiki_version": version,
             }
             (out / "lesson.json").write_text(json.dumps(lesson, ensure_ascii=False, indent=1) + "\n")
+            shutil.rmtree(OUT / lid, ignore_errors=True)
+            out.rename(OUT / lid)
             print(
-                f"== {lid}: "
+                f"== {lid} (ΔE / ΔG): "
                 + "; ".join(
-                    f"{p['name']}: " + ", ".join(f"{lv['label']} {lv['kcal']}" for lv in p["levels"]) for p in paths
+                    f"{p['name']}: " + ", ".join(f"{lv['label']} {lv['kcal']} / {lv['g']}" for lv in p["levels"])
+                    for p in paths
                 ),
                 flush=True,
             )

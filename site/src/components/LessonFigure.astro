@@ -1,0 +1,105 @@
+---
+// Figure 1 of a lesson (pages/lessons/[id].astro) for one energy: ΔG ("g") or ΔE ("kcal"). Each level is a
+// button (data-pick) that shows its molecule below.
+// - A series (each path its own reaction, or one level per path): one row per path, a bar from zero to its last
+//   level, earlier levels marked on the bar; names in HTML so they wrap on a phone.
+// - Otherwise a level diagram: a column per stage, the last level of every path in the last column; levels with
+//   the same molecules are drawn once, others side by side; dashed joins follow each path.
+import type { Lesson, LessonLevel } from "../lib/data";
+import { chemTitle, minus, niceTicks, num } from "../scripts/chem.js";
+interface Props { l: Lesson; metric: "g" | "kcal"; pick: (v: LessonLevel) => string; hidden?: boolean }
+const { l, metric, pick, hidden } = Astro.props;
+const value = (v: LessonLevel) => v[metric] ?? 0;
+const series = l.zero === "each" || l.paths.every((p) => p.levels.length === 1);
+const all = l.paths.flatMap((p) => p.levels.map(value));
+let ticks = niceTicks(Math.min(0, ...all), Math.max(0, ...all), series ? 4 : 5);
+if (ticks.length < 2) ticks = [-1, 0, 1]; // every level at zero
+const [lo, hi] = [Math.min(...ticks), Math.max(...ticks)];
+const unit = metric === "g" ? "ΔG" : "ΔE";
+const aria = (v: LessonLevel) => `${v.label}: ${unit} ${num(value(v))} kcal/mol. Show its molecules`;
+
+// Series rows: the bar and markers as percentages of the track.
+const pct = (v: number) => ((v - lo) / (hi - lo)) * 100;
+const rows = l.paths.map((p) => {
+  const shown = p.levels.length === 1 ? p.levels : p.levels.slice(1);
+  const last = shown[shown.length - 1];
+  return { p, last, steps: shown.slice(0, -1), from: Math.min(pct(0), pct(value(last))), width: Math.abs(pct(value(last)) - pct(0)) };
+});
+
+// Level diagram.
+const columns = series ? 0 : Math.max(...l.paths.map((p) => p.levels.length));
+const W = 76 + 124 * columns, H = 316, L = 62, R = 14, T = 30, B = 48;
+const y = (v: number) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+const slot = (W - L - R) / Math.max(columns, 1);
+const colOf = (n: number, i: number) => (i === n - 1 ? columns - 1 : i);
+type Bar = { col: number; id: string; paths: number[]; v: LessonLevel; x: number; w: number; y: number };
+const bars: Bar[] = [];
+if (!series) {
+  for (let col = 0; col < columns; col++) {
+    const groups: Bar[] = [];
+    l.paths.forEach((p, k) => p.levels.forEach((v, i) => {
+      if (colOf(p.levels.length, i) !== col) return;
+      const id = v.keys.join();
+      const g = groups.find((b) => b.id === id);
+      if (g) g.paths.push(k);
+      else groups.push({ col, id, paths: [k], v, x: 0, w: 0, y: y(value(v)) });
+    }));
+    const span = slot * 0.74, w = span / groups.length;
+    groups.forEach((g, j) => { g.x = L + slot * col + (slot - span) / 2 + w * j + 2; g.w = w - 4; });
+    bars.push(...groups);
+  }
+}
+const barOf = (k: number, i: number) => bars.find((b) => b.col === colOf(l.paths[k].levels.length, i) && b.id === l.paths[k].levels[i].keys.join())!;
+const joins = [...new Map(l.paths.flatMap((p, k) => p.levels.slice(1).map((_, i) => {
+  const a = barOf(k, i), b = barOf(k, i + 1);
+  return [`${a.col}${a.id}>${b.col}${b.id}`, { k, d: `M${(a.x + a.w).toFixed(1)},${a.y.toFixed(1)}L${b.x.toFixed(1)},${b.y.toFixed(1)}` }] as const;
+}))).values()];
+// Value labels above their bar (below when the bar is crowded from above), pushed apart where they would touch.
+const labels = bars.map((b) => ({ b, y: b.y - 9 })).sort((p, q) => p.y - q.y);
+labels.forEach((t, i) => {
+  for (const u of labels.slice(0, i)) if (Math.abs(u.b.x + u.b.w / 2 - (t.b.x + t.b.w / 2)) < 44 && t.y - u.y < 18) t.y = u.y + 18;
+  if (t.y > t.b.y - 4) t.y = t.b.y + 21; // pushed onto its own bar: under it instead
+});
+const stages = l.stages?.length === columns ? l.stages
+  : columns === 2 ? ["start", "end"] : Array.from({ length: columns }, (_, i) => (i === 0 ? "start" : i === columns - 1 ? "end" : `step ${i}`));
+---
+
+<div data-metric={metric} hidden={hidden}>
+{series ? (
+  <div class="lesson-bars">
+    <div class="lb-axis" aria-hidden="true"><span class="lb-unit">{unit}, kcal/mol</span><span class="lb-scale">{ticks.map((t) => <i style={`left:${pct(t)}%`}>{minus(num(t, 0))}</i>)}</span></div>
+    <ul>
+      {rows.map(({ p, last, steps, from, width }) => (
+        <li>
+          <span class="lb-name" set:html={chemTitle(p.name)} />
+          <span class="lb-track">
+            <i class="lb-zero" style={`left:${pct(0)}%`} />
+            {steps.map((v) => (
+              <button type="button" class="lb-step" style={`left:${pct(value(v))}%`} data-pick={pick(v)} aria-label={aria(v)}><span>{minus(num(value(v)))}</span></button>
+            ))}
+            <button type="button" class:list={["lb-bar", { neg: value(last) < 0 }]} style={`left:${from}%;width:${Math.max(width, 0.6)}%`} data-pick={pick(last)} aria-label={aria(last)}>
+              <span>{minus(num(value(last)))}</span>
+            </button>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+) : (
+  <svg class="lesson-levels" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${unit} of ${l.paths.map((p) => p.name).join(" and ")} on one scale`}>
+    <line class="axis" x1={L} x2={L} y1={T} y2={H - B} />
+    {ticks.map((t) => <><line class="axis" x1={L - 5} x2={L} y1={y(t)} y2={y(t)} /><text class="tick" x={L - 9} y={y(t) + 4.5}>{minus(num(t, 0))}</text></>)}
+    <line class="zero" x1={L} x2={W - R} y1={y(0)} y2={y(0)} />
+    <text class="axis-title" transform={`translate(16 ${(T + H - B) / 2}) rotate(-90)`}>{unit} (kcal/mol)</text>
+    {joins.map(({ k, d }) => <path class={`join lp-${k}`} d={d} />)}
+    {stages.map((s, c) => <text class="name" x={L + slot * c + slot / 2} y={H - 12}>{s}</text>)}
+    {labels.map(({ b, y: ty }) => (
+      <g class={`level lp-${b.paths.length === l.paths.length ? 0 : b.paths[0]}`} data-pick={pick(b.v)} tabindex="0" role="button" aria-label={aria(b.v)}>
+        <rect class="hit" x={b.x - 2} y={Math.min(ty - 16, b.y - 6)} width={b.w + 4} height={Math.abs(b.y - ty) + 24} />
+        <line x1={b.x} x2={b.x + b.w} y1={b.y} y2={b.y} />
+        <text x={b.x + b.w / 2} y={ty}>{minus(num(value(b.v)))}</text>
+      </g>
+    ))}
+  </svg>
+)}
+</div>

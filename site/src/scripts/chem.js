@@ -2,8 +2,11 @@
 // Nothing here touches the document.
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-// Escaped title with the N of SN1/SN2 set as a subscript, as the book prints it.
-export const chemTitle = (s) => esc(s).replace(/\bSN([12])\b/g, "S<sub>N</sub>$1");
+// Escaped title with the N of SN1/SN2 set as a subscript, as the book prints it, and the hyphen after a locant or
+// descriptor (2-, 1,4-, (E)-, cis-) non-breaking, so a name never wraps after it.
+export const chemTitle = (s) => esc(s)
+  .replace(/\bSN([12])\b/g, "S<sub>N</sub>$1")
+  .replace(/(\b\d+(?:,\d+)*|\([EZRS]\)|\b(?:cis|trans|tert|sec|ortho|meta|para|[omp]))-(?=\p{L})/gu, "$1\u2011");
 
 // Number with a true minus sign; `plus` adds an explicit + to positive values.
 export const num = (v, digits = 1, plus = false) => {

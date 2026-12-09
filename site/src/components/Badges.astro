@@ -1,6 +1,6 @@
 ---
 // Small icons for what a page or scheme contains (lib/kinds.ts). `filter`: every kind as a toggle button with its
-// full name, filtering the page's [data-kinds] items (scripts/kind-filter.js).
+// full name (its short one on a phone), filtering the page's [data-kinds] items (scripts/kind-filter.js).
 import { KINDS, type Kind } from "../lib/kinds";
 interface Props { kinds?: Kind[]; filter?: boolean }
 const { kinds = Object.keys(KINDS) as Kind[], filter } = Astro.props;
@@ -21,7 +21,7 @@ const ICONS: Record<Kind, string> = {
       {kinds.map((k) => (
         <button type="button" class:list={["badge", `badge-${k}`]} data-kind={k} aria-pressed="false">
           <svg viewBox="0 0 16 16" aria-hidden="true" set:html={ICONS[k]} />
-          <span>{KINDS[k].long}</span>
+          <span class="long">{KINDS[k].long}</span><span class="short">{KINDS[k].label}</span>
         </button>
       ))}
     </div>

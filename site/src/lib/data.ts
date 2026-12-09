@@ -198,7 +198,7 @@ export function fileLinks(id: string, links: [file: string, label: string][], rs
 
 // The book's arguments from energy, calculated (pipeline/lessons.py): public/data/lessons/<id>/lesson.json, and
 // each molecule at public/data/lessons/species/<key>/ with its numbers in molecule.json.
-export interface LessonLevel { label: string; molecules: string[]; keys: string[]; kcal: number | null }
+export interface LessonLevel { label: string; molecules: string[]; keys: string[]; kcal: number | null; g?: number | null }
 export interface LessonPath { name: string; note?: string; levels: LessonLevel[]; profile: string | null }
 export interface Lesson {
   id: string;
@@ -211,10 +211,18 @@ export interface Lesson {
   question: string;
   book?: string;
   answer?: string;
+  takeaway?: string; // one line: what decides it
+  predict?: string; // a prompt answered by tapping a path before the numbers show
+  winner?: string; // the path the book says wins
+  check?: { question: string; answer: string }; // a transfer question, shown collapsed
+  limits?: string; // what this comparison leaves out, beyond the method's general limits
+  stages?: string[]; // column names of a multi-step figure
+  energies?: boolean; // false: a geometry and orbital comparison, with no energy figure or table
   schemes?: string[];
   zero?: "each"; // each path measured from its own first level, not all from the first path's
   level: string;
   molecules: Record<string, string>; // name in the spec → molecule key
+  labels?: Record<string, string>; // name in the spec → the short name students see
   failed: string[];
   paths: LessonPath[];
   orbitals?: { molecule: string; orbital: string; caption: string }[];
@@ -225,5 +233,5 @@ const lessonIndex: { id: string }[] = existsSync(join(lessonsDir, "index.json"))
 export const lessons: Lesson[] = lessonIndex
   .map((l) => JSON.parse(readFileSync(join(lessonsDir, l.id, "lesson.json"), "utf8")) as Lesson)
   .sort((a, b) => a.chapter - b.chapter || a.order - b.order);
-export const lessonMolecule = (key: string): Molecule & { unpaired?: number } =>
+export const lessonMolecule = (key: string): Molecule & { unpaired?: number; gibbs_correction_hartree?: number; imaginary?: number; lowest_cm1?: number | null } =>
   JSON.parse(readFileSync(join(lessonsDir, "species", key, "molecule.json"), "utf8"));

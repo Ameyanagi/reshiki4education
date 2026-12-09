@@ -183,11 +183,14 @@ diagram, text kept as text), and `structure.rsk`/`input.rsk` (below).
 
 Lessons, calculated by `pipeline/lessons.py` from `lessons/<id>/lesson.toml`. `index.json` lists each lesson's `id`,
 `title`, `chapter`, `section`, `section_title`, `openstax` and `order`. Per lesson, `<id>/lesson.json` is the spec
-(`question`, `book`, `answer`, `schemes`, `zero`, `orbitals`) with `level`, `molecules` (name → key), `failed`
-(molecules that could not be calculated) and `paths`: each with `name`, `note`, `levels` (`label`, `molecules`,
-`keys`, `kcal` from the lesson's zero, or from the path's first level with `zero = "each"`) and `profile`, the stem of
+(`question`, `book`, `answer`, `takeaway`, `predict`, `winner`, `check`, `limits`, `stages`, `energies`, `schemes`,
+`zero`, `orbitals`) with `level`, `molecules` (name → key), `labels` (name → short name), `failed` (molecules that
+could not be calculated) and `paths`: each with `name`, `note`, `levels` (`label`, `molecules`, `keys`, `kcal` (ΔE)
+and `g` (ΔG at 298.15 K: solutes at 1 M, water at 55.5 M in a water lesson, 1 atm in the gas phase), from the
+lesson's zero, or from the path's first level with `zero = "each"`) and `profile`, the stem of
 ReShiki's placed energy profile of that path (`<stem>.rsk/.svg/.png`). `species/<key>/` holds each molecule as
-`species/<key>/` does for the schemes, plus `molecule.json` (its numbers); the key is the SMILES hash, the level
+`species/<key>/` does for the schemes, plus `molecule.json` (its numbers, with `gibbs_correction_hartree`,
+`imaginary` and `lowest_cm1` from g-xTB frequencies, and `tried`, the starts optimized); the key is the SMILES hash, the level
 (`water` or `gas`) and, when the spec sets the unpaired electrons, `-u<n>`.
 
 ## ReShiki files beside every XYZ
