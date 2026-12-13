@@ -37,7 +37,8 @@ const facts: [string, string][] = [
   ...(m.show_charges ?? []).map((a): [string, string] => [`Partial charge on ${atomName(a - 1)}`, num(m.charges[a - 1], 2, true)]),
   ["Vibrational frequencies", `all real, lowest ${num(m.lowest_frequency_cm1, 0)} cm⁻¹: a minimum`],
   ["Method", m.level],
-  ["Calculated with", `ReShiki ${m.reshiki_version} (${m.engine})`],
+  ["Geometry", `ReShiki ${m.reshiki_version} (${m.engine})`],
+  ["Orbital calculation", `ReShiki ${orb.reshiki_version}`],
 ];
 
 const files = m.files ?? [];
@@ -76,15 +77,15 @@ const zipFiles = [...new Set([...files, "manifest.json"])];
             </div>
           ))}
         </div>
-        <figcaption><p><b>Figure 1.</b> Key orbitals of {m.title.split(":")[0].replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}, drawn by ReShiki ({m.level}; surface at |ψ| = 0.04, half see-through so the atoms show). Blue and orange are the two signs (phases) of the orbital.</p></figcaption>
+        <figcaption><p><b>Figure 1.</b> Key orbitals of {m.title.split(":")[0].replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}, drawn by ReShiki ({m.level}). The translucent surfaces show |ψ| = 0.04. Blue and orange mark opposite signs of the orbital.</p></figcaption>
       </figure>
       <figure class="fig fig-half" id="figure-2">
         <div class="fig-body">
           <div class="drawing plate irc" data-chart="orbital-energies" role="img" aria-label={`Orbital energies of ${m.title}`} set:html={levelsSvg(m, orb)} />
         </div>
-        <figcaption><p><b>Figure 2.</b> Orbital energies ({m.level}): {m.unpaired
-            ? "the orbitals of the α-spin electrons (in a radical, the α and β electrons each get their own set; the β set has one electron fewer): every filled orbital, each holding one electron, and the empty ones up to the highest pictured."
-            : "every filled orbital, each holding an electron pair, and the empty ones up to the highest pictured."} The letters are those of Figure 1.{pi ? " π orbitals are black, σ orbitals grey." : ""} Levels of nearly the same energy sit side by side, each at its own energy.</p>
+        <figcaption><p><b>Figure 2.</b> The diagram shows the occupied levels and the lowest empty levels ({m.level}). {m.unpaired
+            ? "Only α-spin orbitals are shown, with one electron per occupied level. The β-spin set has one fewer electron."
+            : "Each occupied orbital holds a pair of electrons."} The letters match Figure 1.{pi ? " Black lines mark π orbitals and grey lines mark the other orbitals." : ""} Levels close in energy sit side by side.</p>
           <p class="fig-tools"><a href="#explore">Turn them in 3D</a></p></figcaption>
       </figure>
       <section class="look fig-half">
@@ -94,7 +95,7 @@ const zipFiles = [...new Set([...files, "manifest.json"])];
     </div>
 
     <Explorer id="explore" mode="orbitals" title="Orbitals in 3D">
-      Every orbital of the molecule, computed on the fly from ReShiki's coefficients: pick one from the list, drag the model to turn it, pinch or Ctrl-scroll to zoom.
+      {m.unpaired && "This view shows the α-spin orbitals."} Pick one from the list, drag the model to turn it, and pinch or Ctrl-scroll to zoom.
     </Explorer>
 
     <section class="band calc">
@@ -104,7 +105,7 @@ const zipFiles = [...new Set([...files, "manifest.json"])];
         <div>
           <h3>Run it yourself</h3>
           <pre tabindex="0">{(m.commands ?? []).map(wrapCommand).join("\n")}</pre>
-          <p class="aside">The book's values are experimental; g-xTB is a fast semiempirical method, in the gas phase.</p>
+          <p class="aside">The book gives reference values, including idealized bond angles. The g-xTB calculation models an isolated molecule in the gas phase.</p>
         </div>
       </div>
     </section>

@@ -15,6 +15,7 @@ const all = l.paths.flatMap((p) => p.levels.map(value));
 let ticks = niceTicks(Math.min(0, ...all), Math.max(0, ...all), series ? 4 : 5);
 if (ticks.length < 2) ticks = [-1, 0, 1]; // every level at zero
 const [lo, hi] = [Math.min(...ticks), Math.max(...ticks)];
+const tickDigits = ticks[1] - ticks[0] < 1 ? 1 : 0;
 const unit = metric === "g" ? "ΔG" : "ΔE";
 const aria = (v: LessonLevel) => `${v.label}: ${unit} ${num(value(v))} kcal/mol. Show its molecules`;
 
@@ -71,7 +72,7 @@ const stages = l.stages?.length === columns ? l.stages
 <div data-metric={metric} hidden={hidden}>
 {series ? (
   <div class="lesson-bars">
-    <div class="lb-axis" aria-hidden="true"><span class="lb-unit">{unit}, kcal/mol</span><span class="lb-scale">{ticks.map((t) => <i style={`left:${pct(t)}%`}>{minus(num(t, 0))}</i>)}</span></div>
+    <div class="lb-axis" aria-hidden="true"><span class="lb-unit">{unit}, kcal/mol</span><span class="lb-scale">{ticks.map((t) => <i style={`left:${pct(t)}%`}>{minus(num(t, tickDigits))}</i>)}</span></div>
     <ul>
       {rows.map(({ p, last, steps, from, width }) => (
         <li>
@@ -92,7 +93,7 @@ const stages = l.stages?.length === columns ? l.stages
 ) : (
   <svg class="lesson-levels" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${unit} of ${l.paths.map((p) => p.name).join(" and ")} on one scale`}>
     <line class="axis" x1={L} x2={L} y1={T} y2={H - B} />
-    {ticks.map((t) => <><line class="axis" x1={L - 5} x2={L} y1={y(t)} y2={y(t)} /><text class="tick" x={L - 9} y={y(t) + 4.5}>{minus(num(t, 0))}</text></>)}
+    {ticks.map((t) => <><line class="axis" x1={L - 5} x2={L} y1={y(t)} y2={y(t)} /><text class="tick" x={L - 9} y={y(t) + 4.5}>{minus(num(t, tickDigits))}</text></>)}
     <line class="zero" x1={L} x2={W - R} y1={y(0)} y2={y(0)} />
     <text class="axis-title" transform={`translate(16 ${(T + H - B) / 2}) rotate(-90)`}>{unit} (kcal/mol)</text>
     {joins.map(({ k, d }) => <path class={`join lp-${k}`} d={d} />)}

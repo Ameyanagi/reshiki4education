@@ -3,7 +3,7 @@ and ReShiki drawings of its structure and orbital energies. Run after pipeline/e
 
 Usage: uv run pipeline/species.py [--force]
 
-ReShiki's CLI has no SMILES-to-3D step, so RDKit embeds a few conformers (ETKDG, MMFF); g-xTB optimizes the
+RDKit embeds a few conformers (ETKDG, MMFF); g-xTB optimizes the
 lowest three and keeps the lowest. Ions and zwitterions are calculated in water (ALPB), other molecules in the gas phase. A
 structure whose bonds change on optimization is dropped. A salt is calculated without its counter-ion.
 
@@ -102,6 +102,10 @@ def thermo(xyz: Path, options: list[str], single: bool) -> dict:
     rigid rotor and harmonic oscillator), the imaginary modes, and the lowest frequency."""
     task = "opt+freq" if single else "frequencies"  # an atom has no frequencies; opt+freq gives its translation
     value = json.loads(build.run(build.cli("calculate", "--task", task, *options, str(xyz))))["value"]
+    return corrections(value)
+
+
+def corrections(value: dict) -> dict:
     f = value["frequencies"]
     return {
         "gibbs_correction_hartree": f["gibbs_hartree"] - value["energy_hartree"],
@@ -134,7 +138,7 @@ def calculate(
     A radical is calculated with its unpaired electrons (`uhf` overrides the count, e.g. 0 for a singlet carbene);
     a single atom gets a single-point energy. `tried`: how many force-field conformers g-xTB optimizes. A start
     whose bonds or set configurations (R/S, E/Z) change on optimization is dropped. `frequencies`: add thermo(); a
-    result with an imaginary mode below −50 cm⁻¹ (a saddle point) is redone once from starts nudged by 0.3 Å.
+    geometry with imaginary modes is reoptimized from displaced starts and checked again.
     `start`: an XYZ to start from instead of RDKit's (a chosen chair, an amide's cis form, a hydrogen-bonded pair:
     the SMILES may then have several parts); its own bonds are the ones that must survive."""
     work = work_root / k
@@ -190,23 +194,53 @@ def calculate(
     if best is None:
         raise RuntimeError("no start kept its bonds and configuration on optimization")
     value, first = best
+    xyz = work / "optimized.xyz"
+    atoms = molecules.parse(value["optimization"]["xyz"])
+    molecules.write_xyz(xyz, atoms, value["energy_hartree"], "g-xTB optimized structure")
+    freq = thermo(xyz, options, single) if frequencies else {}
+    task = "energy" if single else "optimize"
+    if freq.get("imaginary"):
+        # Weak torsions can leave a nominally converged geometry on a saddle point.
+        initial = xyz.read_text()
+        first = work / "displaced.xyz"
+        task = "opt+freq --convergence tight"
+        for seed in range(8):
+            first.write_text(nudged(initial, seed, 0.12 if seed < 4 else 0.3))
+            value = json.loads(build.run(build.cli(
+                "calculate", "--task", "opt+freq", "--convergence", "tight", *options, str(first)
+            )))["value"]
+            opt = value["optimization"]
+            if not opt["converged"] or value["frequencies"]["imaginary"]:
+                continue
+            rows = [line.split() for line in opt["xyz"].splitlines()[2:]]
+            if bonds(rows) != bonded or not (start or stereo_kept(mol, rows)):
+                continue
+            atoms = molecules.parse(opt["xyz"])
+            freq = corrections(value)
+            molecules.write_xyz(xyz, atoms, value["energy_hartree"], "g-xTB minimum")
+            break
+        else:
+            raise RuntimeError(f"{smiles}: no verified minimum after eight displacements")
     out = out_root / k
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     shutil.copy(first, out / "input.xyz")
-    atoms = molecules.parse(value["optimization"]["xyz"])
-    molecules.write_xyz(out / "structure.xyz", atoms, value["energy_hartree"], "g-xTB minimum")
-    freq = thermo(out / "structure.xyz", options, single) if frequencies else {}
-    if freq and nudge < 0.3 and freq["lowest_cm1"] is not None and freq["lowest_cm1"] < -50:
-        return calculate(k, smiles, solvent, out_root, work_root, uhf, tried, frequencies, 0.3, start)
-    orb = build.orbitals(out / "structure.xyz", charge, water, uhf)
+    shutil.copy(xyz, out / "structure.xyz")
+    orb = build.orbitals(out / "structure.xyz", charge, water, uhf, localize=True)
     (out / "orbitals.json").write_text(json.dumps(orb, separators=(",", ":")))
     homo = orb["homo"]
+    args = f"--method gxtb --charge {charge}" + (f" --uhf {uhf}" if uhf else "")
+    opts = args + (f" --solvent {water}" if water else "")
+    commands = [f"reshiki --cli calculate --task {task} {opts} input.xyz"]
+    if frequencies and "opt+freq" not in task:
+        commands.append(f"reshiki --cli calculate --task {'opt+freq' if single else 'frequencies'} {opts} structure.xyz")
+    alpb = f" --alpb {water} --solvent-correction gfn2" if water else ""
+    commands.append(f"reshiki --cli calc --task orbitals {args}{alpb} --localize ibo structure.xyz")
     return {
         "smiles": Chem.MolToSmiles(Chem.RemoveHs(mol)),
         "input_smiles": smiles,
         "fragment": len(frags) > 1 and not start,
-        "formula": rdMolDescriptors.CalcMolFormula(mol),
+        "formula": rdMolDescriptors.CalcMolFormula(mol, separateIsotopes=True),
         "charge": charge,
         "atoms": mol.GetNumAtoms(),
         "level": f"g-xTB, {f'{water} (ALPB)' if water else 'gas phase'}",
@@ -217,12 +251,10 @@ def calculate(
         "dipole_debye": None if charge or single else round(value["dipole_debye"], 2),
         "homo_ev": orb["energies_ev"][homo],
         "lumo_ev": orb["energies_ev"][homo + 1] if homo + 1 < len(orb["energies_ev"]) else None,
-        "gap_ev": round(value["homo_lumo_gap_ev"], 2) if value.get("homo_lumo_gap_ev") is not None else None,
+        "gap_ev": round(value["homo_lumo_gap_ev"], 2) if not uhf and value.get("homo_lumo_gap_ev") is not None else None,
         "view": [1.0, 0.0, 0.0, 0.0] if single else molecules.view(atoms),
-        "commands": [
-            f"reshiki --cli calculate --task {'energy' if single else 'optimize'} --method gxtb{f' --charge {charge}' if charge else ''}{f' --uhf {uhf}' if uhf else ''}{f' --solvent {water}' if water else ''} input.xyz",
-            f"reshiki --cli calc --task orbitals --method gxtb{f' --charge {charge}' if charge else ''}{f' --uhf {uhf}' if uhf else ''}{f' --alpb {water} --solvent-correction gfn2' if water else ''} structure.xyz",
-        ],
+        "reshiki_version": build.version(),
+        "commands": commands,
     }
 
 
@@ -264,7 +296,7 @@ def drawings_of(mcp: build.Mcp, k: str, smiles: str, out_root: Path = OUT) -> No
 
 def atoms_of(smiles: str) -> Counter:
     mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
-    return Counter(a.GetSymbol() for a in mol.GetAtoms())
+    return Counter((a.GetSymbol(), a.GetIsotope()) for a in mol.GetAtoms())
 
 
 def main() -> None:

@@ -1,6 +1,6 @@
 # Reaction Orbitals
 
-A companion site to OpenStax [*Organic Chemistry: A Tenth Edition*](https://openstax.org/details/books/organic-chemistry) (McMurry; [free PDF](https://assets.openstax.org/oscms-prodcms/media/documents/organic-chemistry_-_WEB.pdf)). Reaction pages follow one textbook reaction through its transition state: the scheme (PNG, SVG and editable `.rsk`), g-xTB structures (XYZ), the IRC energy profile, and molecular orbitals you can click through in 3D. Lesson pages put the options the book weighs (two cations, two products, a series of acids) on one energy scale, from calculated minima. Everything is calculated with the [ReShiki](https://github.com/Ameyanagi/ReShiki) nightly.
+A companion site to OpenStax [*Organic Chemistry: A Tenth Edition*](https://openstax.org/details/books/organic-chemistry) (McMurry; [free PDF](https://assets.openstax.org/oscms-prodcms/media/documents/organic-chemistry_-_WEB.pdf)). Reaction pages follow one textbook reaction through its transition state: the scheme (PNG, SVG and editable `.rsk`), g-xTB structures (XYZ), the IRC energy profile, and molecular orbitals you can click through in 3D. Lesson pages put the options the book weighs (two cations, two products, a series of acids) on one energy scale, from calculated minima. The [ReShiki 0.18.0](https://github.com/Ameyanagi/ReShiki/releases/tag/v0.18.0) update adds localized orbital contributions and electrostatic maps. The [content audit](AUDIT.md) describes the checks and which calculations were retained.
 
 The site is also a test bed for ReShiki: problems found while building it are filed on ReShiki's issue tracker with evidence in [ReShiki-evidence](https://github.com/Ameyanagi/ReShiki-evidence).
 
@@ -12,11 +12,11 @@ The site is also a test bed for ReShiki: problems found while building it are fi
 | `reactions/<id>/reactant.xyz` | Starting geometry; atom numbers match `form` and `break` |
 | `pipeline/build.py` | Runs `reshiki --cli ts` (GFN2-xTB, then `--refine gxtb`; or g-xTB directly with `search = "gxtb"` and an optional mapped `product.xyz`), `calc --task orbitals`, and the MCP `compose`/`file_save` tools |
 | `molecules/<id>/molecule.toml`, `input.xyz` | One molecule: textbook section, key orbitals (with the π character and node counts the build checks), geometry and dipole beside the book's |
-| `conformations/<id>/conformation.toml`, `input.xyz` | A conformational change: a relaxed dihedral scan (`dihedral`, `step`) or transition-state searches in a row, the named structures, and the book's numbers |
+| `conformations/<id>/conformation.toml`, `input.xyz` | A conformational change: a scan with the four defining atoms fixed (`dihedral`, `step`) or transition-state searches in a row, the named structures, and the book's numbers |
 | `pipeline/molecules.py` | Builds molecules (`calculate --task opt+freq`, `calc --task orbitals`) and conformations (`calculate --task optimize --fix` per angle, `ts` for the transition states) |
 | `pipeline/orbital_pictures.ts`, `pipeline/molecule_pictures.ts`, `pipeline/scene.ts` | Orbital pictures by ReShiki's headless scene for reactions and molecules; `scene.ts` holds what they share |
 | `examples/ch<NN>.toml`, `pipeline/examples.py` | Reactions from the book's worked examples and problems (SMILES, conditions, a note), one file per chapter; ReShiki lays each out as a scheme (`compose`) for the chapter pages, `/chapters/<n>/` |
-| `pipeline/species.py` | Every molecule of the schemes: RDKit starting structures (ReShiki's CLI has no SMILES-to-3D step), a g-xTB minimum, orbitals and ReShiki's MO diagram, and the reaction energy of balanced schemes; each scheme gets a page, `/schemes/<id>/` |
+| `pipeline/species.py` | Every molecule of the schemes: RDKit starting structures, a g-xTB optimization, orbitals and ReShiki's MO diagram, and electronic reaction energies for isotope-balanced neutral gas-phase schemes; each scheme gets a page, `/schemes/<id>/` |
 | `lessons/<id>/lesson.toml`, `pipeline/lessons.py` | Lessons: places where the book argues from an energy it never shows (a more stable cation, a better leaving group). Each names its molecules by SMILES and the paths the book weighs, as rows of levels; every molecule is calculated at one level (g-xTB, water unless `solvent = "gas"`, with frequencies for ΔG), and ReShiki draws each path's energy profile. The spec also holds the answer, a one-line `takeaway`, an optional prediction (`predict`, `winner`), a `[check]` question and the comparison's `limits`; `--check` validates every spec (balance, configurations, unused molecules) without calculating. Each lesson gets a page, `/lessons/<id>/`, linked from its chapter and schemes |
 | `pipeline/models.py`, `pipeline/cdxml.py` | A ReShiki file beside every XYZ (the 2D drawing with the geometry as a 3D model), and a ChemDraw copy of every ReShiki file |
 | `pipeline/drawings.py`, `pipeline/path_orbitals.py` | Mechanism, energy-profile and MO-diagram drawings (`reactions/<id>/drawings.toml`); orbitals sampled along the IRC |
@@ -25,7 +25,7 @@ The site is also a test bed for ReShiki: problems found while building it are fi
 
 ## Rebuild the data
 
-Needs a ReShiki build with xTB and `path-orbitals`: nightly 0.17.1-nightly.20261207 or later, at `/Applications/ReShiki.app` or set by `RESHIKI`. The orbital pictures need `@ameyanagi/reshiki-headless` with `openScene`, which npm does not have yet (0.17.1); until it does, set `RESHIKI_HEADLESS` to `packages/headless/src/index.js` of a ReShiki checkout built with `scripts/build_wasm.sh`.
+Use ReShiki 0.18.0 with xTB at `/Applications/ReShiki.app` or point `RESHIKI` at the executable. The figure scripts use the vendored 0.18.0 headless package. The orbital PNG exports also require `rsvg-convert` on PATH. Set `RESHIKI_HEADLESS` to test another build of the orbital renderer.
 
 ```sh
 uv run pipeline/build.py                 # every reaction
@@ -34,9 +34,11 @@ uv run pipeline/molecules.py [id ...]    # molecules and conformations (all, or 
 uv run pipeline/examples.py [--force]    # the problem schemes (only changed entries are redrawn)
 uv run pipeline/species.py [--force]     # the schemes' molecules (only new ones are calculated)
 uv run pipeline/lessons.py [id ...]      # lessons (only new molecules are calculated; with no ids, also the index and cleanup)
+uv run pipeline/refresh_orbitals.py      # verify canonical data and refresh localized orbitals on saved geometries
+uv run pipeline/esp.py                   # shared-scale surfaces on selected aromatic molecules
 uv run pipeline/models.py                # the ReShiki file beside every XYZ, from the data already built
 uv run pipeline/cdxml.py                 # ChemDraw copies of every ReShiki file
-bun test                                 # orbital evaluator checks
+bun test                                 # orbital evaluator, energy, isotope and localization checks
 ```
 
 ## Build the site

@@ -572,3 +572,14 @@ details.profiles > summary span { display: block; color: var(--muted); font-size
 /* The content filter's chips: short names on a phone, so they fit in two rows */
 .badges.filter .short { display: none; }
 @media (max-width: 560px) { .badges.filter .long { display: none; } .badges.filter .short { display: inline; } }
+
+.local-orbitals { order: 4; margin: .85rem 0; font-size: .85rem; }
+.local-orbitals h3 { margin: 0; font-size: 1rem; }
+.local-orbitals p { margin: .4rem 0; color: var(--muted); line-height: 1.5; }
+.local-shares { max-height: 15rem; overflow: auto; }
+.local-shares button { width: 100%; display: grid; grid-template-columns: minmax(0, 1.5fr) 1fr 3.7rem; gap: .5rem; align-items: center; padding: .55rem .4rem; border: none; border-bottom: 1px solid var(--rule); background: none; text-align: left; font-variant-numeric: tabular-nums; }
+.local-shares button:hover, .local-shares button[aria-pressed="true"] { background: var(--wash); }
+.local-shares button[aria-pressed="true"] { box-shadow: inset 3px 0 var(--select); }
+.local-shares button span:last-child { text-align: right; }
+.local-bar { background: var(--rule); }
+.local-bar i { display: block; background: var(--select); height: .45rem; }

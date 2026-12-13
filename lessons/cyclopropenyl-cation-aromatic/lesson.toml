@@ -5,17 +5,17 @@ section_title = "Aromatic Ions"
 openstax = "15-4-aromatic-ions"
 order = 3
 schemes = ["15-29-cyclopropenyl-cation"]
-question = "3-Chlorocyclopropene gives up Cl⁻ to Ag⁺ to form the cyclopropenyl cation (Problem 15-29). How much easier is losing Cl⁻ than for 2-chloropropane, whose secondary cation has no π electrons, or 3-chloropropene, whose allyl cation has 2 π electrons but no ring?"
+question = "How does the free energy of losing Cl⁻ compare for 3-chlorocyclopropene, 2-chloropropane and 3-chloropropene? Consider whether the resulting cation has a cyclic π system."
 book = "Section 15.4 applies Hückel’s 4n + 2 rule to ions, and Problem 15-29 has 3-chlorocyclopropene lose Cl⁻ to AgBF₄ to give a stable cation with a single ¹H NMR signal: the planar cyclopropenyl cation, with 2 π electrons (n = 0)."
 zero = "each"
 takeaway = "Decided by the ring: with the same 2 π electrons, the cyclic cation forms 21.6 kcal/mol more easily than the open allyl cation."
-predict = "Which chloride gives up Cl⁻ most easily?"
+predict = "Which cation forms with the smallest free-energy cost for loss of Cl⁻?"
 winner = "cyclopropenyl"
 limits = "Cl⁻ leaves into a water continuum here; in Problem 15-29 Ag⁺ takes it and AgCl precipitates. Each level is separated ions, not an ion pair."
 answer = """
 The aromatic cation is much the easiest to form. Losing Cl⁻ into water has ΔG 9.0 kcal/mol for 3-chlorocyclopropene, against 27.1 for 2-chloropropane and 30.6 for 3-chloropropene: 18–22 kcal/mol less, despite the strain of a three-membered ring with three sp² carbons.
 
-The allyl cation is the fairer comparison. Both have 2 π electrons over three carbons, but only in the ring do the two ends also bond to each other, closing a cyclic π system with 4n + 2 electrons (n = 0). The calculated cation is an equilateral triangle, all C–C bonds 1.365 Å, as one ¹H NMR signal requires, and its one filled π orbital has 33 % of its weight on each carbon.
+The allyl cation is the fairer comparison. Both have 2 π electrons over three carbons, but only in the ring do the two ends also bond to each other, closing a cyclic π system with 4n + 2 electrons (n = 0). The calculated cation is an equilateral triangle, all C–C bonds 1.365 Å, consistent with a single ¹H NMR signal, and its one filled π orbital has 33 % of its weight on each carbon.
 
 These are whole reactions of three different chlorides, so they include differences between the starting chlorides as well as between the cations. They show that the cyclopropenyl cation is unusually easy to reach; they do not isolate the size of its aromatic stabilization.
 """

@@ -46,9 +46,9 @@ const feature = reactions.findLast((r) => r.key_orbitals?.some((k) => k.geometry
 
   <section class="method">
     <h2>How these pages are made</h2>
-    <p>Every structure, energy, orbital and drawing comes from <a href="https://reshiki.com/">ReShiki</a> with g-xTB, a fast semiempirical method, in the gas phase or in implicit water (ALPB), as each page says: transition-state searches for the reactions, optimizations for the molecules, and constrained optimizations and transition-state searches for the conformations. Barriers are useful for comparing reactions but are not experimental values. Each page lists the ReShiki version and the commands that produced it, so you can run them yourself.</p>
-    <p>The schemes on the chapter pages are reactions from the book’s worked examples and problems, laid out by ReShiki from their structures; the products are this site’s answers. Each scheme has its own page with every molecule in it calculated: a g-xTB minimum (from RDKit starting structures), its orbitals in 3D and ReShiki’s MO diagram, and the reaction energy where the scheme is balanced. There is no transition state or mechanism for these.</p>
-    <p>Every page offers its drawings as ReShiki files (.rsk), to open and edit in ReShiki.</p>
+    <p>Start with a <a href="/lessons/nitration-ring-activation/">lesson on ring activation</a> to compare electrostatic potential maps, or explore <a href="/molecules/benzene/">benzene’s orbitals</a>. Select one occupied orbital to see which localized bonds and lone pairs contribute to it.</p>
+    <p>The {reactions.length} reaction pages follow calculated transition states. Lesson pages compare optimized structures. They cannot establish rates or product ratios. The problem schemes show our proposed answers. Only balanced schemes of neutral gas-phase molecules without omitted fragments get an electronic reaction energy.</p>
+    <p>We use <a href="https://github.com/Ameyanagi/ReShiki/releases/tag/v0.18.0">ReShiki 0.18.0</a> for orbital calculations, electrostatic maps and the live drawing viewer. Some optimized geometries and reaction paths come from earlier builds. The calculations use g-xTB, a semiempirical model, in the gas phase or with implicit water (ALPB). Small differences and comparisons involving ions need particular care.</p>
   </section>
 </div>
 

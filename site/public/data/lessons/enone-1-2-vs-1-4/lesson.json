@@ -9,7 +9,7 @@
   "19-21-cyclohexenone-conjugate-cyanide",
   "we-19-4-methylcyclopentenone-dipropylcuprate"
  ],
- "question": "Cyanide could add to the carbonyl carbon of 2-cyclohexenone (1,2) or to the β carbon (1,4). HCN/KCN gives 3-oxocyclohexanecarbonitrile. Is the conjugate adduct simply the more stable product?",
+ "question": "Cyanide could add to the carbonyl carbon of 2-cyclohexenone (1,2) or to the β carbon (1,4). How do the energies of the first adducts and the protonated products compare?",
  "takeaway": "Decided by product stability, if the additions reverse: the keto nitrile is 14.7 kcal/mol below the cyanohydrin.",
  "predict": "Where does cyanide end up?",
  "winner": "1,4-addition",
@@ -135,7 +135,7 @@
      "g": -1.3
     },
     {
-     "label": "3-oxocyclohexane-carbonitrile + CN⁻",
+     "label": "3-oxocyclohexanecarbonitrile + CN⁻",
      "molecules": [
       "ketonitrile",
       "cyanide"
@@ -151,5 +151,5 @@
    "profile": "profile-2"
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

@@ -6,7 +6,7 @@
  "section": "8.5",
  "section_title": "Hydration of Alkenes: Addition of H₂O by Hydroboration",
  "openstax": "8-5-hydration-of-alkenes-addition-of-h2o-by-hydroboration",
- "summary": "A B–H bond adds across the C=C bond in one step: boron, with its empty p orbital, bonds to one carbon while its hydrogen moves to the other, both on the same face of the alkene (syn addition), with no carbocation along the way. Dimethylborane, Me₂BH, stands in for BH₃ here because g-xTB gives BH₃ + ethylene no barrier at all: the two slide straight to ethylborane. Me₂BH is the kind of R₂BH that adds in the third of the three additions the textbook describes for BH₃.",
+ "summary": "A B–H bond adds across the C=C bond in one step: boron, with its empty p orbital, bonds to one carbon while its hydrogen moves to the other, both on the same face of the alkene (syn addition), with no carbocation along the way. With BH₃ and ethylene, the g-xTB optimization went directly to ethylborane. The calculation shown here uses dimethylborane, Me₂BH. Me₂BH is the kind of R₂BH that adds in the third of the three additions the textbook describes for BH₃.",
  "look_for": [
   "The TS is early: boron is still 2.13 and 2.16 Å from the two carbons and the B–H bond has stretched only from 1.19 to 1.20 Å, so the barrier is just 1.8 kcal/mol.",
   "Play the path: after the TS boron settles onto one carbon while the hydrogen swings over to the other through a four-membered B–C–C–H arrangement, both from the same face of the alkene.",
@@ -360,8 +360,7 @@
     "svg": "mo-product.svg",
     "png": "mo-product.png",
     "rsk": "mo-product.rsk"
-   },
-   "status": "axis-unverified"
+   }
   },
   "orbitals": [
    {

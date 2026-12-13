@@ -1,5 +1,5 @@
 {
- "title": "Why do β-keto acids lose CO₂?",
+ "title": "Which carboxylic acids readily lose CO₂?",
  "chapter": 22,
  "section": "22.7",
  "section_title": "Alkylation of Enolate Ions",
@@ -9,13 +9,13 @@
   "we-22-3-acetoacetic-2-pentanone",
   "we-22-2-malonic-heptanoic-acid"
  ],
- "question": "Heating a β-keto acid drives off CO₂, but acetic acid does not lose CO₂ to give methane. Is the β-keto acid’s decarboxylation more downhill, or is the difference in what is left behind when CO₂ leaves?",
- "takeaway": "Decided by what CO₂ leaves behind, not by the overall energy: both acids lose CO₂ downhill, but an enolate is 37.7 kcal/mol easier to leave than a bare CH₃⁻.",
+ "question": "Compare acetic acid and acetoacetic acid. How favorable is CO₂ loss overall, and what happens to the electrons of the C–C bond that breaks?",
+ "takeaway": "Both overall reactions are downhill. A β-keto acid can form an enol in a cyclic step, while acetic acid lacks a second carbonyl group to accept the proton.",
  "predict": "Which acid loses CO₂ on heating?",
  "winner": "β-keto acid",
- "answer": "Both decarboxylations are downhill overall, so the end point is not the difference. Acetic acid → methane + CO₂ is −10.3 kcal/mol (ΔG), and acetoacetic acid → acetone + CO₂ is −13.3. What differs is what CO₂ leaves behind.\n\nSection 22.7’s cyclic mechanism takes the β-keto acid first to the enol of acetone, −3.9 kcal/mol below the acid. In electronic energy that step is uphill (+6.2); releasing CO₂ as a second molecule brings it down. Acetic acid has no second carbonyl to take up the electrons, so losing CO₂ would leave the electron pair on a bare CH₃ carbon. The anions show the cost: acetate → CH₃⁻ + CO₂ is +51.9 kcal/mol, and acetoacetate → acetone enolate + CO₂ is +14.2, 37.7 kcal/mol less.\n\nThe HOMOs show why. The enolate’s HOMO is shared between the CH₂ carbon (50 %) and the oxygen (45 %); CH₃⁻’s is 92 % on its carbon. These are energies of what forms, not barriers: the book’s argument, that an easier intermediate makes an easier reaction, is the Hammond postulate’s.\n",
+ "answer": "Both decarboxylations are downhill overall, so the end point is not the difference. Acetic acid → methane + CO₂ is −10.3 kcal/mol (ΔG), and acetoacetic acid → acetone + CO₂ is −13.3. What differs is what CO₂ leaves behind.\n\nIn the cyclic mechanism of Section 22.7, acetoacetic acid first gives acetone’s enol and CO₂. The products lie 3.9 kcal/mol below the acid in free energy. The electronic energy rises by 6.2 kcal/mol, but releasing CO₂ as a second molecule contributes a favorable entropy change. Acetic acid lacks a second carbonyl group to accept the proton in that cyclic step.\n\nA separate comparison of the carboxylate anions illustrates how the second carbonyl stabilizes the electrons left behind. Acetate → CH₃⁻ + CO₂ costs 52.6 kcal/mol. Acetoacetate → acetone enolate + CO₂ costs 14.2 kcal/mol, a difference of 38.4.\n\nThe enolate’s HOMO is shared between the CH₂ carbon (50 %) and oxygen (45 %). The HOMO of CH₃⁻ is 92 % on carbon. The anion comparison illustrates charge delocalization. The cyclic mechanism for the neutral acid gives the enol directly, and these calculations provide no activation energies.\n",
  "book": "Section 22.7 says decarboxylation is not a general reaction of carboxylic acids: only malonic acids and β-keto acids lose CO₂ on heating, by a cyclic mechanism that first gives an enol, which is why a second carbonyl group two atoms away is needed.",
- "limits": "The book heats the acid in aqueous acid; here everything is at 25 °C in water. CH₃⁻ stands in for the carbanion a simple acid would have to form; it is not a species found in water.",
+ "limits": "The book heats the acid in aqueous acid. Here everything is at 25 °C in water. CH₃⁻ is a hypothetical product used to compare the two carboxylate anions. It would take a proton from water.",
  "zero": "each",
  "conformers": 6,
  "check": {
@@ -26,12 +26,12 @@
   {
    "molecule": "enolate",
    "orbital": "HOMO",
-   "caption": "The acetone enolate’s HOMO: shared by the CH₂ carbon (50 %) and oxygen (45 %)"
+   "caption": "The acetone enolate’s HOMO has 50 % of its weight on the CH₂ carbon and 45 % on oxygen."
   },
   {
    "molecule": "methyl_anion",
    "orbital": "HOMO",
-   "caption": "CH₃⁻’s HOMO: 92 % on carbon, with nothing to share it"
+   "caption": "The HOMO of CH₃⁻ has 92 % of its weight on carbon."
   }
  ],
  "id": "beta-keto-acid-decarboxylation",
@@ -161,8 +161,8 @@
       "c15f10058056-water",
       "3c0ce9eb489b-water"
      ],
-     "kcal": 63.7,
-     "g": 51.9
+     "kcal": 63.8,
+     "g": 52.6
     }
    ],
    "profile": "profile-3"
@@ -199,5 +199,5 @@
    "profile": "profile-4"
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

@@ -8,7 +8,7 @@
  "schemes": [
   "we16-2-sulfonation-toluene"
  ],
- "question": "NO₂⁺ can attack toluene ortho, meta or para to the –CH₃ group, and the book says –CH₃ directs ortho and para. Which σ complex (carbocation intermediate) is the least stable, and by how much?",
+ "question": "NO₂⁺ can attack toluene ortho, meta or para to –CH₃. Which σ complex (carbocation intermediate) has the highest calculated free energy, and by how much?",
  "book": "Section 16.4 explains ortho/para direction by alkyl groups through the carbocation intermediate: ortho or para attack puts the positive charge on the methyl-bearing carbon, a tertiary carbocation stabilized by the alkyl group’s inductive effect, while meta attack never does (Figure 16.14).",
  "takeaway": "Decided by where the charge can go: only ortho and para attack put it on the CH₃-bearing carbon; meta lies 2.9–5.3 kcal/mol above them.",
  "predict": "Which σ complex is the least stable?",
@@ -97,5 +97,5 @@
    "profile": null
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

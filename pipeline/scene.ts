@@ -18,7 +18,7 @@ interface Scene {
 }
 type OpenScene = (data: string, format: "molden") => Promise<Scene>;
 
-const HEADLESS = process.env.RESHIKI_HEADLESS ?? "@ameyanagi/reshiki-headless";
+const HEADLESS = process.env.RESHIKI_HEADLESS ?? "../site/public/vendor/reshiki-headless-0.18.0/src/index.js";
 const { openScene } = (await import(HEADLESS)) as { openScene: OpenScene };
 
 export const ISO = 0.04; // the site's 3D views start at this surface

@@ -1,5 +1,5 @@
 {
- "title": "Acetals: why ethylene glycol works better",
+ "title": "Acetal formation with methanol or ethylene glycol",
  "chapter": 19,
  "section": "19.10",
  "section_title": "Nucleophilic Addition of Alcohols: Acetal Formation",
@@ -8,13 +8,13 @@
  "schemes": [
   "we-19-2-2-pentanone-propanediol-acetal"
  ],
- "question": "A ketone can be protected with 2 equivalents of methanol or with 1 equivalent of ethylene glycol. How do the two compare, step by step, from ketone to hemiacetal to acetal?",
+ "question": "How does acetal formation with two equivalents of methanol compare with ring closure using one equivalent of ethylene glycol? Compare both routes for acetone and acetaldehyde.",
  "takeaway": "Decided by entropy: for acetone the glycol acetal is 6.5 kcal/mol better in ΔG, though 4.1 worse in ΔE, because closing the ring releases water without using up another molecule.",
- "predict": "From acetone, which gives the more favorable acetal?",
- "winner": "acetone, glycol",
+ "predict": "Which combination has the lowest calculated ΔG for acetal formation in water?",
+ "winner": "CH₃CHO, glycol",
  "limits": "Water is the solvent (55.5 M) and the alcohols are solutes at 1 M; the acid catalyst is left out. The real reactions run in the alcohol or with water removed, so only the comparisons carry over.",
  "answer": "Ethylene glycol wins, but only in free energy. For acetone, the dimethyl acetal + H₂O lies at ΔG +10.3 kcal/mol from acetone + 2 CH₃OH, while the cyclic acetal + H₂O from glycol lies at +3.8: 6.5 kcal/mol better. For acetaldehyde the gap is 5.0 (+6.3 against +1.3). In ΔE it is the other way round: the methanol acetals are 4–5 kcal/mol lower.\n\nThe difference is molecule counting. Both hemiacetals cost about the same (+8.9 and +9.0 for acetone), because each joins two molecules into one. The second step differs. With methanol, another molecule of alcohol joins and water leaves: two molecules in, two out. With glycol, the second OH is already attached, so the hemiacetal closes the ring on its own and releases water: one molecule in, two out. ΔG counts the entropy of that freed molecule; ΔE does not.\n\nAll four acetals are uphill because this is water: water is the solvent (55.5 M) and the alcohols are at 1 M. That is the equilibrium Section 19.10 uses to remove an acetal with aqueous acid; forming one needs the water taken away. The same model puts carbonyl hydrates about 4 kcal/mol too high (Section 19.5 lesson), so read these values as comparisons. The aldehyde is 2.5–4.5 kcal/mol more favorable than the ketone at every stage, as in hydration.\n",
- "book": "Section 19.10 says acetal formation runs through a hemiacetal and an oxonium ion, that every step is reversible, so water must be removed to make an acetal and aqueous acid removes it again, and that 1 equivalent of ethylene glycol is often used in place of 2 equivalents of methanol to make a cyclic acetal (Worked Example 19.2).",
+ "book": "Section 19.10 describes reversible acetal formation through a hemiacetal and an oxonium ion. Removing water favors the acetal, and aqueous acid reverses the process. The section compares one equivalent of ethylene glycol with two equivalents of a monoalcohol. Worked Example 19.2 uses a different diol, 1,3-propanediol, with 2-pentanone.",
  "zero": "each",
  "conformers": 6,
  "stages": [
@@ -241,5 +241,5 @@
    "profile": "profile-4"
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

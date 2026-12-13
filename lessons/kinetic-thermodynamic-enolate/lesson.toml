@@ -20,8 +20,8 @@ book = "Section 22.3 says bromination of 2-methylcyclohexanone occurs on the mor
 limits = "Free enolates in water, formed with OH⁻; LDA gives lithium enolates in THF, and Li⁺ is left out. Which proton LDA removes faster needs barriers, which are not calculated."
 
 [check]
-question = "If the two enolates of 2-methylcyclohexanone could interconvert before CH₃I traps them, which dimethylcyclohexanone would you expect more of?"
-answer = "More 2,2-dimethylcyclohexanone, from the more stable, more substituted C1=C2 enolate. With LDA at low temperature the enolates cannot interconvert, and the C6 enolate, which forms faster, gives 2,6-dimethylcyclohexanone."
+question = "Suppose the two enolates of 2-methylcyclohexanone equilibrate and react with CH₃I at equal rates per molecule. Which dimethylcyclohexanone would predominate?"
+answer = "Under those assumptions the more abundant C1=C2 enolate gives more 2,2-dimethylcyclohexanone. If the enolates react with CH₃I at different rates, their equilibrium ratio alone cannot predict the product ratio. With LDA at low temperature, the C6 enolate forms faster and can be trapped before equilibration, giving 2,6-dimethylcyclohexanone."
 
 [molecules]
 ketone = { smiles = "C[C@H]1CCCCC1=O", label = "2-methylcyclohexanone" }

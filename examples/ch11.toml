@@ -56,7 +56,7 @@ title = "Acetic acid + (S)-3-chloro-3-methyloctane (SN1)"
 reactants = ["CCCCC[C@@](C)(Cl)CC"]
 products = [{ smiles = "CCCCC[C@](C)(OC(C)=O)CC", label = "inversion" }, { smiles = "CCCCC[C@@](C)(OC(C)=O)CC", label = "retention" }]
 conditions = "CH₃CO₂H"
-note = "The tertiary chloride ionizes to a planar carbocation. Acetic acid attacks either face to give equal amounts of the (R)- and (S)-acetates."
+note = "The tertiary chloride ionizes to a planar carbocation. For a free cation, acetic acid attacks either face equally, giving a racemic mixture of (R)- and (S)-acetates. If chloride stays nearby as an ion pair, it can shield one face and favor inversion (Figure 11.12)."
 
 [[example]]
 id = "11-2-sn1-1-chloro-1-phenylpropane-acetate"

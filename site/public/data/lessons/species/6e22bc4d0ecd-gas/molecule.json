@@ -20,7 +20,8 @@
  ],
  "commands": [
   "reshiki --cli calculate --task energy --method gxtb --uhf 1 input.xyz",
-  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 structure.xyz"
+  "reshiki --cli calculate --task opt+freq --method gxtb --uhf 1 structure.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 --localize ibo structure.xyz"
  ],
  "name": null,
  "gibbs_correction_hartree": -0.009999931351494296,

@@ -5,12 +5,12 @@ section_title = "Substituent Effects in Electrophilic Substitutions"
 openstax = "16-4-substituent-effects-in-electrophilic-substitutions"
 order = 6
 schemes = ["16-54-nitration-benzoic-acid"]
-question = "In nitration, an –OH group makes the ring 1000 times more reactive than benzene and an –NO₂ group more than 10 million times less reactive. How much more or less favourable is forming the σ complex from each ring and NO₂⁺, at the ring’s preferred position?"
+question = "How do substituents change the free energy of forming a σ complex from an aromatic ring and NO₂⁺? Compare benzene with five substituted rings, using one site of attack per ring."
 book = "Section 16.4 says activating groups donate electrons to the ring, stabilizing the carbocation intermediate and lowering the activation energy for its formation, while deactivating groups withdraw electrons and do the opposite (Figure 16.12)."
 zero = "each"
 conformers = 6
 takeaway = "Decided by the σ complex: donors lower it (phenol 12.2 kcal/mol below benzene), withdrawers raise it (nitrobenzene 17.4 above)."
-predict = "Which ring forms its σ complex most easily?"
+predict = "Which ring gives the most negative ΔG for σ-complex formation?"
 winner = "phenol"
 limits = "Each row is free NO₂⁺ and the σ complex as separate ions in a water continuum; the reaction runs in concentrated HNO₃/H₂SO₄. One position is calculated per ring, while a measured rate counts every position."
 answer = """
@@ -18,7 +18,7 @@ The calculation gives the book’s order of substituents (Figure 16.12). Forming
 
 Electron donors stabilize the cationic intermediate and withdrawers destabilize it. Chlorine comes out deactivating even at para, its best position. In the book’s terms, its inductive withdrawal outweighs its resonance donation.
 
-These are not rates. The book’s factors, 1000 for –OH and 10 million for –NO₂, correspond to barrier differences of roughly 4 and 10 kcal/mol at 25 °C, smaller than the σ-complex differences here (12.2 and 17.4). By the Hammond postulate (§7.10) the book takes the order of the intermediates to carry over to the barriers; nothing here says by how much.
+The book reports that phenol reacts 1000 times faster than benzene and nitrobenzene more than 10 million times slower. At 25 °C these factors imply a barrier about 4 kcal/mol lower for phenol and at least 9.5 kcal/mol higher for nitrobenzene. The book uses the Hammond postulate (§7.10) to relate the order of the intermediates to the order of the barriers. These calculations do not give barrier heights.
 """
 
 [check]

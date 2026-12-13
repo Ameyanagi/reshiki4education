@@ -6,14 +6,14 @@ openstax = "25-5-cyclic-structures-of-monosaccharides-anomers"
 order = 1
 schemes = []
 conformers = 10
-question = "In water, glucose is a 37 : 63 mixture of the α and β pyranoses, with very little furanose or open-chain aldehyde. Do the calculated free energies of these five forms put them in that order?"
+question = "Glucose can form six-membered pyranose rings or five-membered furanose rings, each with two anomers. How do their free energies in water compare with that of the open-chain aldehyde?"
 book = "Section 25.5 says five- and six-membered cyclic hemiacetals are relatively strain-free and that glucose exists in water mainly as its pyranose, as a 37 : 63 α : β mixture; it credits β-D-glucopyranose’s stability to having every ring substituent equatorial."
 takeaway = "β-Pyranose comes out lowest, as the book says, but this model cannot rank the minor forms: it puts β-furanose level with α-pyranose, where experiment finds well under 1 %."
 predict = "Which form of glucose is the most stable in water?"
 winner = "β-pyranose"
 limits = "Each form is one structure, the lowest of 10 starting shapes, not an average over its many arrangements of OH groups and internal hydrogen bonds."
 answer = """
-β-D-Glucopyranose is the lowest of the five forms, 1.2 kcal/mol below the α anomer in free energy (0.8 kcal/mol in electronic energy). The book’s 37 : 63 mixture corresponds to about 0.3 kcal/mol, so the direction is right and the size somewhat too large. In both chairs every ring substituent is equatorial except C1’s OH in α, which is axial, as Section 25.5 describes.
+β-D-Glucopyranose is the lowest of the five forms in the model, 1.2 kcal/mol below the α anomer in free energy (0.8 kcal/mol in electronic energy). The book’s 37 % α and 63 % β mixture corresponds to about 0.3 kcal/mol, so the direction is right and the size somewhat too large. In both chairs every ring substituent is equatorial except C1’s OH in α, which is axial, as Section 25.5 describes.
 
 The minor forms do not match experiment. In free energy, β-glucofuranose (0.0 kcal/mol) is level with α-glucopyranose and α-glucofuranose is at +0.7; the open-chain aldehyde is at +2.9. In water, each furanose is a few tenths of a percent of glucose or less, and the aldehyde about 0.004 %, which puts the furanoses roughly 3 kcal/mol and the aldehyde about 5.4 kcal/mol above α-pyranose. The electronic energies order the forms the same way: the furanoses at +1.1 and +1.5 are still too low, while the aldehyde at +6.2 is close.
 

@@ -5,7 +5,7 @@ section_title = "Conjugate Nucleophilic Addition to α,β‑Unsaturated Aldehyde
 openstax = "19-13-conjugate-nucleophilic-addition-to-unsaturated-aldehydes-and-ketones"
 order = 1
 schemes = ["19-21-cyclohexenone-conjugate-cyanide", "we-19-4-methylcyclopentenone-dipropylcuprate"]
-question = "Cyanide could add to the carbonyl carbon of 2-cyclohexenone (1,2) or to the β carbon (1,4). HCN/KCN gives 3-oxocyclohexanecarbonitrile. Is the conjugate adduct simply the more stable product?"
+question = "Cyanide could add to the carbonyl carbon of 2-cyclohexenone (1,2) or to the β carbon (1,4). How do the energies of the first adducts and the protonated products compare?"
 takeaway = "Decided by product stability, if the additions reverse: the keto nitrile is 14.7 kcal/mol below the cyanohydrin."
 predict = "Where does cyanide end up?"
 winner = "1,4-addition"
@@ -49,7 +49,7 @@ note = "CN⁻ to the β carbon"
 levels = [
   { label = "enone + CN⁻ + HCN", molecules = ["enone", "cyanide", "HCN"] },
   { label = "enolate + HCN", molecules = ["enolate", "HCN"] },
-  { label = "3-oxocyclohexane-carbonitrile + CN⁻", molecules = ["ketonitrile", "cyanide"] },
+  { label = "3-oxocyclohexanecarbonitrile + CN⁻", molecules = ["ketonitrile", "cyanide"] },
 ]
 
 [[orbitals]]

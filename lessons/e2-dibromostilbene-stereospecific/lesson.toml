@@ -5,12 +5,12 @@ section_title = "The E2 Reaction and the Deuterium Isotope Effect"
 openstax = "11-8-the-e2-reaction-and-the-deuterium-isotope-effect"
 order = 1
 schemes = ["11-4-e2-1s-2s-dibromo-diphenylethane"]
-question = "(1S,2S)-1,2-Dibromo-1,2-diphenylethane gives only (Z)-1-bromo-1,2-diphenylethylene on E2 elimination. Is the Z alkene simply the more stable one?"
+question = "Which stereoisomer of 1-bromo-1,2-diphenylethylene forms when (1S,2S)-1,2-dibromo-1,2-diphenylethane undergoes E2 elimination? Is it the more stable alkene?"
 predict = "Which alkene does the (1S,2S) dibromide give?"
 winner = "Z alkene"
-takeaway = "Decided by geometry, not stability: the two alkenes are within 1 kcal/mol, and the E isomer is even the lower one, but anti-periplanar loss of H and Br can only give Z."
+takeaway = "Anti-periplanar loss of H and Br gives the Z alkene. The E alkene lies just 0.7 kcal/mol lower in calculated free energy."
 answer = """
-No: the two alkenes are about equally stable. (Z)-1-Bromo-1,2-diphenylethylene + H₂O + Br⁻ lies at ΔG −50.6 kcal/mol and the (E) isomer at −51.3, so the E isomer, which does not form, is even 0.7 lower. A difference that small cannot explain why the reaction gives only one of the two.
+The two alkenes are about equally stable. (Z)-1-Bromo-1,2-diphenylethylene + H₂O + Br⁻ lies at ΔG −50.6 kcal/mol and the (E) isomer at −51.3, so the E isomer, which does not form, is even 0.7 lower. A difference that small cannot explain why the reaction gives only one of the two.
 
 Both alkenes are crowded. In the Z isomer the two phenyls are on opposite sides but the Br sits next to a phenyl; in the E isomer the two phenyls sit next to each other. Each isomer twists its phenyl rings out of the double-bond plane (by 39–57° here), so neither has a clear advantage.
 
@@ -21,7 +21,7 @@ limits = "HO⁻ in water stands for the base. The substrate is its lowest confor
 
 [check]
 question = "Which alkene does meso-1,2-dibromo-1,2-diphenylethane give by E2?"
-answer = "(E)-1-Bromo-1,2-diphenylethylene. With H and Br anti periplanar, the meso isomer places the two phenyls on opposite sides of the forming double bond, so it gives the E alkene, again regardless of which is more stable."
+answer = "The meso dibromide gives (E)-1-bromo-1,2-diphenylethylene. Anti-periplanar elimination leaves the two phenyl groups on the same side. Br outranks phenyl on one alkene carbon, and phenyl outranks H on the other. Those two higher-priority groups are on opposite sides, so the product is E."
 
 [molecules]
 substrate = { smiles = "Br[C@@H](c1ccccc1)[C@@H](Br)c1ccccc1", label = "(1S,2S)-dibromide" }

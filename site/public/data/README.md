@@ -1,6 +1,6 @@
 # Site data
 
-Everything here (`site/public/data/`, served at `/data/`) is generated with the ReShiki nightly: reactions by `uv run pipeline/build.py` from `reactions/<id>/`, molecules and conformations by `uv run pipeline/molecules.py` from `molecules/<id>/` and `conformations/<id>/` (both scripts rewrite `index.json`). Do not edit by hand.
+The files in `site/public/data/` are served at `/data/`. They include earlier ReShiki searches and 0.18.0 orbital calculations. Rebuild reactions by `uv run pipeline/build.py` from `reactions/<id>/`, molecules and conformations by `uv run pipeline/molecules.py` from `molecules/<id>/` and `conformations/<id>/` (both scripts rewrite `index.json`). Do not edit by hand.
 
 Orbital pictures are drawn by ReShiki's headless scene (`@ameyanagi/reshiki-headless`, the desktop's mesher and renderer) from Molden files of the same g-xTB orbitals: `RESHIKI_HEADLESS=<package>/src/index.js bun pipeline/orbital_pictures.ts [id ...]`. The build runs it for each reaction; `pipeline/molecule_pictures.ts` does the same for a molecule's key orbitals.
 
@@ -32,11 +32,11 @@ Atom and orbital indices are zero-based everywhere. Atom order is that of `react
 | `mechanism` | `{svg, png, rsk}`: the curved-arrow mechanism drawing, or `null` if the reaction has none |
 | `structures` | `{reactant, ts, product}` → SVG file of that panel of the mechanism, or `null` |
 | `names` | `{reactant: [...], product: [...]}`: ReShiki's systematic names of the scheme's species, in scheme order |
-| `product_lowest` | `{kcal, xyz, name, path_end_name, source}` or absent: the lowest product form found by `pipeline/conformers.py` (g-xTB minima, same bonds as the path's product) among `reactions/<id>/product.xyz` and `reactions/<id>/conformers/product-*.xyz`; `kcal` is relative to the reactant. `energies_kcal` and `barrier_kcal` stay those of the path's own ends; the page's reaction energy and reverse barrier use `product_lowest` when present. `name` and `path_end_name` come from `reaction.toml`'s `[product_forms]`. No conformer search is run, so it is the lowest of those candidates only |
+| `product_lowest` | `{kcal, xyz, name, path_end_name, source}` or absent: the lowest product form found by `pipeline/conformers.py` (g-xTB minima, same bonds as the path's product) among `reactions/<id>/product.xyz` and `reactions/<id>/conformers/product-*.xyz`; `kcal` is relative to the reactant. `energies_kcal` and `barrier_kcal` stay those of the path's own ends; the page uses `product_lowest` for the reaction energy and keeps the reverse barrier relative to the optimized endpoint of the path. `name` and `path_end_name` come from `reaction.toml`'s `[product_forms]`. No conformer search is run, so it is the lowest of those candidates only |
 | `path_orbitals` | File name of the orbitals along the path |
 | `ibo_path` | File name of the localized orbitals along the path (`ibo-path.json`) |
 | `figures.profile` | `{svg, png, rsk}`: energy profile |
-| `figures.mo` | `{reactant, ts, product}` → `{svg, png, rsk}`: MO level diagram, HOMO−3 to LUMO+2. Also `status`: `"axis-unverified"`: ReShiki spaces the levels evenly beside a numeric eV axis (a ReShiki layout bug, also in the app), so the level labels are right and the axis is not |
+| `figures.mo` | `{reactant, ts, product}` → `{svg, png, rsk}`: MO level diagram, HOMO−3 to LUMO+2, including boundary degeneracies |
 | `figures.orbitals` | `[{geometry, orbital, caption, png, svg}]`: the key orbitals of `reaction.toml` at their geometries, surface at \|ψ\| = 0.04 |
 | `figures.ibo` | `{pictures: [{caption, png, svg}]}`: the localized orbitals that move at least 0.1 e (up to three; at least one) at the reactant, TS and product, in the 3D view's colours |
 | `files` | Files offered for download |
@@ -47,7 +47,7 @@ Atom and orbital indices are zero-based everywhere. Atom order is that of `react
 | --- | --- |
 | `scheme.*`, `mechanism.*`, `<geometry>-2d.svg` | ReShiki drawings from `reactions/<id>/drawings.toml`. `.rsk` opens in ReShiki, and `mechanism.rsk` carries one reaction record (reactants → products on the first arrow; the bracketed TS has no role), with TS partial bonds stored as dative bonds drawn dashed. Where reactant and product are the same compound (Cope, [1,5]-H shift), scheme and mechanism carry reaction atom-map numbers, not printed (`atom_labels.maps` is off); SVG text is outlined; PNG is 1200 dpi |
 | `profile.*` | ReShiki's energy profile figure: R, TS‡ and P levels in kcal/mol, the IRC curve, and a 3D model at each level with forming (green) and breaking (red) bonds marked at the TS |
-| `mo-<geometry>.*` | ReShiki's MO diagram figure. Read the energies from the level labels: this ReShiki build draws the levels evenly spaced, not at their positions on the eV axis |
+| `mo-<geometry>.*` | ReShiki's MO diagram figure. The 0.18.0 export places levels on a numeric eV axis and offsets labels to avoid overlap |
 | `input.xyz` | Starting geometry given to the TS search |
 | `reactant.xyz`, `ts.xyz`, `product.xyz` | Optimised endpoints and the verified TS, Å |
 | `irc.xyz` | The reaction path, reactant to product; each comment line has `E=<hartree>` |
@@ -169,12 +169,12 @@ drawing's width over height) and `hash` (of the drawn content, so unchanged sche
 
 ## `species/`
 
-Every molecule of the schemes, calculated by `pipeline/species.py`. ReShiki's CLI has no SMILES-to-3D step, so RDKit
+Every molecule of the schemes, calculated by `pipeline/species.py`. This pipeline uses RDKit for conformer generation. RDKit
 embeds conformers (ETKDG, MMFF) and g-xTB optimizes the lowest three; the lowest that keeps its bonds is kept. Ions
 and zwitterions are in water (ALPB), other molecules in the gas phase; a salt is calculated without its counter-ion.
 `species.json`: `species` maps a key (a hash of the canonical SMILES) to `smiles`, `input_smiles`, `name` (ReShiki),
 `formula`, `charge`, `level`, `energy_hartree`, `homo_ev`, `lumo_ev`, `gap_ev`, `dipole_debye`, `view` and
-`commands`; `schemes` maps each scheme id to its `reactants` and `products` keys and, for a balanced scheme of
+`commands`; `schemes` maps each scheme id to its `reactants` and `products` keys and, for an isotope-balanced scheme of
 uncharged gas-phase molecules, `reaction_kcal` (electronic energies, an estimate). Per key: `input.xyz`,
 `structure.xyz`, `orbitals.json` (as a molecule page's), `structure.svg` (2D), `mo.rsk`/`mo.svg` (ReShiki's MO
 diagram, text kept as text), and `structure.rsk`/`input.rsk` (below).
@@ -190,8 +190,14 @@ and `g` (ΔG at 298.15 K: solutes at 1 M, water at 55.5 M in a water lesson, 1 a
 lesson's zero, or from the path's first level with `zero = "each"`) and `profile`, the stem of
 ReShiki's placed energy profile of that path (`<stem>.rsk/.svg/.png`). `species/<key>/` holds each molecule as
 `species/<key>/` does for the schemes, plus `molecule.json` (its numbers, with `gibbs_correction_hartree`,
-`imaginary` and `lowest_cm1` from g-xTB frequencies, and `tried`, the starts optimized); the key is the SMILES hash, the level
-(`water` or `gas`) and, when the spec sets the unpaired electrons, `-u<n>`.
+`imaginary` and `lowest_cm1` from g-xTB frequencies, and optional `tried`, the number of starts requested); the key is the SMILES hash, the level
+(`water` or `gas`) and, when the spec sets the unpaired electrons, `-u<n>`. A prescribed XYZ adds `-x<hash>` and can describe a multicomponent structure. A full build uses the largest conformer count requested for a shared molecule. Negative frequencies trigger fresh optimizations from displaced structures.
+
+## Localized orbitals and electrostatic maps
+
+For molecules, lesson structures and scheme species, `orbitals.json` includes the orbital calculation's `reshiki_version`, `unpaired` and either `ibos` or `ibo_warning`. IBO labels and coefficient vectors follow ReShiki's ordering for the displayed spin. Each occupied MO index in `weights` has squared overlaps in `shares` and the indices of its degenerate `partners`. An unrestricted calculation displays the α channel. No decomposition is assigned to virtual MOs.
+
+`lessons/esp/` contains SVG maps of neutral arenes. The density surface is 0.002 e/bohr³ and the potential range is ±0.020 Eₕ/e. The input is the corresponding lesson's optimized XYZ except for anisole, whose starting arene is supplied separately as `esp/anisole.xyz`. Run `pipeline/esp.py` to generate the cubes in temporary storage and render them with the vendored package.
 
 ## ReShiki files beside every XYZ
 

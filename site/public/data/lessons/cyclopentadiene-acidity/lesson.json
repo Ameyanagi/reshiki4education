@@ -6,7 +6,7 @@
  "openstax": "15-4-aromatic-ions",
  "order": 1,
  "schemes": [],
- "question": "1,3-Cyclopentadiene has pKa 16, close to water. Is that because its anion is aromatic, or just because the charge is spread over five carbons? Compare it with 1,4-pentadiene, whose C3 anion also has 6 π electrons over five carbons but no ring, and with cycloheptatriene, whose anion has 8.",
+ "question": "The anions formed by removing H⁺ from 1,3-cyclopentadiene and from C3 of 1,4-pentadiene both have 6 π electrons over five carbons. Does closing the ring affect acidity? What happens with 8 π electrons in the cycloheptatrienyl anion?",
  "book": "Section 15.4 (Figures 15.7 and 15.8) says removing H⁺ from the CH₂ of 1,3-cyclopentadiene gives the six-π-electron cyclopentadienyl anion, which is aromatic, so cyclopentadiene is one of the most acidic hydrocarbons (pKa = 16); the eight-π-electron cycloheptatrienyl anion is reactive and hard to make.",
  "zero": "each",
  "conformers": 6,
@@ -14,7 +14,7 @@
  "winner": "cyclopentadiene",
  "takeaway": "Decided by the ring and the count: 6 π electrons in a ring make the anion 22.0 kcal/mol easier to form than the same 6 in a chain, and 35.0 easier than 8 in a ring.",
  "limits": "Each level is separated ions in a water continuum, with OH⁻ as the base. The absolute ΔG depends on how the continuum treats OH⁻, so the differences between rows are the firmer numbers.",
- "answer": "Cyclopentadiene gives up H⁺ far more easily than either comparison. With OH⁻ in water its ΔG is −13.8 kcal/mol. 1,4-Pentadiene, whose C3 anion has the same 6 π electrons over five carbons but no ring, comes out at +8.2, 22.0 kcal/mol harder. Cycloheptatriene, whose ring anion would have 8 π electrons, comes out at +21.2, 35.0 harder.\n\nThe structures show the difference. The cyclopentadienyl anion is a regular pentagon, all C–C bonds 1.40 Å, as its five equivalent resonance forms require (Problem 15-6). In the open pentadienyl anion the HOMO has 40 % of its weight on C3 and 30 % on each end, none on C2 and C4, and it lies 1.0 eV higher than the ring anion’s HOMO. The cycloheptatrienyl anion keeps alternating bonds, 1.33 to 1.49 Å: its 8 π electrons do not even out the ring as an aromatic set does.\n\nThe absolute numbers are too negative. Cyclopentadiene’s pKa of 16 is about that of water, so its reaction with OH⁻ should be near zero, not −13.8. Hydroxide in a continuum, without hydrogen-bonded water around it, is the likely cause; it is the same error in every row, so compare the rows with each other.\n",
+ "answer": "Cyclopentadiene gives up H⁺ far more easily than either comparison. With OH⁻ in water its ΔG is −13.8 kcal/mol. 1,4-Pentadiene, whose C3 anion has the same 6 π electrons over five carbons but no ring, comes out at +8.2, 22.0 kcal/mol harder. Cycloheptatriene, whose ring anion would have 8 π electrons, comes out at +21.2, 35.0 harder.\n\nThe structures show the difference. The cyclopentadienyl anion is a regular pentagon, all C–C bonds 1.40 Å, as its five equivalent resonance forms require (Problem 15-6). In the open pentadienyl anion the HOMO has 40 % of its weight on C3 and 30 % on each end, none on C2 and C4, and it lies 1.0 eV higher than the ring anion’s HOMO. The cycloheptatrienyl anion keeps alternating bonds, 1.33 to 1.49 Å: its 8 π electrons do not even out the ring as an aromatic set does.\n\nThe calculated ΔG for cyclopentadiene is too negative. With water as the solvent, a pKa of 16 and pKw of 14 give ΔG° ≈ 1.36 × (16 − 14) = +2.7 kcal/mol for proton transfer to OH⁻ at 25 °C. The model omits specific hydrogen bonds to OH⁻. That contribution cancels when comparing the rows, though errors in the energies of the different anions can still affect the order.\n",
  "check": {
   "question": "Which would you expect to be more acidic, 1,3-cyclopentadiene or cyclopentene, and why?",
   "answer": "Cyclopentadiene: losing H⁺ from its CH₂ gives a planar ring with 6 π electrons, which is aromatic. Cyclopentene’s allylic anion has 4 π electrons over three carbons and no cyclic conjugation."
@@ -155,5 +155,5 @@
    "profile": "profile-3"
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

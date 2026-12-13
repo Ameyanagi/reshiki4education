@@ -75,6 +75,141 @@ export class ReadResult {
 if (Symbol.dispose) ReadResult.prototype[Symbol.dispose] = ReadResult.prototype.free;
 
 /**
+ * One calculation's molecule and orbitals, with their meshes: the headless
+ * package's scenes ([`orbital_scene::Scene`]). The JavaScript wrapper keeps
+ * them in the rendering worker and passes requests as JSON.
+ */
+export class Scene {
+    static __wrap(ptr) {
+        const obj = Object.create(Scene.prototype);
+        obj.__wbg_ptr = ptr;
+        SceneFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        SceneFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_scene_free(ptr, 0);
+    }
+    /**
+     * Build a path's next orbital sample, up to `ahead` samples past the
+     * frame drawn last's, keeping those within `keep`;
+     * [`orbital_scene::Progress`] as JSON.
+     * @param {number} ahead
+     * @param {number} keep
+     * @returns {string}
+     */
+    build(ahead, keep) {
+        let deferred2_0;
+        let deferred2_1;
+        try {
+            const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+            wasm.scene_build(retptr, this.__wbg_ptr, ahead, keep);
+            var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+            var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+            var r2 = getDataViewMemory0().getInt32(retptr + 4 * 2, true);
+            var r3 = getDataViewMemory0().getInt32(retptr + 4 * 3, true);
+            var ptr1 = r0;
+            var len1 = r1;
+            if (r3) {
+                ptr1 = 0; len1 = 0;
+                throw takeObject(r2);
+            }
+            deferred2_0 = ptr1;
+            deferred2_1 = len1;
+            return getStringFromWasm0(ptr1, len1);
+        } finally {
+            wasm.__wbindgen_add_to_stack_pointer(16);
+            wasm.__wbindgen_export5(deferred2_0, deferred2_1, 1);
+        }
+    }
+    /**
+     * [`orbital_scene::Info`] as JSON.
+     * @returns {string}
+     */
+    info() {
+        let deferred2_0;
+        let deferred2_1;
+        try {
+            const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+            wasm.scene_info(retptr, this.__wbg_ptr);
+            var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+            var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+            var r2 = getDataViewMemory0().getInt32(retptr + 4 * 2, true);
+            var r3 = getDataViewMemory0().getInt32(retptr + 4 * 3, true);
+            var ptr1 = r0;
+            var len1 = r1;
+            if (r3) {
+                ptr1 = 0; len1 = 0;
+                throw takeObject(r2);
+            }
+            deferred2_0 = ptr1;
+            deferred2_1 = len1;
+            return getStringFromWasm0(ptr1, len1);
+        } finally {
+            wasm.__wbindgen_add_to_stack_pointer(16);
+            wasm.__wbindgen_export5(deferred2_0, deferred2_1, 1);
+        }
+    }
+    /**
+     * The SVG at a JSON [`orbital_scene::View`].
+     * @param {string} view
+     * @returns {string}
+     */
+    render(view) {
+        let deferred3_0;
+        let deferred3_1;
+        try {
+            const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+            const ptr0 = passStringToWasm0(view, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+            const len0 = WASM_VECTOR_LEN;
+            wasm.scene_render(retptr, this.__wbg_ptr, ptr0, len0);
+            var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+            var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+            var r2 = getDataViewMemory0().getInt32(retptr + 4 * 2, true);
+            var r3 = getDataViewMemory0().getInt32(retptr + 4 * 3, true);
+            var ptr2 = r0;
+            var len2 = r1;
+            if (r3) {
+                ptr2 = 0; len2 = 0;
+                throw takeObject(r2);
+            }
+            deferred3_0 = ptr2;
+            deferred3_1 = len2;
+            return getStringFromWasm0(ptr2, len2);
+        } finally {
+            wasm.__wbindgen_add_to_stack_pointer(16);
+            wasm.__wbindgen_export5(deferred3_0, deferred3_1, 1);
+        }
+    }
+    /**
+     * Show the orbitals of a JSON list of [`orbital_scene::Shown`].
+     * @param {string} shown
+     */
+    show(shown) {
+        try {
+            const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+            const ptr0 = passStringToWasm0(shown, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+            const len0 = WASM_VECTOR_LEN;
+            wasm.scene_show(retptr, this.__wbg_ptr, ptr0, len0);
+            var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+            var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+            if (r1) {
+                throw takeObject(r0);
+            }
+        } finally {
+            wasm.__wbindgen_add_to_stack_pointer(16);
+        }
+    }
+}
+if (Symbol.dispose) Scene.prototype[Symbol.dispose] = Scene.prototype.free;
+
+/**
  * Add a TrueType or OpenType font (or collection) for figures and previews.
  * Text whose own font lacks a glyph, such as Japanese, falls back to it.
  * Returns how many faces it holds.
@@ -137,6 +272,35 @@ export function inchi(data, format) {
 }
 
 /**
+ * Open calculation `result` (by default the first with orbital
+ * coefficients) of a native drawing (`rsk`) or a Molden file (`molden`) as
+ * a scene.
+ * @param {Uint8Array} data
+ * @param {string} format
+ * @param {number | null} [result]
+ * @returns {Scene}
+ */
+export function openScene(data, format, result) {
+    try {
+        const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+        const ptr0 = passArray8ToWasm0(data, wasm.__wbindgen_export);
+        const len0 = WASM_VECTOR_LEN;
+        const ptr1 = passStringToWasm0(format, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+        const len1 = WASM_VECTOR_LEN;
+        wasm.openScene(retptr, ptr0, len0, ptr1, len1, isLikeNone(result) ? Number.MAX_SAFE_INTEGER : (result) >>> 0);
+        var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+        var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+        var r2 = getDataViewMemory0().getInt32(retptr + 4 * 2, true);
+        if (r2) {
+            throw takeObject(r1);
+        }
+        return Scene.__wrap(r0);
+    } finally {
+        wasm.__wbindgen_add_to_stack_pointer(16);
+    }
+}
+
+/**
  * Predict one molecule's NMR shifts, serialized as the CLI's result without
  * its session revision. The JS wrapper parses this into an ordinary object.
  * @param {Uint8Array} data
@@ -169,6 +333,44 @@ export function read(data, format) {
 }
 
 /**
+ * Draw a density cube with an ESP cube on a fixed colour scale.
+ * @param {Uint8Array} density
+ * @param {Uint8Array} esp
+ * @param {string} options
+ * @returns {string}
+ */
+export function renderEsp(density, esp, options) {
+    let deferred5_0;
+    let deferred5_1;
+    try {
+        const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+        const ptr0 = passArray8ToWasm0(density, wasm.__wbindgen_export);
+        const len0 = WASM_VECTOR_LEN;
+        const ptr1 = passArray8ToWasm0(esp, wasm.__wbindgen_export);
+        const len1 = WASM_VECTOR_LEN;
+        const ptr2 = passStringToWasm0(options, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+        const len2 = WASM_VECTOR_LEN;
+        wasm.renderEsp(retptr, ptr0, len0, ptr1, len1, ptr2, len2);
+        var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+        var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+        var r2 = getDataViewMemory0().getInt32(retptr + 4 * 2, true);
+        var r3 = getDataViewMemory0().getInt32(retptr + 4 * 3, true);
+        var ptr4 = r0;
+        var len4 = r1;
+        if (r3) {
+            ptr4 = 0; len4 = 0;
+            throw takeObject(r2);
+        }
+        deferred5_0 = ptr4;
+        deferred5_1 = len4;
+        return getStringFromWasm0(ptr4, len4);
+    } finally {
+        wasm.__wbindgen_add_to_stack_pointer(16);
+        wasm.__wbindgen_export5(deferred5_0, deferred5_1, 1);
+    }
+}
+
+/**
  * The editor's PNG preview of `data` read as `format`, within
  * `max_width` × `max_height` (1600 × 1000 when not given).
  * @param {Uint8Array} data
@@ -188,20 +390,28 @@ export function renderPng(data, format, max_width, max_height) {
 
 /**
  * The editor's SVG preview of `data` read as `format`; `svg_text` is
- * `outline` (the default) or `live`.
+ * `outline` (the default) or `live`, `theme` `light` or `dark` (the
+ * editor's dark canvas) in place of the drawing's own, and `id_prefix` the
+ * prefix of its IDs (see [`scene::inline_ids`]).
  * @param {Uint8Array} data
  * @param {string} format
  * @param {string | null} [svg_text_mode]
+ * @param {string | null} [theme]
+ * @param {string | null} [id_prefix]
  * @returns {Promise<string>}
  */
-export function renderSvg(data, format, svg_text_mode) {
+export function renderSvg(data, format, svg_text_mode, theme, id_prefix) {
     const ptr0 = passArray8ToWasm0(data, wasm.__wbindgen_export);
     const len0 = WASM_VECTOR_LEN;
     const ptr1 = passStringToWasm0(format, wasm.__wbindgen_export, wasm.__wbindgen_export2);
     const len1 = WASM_VECTOR_LEN;
     var ptr2 = isLikeNone(svg_text_mode) ? 0 : passStringToWasm0(svg_text_mode, wasm.__wbindgen_export, wasm.__wbindgen_export2);
     var len2 = WASM_VECTOR_LEN;
-    const ret = wasm.renderSvg(ptr0, len0, ptr1, len1, ptr2, len2);
+    var ptr3 = isLikeNone(theme) ? 0 : passStringToWasm0(theme, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+    var len3 = WASM_VECTOR_LEN;
+    var ptr4 = isLikeNone(id_prefix) ? 0 : passStringToWasm0(id_prefix, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+    var len4 = WASM_VECTOR_LEN;
+    const ret = wasm.renderSvg(ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, ptr4, len4);
     return takeObject(ret);
 }
 
@@ -304,7 +514,7 @@ function __wbg_get_imports() {
                     const a = state0.a;
                     state0.a = 0;
                     try {
-                        return __wasm_bindgen_func_elem_3702(a, state0.b, arg0, arg1);
+                        return __wasm_bindgen_func_elem_3783(a, state0.b, arg0, arg1);
                     } finally {
                         state0.a = a;
                     }
@@ -362,9 +572,12 @@ function __wbg_get_imports() {
             const ret = getObject(arg0).then(getObject(arg1));
             return addHeapObject(ret);
         },
+        __wbg_warn_5674b42f428744c5: function(arg0, arg1) {
+            console.warn(getStringFromWasm0(arg0, arg1));
+        },
         __wbindgen_generic_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 249, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
-            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_3672);
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 252, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_3753);
             return addHeapObject(ret);
         },
         __wbindgen_generic_0000000000000002: function(arg0, arg1) {
@@ -393,14 +606,14 @@ function __wbg_get_imports() {
     };
 }
 
-function __wasm_bindgen_func_elem_3702(arg0, arg1, arg2, arg3) {
-    wasm.__wasm_bindgen_func_elem_3702(arg0, arg1, addHeapObject(arg2), addHeapObject(arg3));
+function __wasm_bindgen_func_elem_3783(arg0, arg1, arg2, arg3) {
+    wasm.__wasm_bindgen_func_elem_3783(arg0, arg1, addHeapObject(arg2), addHeapObject(arg3));
 }
 
-function __wasm_bindgen_func_elem_3672(arg0, arg1, arg2) {
+function __wasm_bindgen_func_elem_3753(arg0, arg1, arg2) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-        wasm.__wasm_bindgen_func_elem_3672(retptr, arg0, arg1, addHeapObject(arg2));
+        wasm.__wasm_bindgen_func_elem_3753(retptr, arg0, arg1, addHeapObject(arg2));
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
         var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
         if (r1) {
@@ -414,6 +627,9 @@ function __wasm_bindgen_func_elem_3672(arg0, arg1, arg2) {
 const ReadResultFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_readresult_free(ptr, 1));
+const SceneFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_scene_free(ptr, 1));
 
 function addHeapObject(obj) {
     if (heap_next === heap.length) heap.push(heap.length + 1);

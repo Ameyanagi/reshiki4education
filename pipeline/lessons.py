@@ -90,7 +90,7 @@ def calculated(todo: Todo, force: bool) -> dict[str, dict]:
         saved = SPECIES / k / "molecule.json"
         s = json.loads(saved.read_text()) if saved.exists() and not force else None
         try:
-            if s is None or s.get("tried", species.TRIED) < tried:
+            if s is None or s.get("imaginary") or s.get("tried", species.TRIED) < tried:
                 s = species.calculate(
                     k, smiles, solvent, SPECIES, WORK / "species", uhf, tried, frequencies=True, start=start
                 )
@@ -237,22 +237,18 @@ def main() -> None:
             todo[k] = (smiles, level_of(spec), uhf, tried, start_of(entry, lid))
     print(f"{len(chosen)} lessons, {len(todo)} molecules", flush=True)
     mols = calculated(todo, force)
+    if failed_keys := [k for k, s in mols.items() if "error" in s]:
+        sys.exit(f"Could not verify lesson structures: {failed_keys}")
     for k, (smiles, _solvent, _uhf, _tried, start) in todo.items():
         xyz = SPECIES / k / "structure.xyz"
         if "error" not in mols[k] and xyz.exists() and start is None:
             atoms = [line.split()[:4] for line in xyz.read_text().strip().splitlines()[2:]]
             if not species.stereo_kept(Chem.AddHs(Chem.MolFromSmiles(smiles)), atoms):
-                print(
-                    f"  ! {smiles}: the saved structure lost a configuration of the SMILES; rerun with --force",
-                    flush=True,
-                )
+                sys.exit(f"{smiles}: the saved structure lost a configuration of the SMILES, rerun with --force")
         if mols[k].get("imaginary"):
-            print(
-                f"  ! {smiles}: {mols[k]['imaginary']} imaginary frequencies (lowest {mols[k]['lowest_cm1']} cm-1)",
-                flush=True,
-            )
+            sys.exit(f"{smiles}: imaginary frequency at {mols[k]['lowest_cm1']} cm⁻¹")
 
-    version = json.loads(build.run(build.cli("info")))["versions"]["app"]
+    version = build.version()
     mcp = build.Mcp(OUT)
     try:
         for k, s in mols.items():

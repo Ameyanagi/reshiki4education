@@ -5,12 +5,12 @@ section_title = "Orientation of Electrophilic Additions: Markovnikov’s Rule"
 openstax = "7-8-orientation-of-electrophilic-additions-markovnikov-s-rule"
 order = 2
 schemes = ["6-27-hbr-styrene"]
-question = "HBr adds to styrene to give (1-bromoethyl)benzene, with Br next to the ring. Which cation does each orientation need, and does product stability decide it?"
+question = "HBr can add to styrene in two orientations. Which carbocation would each orientation require, and how do the two products compare in stability?"
 predict = "Which way does HBr add?"
 winner = "Markovnikov"
-takeaway = "Decided by the cation: the benzylic cation is a minimum, while the primary cation is not a minimum at all. The two products differ by only 0.3 kcal/mol (ΔG)."
+takeaway = "Only the benzylic cation survived optimization. The two products differ by just 0.3 kcal/mol in ΔG."
 answer = """
-The orientation follows the cation. H⁺ on the CH₂ end gives the benzylic cation: benzylic cation + Br⁻, as separated ions in water, lies 2.4 kcal/mol above styrene + HBr in ΔG. The primary cation that the other orientation needs could not be calculated. From all three starts, an H moved from the ring-bearing carbon to the CH₂⁺ carbon during the optimization, and the benzylic cation formed. At this level, the primary cation is not a minimum.
+Protonation at the CH₂ end gives the benzylic cation. In water the separated benzylic cation and Br⁻ lie 2.4 kcal/mol above styrene + HBr in ΔG. We also tried starting from the primary cation that the other orientation would require. From all three starts, an H moved from the ring-bearing carbon to the CH₂⁺ carbon during the optimization, and the benzylic cation formed. These searches found no minimum for the primary cation.
 
 The two products are about equal: (1-bromoethyl)benzene at −9.8 kcal/mol and (2-bromoethyl)benzene at −9.5 in ΔG. So product stability does not decide the orientation. Section 7.8 explains it by the cation the first step forms, and this calculation shows how one-sided that is.
 
@@ -42,7 +42,7 @@ levels = [
 
 [[paths]]
 name = "anti-Markovnikov"
-note = "H⁺ to the ring-bearing carbon; the primary cation is not a minimum"
+note = "H⁺ to the ring-bearing carbon (no primary cation minimum found)"
 levels = [
   { label = "styrene + HBr", molecules = ["styrene", "HBr"] },
   { label = "(2-bromoethyl)benzene", molecules = ["product_anti"] },

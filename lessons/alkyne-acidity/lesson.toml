@@ -5,10 +5,10 @@ section_title = "Alkyne Acidity: Formation of Acetylide Anions"
 openstax = "9-7-alkyne-acidity-formation-of-acetylide-anions"
 order = 1
 schemes = ["9-31-alkylation-1-hexyne"]
-question = "Amide ion (NH₂⁻) takes H⁺ from acetylene but not from ethylene or an alkane. How much does each C–H transfer to NH₂⁻ cost?"
+question = "How does the hybridization of carbon affect the cost of transferring a proton to amide ion (NH₂⁻)? Compare acetylene, ethylene, methane and ethane."
 predict = "Which C–H can NH₂⁻ remove downhill?"
 winner = "acetylene (sp)"
-takeaway = "Decided by s character: only the sp anion, acetylide, lies below NH₂⁻ (ΔG −23.0 kcal/mol); the sp² and sp³ anions lie above it."
+takeaway = "Only acetylene gives a negative ΔG for proton transfer to NH₂⁻ (−23.0 kcal/mol). The lone pair in acetylide has the most s character of the four conjugate bases."
 answer = """
 The book’s order holds. With amide ion as the base, acetylene → acetylide is downhill by ΔG −23.0 kcal/mol, while ethylene → vinyl anion is uphill by +1.5, methane → methyl anion by +5.0 and ethane → ethyl anion by +9.7. That is sp ≪ sp² < sp³, the order of falling s character (Figure 9.6). Each level is a formal proton transfer to NH₂⁻ with water as a continuum only.
 

@@ -6,23 +6,24 @@
  "charge": 0,
  "atoms": 16,
  "level": "g-xTB, gas phase",
- "energy_hartree": -309.6218298258163,
+ "energy_hartree": -309.6218304979741,
  "dipole_debye": 0.08,
- "homo_ev": -9.3076,
- "lumo_ev": -0.0516,
+ "homo_ev": -9.3094,
+ "lumo_ev": -0.045,
  "gap_ev": 9.26,
  "view": [
-  0.016949,
-  0.113189,
-  -0.185686,
-  -0.975921
+  0.108929,
+  -0.014064,
+  -0.97637,
+  0.186115
  ],
  "commands": [
-  "reshiki --cli calculate --task optimize --method gxtb input.xyz",
-  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+  "reshiki --cli calculate --task opt+freq --convergence tight --method gxtb --charge 0 input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 0 --localize ibo structure.xyz"
  ],
  "name": "ethenylbenzene",
- "gibbs_correction_hartree": 0.10307663032421033,
- "imaginary": 1,
- "lowest_cm1": -11.1
+ "gibbs_correction_hartree": 0.10327679504587195,
+ "imaginary": 0,
+ "lowest_cm1": 17.5,
+ "reshiki_version": "0.18.0"
 }

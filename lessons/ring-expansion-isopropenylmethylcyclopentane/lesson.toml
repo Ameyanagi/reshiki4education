@@ -5,7 +5,7 @@ section_title = "Evidence for the Mechanism of Electrophilic Additions: Carbocat
 openstax = "7-11-evidence-for-the-mechanism-of-electrophilic-additions-carbocation-rearrangements"
 order = 3
 schemes = ["7-31-hcl-isopropenylmethylcyclopentane-ring-expansion"]
-question = "HCl and 1-isopropenyl-1-methylcyclopentane give 1-chloro-1,2,2-trimethylcyclohexane. The first cation is already tertiary, so what does the alkyl shift that widens the ring gain?"
+question = "Adding HCl to 1-isopropenyl-1-methylcyclopentane first gives a tertiary cation. A ring expansion would give another tertiary cation. How does the ring size affect the cations and the products?"
 predict = "Which product forms?"
 winner = "ring expansion"
 takeaway = "Both cations are tertiary, yet the six-ring cation is 2.6 kcal/mol lower and its product 4.2 lower (ΔG): the gain comes from the ring, not from more substitution."
@@ -20,8 +20,8 @@ book = "Section 7.11 shows alkyl shifts (3,3-dimethyl-1-butene + HCl) that turn 
 limits = "HCl is a neutral molecule, and each cation and Cl⁻ are separated ions in a continuum model of water. The two cations and products differ in more than ring size, so the gain is not ring strain alone."
 
 [check]
-question = "HCl adds to isopropenylcyclobutane, CH₂=C(CH₃)–C₄H₇. What rearrangement would you look for, and why might it gain more than here?"
-answer = "A ring expansion: a ring C–C bond shifts to the cationic carbon, turning the four ring into a five ring with a tertiary cation. Cyclobutane holds about 26 kcal/mol of strain and cyclopentane about 6 (Figure 4.4), so far more strain is relieved than in going from five to six."
+question = "HCl adds to 1-isopropenyl-1-methylcyclobutane. Which rearrangement would you look for, and why might it release more strain than in the five-membered ring?"
+answer = "A ring C–C bond can shift to the cationic carbon, expanding the ring from four to five members. The original ring carbon keeps its methyl group and two ring neighbours, so it becomes a tertiary cation. Cyclobutane has about 26 kcal/mol of strain and cyclopentane about 6 (Figure 4.4). That leaves more strain to relieve than in expanding a five-membered ring to six."
 
 [molecules]
 alkene = { smiles = "CC(=C)C1(C)CCCC1", label = "1-isopropenyl-1-methylcyclopentane" }

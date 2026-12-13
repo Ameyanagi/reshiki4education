@@ -1,5 +1,5 @@
 {
- "title": "Isoborneol to camphene: the Wagner–Meerwein shift",
+ "title": "Dehydration of isoborneol",
  "chapter": 27,
  "section": "27.5",
  "section_title": "Terpenoids",
@@ -8,9 +8,9 @@
  "schemes": [
   "27-16-isoborneol-to-camphene"
  ],
- "question": "Dilute acid turns isoborneol into camphene, whose carbon skeleton is different. Losing water should give a secondary 2-bornyl cation; how much does the C–C bond shift to a tertiary cation gain, and how does camphene compare with the alkene the unshifted cation would give?",
+ "question": "Dilute acid promotes loss of water from isoborneol. Will the resulting cation lose a proton directly or undergo a C–C bond shift first? Compare the two cations and the alkenes they can form.",
  "book": "Problem 27-16 asks for the mechanism, an acid-catalyzed rearrangement through carbocations; Section 7.11 shows carbocations rearranging toward more substituted, more stable ones, and Section 27.5 notes that the cations of terpenoid biosynthesis often rearrange or undergo hydride shifts.",
- "takeaway": "Decided by the cations: the shifted tertiary cation is 8.1 kcal/mol below the secondary one, and camphene is 5.3 kcal/mol below 2-bornene.",
+ "takeaway": "The shifted tertiary cation lies 8.1 kcal/mol below the secondary cation. Its product, camphene, lies 5.3 kcal/mol below 2-bornene.",
  "predict": "Which path does isoborneol take in acid?",
  "winner": "Wagner–Meerwein",
  "limits": "Dilute H₂SO₄ is modelled as H₃O⁺, and every level is separated molecules and ions in water, not ion pairs. The barriers for losing water, for the shift and for losing H⁺ are not calculated.",
@@ -182,5 +182,5 @@
    "profile": "profile-2"
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

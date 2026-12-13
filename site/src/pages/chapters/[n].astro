@@ -46,7 +46,7 @@ const [prev, next] = [chapters[near - 1], chapters[near + 1]];
       </section>
     ))}
     {c.examples.length > 0 && (
-      <p class="scheme-credit">Problem and example numbers are those of OpenStax <i>Organic Chemistry: A Tenth Edition</i>; the products and notes are this site’s own answers, not the book’s, and were not calculated. Work the problem first, then check.</p>
+      <p class="scheme-credit">Problem and example numbers follow OpenStax <i>Organic Chemistry: A Tenth Edition</i>. We chose the products using chemical reasoning, then calculated the structures and orbitals shown on the scheme pages.</p>
     )}
     <nav class="chapter-steps" aria-label="Other chapters">
       {prev ? <a href={`/chapters/${prev.chapter}/`} data-keep-filter>← Chapter {prev.chapter}</a> : <span />}

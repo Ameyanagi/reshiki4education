@@ -6,13 +6,13 @@
  "openstax": "16-4-substituent-effects-in-electrophilic-substitutions",
  "order": 3,
  "schemes": [],
- "question": "NO₂⁺ can attack chlorobenzene ortho, meta or para to the –Cl group, and the book says –Cl directs ortho and para. Which σ complex (carbocation intermediate) is the least stable, and by how much?",
+ "question": "NO₂⁺ can attack chlorobenzene ortho, meta or para to –Cl. How do the calculated free energies of the three σ complexes compare?",
  "book": "Section 16.4 says halogens deactivate by their inductive effect but direct ortho and para, because a halogen lone pair can stabilize the positive charge by resonance only when it sits on the halogen-bearing carbon (Figure 16.16).",
  "takeaway": "Para attack lets chlorine share the charge and lies 3.6–4.2 kcal/mol below the others; ortho and meta come out about equal.",
- "predict": "Which σ complex is the least stable?",
+ "predict": "Which σ complex has the highest calculated ΔG?",
  "winner": "meta",
  "limits": "The σ complexes are separate cations in a water continuum; the reaction runs in concentrated HNO₃/H₂SO₄. The book takes the more stable σ complex to form faster (Hammond postulate, §7.10); the barriers and the product ratio are not calculated.",
- "answer": "Meta is the least stable σ complex, but only just. Taking ortho as zero, para lies at −3.6 kcal/mol (ΔG) and meta at +0.6. The para preference matches Table 16.1 (35 % ortho, 1 % meta, 64 % para); ortho and meta come out about equal.\n\nThe para complex’s LUMO has 32 % of its weight on the chlorine-bearing carbon and 9 % on chlorine; the meta complex’s has under 1 % on either. A chlorine lone pair can share the charge only after ortho or para attack (Figure 16.16).\n\nThe calculation does not explain why ortho (35 %) beats meta (1 %) so clearly: the two complexes differ by only 0.6 kcal/mol. Two ortho positions are worth only about 0.4 kcal/mol at 25 °C, so that does not explain it either.\n",
+ "answer": "Meta is the least stable σ complex, but only just. Taking ortho as zero, para lies at −3.6 kcal/mol (ΔG) and meta at +0.6. The para preference matches Table 16.1 (35 % ortho, 1 % meta, 64 % para); ortho and meta come out about equal.\n\nThe para complex’s LUMO has 32 % of its weight on the chlorine-bearing carbon and 9 % on chlorine; the meta complex’s has under 1 % on either. A chlorine lone pair can share the charge only after ortho or para attack (Figure 16.16).\n\nThe two complexes differ by only 0.6 kcal/mol, so the calculation does little to explain why ortho (35 %) beats meta (1 %) so clearly. The ring has two ortho and two meta positions, so counting equivalent sites gives neither an advantage.\n",
  "check": {
   "question": "Bromobenzene nitrates 43 % ortho, 1 % meta and 56 % para (Table 16.1). Which σ complexes can bromine stabilize by resonance?",
   "answer": "The ortho and para ones, where the charge reaches the bromine-bearing carbon, as for chlorine. Like chlorine, bromine still deactivates the ring by its inductive effect."
@@ -95,5 +95,5 @@
    "profile": null
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

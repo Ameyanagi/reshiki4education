@@ -26,6 +26,7 @@ const reaction = mode === "mo" || mode === "ibo";
         <p class="status" data-el="status" role="status"></p>
       </div>
       <div class="readout" data-el="readout"></div>
+      {mode === "orbitals" && <div class="local-orbitals" data-el="local" hidden></div>}
       {mode !== "scan" && (
         <div class="surface-controls">
           <div class="look" data-el="look" role="group" aria-label="How the orbital is drawn">

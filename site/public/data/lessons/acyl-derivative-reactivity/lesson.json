@@ -9,11 +9,11 @@
   "we-21-1-benzoyl-chloride-2-propanol",
   "we-21-3-propanoyl-chloride-methylamine"
  ],
- "question": "Section 21.2 ranks the acid derivatives acid chloride > anhydride > thioester > ester > amide. For each derivative of acetic acid, how stable is the adduct when hydroxide adds to the C=O, and how good is the leaving group?",
- "takeaway": "Ordered by Y’s lone-pair donation: adding OH⁻ gives −5.9 kcal/mol for the thioester, −3.5 for the ester and +7.0 for the amide; the acid chloride and anhydride gave no adduct at all.",
- "predict": "Which derivative gains the least by adding hydroxide?",
+ "question": "When hydroxide attacks the carbonyl carbon of an acetic acid derivative, how stable is the tetrahedral adduct? How does the leaving group affect what happens next?",
+ "takeaway": "Adding OH⁻ gives ΔG values of −5.9 kcal/mol for the thioester, −3.5 for the ester and +7.0 for the amide. The acid chloride and anhydride adducts broke down during optimization.",
+ "predict": "Which derivative gives a tetrahedral adduct uphill in free energy from the derivative and OH⁻?",
  "winner": "amide",
- "answer": "The adducts follow the book’s order. Hydroxide adding to the C=O gives the tetrahedral alkoxide at −5.9 kcal/mol (ΔG) for the thioester, −3.5 for the ester and +7.0 for the amide. For the acid chloride and the anhydride there is no adduct to compare: from ten starts each, none stayed tetrahedral, and every one lost Cl⁻ or acetate on optimization. Their whole substitution is far downhill, −53.3 and −39.3.\n\nThe more Y donates its lone pair into the C=O, the more stabilization the addition destroys. The LUMOs show the same from the reactant side: acetyl chloride −0.64 eV, the thioester −0.50, the anhydride −0.29, methyl acetate +0.69, acetamide +1.21. 14 % of acetamide’s LUMO weight is on nitrogen. Only the anhydride and the thioester trade places relative to the book.\n\nThe leaving group sorts the second step. From the alkoxide, losing CH₃S⁻ is downhill (to −15.4), losing CH₃O⁻ about even (−4.3), and losing NH₂⁻ climbs to +36.6. NH₂⁻ is far too strong a base to exist in water, so that level is formal. The final proton transfer, to acetate + CH₃SH (−24.3), CH₃OH (−27.4) or NH₃ (−20.5), makes every reaction downhill in the end.\n\nSection 21.2 says the addition step is usually rate-limiting and argues reactivity from it. The calculation gives the adduct energies, not the barriers.\n",
+ "answer": "Of the three adducts that remained tetrahedral, only the amide adduct lies above its reactants. Hydroxide addition gives ΔG values of −5.9 kcal/mol for the thioester, −3.5 for the ester and +7.0 for the amide. For the acid chloride and anhydride, all ten starting structures for each adduct lost Cl⁻ or acetate during optimization. The overall substitutions give −53.3 and −40.0 kcal/mol, respectively.\n\nThe more Y donates its lone pair into the C=O, the more stabilization the addition destroys. The LUMOs show the same from the reactant side: acetyl chloride −0.64 eV, the thioester −0.50, the anhydride −0.29, methyl acetate +0.69, acetamide +1.21. 14 % of acetamide’s LUMO weight is on nitrogen. Only the anhydride and the thioester trade places relative to the book.\n\nThe leaving group affects the next step. Relative to the original reactants, the products of CH₃S⁻ loss lie at −15.4 kcal/mol and those of CH₃O⁻ loss at −4.3. Losing NH₂⁻ would raise the energy to +36.6. This is a formal comparison because NH₂⁻ would immediately take a proton in water. After proton transfer, the final products are acetate plus CH₃SH (−25.0), CH₃OH (−28.1) or NH₃ (−21.2).\n\nSection 21.2 says the addition step is usually rate-limiting and argues reactivity from it. The calculation gives the adduct energies, not the barriers.\n",
  "book": "Section 21.2 orders the derivatives acid chloride > anhydride > thioester > ester > amide, says the addition step is usually rate-limiting, and explains the order by polarization: Cl withdraws electrons inductively, while N, O and S donate them to the carbonyl by resonance.",
  "limits": "Charged levels are separated ions in water. Hydroxide in this continuum model makes proton transfers and additions look too favorable, so compare the derivatives with each other. No barrier is calculated.",
  "zero": "each",
@@ -25,17 +25,17 @@
   {
    "molecule": "acetyl_chloride",
    "orbital": "LUMO",
-   "caption": "Acetyl chloride’s LUMO, the C=O π* a nucleophile fills: the lowest of the series"
+   "caption": "Acetyl chloride’s LUMO is the lowest in this series. This C=O π* orbital has 53 % of its weight on the carbonyl carbon."
   },
   {
    "molecule": "methyl_acetate",
    "orbital": "LUMO",
-   "caption": "Methyl acetate’s LUMO: raised by the ester oxygen’s lone pair"
+   "caption": "Methyl acetate’s LUMO has 54 % of its weight on the carbonyl carbon and 9 % on the methoxy oxygen."
   },
   {
    "molecule": "acetamide",
    "orbital": "LUMO",
-   "caption": "Acetamide’s LUMO: the highest of the series, with 14 % of its weight on nitrogen"
+   "caption": "Acetamide’s LUMO is the highest in this series and has 14 % of its weight on nitrogen."
   }
  ],
  "id": "acyl-derivative-reactivity",
@@ -143,7 +143,7 @@
       "5549c0cf909d-water"
      ],
      "kcal": -39.5,
-     "g": -39.3
+     "g": -40.0
     }
    ],
    "profile": "profile-2"
@@ -199,7 +199,7 @@
       "3a22ef4d2495-water"
      ],
      "kcal": -24.1,
-     "g": -24.3
+     "g": -25.0
     }
    ],
    "profile": "profile-3"
@@ -255,7 +255,7 @@
       "fc8842c641d9-water"
      ],
      "kcal": -27.6,
-     "g": -27.4
+     "g": -28.1
     }
    ],
    "profile": "profile-4"
@@ -310,12 +310,12 @@
       "5549c0cf909d-water",
       "8ce86a6ae65d-water"
      ],
-     "kcal": -21.8,
-     "g": -20.5
+     "kcal": -21.9,
+     "g": -21.2
     }
    ],
    "profile": "profile-5"
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

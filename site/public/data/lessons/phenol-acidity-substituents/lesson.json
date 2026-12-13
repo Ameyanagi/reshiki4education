@@ -6,17 +6,17 @@
  "openstax": "17-2-properties-of-alcohols-and-phenols",
  "order": 1,
  "schemes": [],
- "question": "Phenols are about a million times more acidic than alcohols, and a nitro group makes them more acidic still, most of all at the para position. If each one hands its proton to hydroxide, how far downhill is it?",
- "takeaway": "Decided by where the phenoxide’s charge can spread: a para nitro group shares the HOMO and helps most. The order is right; the gaps are two to three times too large.",
+ "question": "How do the identity and position of a substituent change a phenol’s acidity? Compare proton transfer to hydroxide for four phenols and cyclohexanol.",
+ "takeaway": "The para nitro group stabilizes phenoxide more than the meta nitro group does. The calculation reproduces the acidity order but exaggerates the gaps.",
  "predict": "Which is the strongest acid?",
  "winner": "p-nitrophenol",
  "limits": "Proton transfer to hydroxide in a continuum model of water, which misses specific hydrogen bonds to the anions. The pKa values of m-nitrophenol and p-methoxyphenol are literature values, not from Table 17.1.",
- "answer": "The order is the book’s. Handing its proton to hydroxide, p-nitrophenol is −26.3 kcal/mol (ΔG), m-nitrophenol −21.5, phenol −16.0, p-methoxyphenol −14.7, and cyclohexanol only −1.1. A nitro group makes phenol more acidic, more at para than at meta; a methoxy group makes it slightly less acidic; and every phenol is far more acidic than the alcohol.\n\nThe phenoxide HOMOs show why para matters. Phenoxide’s HOMO has 42 % of its weight on oxygen, 21 % on the para carbon and 17 % on each ortho carbon, the positions Section 17.2 puts the charge on. In p-nitrophenoxide the nitro group sits on that para carbon: 12 % of the HOMO weight moves onto its two oxygens, and the phenoxide oxygen keeps only 29 %. In m-nitrophenoxide the nitro group sits on a carbon the HOMO hardly touches, and under 1 % reaches it; there it can only withdraw electrons inductively.\n\nThe gaps are too large. Each pKa unit is 1.36 kcal/mol, so against phenol the pKa values put p-nitrophenol 3.7 kcal/mol more favorable, m-nitrophenol 2.1 (pKa 8.4), p-methoxyphenol 0.4 less (pKa 10.2), and an alcohol of pKa 16 about 8.3 less. The model gives 10.3, 5.5, 1.3 and 14.9: the right direction every time, but two to three times too large, as for the carboxylic acids of Section 20.4.\n",
+ "answer": "The order is the book’s. Handing its proton to hydroxide, p-nitrophenol is −26.3 kcal/mol (ΔG), m-nitrophenol −21.5, phenol −16.0, p-methoxyphenol −14.7, and cyclohexanol only −1.1. A nitro group makes phenol more acidic, more at para than at meta; a methoxy group makes it slightly less acidic; and every phenol is far more acidic than the alcohol.\n\nThe phenoxide HOMOs show why para matters. Phenoxide’s HOMO has 42 % of its weight on oxygen, 21 % on the para carbon and 17 % on each ortho carbon, the positions Section 17.2 puts the charge on. In p-nitrophenoxide the nitro group sits on that para carbon. Its two oxygens carry 12 % of the HOMO weight together, while the phenoxide oxygen carries 29 %. In m-nitrophenoxide the nitro group sits on a carbon the HOMO hardly touches, and under 1 % reaches it. Its effect there is mainly inductive. Orbital weights illustrate the difference in conjugation without measuring the total charge on each atom.\n\nThe gaps are too large. Each pKa unit is 1.36 kcal/mol, so against phenol the pKa values put p-nitrophenol 3.7 kcal/mol more favorable, m-nitrophenol 2.1 (pKa 8.4), p-methoxyphenol 0.4 less (pKa 10.2), and an alcohol of pKa 16 about 8.3 less. The model gives 10.3, 5.5, 1.3 and 14.9 kcal/mol. All four effects have the correct direction, but the gaps are roughly two to three times too large.\n",
  "book": "Section 17.2 says phenols are about a million times more acidic than alcohols because the phenoxide ion is resonance-stabilized over the ortho and para positions, and that electron-withdrawing groups, a nitro group at ortho or para especially, make a phenol more acidic while donating groups make it less acidic (Table 17.1: p-nitrophenol 7.15, phenol 9.89).",
  "zero": "each",
  "check": {
   "question": "Is p-cyanophenol more or less acidic than phenol, and would m-cyanophenol be affected more or less?",
-  "answer": "More acidic, and the para isomer more so. The cyano group withdraws electrons like a nitro group; at the para position it sits where phenoxide’s HOMO has weight and shares the charge by resonance, while at meta it can act only inductively."
+  "answer": "Both cyano groups increase acidity, especially at para. The cyano group withdraws electrons inductively at either position. At para it can also accept electron density from the phenoxide oxygen through the conjugated ring."
  },
  "orbitals": [
   {
@@ -233,5 +233,5 @@
    "profile": "profile-5"
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

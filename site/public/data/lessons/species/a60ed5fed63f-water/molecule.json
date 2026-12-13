@@ -19,7 +19,8 @@
  ],
  "commands": [
   "reshiki --cli calculate --task optimize --method gxtb --solvent water input.xyz",
-  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 structure.xyz"
+  "reshiki --cli calculate --task frequencies --method gxtb --solvent water structure.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --alpb water --solvent-correction gfn2 --localize ibo structure.xyz"
  ],
  "name": "(1R,2R)-1-chloro-2-ethylcyclopentane",
  "gibbs_correction_hartree": 0.1586507829869106,

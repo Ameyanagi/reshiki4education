@@ -11,7 +11,7 @@
  "dipole_debye": 0.65,
  "homo_ev": -9.094,
  "lumo_ev": -0.2615,
- "gap_ev": 5.63,
+ "gap_ev": null,
  "view": [
   0.965716,
   -0.259535,
@@ -20,7 +20,8 @@
  ],
  "commands": [
   "reshiki --cli calculate --task optimize --method gxtb --uhf 2 --solvent water input.xyz",
-  "reshiki --cli calc --task orbitals --method gxtb --uhf 2 --alpb water --solvent-correction gfn2 structure.xyz"
+  "reshiki --cli calculate --task frequencies --method gxtb --uhf 2 --solvent water structure.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --uhf 2 --alpb water --solvent-correction gfn2 --localize ibo structure.xyz"
  ],
  "name": null,
  "gibbs_correction_hartree": -0.021223888746817465,

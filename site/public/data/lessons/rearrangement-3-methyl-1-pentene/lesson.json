@@ -8,7 +8,7 @@
  "schemes": [
   "7-27-hcl-3-methyl-1-pentene-rearrangement"
  ],
- "question": "HCl and 3-methyl-1-pentene give 3-chloro-3-methylpentane, with Cl on a carbon outside the original double bond. How much lower is the tertiary cation the hydride shift makes, and do the two possible products differ?",
+ "question": "When HCl adds to 3-methyl-1-pentene, Cl⁻ can capture the first carbocation or a second one formed by a hydride shift. How do the two cations compare in energy? How do the products compare?",
  "predict": "Which product forms?",
  "winner": "hydride shift",
  "takeaway": "Decided by the cations: the shift makes a tertiary cation 8.4 kcal/mol below the secondary one, while the two products are equal (ΔG).",
@@ -143,5 +143,5 @@
    "profile": "profile-2"
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

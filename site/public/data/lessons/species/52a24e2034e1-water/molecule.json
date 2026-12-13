@@ -6,23 +6,24 @@
  "charge": -1,
  "atoms": 18,
  "level": "g-xTB, water (ALPB)",
- "energy_hartree": -895.0749057582959,
+ "energy_hartree": -895.0749078559699,
  "dipole_debye": null,
- "homo_ev": -5.6014,
+ "homo_ev": -5.6016,
  "lumo_ev": 3.3481,
  "gap_ev": 8.95,
  "view": [
-  0.069529,
-  0.029583,
-  0.953712,
-  0.291074
+  0.110923,
+  -0.005789,
+  -0.939051,
+  -0.32534
  ],
  "commands": [
-  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
-  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+  "reshiki --cli calculate --task opt+freq --convergence tight --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 --localize ibo structure.xyz"
  ],
  "name": "4-methylbenzene-1-sulfonate",
- "gibbs_correction_hartree": 0.09723855857907893,
- "imaginary": 1,
- "lowest_cm1": -23.5
+ "gibbs_correction_hartree": 0.09603642056265471,
+ "imaginary": 0,
+ "lowest_cm1": 12.3,
+ "reshiki_version": "0.18.0"
 }

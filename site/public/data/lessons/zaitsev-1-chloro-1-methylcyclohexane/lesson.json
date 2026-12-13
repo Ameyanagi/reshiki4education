@@ -8,11 +8,11 @@
  "schemes": [
   "11-3-koh-1-chloro-1-methylcyclohexane"
  ],
- "question": "KOH removes HCl from 1-chloro-1-methylcyclohexane in two ways. Is 1-methylcyclohexene, the major product, really the more stable alkene, and by how much?",
+ "question": "KOH can remove HCl from 1-chloro-1-methylcyclohexane in two ways. How do the energies of 1-methylcyclohexene and methylenecyclohexane compare?",
  "predict": "Which H is lost to give the more stable alkene?",
  "winner": "ring H",
  "takeaway": "The rule’s direction holds, but only just: the trisubstituted alkene is 1.7 kcal/mol lower in free energy and 0.9 in electronic energy.",
- "answer": "Zaitsev’s rule says the more substituted alkene is the more stable one, and here it is, but only just. Losing HCl toward the ring gives 1-methylcyclohexene + H₂O + Cl⁻ at ΔG −40.6 kcal/mol; losing it toward the methyl gives methylenecyclohexane at −38.9. The trisubstituted alkene is 1.7 lower in free energy and 0.9 in electronic energy, both under the 2 kcal/mol this method can resolve.\n\nSo the calculation agrees with the direction of the rule but shows no large stability gap. The product ratio of an E2 reaction is set by its transition states; the book’s rule assumes that the more stable alkene also has the lower barrier, which these minima cannot test.\n\nThe HOMOs show the extra alkyl group at work. The π orbital of 1-methylcyclohexene has 59 % on its two alkene carbons and spreads the rest onto the neighbouring C–H and C–C bonds; that of methylenecyclohexane keeps 66 % on its alkene carbons. A more substituted double bond is a more delocalized one, the same hyperconjugation that stabilizes a more substituted carbocation.\n",
+ "answer": "Zaitsev’s rule predicts that the more substituted alkene, 1-methylcyclohexene, will be the major product. Here it is also slightly more stable. Losing HCl toward the ring gives 1-methylcyclohexene + H₂O + Cl⁻ at ΔG −40.6 kcal/mol. Losing it toward the methyl gives methylenecyclohexane at −38.9. The trisubstituted alkene is 1.7 lower in free energy and 0.9 in electronic energy, both under the 2 kcal/mol this method can resolve.\n\nSo the calculation agrees with the direction of the rule but shows no large stability gap. The product ratio of an E2 reaction is set by its transition states; the book’s rule assumes that the more stable alkene also has the lower barrier, which these minima cannot test.\n\nThe HOMOs show the extra alkyl group at work. The π orbital of 1-methylcyclohexene has 59 % on its two alkene carbons and spreads the rest onto the neighbouring C–H and C–C bonds; that of methylenecyclohexane keeps 66 % on its alkene carbons. A more substituted double bond is a more delocalized one, the same hyperconjugation that stabilizes a more substituted carbocation.\n",
  "book": "Section 11.7 (Zaitsev’s rule, Worked Example 11.3) predicts the more highly substituted alkene as the major product because it is the more stable one.",
  "limits": "HO⁻ in water stands for KOH in ethanol, the book’s conditions; Cl⁻ and H₂O are separate molecules in the water continuum.",
  "check": {
@@ -122,5 +122,5 @@
    "profile": "profile-2"
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

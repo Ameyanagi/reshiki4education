@@ -11,7 +11,7 @@
  "dipole_debye": 0.29,
  "homo_ev": -8.3746,
  "lumo_ev": 7.7466,
- "gap_ev": 7.92,
+ "gap_ev": null,
  "view": [
   0.858688,
   -0.491105,
@@ -20,7 +20,8 @@
  ],
  "commands": [
   "reshiki --cli calculate --task optimize --method gxtb --uhf 1 input.xyz",
-  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 structure.xyz"
+  "reshiki --cli calculate --task frequencies --method gxtb --uhf 1 structure.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 --localize ibo structure.xyz"
  ],
  "name": null,
  "gibbs_correction_hartree": 0.09058638518860107,

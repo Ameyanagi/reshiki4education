@@ -8,13 +8,13 @@
  "schemes": [
   "28-19-guanine-hydrolysis-xanthine"
  ],
- "question": "Guanine is always drawn with a C=O and an NH₂, but it could also be written as an enol (C–OH) or an imine (C=NH). How much less stable are those tautomers?",
+ "question": "Guanine can adopt a keto, amino form, an enol (C–OH) or an imino form (C=NH). How do these tautomers compare in free energy, and how would enolization change the pairing edge?",
  "book": "Section 28.1 draws guanine only as its keto, amino tautomer, and the G–C pair of Section 28.2 (Figure 28.3) uses that form’s C=O, N1–H and NH₂ for its three hydrogen bonds.",
  "takeaway": "Decided by tautomer stability: the keto, amino form is lowest; the enol is 2.7 kcal/mol higher and the imino form 13.3.",
  "predict": "Which tautomer of guanine is the most stable in water?",
  "winner": "keto, amino",
  "limits": "9-Methylguanine stands in for the nucleoside: the methyl group takes the sugar’s place at N9, so every form keeps the same N9. Each tautomer is a single molecule in a continuum of water, without DNA’s stacking or pairing.",
- "answer": "The keto, amino form that the book draws is the most stable tautomer. Moving the N1 hydrogen to O6 gives the enol, 2.7 kcal/mol higher in free energy. Moving an NH₂ hydrogen to N3 gives the 2-imino form, 13.3 kcal/mol higher. Each form is 9-methylguanine, with a methyl group where DNA has its sugar, so only the one hydrogen moves.\n\nThe enol gap is probably too small. No enol guanine has been detected in water, and estimates for such rare tautomers of the DNA bases are of order 1 in 10⁴ or fewer, which corresponds to more than about 5 kcal/mol. The likely reason is the solvent model: a continuum cannot form the hydrogen bonds that water makes to C=O and N–H, and those favor the more polar keto form.\n\nEven a rare tautomer matters for base pairing. In the G–C pair of Figure 28.3, guanine’s pairing edge offers an acceptor (O6), a donor (N1–H) and a donor (NH₂). The enol offers a donor (O6–H), an acceptor (N1) and a donor (NH₂). That no longer matches cytosine; it matches thymine’s acceptor, donor, acceptor edge, so an enol guanine present as DNA is copied can pair with T instead of C.\n",
+ "answer": "The keto, amino form that the book draws is the most stable tautomer. Moving the N1 hydrogen to O6 gives the enol, 2.7 kcal/mol higher in free energy. Moving an NH₂ hydrogen to N3 gives the 2-imino form, 13.3 kcal/mol higher. Each form is 9-methylguanine, with a methyl group where DNA has its sugar, so only the one hydrogen moves.\n\nAt 25 °C, a gap of 2.7 kcal/mol would give about one enol per 100 keto molecules at equilibrium. A ratio of one per 10⁴ would require about 5.5 kcal/mol. The estimated population is sensitive to the solvent model because the continuum cannot form the specific hydrogen bonds that water makes to C=O and N–H.\n\nEven a rare tautomer matters for base pairing. In the G–C pair of Figure 28.3, guanine’s pairing edge offers an acceptor (O6), a donor (N1–H) and a donor (NH₂). The enol offers a donor (O6–H), an acceptor (N1) and a donor (NH₂). That no longer matches cytosine; it matches thymine’s acceptor, donor, acceptor edge, so an enol guanine present as DNA is copied can pair with T instead of C.\n",
  "check": {
   "question": "Thymine could also be drawn as an enol, with O4–H instead of N3–H. What pattern of donors and acceptors would its pairing edge offer, and which base would it match?",
   "answer": "Donor (O4–H), acceptor (N3), acceptor (O2). That complements guanine’s acceptor, donor, donor edge, so an enol thymine could pair with G instead of A."
@@ -88,5 +88,5 @@
    "profile": null
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

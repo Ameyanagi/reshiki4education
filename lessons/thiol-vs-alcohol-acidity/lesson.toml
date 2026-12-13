@@ -1,11 +1,11 @@
-title = "Thiols are stronger acids than alcohols"
+title = "How do thiols and alcohols compare as acids?"
 chapter = 18
 section = "18.7"
 section_title = "Thiols and Sulfides"
 openstax = "18-7-thiols-and-sulfides"
 order = 1
 schemes = []
-question = "Methanethiol (pKa 10.3) is about 100,000 times more acidic than methanol (pKa 15.54). If each hands its proton to hydroxide, how different are the two reactions?"
+question = "When methanethiol and methanol each transfer a proton to hydroxide, how much do the free energies of the two reactions differ?"
 takeaway = "Thiol wins clearly: CH₃SH gives its proton to hydroxide 14.2 kcal/mol more favorably than CH₃OH, twice the 7.1 kcal/mol from the pKa values."
 predict = "Which is the stronger acid?"
 winner = "CH₃SH"
@@ -13,7 +13,7 @@ limits = "Proton transfer to hydroxide in a continuum model of water, which miss
 answer = """
 Methanethiol is by far the stronger acid. Handing its proton to hydroxide is −18.0 kcal/mol (ΔG) for CH₃SH and −3.8 for CH₃OH, a gap of 14.2 kcal/mol in the direction of the pKa values.
 
-The gap is twice too large. The pKa values, 10.3 and 15.54, differ by 5.2 units, which is 7.1 kcal/mol at 25 °C. Both reactions also come out too favorable: from its pKa, methanol’s reaction with hydroxide should be slightly uphill, about +2 kcal/mol. Real water hydrogen-bonds strongly to small, compact anions such as hydroxide and methoxide, and a continuum model of water misses that. The larger thiolate depends less on those hydrogen bonds, which probably explains why its advantage is exaggerated here.
+Methanethiol and methanol have pKa values of 10.3 and 15.54 (Table 17.1). The difference of 5.24 pKa units corresponds to 7.1 kcal/mol at 25 °C, about half the calculated gap. Both reactions come out too favorable. With water as the solvent, the expected ΔG for methanol is about +2 kcal/mol, using 1.36 × (15.54 − 14.00) with pKw = 14.00. The continuum misses specific hydrogen bonds to compact anions such as hydroxide and methoxide. The larger thiolate depends less on those interactions, which may explain its exaggerated advantage.
 
 Sulfur is a larger atom than oxygen, with its valence electrons farther from the nucleus (Section 18.7), and that is the usual reason a thiolate holds a negative charge more easily than an alkoxide. The calculation shows the size of the effect, about twice too large, not the reason.
 """
@@ -22,7 +22,7 @@ zero = "each"
 
 [check]
 question = "Which is the stronger acid, H₂S or H₂O? And which is the better nucleophile toward CH₃I, CH₃S⁻ or CH₃O⁻?"
-answer = "H₂S, for the same reason CH₃SH beats CH₃OH: the larger sulfur holds a negative charge more easily. CH₃S⁻ is also the better nucleophile, though the weaker base: sulfur’s valence electrons are less tightly held (Section 18.7)."
+answer = "H₂S is the stronger acid. Sulfur’s larger size helps disperse the negative charge in HS⁻. In a protic solvent, CH₃S⁻ is usually the better nucleophile toward CH₃I even though it is the weaker base. Sulfur is more polarizable, and solvent molecules bind methoxide more tightly."
 
 [molecules]
 hydroxide = { smiles = "[OH-]", label = "hydroxide" }

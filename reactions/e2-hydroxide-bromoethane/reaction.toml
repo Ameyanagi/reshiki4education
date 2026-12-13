@@ -19,7 +19,7 @@ look_for = [
   "At the TS all three bonds change at once: C–Br 1.95 → 2.34 Å, C–H 1.09 → 1.29 Å, O···H 1.40 Å, and C–C has already shortened from 1.51 to 1.41 Å.",
   "The localized orbitals follow the curved arrows: σ C–H becomes the C=C π bond, an O lone pair becomes the new O–H bond and σ C–Br becomes a lone pair on bromide.",
 ]
-gas_phase_note = "In the gas phase hydroxide takes the proton without any barrier, so this page is calculated in implicit water (ALPB)."
+gas_phase_note = "In the gas-phase optimization, hydroxide took the proton as the starting structure relaxed. The path shown here uses implicit water (ALPB), where the search found a transition state."
 
 [scheme]
 conditions = "E2"

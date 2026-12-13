@@ -43,8 +43,8 @@ if (predict) {
       predict.querySelectorAll("[data-choice]").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
       result.hidden = false;
       result.textContent = right
-        ? `Yes: the book’s answer is ${predict.dataset.winner}. The numbers below show by how much, and why.`
-        : `The book’s answer is ${predict.dataset.winner}. The numbers below show why.`;
+        ? `Correct. Compare your reasoning with the explanation below.`
+        : `The expected answer is ${predict.dataset.winner}. Check the reasoning and the limits of the calculation below.`;
       reveal();
     });
   }

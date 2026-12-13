@@ -15,19 +15,20 @@ const book = "https://openstax.org/books/organic-chemistry/pages/";
 const CHART_SCALE = 4; // ReShiki's chart figures are exported small; its drawings use the default
 
 const sentence = (s: string) => s[0].toUpperCase() + s.slice(1);
-const list = (items: string[]) => (items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
 const names = m.names?.reactant?.length && m.names.product?.length
   ? ` ${sentence(m.names.reactant.join(" + "))} gives ${m.names.product.join(" + ")}.` : "";
 const low = m.product_lowest;
-const energy = ` Forward barrier ${num(m.barrier_kcal.forward)} kcal/mol, reaction energy ${num(reactionKcal(m))} kcal/mol.` + (low
-  ? ` The path ends at ${low.path_end_name ?? "a higher form of the product"} (${num(m.energies_kcal.product)} kcal/mol); the reaction energy uses ${low.name ?? "its lowest form found"}, ${num(m.energies_kcal.product - low.kcal)} kcal/mol lower.`
+const energy = ` The forward barrier is ${num(m.barrier_kcal.forward)} kcal/mol and the reaction energy is ${num(reactionKcal(m))} kcal/mol.` + (low
+  ? ` The reverse barrier starts from ${low.path_end_name ?? "the optimized product on this path"} (${num(m.energies_kcal.product)} kcal/mol). The reaction energy uses ${low.name ?? "the lowest product form found"}, ${num(m.energies_kcal.product - low.kcal)} kcal/mol lower.`
   : "");
-// Where the path's last steps settle in another conformer than the relaxed end, say so: the barriers use the relaxed ends.
-const drift = (["reactant", "product"] as const).flatMap((g) => {
-  const d = m.irc_kcal[g === "reactant" ? 0 : m.irc_kcal.length - 1] - m.energies_kcal[g];
-  return Math.abs(d) >= 0.1 ? [`${num(Math.abs(d))} kcal/mol ${d < 0 ? "below" : "above"} the relaxed ${g}`] : [];
-});
-const driftNote = drift.length ? ` The path's ${drift.length > 1 ? "ends lie" : `${drift[0].includes("reactant") ? "first" : "last"} step lies`} ${drift.join(" and ")} (${drift.length > 1 ? "other conformers" : "another conformer"}); the barriers use the relaxed structures.` : "";
+// A sampled IRC endpoint can differ in energy from the independently optimized structure.
+const driftNote = (["reactant", "product"] as const).map((g) => {
+  const first = g === "reactant";
+  const d = m.irc_kcal[first ? 0 : m.irc_kcal.length - 1] - m.energies_kcal[g];
+  return Math.abs(d) >= 0.1
+    ? ` The ${first ? "first" : "last"} IRC point lies ${num(Math.abs(d))} kcal/mol ${d < 0 ? "below" : "above"} the optimized ${g} used for the ${first ? "forward" : "reverse"} barrier.`
+    : "";
+}).join("");
 
 // Figures are numbered in the order they appear.
 let count = 0;
@@ -48,17 +49,12 @@ const orbitals = f.orbitals?.length ? { n: ++count, items: f.orbitals.map((o) =>
 const iboPictures = f.ibo?.pictures?.length ? { n: ++count, items: f.ibo.pictures } : null;
 // The pictures come as "<orbital>, reactant", "<orbital>, transition state", "<orbital>, product": one row per orbital.
 const iboRows = Object.entries(Object.groupBy(iboPictures?.items ?? [], (p) => (p.caption ?? "").replace(/, [^,]*$/, "")));
-// "π C3=C4 → σ C4–C6" read as "π C3=C4 becomes σ C4–C6".
-const becomes = iboRows.map(([name]) => name.replace(" → ", " becomes "));
-const iboNote = `A localized orbital is one electron pair kept in one place: a bond or a lone pair, so it shows which bond becomes which.${becomes.length
-  ? ` ${becomes.length === 1 ? "One of them carries" : `${["Two", "Three"][becomes.length - 2]} of them carry`} this reaction: ${list(becomes)}.` : ""}`;
-
 const facts = [
   ["Forward barrier", `${num(m.barrier_kcal.forward)} kcal/mol`],
-  ["Reverse barrier", `${num(reverseKcal(m))} kcal/mol${low ? `, from ${low.name ?? "the lowest form of the product"}` : ""}`],
+  ["Reverse barrier", `${num(reverseKcal(m))} kcal/mol${low ? `, from ${low.path_end_name ?? "the optimized product on this path"}` : ""}`],
   ["Reaction energy", `${num(reactionKcal(m))} kcal/mol${low ? `, to ${low.name ?? "the lowest form of the product"}` : ""}`],
   ["Imaginary frequency at the transition state", `${Math.abs(m.imaginary_cm1).toFixed(0)}i cm⁻¹`],
-  ["Method", m.level],
+  ["Method", `${m.level}, electronic energies`],
   ["Calculated with", `ReShiki ${m.reshiki_version} (${m.engine})`],
 ];
 
@@ -79,8 +75,8 @@ const stems = files.filter((x) => x.endsWith(".rsk")).map((x) => x.slice(0, -4))
 const groups: [name: string, cards: Card[]][] = [
   ["Structures", [
     ...GEOMS.filter((g) => has(`${g}.xyz`)).map((g): Card => ({ image: has(`${g}-2d.svg`) ? `${g}-2d.svg` : undefined, title: GEOM_TITLES[g],
-      text: g === "product" && low ? `Where the path ends: ${low.path_end_name ?? "a higher form of the product"}` : "Optimized structure, Cartesian coordinates", links: [[`${g}.xyz`, "XYZ"]] })),
-    ...(low ? [{ title: "Product, lowest form", text: `${low.name ? `${low.name[0].toUpperCase()}${low.name.slice(1)}, ` : ""}${num(low.kcal)} kcal/mol; used for the reaction energy`, links: [[low.xyz, "XYZ"]] } satisfies Card] : []),
+      text: g === "product" && low ? `Optimized product on this path (${low.path_end_name ?? "a higher form of the product"})` : "Optimized structure, Cartesian coordinates", links: [[`${g}.xyz`, "XYZ"]] })),
+    ...(low ? [{ title: "Product, lowest form", text: `${low.name ? `${low.name[0].toUpperCase()}${low.name.slice(1)}, ` : ""}${num(low.kcal)} kcal/mol, used for the reaction energy`, links: [[low.xyz, "XYZ"]] } satisfies Card] : []),
     ...(has("irc.xyz") ? [{ curve: true, title: "Reaction path", text: `${e.length} structures along the IRC, in order`, links: [["irc.xyz", "XYZ"]] } satisfies Card] : []),
   ]],
   ["Drawings", stems.map((s): Card => ({ image: has(`${s}.svg`) ? `${s}.svg` : PREVIEWS[s], title: DRAWING_NAMES[s] ?? s, text: "Editable in ReShiki",
@@ -116,7 +112,7 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
             ? <Drawing id={id} files={f.irc_profile} alt={`Energy along the reaction path: ${m.title}`} scale={CHART_SCALE} />
             : <div class="drawing plate irc" data-chart="irc" data-schematic={f.profile?.rsk} role="img" aria-label={`Energy along the computed reaction path: ${m.title}`} set:html={ircSvg(m)} />}
         </div>
-        <figcaption><p><b>Figure {profile.n}.</b> {f.irc_profile?.caption ?? `Energy along the computed reaction path (IRC, ${m.level}); each point is one IRC step.`}{energy}{driftNote}</p>
+        <figcaption><p><b>Figure {profile.n}.</b> {f.irc_profile?.caption ?? `Electronic energy along the intrinsic reaction coordinate (IRC, ${m.level}) relative to the optimized reactant.`}{energy}{driftNote}</p>
           <p class="fig-tools"><a href="#explore">Follow this path in 3D</a></p></figcaption>
       </figure>
       {levels && (
@@ -137,7 +133,7 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
     </div>
 
     <Explorer id="explore" mode="mo" title="Canonical orbitals">
-      The orbitals of the whole molecule. Below the pictures, follow them along the path in 3D, with their energies in the lower graph: drag the model to turn it, pinch or Ctrl-scroll to zoom, move with the slider, and pick an orbital to follow.
+      Canonical orbitals can extend across the whole reacting system. Pick an orbital and move the slider to follow its shape and energy along the path.
       {orbitals && (
         <div class="figures" slot="figure">
           <figure class="fig" id={`figure-${orbitals.n}`}>
@@ -150,7 +146,7 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
                 </div>
               ))}
             </div>
-            <figcaption><p><b>Figure {orbitals.n}.</b> Key orbitals at the reactant, transition state and product, drawn by ReShiki ({m.level}; surface at |ψ| = 0.04, half see-through so the atoms show).</p></figcaption>
+            <figcaption><p><b>Figure {orbitals.n}.</b> Selected canonical orbitals drawn by ReShiki ({m.level}). The translucent surfaces show |ψ| = 0.04.</p></figcaption>
           </figure>
         </div>
       )}
@@ -158,7 +154,7 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
 
     {m.ibo_path && (
       <Explorer id="explore-ibo" mode="ibo" title="Localized orbitals">
-        {iboNote} Below the pictures, follow them along the path in 3D: tick the orbitals to show; each gets its own panel, and all panels turn and zoom together.
+        Each localized orbital represents an electron pair, often in a bond or a lone pair. Follow the selected pairs to see where their electron density shifts. The labels describe the main contributions and can differ from a curved-arrow drawing. Select orbitals below to compare them in 3D.
         {iboPictures && (
           <div class="figures" slot="figure">
             <figure class="fig" id={`figure-${iboPictures.n}`}>
@@ -171,7 +167,7 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
                   </>
                 ))}
               </div>
-              <figcaption><p><b>Figure {iboPictures.n}.</b> The localized orbitals that move electrons, at the reactant, transition state and product, drawn by ReShiki ({m.level}; surface at |ψ| = 0.04, half see-through so the atoms show). Colours match the 3D view below.</p></figcaption>
+              <figcaption><p><b>Figure {iboPictures.n}.</b> Selected localized orbitals near the ends of the path and at the transition state, drawn by ReShiki ({m.level}). The translucent surfaces show |ψ| = 0.04. Colours match the 3D view below.</p></figcaption>
             </figure>
           </div>
         )}

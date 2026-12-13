@@ -14,11 +14,11 @@ show_charges = [4, 3]
 summary = """
 N-Methylacetamide, CH₃CONHCH₃, is the simplest model of the peptide bond. Unlike an amine's nitrogen, the amide nitrogen is planar: \
 its lone pair sits in a p orbital that overlaps with the C=O π bond, and the three atoms O, C and N share one π system. \
-Spread onto oxygen this way, the lone pair is not available to a proton, so amides are not basic, and the C–N bond gains partial double-bond character.\
+This delocalization gives the C–N bond partial double-bond character and makes the nitrogen a very weak base. In strong acid, protonation usually occurs on the carbonyl oxygen.\
 """
 look_for = [
   "Nitrogen is planar, not pyramidal like an amine's nitrogen (Section 24.2): its three bonds lie in the plane of the C=O group.",
-  "Orbital (b) is nitrogen's lone pair, but a good part of it has moved onto oxygen (and a little onto the N-methyl group), with a node at the carbon between them: the same pattern as ψ2 of the allyl cation and radical. The pair is delocalized, so amides are not basic (Section 24.3).",
+  "Orbital (b) spreads the nitrogen lone pair onto oxygen and, to a lesser extent, the N-methyl group. It has very little weight on the carbonyl carbon, much like ψ2 of the allyl cation and radical at the middle carbon. Protonating nitrogen would disrupt this delocalization (Section 24.3).",
   "The C–N bond is much shorter than the 147 pm the book gives for trimethylamine (Section 24.2): partial double-bond character, which restricts rotation about the amide bond (Section 26.4).",
   "The N–H bond points away from the C=O oxygen, at 180°, as in the peptide bond of Section 26.4.",
   "The HOMO (c) is an oxygen lone pair in the plane, as in formaldehyde; the LUMO (d), the C=O π*, is larger on carbon.",

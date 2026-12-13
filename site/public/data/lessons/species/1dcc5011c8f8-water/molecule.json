@@ -6,23 +6,24 @@
  "charge": -1,
  "atoms": 7,
  "level": "g-xTB, water (ALPB)",
- "energy_hartree": -1147.8615310301827,
+ "energy_hartree": -1147.8619963915194,
  "dipole_debye": null,
- "homo_ev": -4.7333,
- "lumo_ev": 4.0724,
+ "homo_ev": -4.7574,
+ "lumo_ev": 4.0488,
  "gap_ev": 8.81,
  "view": [
-  0.082381,
-  0.944533,
-  0.0699,
-  -0.310135
+  0.903208,
+  0.25969,
+  -0.293918,
+  -0.174323
  ],
  "commands": [
-  "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
-  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+  "reshiki --cli calculate --task opt+freq --convergence tight --method gxtb --charge -1 --solvent water input.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 --localize ibo structure.xyz"
  ],
  "name": "dichloroacetate",
- "gibbs_correction_hartree": 0.0011689679972732847,
- "imaginary": 1,
- "lowest_cm1": -33.8
+ "gibbs_correction_hartree": 0.00010850356397895666,
+ "imaginary": 0,
+ "lowest_cm1": 34.2,
+ "reshiki_version": "0.18.0"
 }

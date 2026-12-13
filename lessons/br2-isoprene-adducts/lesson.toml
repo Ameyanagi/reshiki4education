@@ -6,13 +6,13 @@ openstax = "14-3-kinetic-versus-thermodynamic-control-of-reactions"
 order = 2
 schemes = ["14-28-br2-isoprene"]
 question = "Br₂ adds to isoprene to give 76 % of the 1,4 adduct, 21 % of one 1,2 adduct and 3 % of the other. Do the cations and the products explain those numbers?"
-predict = "Which of the two 1,2 adducts is the major one?"
+predict = "Which of the two 1,2 adducts forms in greater yield?"
 winner = "1,2 via 3°"
 takeaway = "The cation decides between the 1,2 adducts: the tertiary allylic cation is 8.1 kcal/mol below the secondary, while the 3 % product is the more stable of the two."
 answer = """
 The split between the two 1,2 adducts follows the cations, not the products. Br⁺ on C1 gives a tertiary allylic cation at ΔG −3.5 kcal/mol (with Br⁻, as separated ions in water); Br⁺ on C4 gives a secondary allylic cation at +4.6, 8.1 higher. The 21 % adduct, 3,4-dibromo-3-methyl-1-butene (−18.2), comes from the tertiary cation; the 3 % adduct, 3,4-dibromo-2-methyl-1-butene (−20.5), only from the secondary one. The 3 % product is the more stable of the two, by 2.3, so its small share is not about stability. By the Hammond postulate the book takes the more stable cation to form faster; the barriers are not calculated here.
 
-The 1,4 adduct, (E)-1,4-dibromo-2-methyl-2-butene (−21.9), is the most stable product, as Section 14.3 says the 1,4 adduct usually is, but only by 1.4 over the 3 % adduct. It also comes from the tertiary cation, by Br⁻ at its other end. Whether its 76 % reflects that stability or the rates of attack at the two ends is something these minima cannot show.
+The 1,4 adduct, (E)-1,4-dibromo-2-methyl-2-butene (−21.9), has the lowest calculated free energy, only 1.4 kcal/mol below the 3 % adduct. Either allylic cation can give the 1,4 connectivity when Br⁻ attacks the opposite end of the original diene. The figure shows the route through the tertiary cation. Whether its 76 % reflects that stability or the rates of attack at the two ends is something these minima cannot show.
 
 In both cations the bromine leans toward the cationic carbon (2.7 Å in the tertiary, 2.5 Å in the secondary) and carries 16 % and 24 % of the LUMO, part way to a bridged bromonium ion (Section 8.2); g-xTB in water still finds them open.
 """

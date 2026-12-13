@@ -11,7 +11,7 @@
  "dipole_debye": 0.36,
  "homo_ev": -7.6947,
  "lumo_ev": 8.3936,
- "gap_ev": 6.93,
+ "gap_ev": null,
  "view": [
   0.065601,
   -0.014263,
@@ -20,7 +20,8 @@
  ],
  "commands": [
   "reshiki --cli calculate --task optimize --method gxtb --uhf 1 input.xyz",
-  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 structure.xyz"
+  "reshiki --cli calculate --task frequencies --method gxtb --uhf 1 structure.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 --localize ibo structure.xyz"
  ],
  "name": "propan-2-yl",
  "gibbs_correction_hartree": 0.06282504120635224,

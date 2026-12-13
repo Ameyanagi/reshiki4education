@@ -9,10 +9,10 @@
   "14-36-isoprene-ethyl-propenoate",
   "14-31-cyclopentadiene-maleic-anhydride"
  ],
- "question": "Ethylene reacts sluggishly with butadiene, but propenal, ethyl propenoate and maleic anhydride react fast. Is that because their cycloadducts are more stable, or because of their orbitals?",
+ "question": "How do ethylene, propenal, ethyl propenoate and maleic anhydride compare as dienophiles for butadiene? Compare the energies of cycloaddition and the gaps between the diene HOMO and each dienophile LUMO.",
  "predict": "Which dienophile reacts most sluggishly?",
  "winner": "ethylene",
- "takeaway": "Not decided by the products, which are within 3.6 kcal/mol of each other; the electron-withdrawing groups lower the dienophile’s LUMO by 2–4 eV.",
+ "takeaway": "The free energies of cycloaddition span 3.6 kcal/mol. The electron-withdrawing groups lower the dienophile’s LUMO by about 2–4 eV, narrowing the gap to the diene’s HOMO.",
  "answer": "Product stability does not explain the rates. Butadiene + ethylene → cyclohexene is downhill by ΔG −28.7 kcal/mol; with propenal −26.4, with ethyl propenoate −26.1 and with maleic anhydride −29.7. All four cycloadditions are about equally downhill, within 3.6 kcal/mol, yet ethylene reacts sluggishly and the others fast. (The electronic energies are about 17 kcal/mol more negative; joining two molecules into one costs entropy.)\n\nThe orbitals do differ. In frontier-orbital terms (Chapter 30), the reaction joins the diene’s HOMO to the dienophile’s LUMO, and a smaller gap between them is taken to mean a stronger interaction in the transition state. Butadiene’s HOMO is at −9.6 eV, 32 % on each end carbon. Ethylene’s LUMO is at +1.8 eV, a gap of 11.4 eV. Each electron-withdrawing group pulls the LUMO down: ethyl propenoate −0.4 eV (gap 9.2), propenal −1.1 eV (gap 8.5) and maleic anhydride, with two carbonyl groups, −2.6 eV (gap 7.0).\n\nThat puts ethylene far behind the other three, as the book says. The book does not rank the three activated dienophiles against each other, and the gap is only a proxy for the barrier, which is not calculated here. Maleic anhydride’s LUMO is only 42 % on the two C=C carbons; the rest spreads onto both C=O groups, which is how the withdrawing groups lower it.\n",
  "book": "Section 14.5 says the Diels–Alder reaction is fastest when the dienophile carries an electron-withdrawing group next to the double bond, which makes the double-bond carbons less electron-rich (Figure 14.9).",
  "limits": "Butadiene is calculated in its lower s-trans conformation; the reaction needs the s-cis one (Section 14.5), whose HOMO is not shown. Water is used as the solvent; the book gives none.",
@@ -185,5 +185,5 @@
    "profile": "profile-4"
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

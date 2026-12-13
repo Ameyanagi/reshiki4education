@@ -8,10 +8,10 @@
  "schemes": [
   "9-31-alkylation-1-hexyne"
  ],
- "question": "Amide ion (NH₂⁻) takes H⁺ from acetylene but not from ethylene or an alkane. How much does each C–H transfer to NH₂⁻ cost?",
+ "question": "How does the hybridization of carbon affect the cost of transferring a proton to amide ion (NH₂⁻)? Compare acetylene, ethylene, methane and ethane.",
  "predict": "Which C–H can NH₂⁻ remove downhill?",
  "winner": "acetylene (sp)",
- "takeaway": "Decided by s character: only the sp anion, acetylide, lies below NH₂⁻ (ΔG −23.0 kcal/mol); the sp² and sp³ anions lie above it.",
+ "takeaway": "Only acetylene gives a negative ΔG for proton transfer to NH₂⁻ (−23.0 kcal/mol). The lone pair in acetylide has the most s character of the four conjugate bases.",
  "answer": "The book’s order holds. With amide ion as the base, acetylene → acetylide is downhill by ΔG −23.0 kcal/mol, while ethylene → vinyl anion is uphill by +1.5, methane → methyl anion by +5.0 and ethane → ethyl anion by +9.7. That is sp ≪ sp² < sp³, the order of falling s character (Figure 9.6). Each level is a formal proton transfer to NH₂⁻ with water as a continuum only.\n\nThe lone pairs follow the same order. The acetylide’s HOMO, 83 % on the terminal carbon, lies at −2.1 eV; the bent vinyl anion’s, 75 % on its CH carbon, at −0.9 eV; the ethyl anion’s at −0.5 eV. A lone pair with more s character lies lower.\n\nThe sizes are compressed. The book’s pKa values (25 for acetylene, 44 for ethylene, 60 for methane, against 35 for ammonia) correspond to about −13.6, +12.3 and +34.1 kcal/mol; the calculation gives −23.0, +1.5 and +5.0. The order is right, but the spread is far too small. Small anions with a concentrated charge, such as NH₂⁻ and CH₃⁻, are poorly described by a continuum without hydrogen bonds, and pKa values as high as 44 and 60 are themselves rough estimates.\n",
  "book": "Section 9.7 (Table 9.1) gives pKa 25 for acetylene, 44 for ethylene and 60 for methane against 35 for ammonia, and explains the order by s character: 50 % for an sp anion, 33 % for sp², 25 % for sp³ (Figure 9.6).",
  "limits": "The book uses sodium amide without water; real water would protonate NH₂⁻ itself. Here NH₂⁻ and the carbanions are free ions in a water continuum, with no Na⁺.",
@@ -194,5 +194,5 @@
    "profile": "profile-4"
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

@@ -20,14 +20,14 @@ export function orbitalExplorer(section) {
   bindLook(section, view);
   // What show() was last given: url, orb (the orbitals JSON), keys (pictured orbitals, lettered), pi, view, levels,
   // notes (index → caption, for orbitals not pictured).
-  let mol = null, picked = new Set(), iso = 0.04, wanted = null;
+  let mol = null, picked = new Set(), iso = 0.04, wanted = null, local = null;
 
   const key = (i) => mol.keys.findIndex((k) => k.index === i);
   const kind = (i) => (mol.pi ? (mol.pi[i] >= 0.8 ? "π" : "σ") : "");
   // A radical's highest orbital holds one electron (its α spin is shown): the SOMO.
-  const single = (i) => i === mol.orb.homo && mol.orb.occupations?.[i] === 1;
-  const label = (i) => (single(i) ? "SOMO" : orbitalLabel(i, mol.orb.homo));
-  const filled = (i) => (single(i) ? "one electron" : i <= mol.orb.homo ? "filled" : "empty");
+  const single = (i) => i <= mol.orb.homo && i > mol.orb.homo - mol.orb.unpaired;
+  const label = (i) => (mol.orb.unpaired === 1 && single(i) ? "SOMO" : orbitalLabel(i, mol.orb.homo));
+  const filled = (i) => (single(i) ? "singly occupied (α)" : i <= mol.orb.homo ? (mol.orb.unpaired ? "occupied (α)" : "filled") : "empty");
   const caption = (i) => (key(i) >= 0 ? mol.keys[key(i)].caption : mol.notes?.[i] ?? "");
   const name = (i) => `<b>${label(i)}</b>${key(i) >= 0 ? ` (${letter(key(i))})` : ""}`;
   const note = () => NOTE + (mol.keys.length ? " Lettered ones are pictured above." : "");
@@ -37,7 +37,12 @@ export function orbitalExplorer(section) {
     const { orb, url } = mol;
     const list = [...picked].sort((a, b) => b - a); // highest first, as in the list
     const jobs = list.map((orbital) => ({ url, orbital, iso }));
-    const stages = panels(list.map((i) => ({ key: `${url}#${i}`, label: `${label(i)} <span>${num(orb.energies_ev[i], 2)} eV</span>` })));
+    const items = list.map((i) => ({ key: `${url}#${i}`, label: `${label(i)} <span>${num(orb.energies_ev[i], 2)} eV</span>` }));
+    if (local !== null) {
+      jobs.push({ url, ibo: local, iso });
+      items.push({ key: `${url}#ibo${local}`, label: `IBO ${local + 1} · ${esc(orb.ibos.labels[local])}` });
+    }
+    const stages = panels(items);
     stages.forEach((s) => { s.setAtoms(orb.atoms); s.render(); });
     el("readout").innerHTML = list.length === 1
       ? `<p class="ro-name">${name(list[0])}</p><p class="ro-meta">${meta(list[0])}</p>
@@ -46,6 +51,7 @@ export function orbitalExplorer(section) {
         ? list.map((i) => `<p class="ro-caption">${name(i)}: ${meta(i)}${caption(i) ? `. ${esc(caption(i))}` : ""}</p>`).join("")
         : `<p class="ro-name"><b>Structure only</b></p><p class="ro-meta">Pick an orbital to draw it.</p>`;
     el("tracks").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(picked.has(Number(b.dataset.orbital)))));
+    el("local").querySelectorAll("[data-local]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.local) === local)));
     el("isoControl").hidden = !jobs.length;
     wanted = jobs;
     if (!jobs.length) { stage.render(); el("status").textContent = ""; return; }
@@ -59,10 +65,44 @@ export function orbitalExplorer(section) {
       if (wanted === jobs) el("status").textContent = `The orbital could not be drawn (${err.message}).`;
     }
   }
+  // A single occupied MO can be compared side by side with any of its localized components.
+  function contributions() {
+    local = null;
+    const { ibos, ibo_warning, reshiki_version, unpaired } = mol.orb;
+    const target = el("local");
+    const [i] = picked;
+    target.hidden = picked.size !== 1 || (!ibos && !ibo_warning);
+    if (target.hidden) return;
+    const row = ibos?.weights[i];
+    if (!row) {
+      target.textContent = ibo_warning ? `Localized orbitals unavailable. ${ibo_warning}.`
+        : "Only occupied orbitals have IBO contributions. Pick an occupied orbital to see them.";
+      return;
+    }
+    const ranked = row.shares.map((weight, j) => ({ weight, j })).sort((a, b) => b.weight - a.weight);
+    const visible = ranked.filter(({ weight }) => weight >= 0.01);
+    const rest = 1 - visible.reduce((total, r) => total + r.weight, 0);
+    target.innerHTML = `<h3>Localized orbitals in ${unpaired ? "α " : ""}${label(i)}</h3>
+      <p>Choose a bond or lone pair to see it beside the MO. Bars show squared overlaps with ReShiki’s IBO-style orbitals.</p>
+      ${row.partners.length ? `<p>This level is degenerate with ${row.partners.map((k) => label(k)).join(", ")}. Rotating the orbitals within this set changes the individual shares.</p>` : ""}
+      <div class="local-shares">${visible.map(({ weight, j }) => `<button type="button" data-local="${j}" aria-pressed="false">
+        <span>${j + 1} · ${esc(ibos.labels[j])}</span><span class="local-bar"><i style="width:${100 * weight}%"></i></span>
+        <span>${(100 * weight).toFixed(1)}%</span></button>`).join("")}</div>
+      <p>${rest >= 0.0005 ? `Smaller shares (each below 1%) total ${(100 * rest).toFixed(1)}%. ` : ""}ReShiki ${esc(reshiki_version)} · atom numbers follow the XYZ file.</p>`;
+  }
+  el("local").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-local]");
+    if (!button) return;
+    const j = Number(button.dataset.local);
+    local = local === j ? null : j;
+    render();
+  });
+
   function toggle(i) {
     if (picked.has(i)) picked.delete(i);
     else if (picked.size < MAX_SHOWN) picked.add(i);
     else { el("chartNote").textContent = `Up to ${MAX_SHOWN} orbitals at once: untick one first.`; return; }
+    contributions();
     el("chartNote").textContent = note();
     render();
   }
@@ -92,6 +132,7 @@ export function orbitalExplorer(section) {
       el("tracks").hidden = false;
       el("tracks").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => toggle(Number(b.dataset.orbital))));
       picked = new Set([start ?? orb.homo]);
+      contributions();
       el("chartNote").textContent = note();
       render();
     },

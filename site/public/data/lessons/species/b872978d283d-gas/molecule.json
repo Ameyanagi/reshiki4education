@@ -23,7 +23,8 @@
  ],
  "commands": [
   "reshiki --cli calculate --task optimize --method gxtb input.xyz",
-  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+  "reshiki --cli calculate --task frequencies --method gxtb structure.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --localize ibo structure.xyz"
  ],
  "name": "(1r,4r)-1-(tert-butyl)-4-methylcyclohexane"
 }

@@ -11,7 +11,7 @@
  "dipole_debye": 0.35,
  "homo_ev": -7.6883,
  "lumo_ev": 7.792,
- "gap_ev": 6.99,
+ "gap_ev": null,
  "view": [
   0.072164,
   0.105836,
@@ -20,7 +20,8 @@
  ],
  "commands": [
   "reshiki --cli calculate --task optimize --method gxtb --uhf 1 input.xyz",
-  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 structure.xyz"
+  "reshiki --cli calculate --task frequencies --method gxtb --uhf 1 structure.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 --localize ibo structure.xyz"
  ],
  "name": "butan-2-yl",
  "gibbs_correction_hartree": 0.09001483817851863,

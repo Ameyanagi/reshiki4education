@@ -6,10 +6,8 @@ electronic (ΔE: no zero-point energy, no entropy), relative to separated R–Br
 - SN2 (one step, chloride attacks from the back): `ts` from a backside complex R–Br···Cl⁻ (GFN2-xTB
   search, g-xTB refinement). Methyl gives a verified saddle; for tert-butyl the search finds none.
 - SN1 (two steps, no nucleophile in the first): R–Br → R⁺ + Br⁻, then R⁺ + Cl⁻ → R–Cl. Each species is
-  optimized on its own. At this level the C–Br bond has no saddle and no ion-pair minimum in water: ion
-  pairs started at 3.4 Å, bare or with water molecules on the bromide, return to R–Br (`ion_pair_tests`).
-  Ionization is uphill all the way to the separated ions, and the cation takes chloride without a barrier,
-  so the two SN1 steps are drawn between optimized levels with no transition state.
+  optimized on its own. The tested ion pairs relaxed back to R–Br. The separate ion energies
+  describe a thermodynamic comparison. No SN1 transition state was verified.
 
 Usage: RESHIKI=/path/to/reshiki uv run pipeline/sn1_sn2.py   (writes site/public/data/sn1-sn2/)
 """

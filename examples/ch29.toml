@@ -6,7 +6,7 @@ title = "Phosphorylation of glycerol by ATP"
 reactants = ["OCC(O)CO"]
 products = ["OC[C@@H](O)COP(=O)([O-])[O-]"]
 conditions = "Glycerol kinase\nATP → ADP"
-note = "A primary –OH of glycerol attacks the terminal phosphorus of ATP, transferring a phosphate group and leaving ADP. The enzyme picks one of the two identical-looking –CH₂OH groups, so a single enantiomer, sn-glycerol 3-phosphate (R), forms."
+note = "A primary –OH of glycerol attacks the terminal phosphorus of ATP, releasing ADP. The problem calls the product glycerol 1-phosphate, counting from the phosphorylated end. Glycerol kinase selects one of the two –CH₂OH groups. With stereospecific numbering (sn), the (R) product is sn-glycerol 3-phosphate."
 
 [[example]]
 id = "29-41-lactate-oxidation-pyruvate"

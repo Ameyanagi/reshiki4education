@@ -12,7 +12,7 @@ break = ["1-2"]
 summary = """
 A B–H bond adds across the C=C bond in one step: boron, with its empty p orbital, bonds to one carbon while its hydrogen moves to the other, \
 both on the same face of the alkene (syn addition), with no carbocation along the way. \
-Dimethylborane, Me₂BH, stands in for BH₃ here because g-xTB gives BH₃ + ethylene no barrier at all: the two slide straight to ethylborane. \
+With BH₃ and ethylene, the g-xTB optimization went directly to ethylborane. The calculation shown here uses dimethylborane, Me₂BH. \
 Me₂BH is the kind of R₂BH that adds in the third of the three additions the textbook describes for BH₃.\
 """
 look_for = [

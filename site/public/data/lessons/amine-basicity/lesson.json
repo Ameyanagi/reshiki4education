@@ -1,22 +1,22 @@
 {
- "title": "Which nitrogen takes a proton most readily?",
+ "title": "Which base takes a proton most readily?",
  "chapter": 24,
  "section": "24.3",
  "section_title": "Basicity of Amines",
  "openstax": "24-3-basicity-of-amines",
  "order": 1,
  "schemes": [],
- "question": "Methylamine is a stronger base than ammonia, aniline and pyridine are much weaker, pyrrole is weaker still, and amides are nonbasic. How much does each cost to protonate with NH₄⁺, and where does the proton go on pyrrole and on an amide?",
- "takeaway": "Decided by where the lone pair is: free on an alkylamine N, shared with the ring or the carbonyl in aniline and acetamide, part of the aromatic sextet in pyrrole.",
+ "question": "How much free energy does it cost to transfer a proton from NH₄⁺ to each base? Which sites on pyrrole and acetamide accept a proton most readily?",
+ "takeaway": "Methylamine accepts a proton most readily among the five bases tested. The calculation reverses two close comparisons in Table 24.1.",
  "predict": "Which is the strongest base?",
  "winner": "methylamine",
- "answer": "The order of Table 24.1 comes out, with larger gaps. Taking a proton from NH₄⁺ costs +0.7 kcal/mol (ΔG) for methylamine, +10.4 for aniline, +10.7 for pyridine, +19.0 for acetamide (on O) and +22.1 for pyrrole (on C2). The table’s pKa’s give −1.9, +6.3 and +5.5 for the first three. The model puts methylamine just below ammonia instead of just above, and makes aniline and pyridine 4–5 kcal/mol too costly and about tied, where the table puts pyridine 0.6 pKa unit ahead.\n\nPyrrole and acetamide each have two sites. Pyrrole takes the proton on C2 (+22.1) rather than N (+34.6): protonating N would take its lone pair out of the aromatic sextet (Section 24.9). Table 24.1’s pKa of 0.4 corresponds to +12.1; the value usually quoted for C-protonated pyrrole, about −3.8, to +17.8. Acetamide takes it on O (+19.0) rather than N (+27.3).\n\nThe orbitals show where each lone pair is. Methylamine’s HOMO has 70 % of its weight on N; aniline’s HOMO has only 34 % on N and 22 % on the para carbon, a lone pair shared with the ring (Section 24.4). Acetamide’s HOMO is the in-plane oxygen lone pair (76 % on O), and its N–C=O π orbital is shared about equally by O (50 %) and N (48 %). Putting the proton on N gives up that sharing, the amide resonance the book describes; putting it on O does not.\n",
+ "answer": "Methylamine is the strongest of the five bases tested against NH₄⁺. Taking a proton from NH₄⁺ costs +0.7 kcal/mol (ΔG) for methylamine, +10.4 for aniline, +10.7 for pyridine, +19.0 for acetamide (on O) and +22.1 for pyrrole (on C2). The pKa values in Table 24.1 give −1.9, +6.3 and +5.5 for the first three. The model reverses two comparisons. It places methylamine slightly below ammonia in basicity and aniline slightly above pyridine. Both calculated differences are under 1 kcal/mol. The table places methylamine above ammonia and pyridine above aniline.\n\nOf the two pyrrole sites tested, C2 (+22.1) is favored over N (+34.6). Either protonation disrupts aromaticity. At C2 the nitrogen lone pair can still delocalize the positive charge through the remaining conjugated system. Protonating N uses that lone pair to form an N–H bond (Section 24.9). Table 24.1 lists a pKa of 0.4 for pyrrole’s conjugate acid, corresponding to +12.1 kcal/mol. For acetamide, protonation at O (+19.0) costs less than protonation at N (+27.3).\n\nThe orbitals show where each lone pair is. Methylamine’s HOMO has 70 % of its weight on N; aniline’s HOMO has only 34 % on N and 22 % on the para carbon, a lone pair shared with the ring (Section 24.4). Acetamide’s HOMO is the in-plane oxygen lone pair (76 % on O), and its N–C=O π orbital is shared about equally by O (50 %) and N (48 %). Putting the proton on N gives up that sharing, the amide resonance the book describes; putting it on O does not.\n",
  "book": "Section 24.3 (Table 24.1) gives ammonium-ion pKa’s of 10.64 for methylamine, 9.26 for ammonia, 4.63 for aniline, 5.25 for pyridine and 0.4 for pyrrole, and says amides are nonbasic because the nitrogen lone pair is delocalized into the carbonyl; Section 24.4 blames delocalization into the ring for aniline, and Section 24.9 says protonating pyrrole’s nitrogen would destroy its aromatic sextet.",
  "limits": "Each level is separated ions in water, with NH₄⁺ as the acid. A continuum model misses the hydrogen bonds an ammonium ion makes with water, the likely reason the weaker bases come out 4–5 kcal/mol too weak.",
  "zero": "each",
  "check": {
   "question": "Which is the stronger base, cyclohexylamine or aniline? Why?",
-  "answer": "Cyclohexylamine. Its lone pair sits on nitrogen alone, like methylamine’s. Aniline’s is shared with the ring, and protonation takes that sharing away, so aniline holds a proton less tightly (anilinium pKa 4.63 against about 10.6 for alkylammonium ions)."
+  "answer": "Cyclohexylamine. Its lone pair is concentrated on nitrogen, as in methylamine. Aniline’s is shared with the ring, and protonation takes that sharing away, so aniline holds a proton less tightly (anilinium pKa 4.63 against about 10.6 for alkylammonium ions)."
  },
  "orbitals": [
   {
@@ -192,7 +192,7 @@
   },
   {
    "name": "pyrrole, at C2",
-   "note": "pKa(BH⁺) 0.4 (Table 24.1)",
+   "note": "Table 24.1 lists 0.4 for pyrrole without assigning a protonation site.",
    "levels": [
     {
      "label": "pyrrole + NH₄⁺",
@@ -320,5 +320,5 @@
    "profile": "profile-7"
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

@@ -10,10 +10,10 @@
  "look_for": [
   "In the TS, the HOMO sits on Cl and Br with almost nothing on C: the three-centre, four-electron picture of the SN2 transition state.",
   "In the reactant, the LUMO is σ*(C–Br): its large lobe on carbon points away from Br, toward where Cl approaches.",
-  "Play the path: the three H atoms pass through a plane at the TS (inversion of configuration)."
+  "Follow the carbon as it passes through the plane of the three hydrogens. The geometry inverts even though the three identical hydrogens make the carbon achiral."
  ],
  "also": [],
- "gas_phase_note": "In the gas phase, the ions first form an ion–dipole complex, so the reactant and product here are complexes, not separated ions.",
+ "gas_phase_note": "The gas-phase barrier is measured from the ion–dipole complex of chloride and neutral bromomethane. The product complex contains bromide and neutral chloromethane.",
  "charge": -1,
  "changing_bonds": [
   [
@@ -233,8 +233,7 @@
     "svg": "mo-product.svg",
     "png": "mo-product.png",
     "rsk": "mo-product.rsk"
-   },
-   "status": "axis-unverified"
+   }
   },
   "orbitals": [
    {

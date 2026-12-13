@@ -5,12 +5,12 @@ section_title = "Elimination Reactions: Zaitsev’s Rule"
 openstax = "11-7-elimination-reactions-zaitsev-s-rule"
 order = 1
 schemes = ["11-3-koh-1-chloro-1-methylcyclohexane"]
-question = "KOH removes HCl from 1-chloro-1-methylcyclohexane in two ways. Is 1-methylcyclohexene, the major product, really the more stable alkene, and by how much?"
+question = "KOH can remove HCl from 1-chloro-1-methylcyclohexane in two ways. How do the energies of 1-methylcyclohexene and methylenecyclohexane compare?"
 predict = "Which H is lost to give the more stable alkene?"
 winner = "ring H"
 takeaway = "The rule’s direction holds, but only just: the trisubstituted alkene is 1.7 kcal/mol lower in free energy and 0.9 in electronic energy."
 answer = """
-Zaitsev’s rule says the more substituted alkene is the more stable one, and here it is, but only just. Losing HCl toward the ring gives 1-methylcyclohexene + H₂O + Cl⁻ at ΔG −40.6 kcal/mol; losing it toward the methyl gives methylenecyclohexane at −38.9. The trisubstituted alkene is 1.7 lower in free energy and 0.9 in electronic energy, both under the 2 kcal/mol this method can resolve.
+Zaitsev’s rule predicts that the more substituted alkene, 1-methylcyclohexene, will be the major product. Here it is also slightly more stable. Losing HCl toward the ring gives 1-methylcyclohexene + H₂O + Cl⁻ at ΔG −40.6 kcal/mol. Losing it toward the methyl gives methylenecyclohexane at −38.9. The trisubstituted alkene is 1.7 lower in free energy and 0.9 in electronic energy, both under the 2 kcal/mol this method can resolve.
 
 So the calculation agrees with the direction of the rule but shows no large stability gap. The product ratio of an E2 reaction is set by its transition states; the book’s rule assumes that the more stable alkene also has the lower barrier, which these minima cannot test.
 

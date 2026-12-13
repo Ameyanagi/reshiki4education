@@ -11,7 +11,7 @@
  "dipole_debye": 0.06,
  "homo_ev": -8.5604,
  "lumo_ev": 2.6242,
- "gap_ev": 7.33,
+ "gap_ev": null,
  "view": [
   0.406376,
   0.883679,
@@ -20,7 +20,8 @@
  ],
  "commands": [
   "reshiki --cli calculate --task optimize --method gxtb --uhf 1 input.xyz",
-  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 structure.xyz"
+  "reshiki --cli calculate --task frequencies --method gxtb --uhf 1 structure.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --uhf 1 --localize ibo structure.xyz"
  ],
  "name": "prop-2-en-1-yl",
  "gibbs_correction_hartree": 0.042732901002111134,

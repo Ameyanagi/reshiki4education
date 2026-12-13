@@ -16,8 +16,8 @@
  "book": "Section 8.9 forms :CCl₂ by deprotonating chloroform and losing Cl⁻ from the trichloromethanide anion (Figure 8.10), describes it as sp² with a lone pair and a vacant p orbital, and shows with cis-2-pentene that the addition is stereospecific.",
  "limits": "KOH is modelled as OH⁻ in a continuum model of water, with every ion separate; the real reaction runs in chloroform with solid or concentrated KOH. The addition’s transition state is not calculated.",
  "check": {
-  "question": "Dichlorocarbene adds to trans-2-butene. What product forms, and why only one stereoisomer?",
-  "answer": "trans-1,1-Dichloro-2,3-dimethylcyclopropane. Both new C–C bonds form in the same step, so the two methyl groups keep the trans relationship they had in the alkene: the addition is stereospecific."
+  "question": "Dichlorocarbene adds to trans-2-butene. What relative configuration do the methyl groups have in the product? How many stereoisomers form under achiral conditions?",
+  "answer": "The two C–C bonds form in one step, so the methyl groups remain trans. Addition to either face gives one of the two enantiomers of trans-1,1-dichloro-2,3-dimethylcyclopropane, (2R,3R) or (2S,3S). Under achiral conditions they form a racemic mixture."
  },
  "orbitals": [
   {
@@ -181,5 +181,5 @@
    "profile": "profile-2"
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

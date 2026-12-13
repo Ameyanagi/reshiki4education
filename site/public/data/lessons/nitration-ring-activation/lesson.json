@@ -8,15 +8,15 @@
  "schemes": [
   "16-54-nitration-benzoic-acid"
  ],
- "question": "In nitration, an –OH group makes the ring 1000 times more reactive than benzene and an –NO₂ group more than 10 million times less reactive. How much more or less favourable is forming the σ complex from each ring and NO₂⁺, at the ring’s preferred position?",
+ "question": "How do substituents change the free energy of forming a σ complex from an aromatic ring and NO₂⁺? Compare benzene with five substituted rings, using one site of attack per ring.",
  "book": "Section 16.4 says activating groups donate electrons to the ring, stabilizing the carbocation intermediate and lowering the activation energy for its formation, while deactivating groups withdraw electrons and do the opposite (Figure 16.12).",
  "zero": "each",
  "conformers": 6,
  "takeaway": "Decided by the σ complex: donors lower it (phenol 12.2 kcal/mol below benzene), withdrawers raise it (nitrobenzene 17.4 above).",
- "predict": "Which ring forms its σ complex most easily?",
+ "predict": "Which ring gives the most negative ΔG for σ-complex formation?",
  "winner": "phenol",
  "limits": "Each row is free NO₂⁺ and the σ complex as separate ions in a water continuum; the reaction runs in concentrated HNO₃/H₂SO₄. One position is calculated per ring, while a measured rate counts every position.",
- "answer": "The calculation gives the book’s order of substituents (Figure 16.12). Forming the σ complex from the arene and NO₂⁺ has ΔG −7.6 kcal/mol for benzene; −12.3 for toluene and −19.8 for phenol (both para); −2.6 for chlorobenzene (para); and +2.7 for benzoic acid and +9.8 for nitrobenzene (both meta). Against benzene that is −4.7, −12.2, +5.0, +10.3 and +17.4 kcal/mol. ΔE gives the same order.\n\nElectron donors stabilize the cationic intermediate and withdrawers destabilize it. Chlorine comes out deactivating even at para, its best position. In the book’s terms, its inductive withdrawal outweighs its resonance donation.\n\nThese are not rates. The book’s factors, 1000 for –OH and 10 million for –NO₂, correspond to barrier differences of roughly 4 and 10 kcal/mol at 25 °C, smaller than the σ-complex differences here (12.2 and 17.4). By the Hammond postulate (§7.10) the book takes the order of the intermediates to carry over to the barriers; nothing here says by how much.\n",
+ "answer": "The calculation gives the book’s order of substituents (Figure 16.12). Forming the σ complex from the arene and NO₂⁺ has ΔG −7.6 kcal/mol for benzene; −12.3 for toluene and −19.8 for phenol (both para); −2.6 for chlorobenzene (para); and +2.7 for benzoic acid and +9.8 for nitrobenzene (both meta). Against benzene that is −4.7, −12.2, +5.0, +10.3 and +17.4 kcal/mol. ΔE gives the same order.\n\nElectron donors stabilize the cationic intermediate and withdrawers destabilize it. Chlorine comes out deactivating even at para, its best position. In the book’s terms, its inductive withdrawal outweighs its resonance donation.\n\nThe book reports that phenol reacts 1000 times faster than benzene and nitrobenzene more than 10 million times slower. At 25 °C these factors imply a barrier about 4 kcal/mol lower for phenol and at least 9.5 kcal/mol higher for nitrobenzene. The book uses the Hammond postulate (§7.10) to relate the order of the intermediates to the order of the barriers. These calculations do not give barrier heights.\n",
  "check": {
   "question": "Where would you expect aniline (–NH₂) to fall in this series, and why?",
   "answer": "Near phenol or beyond it: nitrogen’s lone pair donates to the ring even more readily than oxygen’s, stabilizing the para σ complex, and Figure 16.12 lists –NH₂ among the strongest activators. (In strong acid, though, aniline is protonated to –NH₃⁺, which deactivates.)"
@@ -236,5 +236,5 @@
    "profile": "profile-6"
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

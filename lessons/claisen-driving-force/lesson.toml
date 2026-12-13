@@ -12,9 +12,9 @@ winner = "β-keto ester α-H"
 answer = """
 The condensation itself is uphill, and the final deprotonation pays for it. Two ethyl acetates → ethyl acetoacetate + ethanol is +11.5 kcal/mol (ΔG). Ethoxide then removes the doubly activated hydrogen of the product, −21.8, so the whole sequence, two esters + EtO⁻ → β-keto ester enolate + two ethanols, ends at −10.3. That last step is why a full equivalent of base is needed, as Section 23.7 says.
 
-The two deprotonations differ by 24.3 kcal/mol: ethoxide taking an α proton from ethyl acetate costs +2.5, from ethyl acetoacetate it gains −21.8. Table 22.1’s pKa’s (25 and 11) put that gap at about 19 kcal/mol. The single values are off in the same direction. Against an alcohol’s pKa of 16, the table implies about +12 for the first and −7 for the second, so the model makes both enolates too stable relative to ethoxide, a small ion with its charge on one oxygen. That error cancels in the gap between the two, but it enters the overall −10.3 once, so read that number as a direction, not a size.
+The two deprotonations differ by 24.3 kcal/mol. Ethoxide taking an α proton from ethyl acetate gives ΔG +2.5 kcal/mol, while taking one from ethyl acetoacetate gives −21.8. Table 22.1’s pKa’s (25 and 11) put that gap at about 19 kcal/mol. The single values are off in the same direction. Against an alcohol’s pKa of 16, the table implies about +12 for the first and −7 for the second, so the model makes both enolates too stable relative to ethoxide, a small ion with its charge on one oxygen. The common ethoxide contribution cancels when we subtract the two deprotonation energies, but the gap still exceeds the pKa estimate by about 5 kcal/mol. The overall −10.3 includes ethoxide once and should be treated as a rough estimate.
 
-The HOMOs show the difference between the two anions. The β-keto ester enolate’s HOMO has 49 % of its weight on the central carbon and is shared with both carbonyl oxygens (25 % on the ketone O, 15 % on the ester C=O). The simple ester enolate’s HOMO has one oxygen to share with: 57 % on carbon, 30 % on oxygen.
+The HOMOs show the difference between the two anions. The β-keto ester enolate’s HOMO has 49 % of its weight on the central carbon and about 40 % on the two carbonyl oxygens together (25 % on the ketone O and 15 % on the ester carbonyl O). In the simple ester enolate, 57 % is on the α carbon, 30 % on the carbonyl oxygen and 6 % on the ethoxy oxygen.
 """
 book = "Section 23.7 says that when the starting ester has more than one α hydrogen, the β-keto ester product has a highly acidic, doubly activated hydrogen; removing it takes a full equivalent of base and drives the reversible condensation completely to the product side."
 limits = "The book’s reaction uses sodium ethoxide in ethanol; here the ions are free in water. The tetrahedral intermediate is left out."
@@ -57,9 +57,9 @@ levels = [
 [[orbitals]]
 molecule = "acetoacetate_enolate"
 orbital = "HOMO"
-caption = "The β-keto ester enolate’s HOMO: 49 % on the central carbon, the rest shared with both carbonyl oxygens"
+caption = "The β-keto ester enolate’s HOMO has 49 % of its weight on the central carbon and about 40 % on the two carbonyl oxygens combined."
 
 [[orbitals]]
 molecule = "ester_enolate"
 orbital = "HOMO"
-caption = "The simple ester enolate’s HOMO: 57 % on carbon and 30 % on its one oxygen"
+caption = "The simple ester enolate’s HOMO has 57 % of its weight on the α carbon and 30 % on the carbonyl oxygen."

@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tomllib
+from functools import cache
 from pathlib import Path
 
 import conformers
@@ -88,11 +89,17 @@ def transition_state(rid: str, spec: dict, rxn_dir: Path, work: Path, force: boo
     return gxtb, commands
 
 
-def orbitals(xyz: Path, charge: int, solvent: str | None = None, uhf: int = 0) -> dict:
+@cache
+def version() -> str:
+    return json.loads(run(cli("info")))["versions"]["app"]
+
+
+def orbitals(xyz: Path, charge: int, solvent: str | None = None, uhf: int = 0, *, localize: bool = False) -> dict:
     """g-xTB orbitals in the compact form the site's evaluator reads; with unpaired electrons (uhf), the α-spin set."""
     water = ["--alpb", solvent, "--solvent-correction", "gfn2"] if solvent else []  # g-xTB takes GFN2-xTB solvation
     spin = ["--uhf", str(uhf)] if uhf else []
-    out = json.loads(run(cli("calc", "--task", "orbitals", "--method", "gxtb", "--charge", str(charge), *spin, *water, str(xyz))))
+    extra = ["--localize", "ibo"] if localize else []
+    out = json.loads(run(cli("calc", "--task", "orbitals", "--method", "gxtb", "--charge", str(charge), *spin, *water, *extra, str(xyz))))
     orb = out["orbitals"]
     alpha = orb["alpha"]
     if orb["beta"] != "restricted" and not uhf:
@@ -101,7 +108,7 @@ def orbitals(xyz: Path, charge: int, solvent: str | None = None, uhf: int = 0) -
     flat = out["coefficients_alpha"]["values"]
     rows = {r: flat[k * n_ao : (k + 1) * n_ao] for k, r in enumerate(alpha["rows"])}
     frame = read_xyz_frames(xyz)[0]
-    return {
+    result = {
         "atoms": [{"el": a[0], "xyz": [float(v) for v in a[1:4]]} for a in frame["atoms"]],
         "energy_hartree": out["energy"],
         "energies_ev": [round(e * HARTREE_EV, 4) for e in alpha["energies_hartree"]],
@@ -119,6 +126,25 @@ def orbitals(xyz: Path, charge: int, solvent: str | None = None, uhf: int = 0) -
         ],
         "coefficients": [[float(f"{c:.6g}") for c in rows[i]] for i in range(len(alpha["energies_hartree"]))],
     }
+
+    if localize:
+        result["reshiki_version"] = version()
+        result["unpaired"] = uhf
+        ibos = out["ibos"]
+        if ibos["warning"]:
+            result["ibo_warning"] = ibos["warning"]
+        else:
+            # Match the canonical viewer's spin channel. Indices in mo_weights refer to the full spin list.
+            indices = [i for i, o in enumerate(ibos["orbitals"]) if o["spin"] != "beta"]
+            result["ibos"] = {
+                "labels": [ibos["orbitals"][i]["label"] for i in indices],
+                "coefficients": [[float(f"{c:.6g}") for c in ibos["orbitals"][i]["coefficients"]] for i in indices],
+                "weights": {
+                    row["mo"]: {"shares": [row["ibo_weights"][i] for i in indices], "partners": row["degenerate_with"]}
+                    for row in ibos["mo_weights"] if row["spin"] != "beta"
+                },
+            }
+    return result
 
 
 class Mcp:
@@ -278,8 +304,7 @@ def build(rid: str, mcp: Mcp, version: str, force: bool) -> dict:
         "ibo_path": "ibo-path.json",
         "figures": {
             "profile": three("profile"),
-            # ReShiki (the app too) draws the levels at equal spacing beside a numeric eV axis: work/evidence/mo-diagram-axis.
-            "mo": {name: three(f"mo-{name}") for name in orbs} | {"status": "axis-unverified"},
+            "mo": {name: three(f"mo-{name}") for name in orbs},
             "orbitals": [],  # filled by orbital_pictures.ts
         },
     }

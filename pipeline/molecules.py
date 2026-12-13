@@ -256,7 +256,7 @@ def molecule(rid: str, version: str) -> dict:
     value = calculate(src / "input.xyz", "opt+freq", spin=spin)
     atoms = parse(value["optimization"]["xyz"])
     write_xyz(out / "structure.xyz", atoms, value["energy_hartree"], f"g-xTB minimum, ReShiki {version}")
-    orb = build.orbitals(out / "structure.xyz", charge, uhf=uhf)  # a radical's: the α-spin orbitals
+    orb = build.orbitals(out / "structure.xyz", charge, uhf=uhf, localize=True)  # a radical's: the α-spin orbitals
     (out / "orbitals.json").write_text(json.dumps(orb, separators=(",", ":")))
     planar = spec.get("shape") in ("planar", "linear")
     pi = pi_character(orb, atoms, spec.get("shape") == "linear") if planar else None
@@ -309,7 +309,7 @@ def molecule(rid: str, version: str) -> dict:
         "orbitals": "orbitals.json",
         "commands": [
             " ".join(["reshiki --cli calculate --task opt+freq --method gxtb", *spin, "--convergence tight input.xyz"]),
-            " ".join(["reshiki --cli calc --task orbitals --method gxtb", *spin, "structure.xyz"]),
+            " ".join(["reshiki --cli calc --task orbitals --method gxtb --localize ibo", *spin, "structure.xyz"]),
         ],
         "figures": {"orbitals": []},  # filled by molecule_pictures.ts
         "files": ["input.xyz", "structure.xyz", "orbitals.json"],

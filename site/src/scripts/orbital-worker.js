@@ -50,13 +50,14 @@ function load(url) {
 async function run(job) {
   const data = await load(job.url);
   const onPath = job.sample !== undefined;
-  const local = job.ibo !== undefined ? data.frames[job.sample] : null;
+  const local = onPath && job.ibo !== undefined ? data.frames[job.sample] : null;
   const key = `${job.url}#${job.track ?? ""}/${job.ibo ?? ""}:${job.sample ?? job.orbital}`;
   let field = fields.get(key);
   if (field) fields.delete(key);
   else {
     const atoms = local ? local.atoms : onPath ? data.atoms[job.sample] : data.atoms;
-    const coefficients = local ? local.coefficients[job.ibo] : onPath ? data.tracks[job.track].coefficients[job.sample] : data.coefficients[job.orbital];
+    const coefficients = local ? local.coefficients[job.ibo] : onPath ? data.tracks[job.track].coefficients[job.sample]
+      : job.ibo !== undefined ? data.ibos.coefficients[job.ibo] : data.coefficients[job.orbital];
     const grid = makeGrid(atoms, onPath ? { spacing: 0.36, maxPoints: 64 } : {});
     // On a path, g-xTB's contraction coefficients change from frame to frame.
     const coefs = local ? local.shell_coefficients : onPath ? data.shell_coefficients?.[job.sample] : null;

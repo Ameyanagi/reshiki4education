@@ -1,0 +1,34 @@
+---
+import { dataUrl } from "../scripts/chem.js";
+interface Props { maps: string[]; acidity: boolean }
+const { maps, acidity } = Astro.props;
+const names: Record<string, string> = {
+  benzoic_acid: "benzoic acid", nitrobenzoic_acid: "p-nitrobenzoic acid", methoxybenzoic_acid: "p-methoxybenzoic acid",
+  p_methoxyphenol: "p-methoxyphenol", p_nitrophenol: "p-nitrophenol", m_nitrophenol: "m-nitrophenol",
+};
+---
+<section class="band esp" aria-labelledby="espTitle">
+  <header class="band-head">
+    <h2 id="espTitle">Electrostatic potential</h2>
+    <p>Red marks negative potential, where a positive test charge is attracted. Blue marks positive potential. Every map uses the same scale from −0.020 to +0.020 Eₕ/e.</p>
+  </header>
+  <div class="maps">
+    {maps.map((name) => (
+      <a href={dataUrl("lessons", `esp/${name}.svg`)}>
+        <img loading="lazy" src={dataUrl("lessons", `esp/${name}.svg`)} alt={`Electrostatic potential of ${names[name] ?? name}`} />
+        {names[name] ?? name}
+      </a>
+    ))}
+  </div>
+  <p>{acidity
+    ? "Compare the face of each neutral ring as the substituent changes. Acidity also depends on the conjugate base and its solvation. Use the proton transfer energies above to compare the acids."
+    : "Compare the face of the ring with benzene. The potential includes contributions from the entire molecule. To reason about ortho, meta and para attack, compare the resonance structures of the σ complexes. A surface map alone cannot give a product ratio."}</p>
+  <p class="aside">ReShiki 0.18.0 mapped the g-xTB potential onto the 0.002 e/bohr³ density surface. Water (ALPB) affects the optimized geometry, while the electronic density excludes the solvent field. Colours saturate at the scale limits. Open a map for its SVG.</p>
+</section>
+
+<style>
+  .maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
+  .maps a { display: grid; gap: .5rem; text-align: center; }
+  .maps img { width: 100%; height: 14rem; object-fit: contain; padding: .6rem; background: white; border-radius: var(--r-card); }
+  .esp > p { max-width: 72ch; }
+</style>

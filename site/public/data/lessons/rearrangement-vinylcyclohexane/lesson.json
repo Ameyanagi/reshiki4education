@@ -8,11 +8,11 @@
  "schemes": [
   "7-21-hbr-vinylcyclohexane-rearrangement"
  ],
- "question": "HBr and vinylcyclohexane give 1-bromo-1-ethylcyclohexane, not the expected (1-bromoethyl)cyclohexane. How much does the hydride shift gain, and which product is lower?",
+ "question": "When HBr adds to vinylcyclohexane, a hydride shift can move the positive charge from the side chain to the ring. What difference does that make to the energies of the cations and the products?",
  "predict": "Which product forms?",
  "winner": "hydride shift",
  "takeaway": "Decided by the cations: the tertiary ring cation is 8.6 kcal/mol below the secondary one, while the products differ by 0.2 (ΔG).",
- "answer": "The hydride shift is downhill by 8.6 kcal/mol. The first cation, secondary and next to the ring, lies 8.7 kcal/mol above vinylcyclohexane + HBr in ΔG, with Br⁻ as a separate ion in water. Moving the ring C–H over gives the tertiary ring cation at 0.1. That is the book’s less stable carbocation rearranging to a more stable one.\n\nThe two products are about equal: (1-bromoethyl)cyclohexane at −12.0 kcal/mol and 1-bromo-1-ethylcyclohexane at −12.2. So the rearranged product is not lower in its own right. Section 7.11 explains it by the cation: the secondary cation rearranges to the tertiary one, and Br⁻ bonds to that.\n\nWhether the shift is faster than Br⁻ capture of the secondary cation depends on barriers, which are not calculated; nor is the ion pair that the cation and Br⁻ form in a real solution. The LUMOs show the change: the secondary cation’s has 65 % of its weight on the CH⁺ carbon, the tertiary one’s 64 % on the ring carbon, which has three carbon neighbours instead of two.\n",
+ "answer": "The hydride shift is downhill by 8.6 kcal/mol. The first cation, secondary and next to the ring, lies 8.7 kcal/mol above vinylcyclohexane + HBr in ΔG, with Br⁻ as a separate ion in water. Moving the ring C–H over gives the tertiary ring cation at 0.1. That is the book’s less stable carbocation rearranging to a more stable one.\n\nThe calculated ΔG is −12.0 kcal/mol for (1-bromoethyl)cyclohexane and −12.2 for 1-bromo-1-ethylcyclohexane. That gap is too small to establish a preference for either product. Section 7.11 explains how the observed 1-bromo-1-ethylcyclohexane forms. The secondary cation rearranges to the tertiary one before Br⁻ attacks.\n\nWhether the shift is faster than Br⁻ capture of the secondary cation depends on barriers, which are not calculated; nor is the ion pair that the cation and Br⁻ form in a real solution. The LUMOs show the change: the secondary cation’s has 65 % of its weight on the CH⁺ carbon, the tertiary one’s 64 % on the ring carbon, which has three carbon neighbours instead of two.\n",
  "book": "Section 7.11 explains rearranged products by a secondary carbocation that turns into a more stable tertiary one by a hydride shift; Problem 7-21 applies it to vinylcyclohexane.",
  "limits": "HBr is a neutral molecule, and each cation and Br⁻ are separated ions in a continuum model of water; in a real solution they form ion pairs. The shift’s barrier is not calculated.",
  "check": {
@@ -155,5 +155,5 @@
    "profile": "profile-2"
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

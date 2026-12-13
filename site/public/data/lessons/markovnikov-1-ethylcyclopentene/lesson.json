@@ -8,8 +8,8 @@
  "schemes": [
   "7-2-hcl-1-ethylcyclopentene"
  ],
- "question": "HCl adds to 1-ethylcyclopentene with the Cl on the ring carbon that carries the ethyl group. Is that because that product is more stable, or because its carbocation forms more easily?",
- "predict": "Which carbocation forms?",
+ "question": "When HCl adds to 1-ethylcyclopentene, Cl can end up on either carbon of the original double bond. Is the energy difference larger between the two carbocations or between the two products?",
+ "predict": "Which orientation of HCl addition gives the lower-energy carbocation?",
  "winner": "Markovnikov",
  "takeaway": "Decided by the intermediate: the two cations differ by 9.8 kcal/mol, the two products by 0.3 (ΔG).",
  "answer": "The cations differ and the products do not. H⁺ on the ring CH gives the tertiary cation, 16.3 kcal/mol above alkene + HCl in ΔG; H⁺ on the ethyl-bearing carbon gives a secondary cation at 26.1, 9.8 kcal/mol higher. The products are within 0.3 kcal/mol: 1-chloro-1-ethylcyclopentane at −0.3 and trans-1-chloro-2-ethylcyclopentane at −0.6.\n\nBoth protonations start from the same alkene + HCl, and one ends 9.8 kcal/mol higher than the other. By the Hammond postulate (Section 7.10), the book takes the more stable cation to form through the lower barrier, so the reaction goes through the tertiary cation and gives the Markovnikov product. The calculation gives the cation energies, not the barriers.\n\nThe products are near zero in ΔG because two molecules become one; in ΔE they lie 13.9 and 14.3 kcal/mol below the start. Either way they are about equal, so Markovnikov’s rule here is not about which product is more stable.\n\nThe tertiary cation’s LUMO has 63 % of its weight on the cationic carbon, the rest spread onto the C–H and C–C bonds next to it; the secondary cation’s has 68 % on its cationic carbon. That spreading is the hyperconjugation of Section 7.9, and a tertiary carbon has more neighbouring bonds to spread onto.\n",
@@ -142,5 +142,5 @@
    "profile": "profile-2"
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

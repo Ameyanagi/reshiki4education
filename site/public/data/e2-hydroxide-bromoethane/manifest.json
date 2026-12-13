@@ -13,7 +13,7 @@
   "The localized orbitals follow the curved arrows: σ C–H becomes the C=C π bond, an O lone pair becomes the new O–H bond and σ C–Br becomes a lone pair on bromide."
  ],
  "also": [],
- "gas_phase_note": "In the gas phase hydroxide takes the proton without any barrier, so this page is calculated in implicit water (ALPB).",
+ "gas_phase_note": "In the gas-phase optimization, hydroxide took the proton as the starting structure relaxed. The path shown here uses implicit water (ALPB), where the search found a transition state.",
  "charge": -1,
  "changing_bonds": [
   [
@@ -789,8 +789,7 @@
     "svg": "mo-product.svg",
     "png": "mo-product.png",
     "rsk": "mo-product.rsk"
-   },
-   "status": "axis-unverified"
+   }
   },
   "orbitals": [
    {

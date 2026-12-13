@@ -8,7 +8,7 @@ schemes = ["11-8-acetic-acid-s-3-chloro-3-methyloctane", "11-2-sn1-1-chloro-1-ph
 question = "The SN1 rate-limiting step is R–Cl → R⁺ + Cl⁻. How much does that step cost for methyl, primary, secondary, tertiary, allylic and benzylic chlorides, and is a primary benzylic cation really about as stable as a secondary one?"
 predict = "Which chloride ionizes most easily?"
 winner = "tert-butyl (3°)"
-takeaway = "Decided by the cation: each methyl on the cationic carbon lowers the ionization cost by about 10 kcal/mol, and resonance puts primary allyl and benzyl next to secondary."
+takeaway = "The first methyl substituent lowers the ionization cost by 26.8 kcal/mol. The next two each lower it by about 10. Allyl and benzyl chlorides ionize at a cost closer to that of isopropyl chloride than ethyl chloride."
 answer = """
 The book’s order holds, by wide margins. Ionizing to separated ions in water costs ΔG 63.7 kcal/mol for CH₃Cl, 36.9 for ethyl chloride (primary), 27.1 for 2-chloropropane (secondary) and 17.4 for 2-chloro-2-methylpropane (tertiary): about 27 for the first methyl group and 10 for each one after.
 
@@ -16,7 +16,7 @@ The resonance-stabilized cations land near where the book puts them. Primary ben
 
 The LUMOs match the resonance pictures. The benzyl cation’s is 44 % on CH₂, 22 % on the para carbon, 17 % on each ortho carbon and none on meta: the carbons that carry “+” in the resonance forms of Figure 11.13. The tert-butyl cation’s is 64 % on the central carbon and 8 % on each of three hydrogens whose C–H bond lines up with the empty p orbital: hyperconjugation.
 
-By the Hammond postulate (Section 7.10), the book takes this ionization order to be the SN1 rate order. The calculation gives the cation energies, not the barriers.
+By the Hammond postulate (Section 7.10), the book takes this ionization order to be the SN1 rate order. The calculation gives the free energy of each ionization. Actual rates depend on the activation barriers.
 """
 book = "Section 11.5 orders SN1 reactivity by carbocation stability, 3° > 2° > 1° > methyl (Section 7.9), adds that allylic and benzylic cations are resonance-stabilized so that a primary one is about as stable as a secondary alkyl cation, and ties stability to rate by the Hammond postulate (Section 7.10)."
 limits = "Separated ions in water: no ion pair and no hydrogen bonds to Cl⁻. Each step also contains its own C–Cl bond, so it is not the cation alone. The primary ethyl cation is partly bridged here (one C–H leans toward the cationic carbon, 1.57 Å)."
@@ -24,7 +24,7 @@ zero = "each"
 
 [check]
 question = "3-Bromo-1-butene and 1-bromo-2-butene undergo SN1 reaction at nearly the same rate, though one is secondary and the other primary. Why?"
-answer = "Both lose Br⁻ to give the same allylic cation, CH₃CH=CH–CH₂⁺ ↔ CH₃CH⁺–CH=CH₂, with the positive charge shared by two carbons. With one cation for both, their ionizations cost about the same."
+answer = "Both lose Br⁻ to give the same allylic cation, CH₃CH=CH–CH₂⁺ ↔ CH₃CH⁺–CH=CH₂. Delocalization stabilizes the same intermediate in both reactions, which helps explain their similar rates. Their different starting structures can still affect the activation barriers."
 
 [molecules]
 chloride = { smiles = "[Cl-]", label = "Cl⁻" }

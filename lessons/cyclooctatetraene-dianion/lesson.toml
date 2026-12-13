@@ -14,9 +14,9 @@ limits = "The dianion is calculated alone in a water continuum, without its two 
 answer = """
 Two extra electrons flatten the ring. Cyclooctatetraene comes out as a tub with alternating bonds (C=C 1.32 Å, C–C 1.47 Å) and a 58° twist about each single bond, so its double bonds are not conjugated around the ring. The dianion comes out as a flat octagon with all eight C–C bonds 1.403 Å, close to benzene’s 1.39 Å.
 
-The orbitals show why. In a flat ring of eight p orbitals, Hückel’s picture has a pair of nonbonding orbitals at the same energy, and 8 π electrons would leave that pair half-filled, one electron in each. The tub avoids this: bending splits the pair into a filled HOMO (−8.9 eV) and an empty LUMO (−0.1 eV). With 10 π electrons (4n + 2, n = 2), the dianion fills the pair completely: its HOMO and HOMO−1 have the same energy, and between them cover all eight carbons.
+The orbitals show why. In an ideal planar ring with eight equal C–C bonds, Hückel’s picture has a pair of nonbonding orbitals at the same energy, and 8 π electrons would leave that pair half-filled, one electron in each. The tub has alternating bond lengths and twisted p orbitals. Its HOMO is filled (−8.9 eV) and its LUMO empty (−0.1 eV). With 10 π electrons (4n + 2, n = 2), the dianion fills the pair completely. Its HOMO and HOMO−1 have the same energy and together cover all eight carbons.
 
-g-xTB gives the dianion’s filled orbitals positive energies (+2.8 eV), as for a doubly charged ion without its K⁺ counter-ions. Compare the pattern of the orbitals, not those values.
+The two highest occupied orbitals of the dianion have positive energies (+2.8 eV) in this calculation without the K⁺ counterions. The comparison concerns the orbital pattern rather than the absolute energies.
 """
 
 [check]

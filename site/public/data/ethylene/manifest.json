@@ -146,7 +146,7 @@
  "orbitals": "orbitals.json",
  "commands": [
   "reshiki --cli calculate --task opt+freq --method gxtb --convergence tight input.xyz",
-  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+  "reshiki --cli calc --task orbitals --method gxtb --localize ibo structure.xyz"
  ],
  "figures": {
   "orbitals": [

@@ -20,7 +20,7 @@ function show(items, button, x, y) {
   menu.setAttribute("role", "menu");
   for (const item of items()) {
     const el = document.createElement(item.href ? "a" : "button");
-    if (item.href) { el.href = item.href; el.download = item.download ?? ""; } else el.type = "button";
+    if (el instanceof HTMLAnchorElement) { el.href = item.href; el.download = item.download ?? ""; } else el.type = "button";
     el.setAttribute("role", "menuitem");
     el.textContent = item.label;
     el.addEventListener("click", () => { close(); item.run?.(); });

@@ -7,6 +7,7 @@ import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import Badges from "../../components/Badges.astro";
 import Drawing from "../../components/Drawing.astro";
 import Explorer from "../../components/Explorer.astro";
+import EspMaps from "../../components/EspMaps.astro";
 import LessonFigure from "../../components/LessonFigure.astro";
 import { BOOK } from "../../lib/chapters";
 import { examples, lessonMolecule, lessons, type Lesson, type LessonLevel } from "../../lib/data";
@@ -15,6 +16,11 @@ import { chemTitle, dataUrl, minus, num, wrapCommand } from "../../scripts/chem.
 export const getStaticPaths = () => lessons.map((l, i) => ({ params: { id: l.id }, props: { l, prev: lessons[i - 1], next: lessons[i + 1] } }));
 interface Props { l: Lesson; prev?: Lesson; next?: Lesson }
 const { l, prev, next } = Astro.props;
+const ring = l.id.match(/^nitration-(.+)-sigma-complexes$/)?.[1].replaceAll("-", "_");
+const maps = ring ? ["benzene", ring]
+  : l.id === "nitration-ring-activation" ? ["phenol", "toluene", "benzene", "chlorobenzene", "benzoic_acid", "nitrobenzene"]
+  : l.id === "phenol-acidity-substituents" ? ["p_methoxyphenol", "phenol", "m_nitrophenol", "p_nitrophenol"]
+  : l.id === "acid-substituent-effects" ? ["methoxybenzoic_acid", "benzoic_acid", "nitrobenzoic_acid"] : [];
 const ok = l.failed.length === 0;
 const energies = l.energies !== false;
 const hasG = l.paths.every((p) => p.levels.every((v) => v.g != null));
@@ -27,14 +33,13 @@ const nameOf = Object.fromEntries(Object.entries(l.molecules).map(([n, k]) => [k
 const mols = keys.map((key) => {
   const s = lessonMolecule(key);
   const title = l.labels?.[nameOf[key]] ?? s.name ?? s.formula;
-  const charge = s.charge ? ` (${s.charge > 0 ? "+" : "−"}${Math.abs(s.charge) > 1 ? Math.abs(s.charge) : ""})` : "";
   return { key, s, title, facts: [
     ...(l.labels?.[nameOf[key]] && s.name ? [["Name", s.name]] : []),
-    ["Formula", `${s.formula}${charge}`],
+    ["Formula", s.formula],
     ...(s.unpaired ? [["Unpaired electrons", String(s.unpaired)]] : []),
-    ["HOMO / LUMO", `${minus(num(s.homo_ev, 2))} / ${s.lumo_ev == null ? "–" : minus(num(s.lumo_ev, 2))} eV`],
+    [s.unpaired ? (s.unpaired === 1 ? "α SOMO / LUMO" : "α HOMO / LUMO") : "HOMO / LUMO", `${minus(num(s.homo_ev, 2))} / ${s.lumo_ev == null ? "–" : minus(num(s.lumo_ev, 2))} eV`],
     ["Energy", `${s.energy_hartree.toFixed(6)} hartree`],
-    ...(s.gibbs_correction_hartree != null ? [["G − E (298 K)", `${minus(num(s.gibbs_correction_hartree * 627.5095, 1))} kcal/mol`]] : []),
+    ...(s.gibbs_correction_hartree != null ? [["G − E (298 K, 1 atm)", `${minus(num(s.gibbs_correction_hartree * 627.5095, 1))} kcal/mol`]] : []),
     ...(s.lowest_cm1 != null ? [["Lowest frequency", `${minus(num(s.lowest_cm1, 0))} cm⁻¹${s.imaginary ? " (not a minimum)" : ""}`]] : []),
     ["Method", s.level],
   ] as [string, string][] };
@@ -50,13 +55,15 @@ const pick = (v: LessonLevel) => {
 // spectators (in every path) and small molecules.
 const everyPath = (k: string) => l.paths.length > 1 && l.paths.every((p) => p.levels.some((v) => v.keys.includes(k)));
 const start = l.paths[0].levels[0].keys;
-const strip = [...start, ...keys.filter((k) => !start.includes(k) && !everyPath(k))].filter((k) => mol(k).s.atoms > 3).slice(0, 8);
+const strip = [...new Set(start), ...keys.filter((k) => !start.includes(k) && !everyPath(k))].filter((k) => mol(k).s.atoms > 3).slice(0, 8);
 const somo = (name: string, orbital: string) => (orbital === "HOMO" && lessonMolecule(l.molecules[name]).unpaired === 1 ? "SOMO" : orbital);
 
 const paragraphs = (text?: string) => (text ?? "").split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean);
 const schemes = (l.schemes ?? []).map((id) => examples.find((e) => e.id === id)).filter((e) => e !== undefined);
 const file = (key: string, f: string) => `species/${key}/${f}`;
 const zip = [
+  ...maps.map((m) => `lessons/esp/${m}.svg`),
+  ...(maps.includes("anisole") ? ["lessons/esp/anisole.xyz"] : []),
   ...l.paths.flatMap((p) => (p.profile ? ["rsk", "svg", "png"].map((x) => `lessons/${l.id}/${p.profile}.${x}`) : [])),
   ...keys.flatMap((k) => ["input.xyz", "input.rsk", "structure.xyz", "structure.rsk", "structure.svg", "orbitals.json", "mo.rsk", "mo.svg"].map((f) => `lessons/${file(k, f)}`)),
 ];
@@ -81,7 +88,7 @@ const sectionLink = `/chapters/${l.chapter}/#s${l.section.replace(".", "-")}`;
     )}
     <p class="scheme-kinds"><Badges kinds={energies ? ["compare", "energy", "orbitals"] : ["compare", "orbitals"]} /></p>
 
-    {ok && energies && l.predict && l.winner && (
+    {ok && l.predict && l.winner && (
       <section class="predict" id="predict" data-winner={l.winner} aria-labelledby="predictTitle">
         <h2 id="predictTitle">Predict first</h2>
         <p set:html={chemTitle(l.predict)} />
@@ -89,7 +96,7 @@ const sectionLink = `/chapters/${l.chapter}/#s${l.section.replace(".", "-")}`;
           {l.paths.map((p) => <button type="button" class="chip" data-choice={p.name} set:html={chemTitle(p.name)} />)}
         </div>
         <p class="predict-result" role="status" hidden></p>
-        <p><button type="button" class="predict-skip" data-el="skip">Just show the numbers</button></p>
+        <p><button type="button" class="predict-skip" data-el="skip">Show the explanation</button></p>
       </section>
     )}
 
@@ -111,17 +118,17 @@ const sectionLink = `/chapters/${l.chapter}/#s${l.section.replace(".", "-")}`;
               {l.paths.length > 1 && !(l.zero === "each" || l.paths.every((p) => p.levels.length === 1)) && (
                 <ul class="lesson-legend">{l.paths.map((p, k) => <li class={`lp-${k}`}><i aria-hidden="true" /><b set:html={chemTitle(p.name)} />{p.note && <> — <span set:html={chemTitle(p.note)} /></>}</li>)}</ul>
               )}
-              <p><b>Figure 1.</b> {hasG ? "Free energies ΔG at 298 K (or electronic energies ΔE, with the switch above)" : "Electronic energies ΔE"} in kcal/mol, <span set:html={chemTitle(from)} />: calculated minima only (reactants, intermediates, products), so no barriers. g-xTB, {l.level.replace("g-xTB, ", "")}. Tap a level to see its molecule.</p>
+              <p><b>Figure 1.</b> {hasG ? "Switch between ΔG at 298 K and electronic ΔE." : "Electronic ΔE."} Values in kcal/mol, <span set:html={chemTitle(from)} />. The levels are optimized structures. No barriers were calculated. {l.level}. Tap a level to see its molecule.</p>
             </figcaption>
           </figure>
         </div>
       )}
 
       <section class="band" aria-labelledby="answerTitle">
-        <header class="band-head"><h2 id="answerTitle">What the numbers say</h2></header>
+        <header class="band-head"><h2 id="answerTitle">{energies ? "What the numbers say" : "What the orbitals show"}</h2></header>
         <div class="lesson-text">
           {!ok && <p>Some molecules could not be calculated ({l.failed.join(", ")}), so this lesson has no energies yet.</p>}
-          {l.takeaway && <p class="takeaway"><b>What decides it.</b> <span set:html={chemTitle(l.takeaway)} /></p>}
+          {l.takeaway && <p class="takeaway"><b>Key idea.</b> <span set:html={chemTitle(l.takeaway)} /></p>}
           {paragraphs(l.answer).map((t) => <p set:html={chemTitle(t)} />)}
           {l.book && <p class="aside"><b>The book’s argument.</b> <span set:html={chemTitle(l.book)} /> <a href={BOOK + l.openstax}>Read {l.section}</a>.</p>}
         </div>
@@ -145,9 +152,17 @@ const sectionLink = `/chapters/${l.chapter}/#s${l.section.replace(".", "-")}`;
             <p set:html={chemTitle(l.check.answer)} />
           </details>
         )}
-        <p class="aside"><b>What these numbers are.</b> {l.limits && <><span set:html={chemTitle(l.limits)} /> </>}Calculated minima only: reactants, intermediates and products, with no transition states, so they give no barriers or rates. {hasG ? "ΔG comes from g-xTB frequencies (harmonic, 298 K; solutes at 1 M" + (water ? ", water at 55.5 M" : "") + "), and is least reliable where the number of molecules changes." : "These are electronic energies, with no zero-point energy or entropy."} {water ? "Water is a continuum (ALPB), with no hydrogen-bonded water molecules, and ions are calculated apart, not as ion pairs." : "Gas phase: no solvent."} g-xTB is good for trends of a few kcal/mol; differences under about 2 kcal/mol are “about equal”.</p>
+        <p class="aside"><b>Limits of the calculation.</b> {l.limits && <><span set:html={chemTitle(l.limits)} /> </>}
+          {energies && <>These optimized structures give no activation barriers or rates. {hasG
+            ? `ΔG includes harmonic frequency corrections at 298 K ${water ? "with solutes at 1 M and water at 55.5 M" : "at 1 atm"}. Changes in molecularity and low frequencies can make the estimate sensitive to the entropy model.`
+            : "ΔE excludes zero-point energy and entropy."} </>}
+          {water ? "ALPB represents bulk water as a continuum. Separate species are calculated independently." : "The calculation is in the gas phase."}
+          {l.orbitals?.length ? " Atomic orbital weights describe normalized squared coefficients. They do not measure atomic charge." : ""}
+        </p>
       </section>
     </div>
+
+    {maps.length > 0 && <EspMaps maps={maps} acidity={!l.id.startsWith("nitration-")} />}
 
     {l.orbitals && l.orbitals.length > 0 && (
       <section class="band" aria-labelledby="keyTitle">
@@ -163,7 +178,7 @@ const sectionLink = `/chapters/${l.chapter}/#s${l.section.replace(".", "-")}`;
     <section class="band" aria-labelledby="molTitle">
       <header class="band-head">
         <h2 id="molTitle">The molecules, calculated</h2>
-        <p>Each molecule at a g-xTB minimum ({l.level}): RDKit makes starting structures, g-xTB optimizes the lowest and keeps the lowest result that keeps its bonds and configuration. Pick one to see its orbitals.</p>
+        <p>The calculations use {l.level}. Starting structures come from RDKit or a supplied geometry. Each optimization is checked for connectivity and imaginary frequencies. Pick one to see its orbitals.</p>
       </header>
       <div class="species-pick" role="group" aria-label="Molecule">
         {mols.map((m, i) => (
@@ -199,7 +214,7 @@ const sectionLink = `/chapters/${l.chapter}/#s${l.section.replace(".", "-")}`;
 
     <Explorer id="explore" mode="orbitals" title="Orbitals in 3D">
       <label class="explore-mol">Molecule <select id="exploreSelect">{mols.map((m) => <option value={m.key} set:html={chemTitle(m.title)} />)}</select></label>
-      Tick orbitals in the list; drag to turn, pinch or Ctrl-scroll to zoom.
+      Select one occupied orbital to explore its localized components. Drag to turn, pinch or Ctrl-scroll to zoom.
     </Explorer>
 
     {ok && energies && l.paths.some((p) => p.profile) && (
@@ -209,7 +224,7 @@ const sectionLink = `/chapters/${l.chapter}/#s${l.section.replace(".", "-")}`;
           {l.paths.map((p, k) => p.profile && (
             <figure class="fig" id={`figure-${k + 2}`}>
               <div class="fig-body"><Drawing id="lessons" files={{ svg: `${l.id}/${p.profile}.svg`, png: `${l.id}/${p.profile}.png`, rsk: `${l.id}/${p.profile}.rsk` }} alt={`Energy profile of the ${p.name} path`} scale={4} /></div>
-              <figcaption><p><b>Figure {k + 2}.</b> The {p.name} path as ReShiki’s energy profile (ΔE).</p></figcaption>
+              <figcaption><p><b>Figure {k + 2}.</b> The {p.name} path in ReShiki. ΔE is relative to the first level of this path.</p></figcaption>
             </figure>
           ))}
         </div>
@@ -228,7 +243,7 @@ const sectionLink = `/chapters/${l.chapter}/#s${l.section.replace(".", "-")}`;
         <h2 id="filesTitle">Files</h2>
         <p><button type="button" class="btn" id="zipAll">Download everything (.zip)</button> <span id="zipNote" role="status"></span></p>
       </header>
-      <p class="aside">Every .rsk opens in ReShiki for editing: each path’s energy profile with its menu above, each molecule’s files with it. Calculated with ReShiki {l.reshiki_version}.</p>
+      <p class="aside">Every .rsk opens in ReShiki for editing: each path’s energy profile with its menu above, each molecule’s files with it. ReShiki {l.reshiki_version} generated the lesson data using saved optimized geometries.</p>
     </section>
 
     <nav class="lesson-nav" aria-label="Lessons">

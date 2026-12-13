@@ -5,9 +5,9 @@ section_title = "Keto–Enol Tautomerism"
 openstax = "22-1-keto-enol-tautomerism"
 order = 1
 schemes = ["22-20-butenol-tautomerization"]
-question = "Acetone is almost entirely keto, but 2,4-pentanedione is about 76 % enol. How much does each enol cost or gain, and what does the internal hydrogen bond contribute?"
-takeaway = "Decided by the internal hydrogen bond: 2,4-pentanedione’s hydrogen-bonded enol is 3.8 kcal/mol below the diketone; the enol without it is 4.0 above."
-predict = "Which of these is mostly enol?"
+question = "Compare enol formation from acetone, 2-butanone and 2,4-pentanedione. How does an internal hydrogen bond affect the result, and what difference does the solvent make?"
+takeaway = "The model puts the hydrogen-bonded enol of 2,4-pentanedione 3.8 kcal/mol below the diketone and the other enol 4.0 above. In real water the keto form predominates."
+predict = "For which case does this model put the enol below the keto form in free energy?"
 winner = "pentanedione"
 answer = """
 Simple ketones are almost entirely keto. Acetone’s enol lies 9.4 kcal/mol (ΔG) above the ketone, and (Z)-but-2-en-2-ol, the enol of 2-butanone in Problem 22-20, 9.5 above. The book’s 0.0001 % enol for cyclohexanone corresponds to about 8 kcal/mol, so the size is right.

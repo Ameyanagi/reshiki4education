@@ -20,7 +20,7 @@
    "openstax": "16-1-electrophilic-aromatic-substitution-reactions-bromination"
   }
  ],
- "gas_phase_note": "In the gas phase (g-xTB) the π complex is not a minimum: as it relaxes, NO₂⁺ bends and slides onto a ring carbon with no barrier. In implicit water there is a barrier, shown here, and the σ complex lies 2.3 kcal/mol below the π complex.",
+ "gas_phase_note": "In the gas-phase optimization, NO₂⁺ bent and bonded to a ring carbon as the starting π complex relaxed. In implicit water, the search found a transition state between the two complexes. The σ complex lies 2.3 kcal/mol below the π complex.",
  "charge": 1,
  "changing_bonds": [
   [
@@ -445,8 +445,7 @@
     "svg": "mo-product.svg",
     "png": "mo-product.png",
     "rsk": "mo-product.rsk"
-   },
-   "status": "axis-unverified"
+   }
   },
   "orbitals": [
    {

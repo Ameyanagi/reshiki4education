@@ -9,10 +9,10 @@
   "10-31-nbs-toluene-benzylic-bromination"
  ],
  "question": "Radical halogenation prefers tertiary over secondary over primary hydrogens, and NBS takes allylic and benzylic ones. How much does it cost to break each kind of C–H bond?",
- "predict": "Which C–H bond is the weakest?",
+ "predict": "Which C–H bond has the lowest calculated free energy of dissociation?",
  "winner": "allyl",
  "takeaway": "Decided by the radical: each extra alkyl group lowers the C–H cost by about 3 kcal/mol, and delocalization (allyl, benzyl) by 9–13.",
- "answer": "The calculated C–H costs follow the book’s order. In free energy, methyl 95.3 kcal/mol, primary (ethyl) 91.2, secondary (isopropyl) 88.7 and tertiary (tert-butyl) 85.6: steps of 2.5 and 3.1 from primary to tertiary, against the book’s 101 → 98 → 96. A weaker C–H bond means a more stable radical.\n\nThe allylic C–H in propene is the weakest, 78.7, and the benzylic C–H in toluene is close, 81.9: 12.5 and 9.3 below the primary C–H of ethane. The book’s allylic 88 against primary 101 is a 13 kcal/mol gap. The vinylic C–H in ethylene, 101.4, is the strongest, 10 above ethane’s, as the book’s 111 against 101. The SOMOs show why allyl and benzyl are special: allyl’s is 50 % on each end carbon and 0 % on the middle one, as in Figure 10.5; benzyl’s is 46 % on CH₂, 21 % para and 16 % on each ortho carbon.\n\nThese free energies are not the book’s bond dissociation energies, which are enthalpies. ΔG includes the entropy gained as the H atom flies off, which puts every value 14–18 kcal/mol below its electronic energy (ΔE: 111.1, 108.7, 106.1, 103.2). The ΔE values in turn run 6–8 above the book’s. The differences between bonds are what to compare, and they agree with the book within about 1 kcal/mol for the alkyl series.\n",
+ "answer": "The calculated C–H costs follow the book’s order. In free energy, methyl 95.3 kcal/mol, primary (ethyl) 91.2, secondary (isopropyl) 88.7 and tertiary (tert-butyl) 85.6: steps of 2.5 and 3.1 from primary to tertiary, against the book’s 101 → 98 → 96. A weaker C–H bond means a more stable radical.\n\nThe allylic C–H in propene is the weakest, 78.7, and the benzylic C–H in toluene is close, 81.9: 12.5 and 9.3 below the primary C–H of ethane. The book’s allylic 88 against primary 101 is a 13 kcal/mol gap. The vinylic C–H in ethylene, 101.4, is the strongest, 10 above ethane’s, as the book’s 111 against 101. The SOMOs show why allyl and benzyl are special: allyl’s is 50 % on each end carbon and 0 % on the middle one, as in Figure 10.5; benzyl’s is 46 % on CH₂, 21 % para and 16 % on each ortho carbon.\n\nThe book reports bond dissociation enthalpies. Here ΔG lies about 14–18 kcal/mol below ΔE, in part because separating the H atom increases entropy. The first four ΔE values are 111.1, 108.7, 106.1 and 103.2 kcal/mol. For the four alkyl radicals, ΔE runs about 6–8 kcal/mol above the book’s bond dissociation enthalpies. The differences between bonds are what to compare, and they agree with the book within about 1 kcal/mol for the alkyl series.\n",
  "book": "Section 10.2 explains the 3° > 2° > 1° reactivity by bond dissociation energies (Table 6.3: 96, 98 and 101 kcal/mol), and Section 10.3 adds the weak allylic C–H (about 88 kcal/mol) and the strong vinylic one (111).",
  "limits": "Gas-phase bond energies of single molecules. The selectivity of a halogenation also depends on the H-abstraction barriers and on how many hydrogens of each kind there are (Section 10.2); neither is calculated here.",
  "solvent": "gas",
@@ -282,5 +282,5 @@
    "profile": "profile-7"
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

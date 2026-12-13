@@ -24,7 +24,7 @@ look_for = [
   "In the σ complex the ring bonds alternate like a pentadienyl cation (C1–C2 1.45, C2–C3 1.36, C3–C4 1.40 Å), and its LUMO is the empty orbital on C2, C4 and C6 (25 %, 31 %, 25 %): the three resonance forms the textbook draws.",
   "C1 is sp³ in the σ complex, and its C–H bond stands almost perpendicular to the ring (79°), lined up with the ring's π system: this is the hydrogen a base removes in the next step.",
 ]
-gas_phase_note = "In the gas phase (g-xTB) the π complex is not a minimum: as it relaxes, NO₂⁺ bends and slides onto a ring carbon with no barrier. In implicit water there is a barrier, shown here, and the σ complex lies 2.3 kcal/mol below the π complex."
+gas_phase_note = "In the gas-phase optimization, NO₂⁺ bent and bonded to a ring carbon as the starting π complex relaxed. In implicit water, the search found a transition state between the two complexes. The σ complex lies 2.3 kcal/mol below the π complex."
 
 [scheme]
 conditions = ""

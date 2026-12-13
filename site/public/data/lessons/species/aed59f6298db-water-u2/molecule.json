@@ -15,7 +15,7 @@
  "dipole_debye": null,
  "homo_ev": -15.8394,
  "lumo_ev": -4.0612,
- "gap_ev": 6.43,
+ "gap_ev": null,
  "view": [
   0.102811,
   0.137888,
@@ -24,7 +24,8 @@
  ],
  "commands": [
   "reshiki --cli calculate --task optimize --method gxtb --charge 1 --uhf 2 --solvent water input.xyz",
-  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --uhf 2 --alpb water --solvent-correction gfn2 structure.xyz"
+  "reshiki --cli calculate --task frequencies --method gxtb --charge 1 --uhf 2 --solvent water structure.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge 1 --uhf 2 --alpb water --solvent-correction gfn2 --localize ibo structure.xyz"
  ],
  "name": "cyclopenta-2,4-dien-1-ylium"
 }

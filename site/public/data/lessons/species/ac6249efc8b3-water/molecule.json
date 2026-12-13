@@ -19,7 +19,8 @@
  ],
  "commands": [
   "reshiki --cli calculate --task optimize --method gxtb --charge -1 --solvent water input.xyz",
-  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 structure.xyz"
+  "reshiki --cli calculate --task frequencies --method gxtb --charge -1 --solvent water structure.xyz",
+  "reshiki --cli calc --task orbitals --method gxtb --charge -1 --alpb water --solvent-correction gfn2 --localize ibo structure.xyz"
  ],
  "name": "cyanide",
  "gibbs_correction_hartree": -0.014242781932807702,

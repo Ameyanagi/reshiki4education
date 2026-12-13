@@ -6,7 +6,7 @@
  "openstax": "16-4-substituent-effects-in-electrophilic-substitutions",
  "order": 2,
  "schemes": [],
- "question": "NO₂⁺ can attack anisole ortho, meta or para to the –OCH₃ group, and the book says –OCH₃ directs ortho and para. Which σ complex (carbocation intermediate) is the least stable, and by how much?",
+ "question": "NO₂⁺ can attack anisole ortho, meta or para to –OCH₃. Which σ complex (carbocation intermediate) has the highest calculated free energy, and by how much?",
  "book": "Section 16.4 explains ortho/para direction by –OCH₃ through resonance: after ortho or para attack, the positive charge can sit on the oxygen-bearing carbon, and an oxygen lone pair delocalizes it in an extra oxonium resonance form that meta attack lacks (Figure 16.15, for phenol).",
  "takeaway": "Decided by where the charge can go: only ortho and para attack let an oxygen lone pair share it; meta lies 13.0–16.6 kcal/mol above them.",
  "predict": "Which σ complex is the least stable?",
@@ -95,5 +95,5 @@
    "profile": null
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

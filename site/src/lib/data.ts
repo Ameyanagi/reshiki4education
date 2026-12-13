@@ -120,9 +120,9 @@ export type AnyManifest = (typeof all)[number];
 // Where a page lives: /reactions/<id>/, /molecules/<id>/ or /conformations/<id>/.
 export const pageUrl = (m: AnyManifest) => `/${"kind" in m ? `${m.kind}s` : "reactions"}/${m.id}/`;
 
-// Reaction energy and reverse barrier, to the lowest form of the product found.
+// Report the lowest product found for ΔE. The reverse barrier uses the endpoint connected to the TS.
 export const reactionKcal = (m: Manifest) => m.product_lowest?.kcal ?? m.energies_kcal.product;
-export const reverseKcal = (m: Manifest) => m.energies_kcal.ts - reactionKcal(m);
+export const reverseKcal = (m: Manifest) => m.barrier_kcal.reverse;
 
 // Canonical orbitals followed along the path (the pipeline's path-orbitals JSON), for the figure of
 // their energies. Only what the figure reads is typed.
@@ -167,7 +167,7 @@ export interface Molecule {
   dipole_debye: number | null;
   homo_ev: number;
   lumo_ev: number | null;
-  gap_ev: number;
+  gap_ev: number | null;
   view: number[];
   commands: string[];
   name?: string | null;

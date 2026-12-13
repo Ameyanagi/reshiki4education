@@ -5,28 +5,28 @@ section_title = "Chain-Growth Polymers"
 openstax = "31-1-chain-growth-polymers"
 order = 1
 schemes = []
-question = "A radical could add to either end of styrene or propene. Adding to the CH₂ end gives a secondary (for styrene, benzylic) radical; adding to the CH end gives a primary one. How much more stable is the radical that forms?"
+question = "A radical can add to either end of styrene or propene. Where does the unpaired electron end up in each case, and how do the radical products compare in free energy?"
 book = "Section 8.10, which Section 31.1 builds on, says that radical addition to propylene or styrene could give a primary or a secondary radical but, as in electrophilic additions, only the more substituted, secondary radical is formed, so substituents end up on alternating carbons."
-takeaway = "Decided by the radical formed: for styrene the benzylic radical is 12.6 kcal/mol lower, for propene the secondary radical only 2.2."
+takeaway = "For styrene the benzylic radical lies 12.6 kcal/mol below the primary radical. For propene the secondary radical is lower by only 2.2 kcal/mol."
 predict = "Which end of styrene does a radical add to?"
 winner = "styrene: to CH₂"
 limits = "CH₃• stands in for the growing chain end, which is a larger secondary or benzylic radical. The barriers for adding to each end are not calculated."
 answer = """
-For styrene the radical that forms decides it clearly. CH₃• adding to the CH₂ end gives the benzylic radical PhCH•CH₂CH₃, 12.6 kcal/mol lower in free energy than the primary radical from adding to the CH end (14.0 kcal/mol in electronic energy). For propene the secondary radical is favored by only 2.2 kcal/mol.
+Adding CH₃• to the CH₂ end of styrene gives the benzylic radical PhCH•CH₂CH₃ at ΔG −21.3 kcal/mol. Adding it to the CH end gives a primary radical at −8.7. The benzylic radical is lower by 12.6 kcal/mol in free energy and 14.0 kcal/mol in electronic energy. For propene, addition to CH₂ gives a secondary radical at −12.8 and addition to CH gives a primary radical at −10.6, a gap of only 2.2 kcal/mol.
 
-The benzylic radical’s unpaired electron is shared with the ring: its singly occupied orbital is 46 % on the benzylic carbon and 44 % on the ring (17 % para, 14 % and 13 % ortho). The primary radical keeps 72 % on its CH₂.
+The benzylic radical’s singly occupied orbital has 46 % of its weight on the benzylic carbon and about 45 % on the ring, including 17 % at para and 14 % and 13 % at the two ortho positions. In the primary radical, 72 % of the orbital weight lies on the terminal CH₂.
 
-These are energies of the radicals, not of the barriers to forming them. By the Hammond postulate (Section 7.10), the book takes the more stable radical to form faster, which puts the phenyl groups on alternating carbons. For propene, with only 2.2 kcal/mol between the radicals, how easily the radical reaches each end also matters, and that is a barrier question. Section 31.2 notes that radical polymerization of propylene does not work well in practice; polypropylene is made with Ziegler–Natta catalysts.
+All four additions are downhill. For a downhill step the Hammond postulate (Section 7.10) suggests a transition state resembling the reactants. The relative stability of the product radicals alone cannot establish how fast they form. Steric access to each end can also affect the barrier. Section 31.2 notes that radical polymerization of propylene works poorly in practice. Ziegler–Natta catalysts allow controlled polymerization.
 
-Each addition joins two molecules into one, so the free energies are 14–16 kcal/mol less negative than the electronic energies; the gap between the two radicals changes by little more than 1 kcal/mol. The calculation is in the gas phase, which suits neutral radicals.
+Each addition joins two molecules into one. At 298 K in the gas phase, the free energies of addition are about 14–16 kcal/mol less negative than the electronic energies. The gaps between the competing products change by 1.4 kcal/mol for styrene and 0.3 for propene.
 """
 
 solvent = "gas"
 zero = "each"
 
 [check]
-question = "Vinyl chloride, CH₂=CHCl, polymerizes head to tail. When a radical adds to its CH₂ end, which radical forms, and why is that end favored?"
-answer = "Adding to CH₂ puts the unpaired electron on the CHCl carbon, a secondary radical. Adding to the CHCl end would give a primary radical, which is less stable, so the Cl atoms end up on alternating carbons."
+question = "Vinyl chloride, CH₂=CHCl, polymerizes head to tail. When a chain radical R• adds to the CH₂ end, where does the unpaired electron go? Is the radical center primary or secondary?"
+answer = "The product is R–CH₂–CH•Cl. The radical carbon is attached to one carbon, one hydrogen and one chlorine, so it is primary. Chlorine does not count as a second carbon substituent. Repeating this addition places chlorine on alternating carbons along the chain."
 
 [molecules]
 methyl = { smiles = "[CH3]", label = "CH₃•" }
@@ -72,9 +72,9 @@ levels = [
 [[orbitals]]
 molecule = "benzylic"
 orbital = "HOMO"
-caption = "The benzylic radical’s SOMO: spread into the ring"
+caption = "The benzylic radical’s SOMO has 46 % of its weight on the benzylic carbon and about 45 % on the ring."
 
 [[orbitals]]
 molecule = "styrene_primary"
 orbital = "HOMO"
-caption = "The primary radical’s SOMO: held on one CH₂"
+caption = "The primary radical’s SOMO has 72 % of its weight on the terminal CH₂."

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import Drawing from "../../components/Drawing.astro";
+import { reactions } from "../../lib/data";
 import { dataUrl, niceTicks, num } from "../../scripts/chem.js";
 
 interface Geometry { c_br: number; c_cl: number; cl_c_br: number }
@@ -29,21 +30,21 @@ const d: Data = JSON.parse(readFileSync(join(process.cwd(), "public/data", id, "
 const me = d.groups.methyl, tb = d.groups["tert-butyl"];
 const g = d.geometry;
 const ions = { methyl: me.sn1.ions, tbu: tb.sn1.ions };
+const gas = reactions.find((m) => m.id === "sn2-chloride-bromomethane")!;
+const waterBarrier = me.sn2.ts - me.sn2.complex;
 const book = "https://openstax.org/books/organic-chemistry/pages/";
 const url = (file: string) => dataUrl(id, file);
 const three = (stem: string) => ({ svg: `${stem}.svg`, png: `${stem}.png`, rsk: `${stem}.rsk` });
 const kcal = (v: number) => `${num(v)} kcal/mol`;
 
-// Figure 3: the highest point each route must pass, per substrate, from R–Br + Cl⁻ apart. Black on white
-// in the style of the other charts; a dashed bar is the level of the separated ions (no saddle: ionization is
-// uphill all the way).
+// Solid bars mark verified transition states. Dashed bars give the energies of separate ions.
 function routesSvg(): string {
   const W = 560, H = 370, L = 66, T = 36, B = 64;
   const bars = [
     { x: 0, route: "SN2", e: me.sn2.ts, label: `TS‡ ${num(me.sn2.ts)}` },
-    { x: 1, route: "SN1", e: ions.methyl, label: `CH₃⁺ + Br⁻ ${num(ions.methyl)}`, dashed: true },
-    { x: 2, route: "SN2", e: null, label: "no TS" },
-    { x: 3, route: "SN1", e: ions.tbu, label: `(CH₃)₃C⁺ + Br⁻ ${num(ions.tbu)}`, dashed: true },
+    { x: 1, route: "Ions", e: ions.methyl, label: `CH₃⁺ + Br⁻ ${num(ions.methyl)}`, dashed: true },
+    { x: 2, route: "SN2", e: null, label: "TS unverified" },
+    { x: 3, route: "Ions", e: ions.tbu, label: `(CH₃)₃C⁺ + Br⁻ ${num(ions.tbu)}`, dashed: true },
   ];
   const ticks = niceTicks(0, ions.methyl, 5);
   const hi = Math.max(...ticks);
@@ -73,13 +74,13 @@ const xyz = d.files.filter((f) => f.endsWith(".xyz"));
 const [bare, wet] = tb.ion_pair_tests;
 const facts: [string, string][] = [
   ["Level", `${d.level}, electronic energies (no zero-point energy or entropy)`],
-  ["Zero", "R–Br and Cl⁻ apart, each optimized in water"],
-  ["Methyl SN2 TS", `${kcal(me.sn2.ts)} (${kcal(me.sn2.ts - me.sn2.complex)} above the complex), ${num(Math.abs(me.sn2.imaginary_cm1))}i cm⁻¹`],
+  ["Zero", "Separate R–Br and Cl⁻ in implicit water"],
+  ["Methyl SN2 TS", `${kcal(me.sn2.ts)} (${kcal(waterBarrier)} above the complex), ${num(Math.abs(me.sn2.imaginary_cm1))}i cm⁻¹`],
   ["R–Br → R⁺ + Br⁻", `${kcal(ions.methyl)} (methyl), ${kcal(ions.tbu)} (tert-butyl)`],
   ["Ion-pair test (tert-butyl)", `started at C–Br ${num(bare.start_c_br)} Å, ended at ${num(bare.end_c_br, 2)} Å bare and ${num(wet.end_c_br, 2)} Å with ${wet.waters} waters on Br⁻`],
 ];
 const title = "SN1 and SN2 compared: energy";
-const summary = "Chloride replaces bromide on a methyl carbon and on a tertiary carbon, calculated in water. Methyl bromide reacts in one step with chloride (SN2). tert-Butyl bromide first breaks apart on its own into a carbocation and bromide, and only then meets chloride (SN1).";
+const summary = "Why does chloride readily attack methyl bromide from behind, while tert-butyl bromide favors ionization in water? Compare the energy of a verified SN2 transition state with the cost of separating each alkyl bromide into ions.";
 ---
 
 <StarlightPage frontmatter={{ title, description: summary, tableOfContents: false }}>
@@ -92,25 +93,25 @@ const summary = "Chloride replaces bromide on a methyl carbon and on a tertiary 
     <div class="figures">
       <figure class="fig fig-half" id="figure-1">
         <div class="fig-body"><Drawing id={id} files={three("profile-methyl-sn2")} alt="Energy profile of the SN2 reaction of chloride with bromomethane in water" scale={4} /></div>
-        <figcaption><p><b>Figure 1.</b> SN2: Cl⁻ + CH₃Br in water, one step. Zero is the two apart; they first meet in a complex (R, {kcal(me.sn2.complex)}). At the transition state chloride and bromide sit on opposite sides of a flat CH₃ (Cl–C–Br {g["methyl-sn2-ts.xyz"].cl_c_br}°; C–Cl {num(g["methyl-sn2-ts.xyz"].c_cl, 2)} Å, C–Br {num(g["methyl-sn2-ts.xyz"].c_br, 2)} Å), both partly bonded: {kcal(me.sn2.ts)}. Both ions are in the slow step, so rate = k[RX][Nu⁻]. "IRC end" marks where the computed path stops short of the relaxed complex.</p></figcaption>
+        <figcaption><p><b>Figure 1.</b> Chloride displaces bromide from CH₃Br in one SN2 step. Separate Cl⁻ and CH₃Br define zero. Their reactant complex (R) lies at {kcal(me.sn2.complex)} and the transition state at {kcal(me.sn2.ts)}, a rise of {kcal(waterBarrier)} from R. At the transition state the Cl–C–Br angle is {g["methyl-sn2-ts.xyz"].cl_c_br}°, with partial C–Cl and C–Br bonds of {num(g["methyl-sn2-ts.xyz"].c_cl, 2)} Å and {num(g["methyl-sn2-ts.xyz"].c_br, 2)} Å.</p></figcaption>
       </figure>
       <figure class="fig fig-half" id="figure-2">
-        <div class="fig-body"><Drawing id={id} files={three("profile-tert-butyl-sn1")} alt="Energy profile of the SN1 reaction of chloride with tert-butyl bromide in water" scale={4} /></div>
-        <figcaption><p><b>Figure 2.</b> SN1: (CH₃)₃CBr + Cl⁻ in water, two steps, each with only what takes part in it. Step 1: the C–Br bond breaks with no nucleophile near, giving the flat carbocation and bromide (I1, {kcal(ions.tbu)}); chloride plays no part, so rate = k[RX]. Step 2: chloride bonds to the free cation (P, {kcal(tb.sn1.products)}). Dashed lines: no transition state exists at this level. Ionization climbs all the way to the separated ions, and the cation takes chloride without a barrier.</p></figcaption>
+        <div class="fig-body"><Drawing id={id} files={three("profile-tert-butyl-sn1")} alt="Energies of separated reactants, ions and products for a model SN1 substitution on tert-butyl bromide" scale={4} /></div>
+        <figcaption><p><b>Figure 2.</b> In the SN1 model, tert-butyl bromide first ionizes. The separated carbocation and bromide lie {kcal(ions.tbu)} above the substrate, with chloride a spectator. Capture of the carbocation by chloride gives tert-butyl chloride, with bromide now separate (P, {kcal(tb.sn1.products)}). Dashed lines connect independently calculated states. These calculations give no value for either activation barrier.</p></figcaption>
       </figure>
       <figure class="fig fig-half" id="figure-3">
         <div class="fig-body">
-          <div class="drawing plate irc" data-chart="routes" role="img" aria-label="The highest energy each route must reach, for methyl and tert-butyl bromide" set:html={routesSvg()} />
+          <div class="drawing plate irc" data-chart="routes" role="img" aria-label="Methyl SN2 transition state and separate-ion energies for methyl and tert-butyl bromide" set:html={routesSvg()} />
         </div>
-        <figcaption><p><b>Figure 3.</b> The highest point on each route, from R–Br + Cl⁻ apart. Methyl: SN2 needs {kcal(me.sn2.ts)}, but making CH₃⁺ + Br⁻ costs {kcal(ions.methyl)}, so SN1 is out of reach. tert-Butyl: making (CH₃)₃C⁺ + Br⁻ costs {kcal(ions.tbu)}, and no backside SN2 transition state exists. Dashed: the separated ions' level, which the SN1 route must at least reach.</p></figcaption>
+        <figcaption><p><b>Figure 3.</b> Each substrate has its own zero at separated R–Br and Cl⁻. The solid line shows the methyl SN2 transition state. Dashed lines show the energy needed to form fully separated R⁺ and Br⁻. An SN1 reaction can proceed through an ion pair, so the dashed levels do not set a lower bound on its barrier.</p></figcaption>
       </figure>
       <section class="look fig-half" aria-labelledby="lookTitle">
         <h2 id="lookTitle">What the numbers say</h2>
         <ul>
-          <li><b>The carbocation decides.</b> Breaking C–Br into ions costs {kcal(ions.methyl)} for CH₃⁺ but only {kcal(ions.tbu)} for (CH₃)₃C⁺, {kcal(ions.methyl - ions.tbu)} less: the three methyl groups stabilize the positive carbon (hyperconjugation, §7.9 and §11.5).</li>
-          <li><b>No room at the back.</b> Started with chloride 3.3 Å behind the C–Br bond of tert-butyl bromide, the transition-state search finds no one-step SN2 saddle. It stops where the cation has already gone flat and bromide has left (C–Br {num(g["tert-butyl-backside-saddle.xyz"].c_br, 2)} Å) while chloride is still {num(g["tert-butyl-backside-saddle.xyz"].c_cl, 2)} Å away: the methyl groups keep chloride from bonding before bromide goes.</li>
-          <li><b>Who is in the slow step.</b> The SN2 transition state holds both chloride and the substrate (Figure 1); the SN1 ionization holds only the substrate (Figure 2). That is the difference between rate = k[RX][Nu⁻] (§11.2) and rate = k[RX] (§11.4).</li>
-          <li><b>Which face.</b> In SN2, chloride bonds on the side opposite bromide ({g["methyl-sn2-ts.xyz"].cl_c_br}° at the transition state): inversion. In SN1 the cation is flat and free, so chloride can bond to either face: a mixture of both configurations (§11.4).</li>
+          <li><b>Carbocation stability.</b> Forming separate ions costs {kcal(ions.methyl)} for methyl bromide and {kcal(ions.tbu)} for tert-butyl bromide. The difference of {kcal(ions.methyl - ions.tbu)} is consistent with stabilization of the tertiary carbocation by its methyl groups (§7.9 and §11.5).</li>
+          <li><b>Backside attack.</b> The three methyl groups hinder attack on tert-butyl bromide. The GFN2-xTB search gave a candidate with C–Br {num(g["tert-butyl-backside-saddle.xyz"].c_br, 2)} Å and C–Cl {num(g["tert-butyl-backside-saddle.xyz"].c_cl, 2)} Å. Its reaction path failed to connect the reactant and product, so the search did not verify an SN2 transition state.</li>
+          <li><b>Rate laws.</b> The SN2 step involves both substrate and nucleophile, giving rate = k[RX][Nu⁻]. When ionization limits the SN1 rate, only the substrate enters the rate law, rate = k[RX] (§11.2 and §11.4).</li>
+          <li><b>Stereochemistry.</b> Neither example has a stereogenic reacting carbon. At a stereocenter, SN2 gives inversion. In SN1, attack on either face of a planar carbocation can give both configurations. A nearby leaving group can shield one face and favor inversion (§11.4).</li>
         </ul>
       </section>
     </div>
@@ -118,10 +119,9 @@ const summary = "Chloride replaces bromide on a methyl carbon and on a tertiary 
     <section class="band" aria-labelledby="caveatTitle">
       <header class="band-head"><h2 id="caveatTitle">How far to trust it</h2></header>
       <div class="look"><ul>
-        <li>Water is a continuum here (ALPB), with no water molecules. It is what lets the ions exist at all: in the gas phase, the same SN2 reaction has a barrier of only 7.9 kcal/mol (<a href="/reactions/sn2-chloride-bromomethane/">SN2 page</a>), and tert-butyl bromide does not ionize.</li>
-        <li>At this level the C–Br bond has no saddle in water: an ion pair started at C–Br {num(bare.start_c_br)} Å returns to {num(bare.end_c_br, 2)} Å, even with {wet.waters} water molecules on the bromide. So the ions' level ({kcal(ions.tbu)}) is the least the first SN1 step can cost, not a computed barrier. Real solvolysis passes through ion pairs held together by solvent, which a continuum cannot hold.</li>
-        <li>The energies are electronic energies, not free energies: they leave out the entropy gained when one molecule becomes two ions, and the work of reorganizing the solvent. Compare them as "possible or out of reach", not as rates.</li>
-        <li>An earlier version of this page started the tert-butyl route with chloride already behind the carbon. That is a chloride-assisted, SN2-like path, not SN1, and it has been replaced by the separate steps above.</li>
+        <li>The profiles use implicit water (ALPB). Measured from the reactant complex in each case, the methyl SN2 barrier is {kcal(waterBarrier)} in implicit water and <a href={`/reactions/${gas.id}/`}>{kcal(gas.barrier_kcal.forward)} in the gas phase</a>.</li>
+        <li>Two separate tests started with bromide {num(bare.start_c_br)} Å from the tert-butyl carbon. The C–Br bond reformed in both optimizations, reaching {num(bare.end_c_br, 2)} Å with implicit solvent alone and {num(wet.end_c_br, 2)} Å with {wet.waters} explicit waters near bromide. Other solvent arrangements could give different results.</li>
+        <li>These electronic energies omit zero-point and entropy corrections. Predicting rates would require activation free energies. Water can also compete with chloride to trap the carbocation.</li>
       </ul></div>
     </section>
 
@@ -130,9 +130,9 @@ const summary = "Chloride replaces bromide on a methyl carbon and on a tertiary 
       <div class="calc-grid">
         <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <div>
-          <h3>Run it yourself</h3>
+          <h3>Reproduce the comparison</h3>
+          <p>Run <code>uv run pipeline/sn1_sn2.py</code> from the repository root. The script prepares the starting geometries and runs these steps.</p>
           <pre tabindex="0">{d.commands.map((c) => c.replace(/ (?=--(?!cli))/g, " \\\n    ")).join("\n\n")}</pre>
-          <p>Everything above comes from <code>pipeline/sn1_sn2.py</code> in the site's repository.</p>
         </div>
       </div>
     </section>
@@ -140,7 +140,7 @@ const summary = "Chloride replaces bromide on a methyl carbon and on a tertiary 
     <section class="band" aria-labelledby="filesTitle">
       <header class="band-head"><h2 id="filesTitle">Files</h2></header>
       <ul class="downloads">
-        <li><a href={url("comparison.json")} download="comparison.json">comparison.json</a> (every number on this page)</li>
+        <li><a href={url("comparison.json")} download="comparison.json">comparison.json</a> (aqueous energies, distances and search results)</li>
         {xyz.map((file) => <li><a href={url(file)} download={file}>{file}</a></li>)}
       </ul>
     </section>

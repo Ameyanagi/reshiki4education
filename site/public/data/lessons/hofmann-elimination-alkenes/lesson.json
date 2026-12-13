@@ -1,5 +1,5 @@
 {
- "title": "Hofmann elimination: the less stable alkene",
+ "title": "Hofmann elimination of a pentylammonium salt",
  "chapter": 24,
  "section": "24.7",
  "section_title": "Reactions of Amines",
@@ -9,13 +9,13 @@
   "24-62-hofmann-elimination-hexene",
   "we-24-3-hofmann-elimination-ethylene"
  ],
- "question": "(1-Methylbutyl)trimethylammonium hydroxide gives mainly 1-pentene rather than 2-pentene. Is 1-pentene the more stable product?",
+ "question": "Heating (1-methylbutyl)trimethylammonium hydroxide can give 1-pentene or either isomer of 2-pentene. Does the major product have the lowest free energy?",
  "takeaway": "Not decided by product stability: the major product, 1-pentene, is 2.1 kcal/mol less stable than (E)-2-pentene.",
  "predict": "Which alkene is the major product?",
  "winner": "1-pentene",
- "answer": "No. With trimethylamine and water as the other products, 1-pentene is at −28.8 kcal/mol (ΔG), (Z)-2-pentene at −30.0 and (E)-2-pentene at −30.9. The major product lies 2.1 kcal/mol above the Zaitsev product, the usual gap between a monosubstituted and a disubstituted alkene (Section 7.6). If product stability decided, 2-pentene would win.\n\nSo the choice is made on the way, in the E2 transition state. Section 24.7 says the reason is probably steric: with the large −N(CH₃)₃⁺ leaving group, the base takes a hydrogen from the most accessible position. The three hydrogens of the terminal CH₃ are exposed; removing one from the CH₂ crowds the ethyl group on that carbon against the leaving group. That is the book’s argument about barriers, which this lesson does not calculate.\n\nThe whole reaction is far downhill. Its ΔG (−29 to −31 kcal/mol) is about 14 kcal/mol more negative than its electronic energy (−14.5 to −16.0), largely because two ions become three molecules. These overall values rest on separated ions in water and are less certain than the gaps between the alkenes, which compare neutral molecules.\n",
+ "answer": "The major product is 1-pentene. With trimethylamine and water as the other products, 1-pentene is at −28.8 kcal/mol (ΔG), (Z)-2-pentene at −30.0 and (E)-2-pentene at −30.9. The major product lies 2.1 kcal/mol above the Zaitsev product, the usual gap between a monosubstituted and a disubstituted alkene (Section 7.6). If product stability decided, 2-pentene would win.\n\nSo the choice is made on the way, in the E2 transition state. Section 24.7 says the reason is probably steric: with the large −N(CH₃)₃⁺ leaving group, the base takes a hydrogen from the most accessible position. The three hydrogens of the terminal CH₃ are exposed; removing one from the CH₂ crowds the ethyl group on that carbon against the leaving group. That is the book’s argument about barriers, which this lesson does not calculate.\n\nThe whole reaction is far downhill. Its ΔG (−29 to −31 kcal/mol) is about 14 kcal/mol more negative than its electronic energy (−14.5 to −16.0), largely because two ions become three molecules. These overall values rest on separated ions in water and are less certain than the gaps between the alkenes, which compare neutral molecules.\n",
  "book": "Section 24.7 says the Hofmann elimination is an E2 reaction that, unlike other E2 reactions, gives the less substituted alkene as the major product, probably for steric reasons: the bulky trialkylamine leaving group makes the base take a proton from the most accessible position.",
- "limits": "The book heats the ammonium salt with Ag₂O; here the ammonium ion and hydroxide are separated ions in water. No transition states are calculated.",
+ "limits": "The book uses aqueous Ag₂O to form the ammonium hydroxide and then heats it. Here the ammonium ion and hydroxide are separated ions in water. No transition states are calculated.",
  "conformers": 6,
  "check": {
   "question": "Heating 2-bromopentane with sodium ethoxide gives mainly 2-pentene. Why does the same carbon skeleton give a different major alkene here?",
@@ -148,5 +148,5 @@
    "profile": "profile-3"
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

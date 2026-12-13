@@ -7,10 +7,10 @@
  "section": "15.5",
  "section_title": "Aromatic Heterocycles: Pyridine and Pyrrole",
  "openstax": "15-5-aromatic-heterocycles-pyridine-and-pyrrole",
- "summary": "Pyrrole has only five ring atoms, yet six π electrons: each of the four carbons gives one, and the sp²-hybridized nitrogen gives two, its lone pair, which sits in a p orbital across the ring. Three bonding π orbitals hold the six electrons and the ring is aromatic. Because the lone pair is part of the aromatic sextet, pyrrole is not basic.",
+ "summary": "Pyrrole has only five ring atoms, yet six π electrons: each of the four carbons gives one, and the sp²-hybridized nitrogen gives two, its lone pair, which sits in a p orbital across the ring. Three bonding π orbitals hold the six electrons and the ring is aromatic. Because the lone pair is part of the aromatic sextet, pyrrole is a very weak base.",
  "look_for": [
   "The lowest π orbital (a) has more than half its weight on nitrogen, and (b) is large there too: nitrogen's lone pair has become part of the π system.",
-  "There is no lone pair in the plane of the ring, as pyridine's HOMO is: nitrogen's in-plane bond goes to hydrogen. A proton on nitrogen would take the pair out of the aromatic sextet, so pyrrole is not basic (pKa of the pyrrolinium ion 0.4, against 5.25 for pyridinium; Section 24.9).",
+  "Where pyridine has an in-plane lone pair, pyrrole has an N–H bond. Protonating nitrogen would take the lone pair out of the aromatic sextet. Section 24.9 gives conjugate-acid pKa values of 0.4 for pyrrole and 5.25 for pyridine.",
   "The HOMO (c) has its nodal plane through nitrogen and is largest on C2 and C5, next to nitrogen: the electron-rich carbons where electrophiles react (Section 24.9)."
  ],
  "also": [
@@ -221,7 +221,7 @@
  "orbitals": "orbitals.json",
  "commands": [
   "reshiki --cli calculate --task opt+freq --method gxtb --convergence tight input.xyz",
-  "reshiki --cli calc --task orbitals --method gxtb structure.xyz"
+  "reshiki --cli calc --task orbitals --method gxtb --localize ibo structure.xyz"
  ],
  "figures": {
   "orbitals": [

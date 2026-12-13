@@ -7,10 +7,10 @@
  "order": 1,
  "schemes": [],
  "question": "Electron-withdrawing groups make a carboxylic acid stronger and donating groups make it weaker. If each acid hands its proton to acetate, how much more (or less) willing is it than acetic acid itself?",
- "takeaway": "Decided by how well the substituent stabilizes the carboxylate: every acid lands in the book’s order, but the gaps are up to 2.5 times too large.",
+ "takeaway": "The model ranks the haloacetic acids correctly and also ranks the benzoic acids correctly. It misplaces chloroacetic acid when the two series are compared.",
  "predict": "Which acid gives up its proton most readily?",
  "winner": "F₃CCO₂H",
- "answer": "Every acid lands in the book’s order. Handing a proton to acetate is −3.4 kcal/mol (ΔG) for chloroacetic acid, −9.1 for dichloroacetic, −14.3 for trichloroacetic and −15.5 for trifluoroacetic acid. Each electron-withdrawing halogen makes the acid stronger, and three fluorines do the most.\n\nThe benzoic acids follow Table 20.4: p-methoxybenzoic acid −2.9, benzoic acid −3.6, p-nitrobenzoic acid −4.8. Against benzoic acid, OCH₃ makes it 0.7 kcal/mol weaker and NO₂ 1.2 stronger; the pKa values give 0.4 and 1.1.\n\nThe sizes are too large. Each pKa unit is 1.36 kcal/mol at 25 °C, so the halogenated acids should be −2.6, −4.5, −5.6 and −6.2, and benzoic acid −0.8. The model is a continuum. Real water hydrogen-bonds most strongly to small carboxylates such as acetate, and this model misses that, which probably makes acetate look too unstable and every other anion better by comparison. The direction of every effect is right; the gaps are exaggerated, most for the strongest acids.\n",
+ "answer": "The acidity order within each series agrees with the pKa values. For proton transfer to acetate, ΔG is −2.7 kcal/mol for chloroacetic acid, −9.3 for dichloroacetic, −13.6 for trichloroacetic and −14.8 for trifluoroacetic acid. Each additional chlorine makes proton transfer more favorable. Replacing the three chlorines with fluorines strengthens the acid further.\n\nThe benzoic acids follow Table 20.4. Transfer to acetate gives −2.2 kcal/mol for p-methoxybenzoic acid, −2.9 for benzoic acid and −4.2 for p-nitrobenzoic acid. Relative to benzoic acid, OCH₃ makes the transfer 0.7 kcal/mol less favorable and NO₂ makes it 1.3 more favorable. The pKa values give 0.4 and 1.1, respectively.\n\nEach pKa unit corresponds to 1.36 kcal/mol at 25 °C. Relative to acetic acid, the pKa values predict −2.6, −4.5, −5.6 and −6.2 kcal/mol for the four haloacetic acids. For benzoic acid the expected value is −0.8 kcal/mol, compared with −2.9 calculated.\n\nThe model exaggerates some gaps enough to change the order across the two series. Chloroacetic acid (pKa 2.86) is stronger than both p-nitrobenzoic acid (3.41) and benzoic acid (4.19), but the calculation places it below both in acidity. One possible source of error is that the continuum misses the strong hydrogen bonds water makes to small carboxylates such as acetate.\n",
  "book": "Section 20.4 says any group that stabilizes the carboxylate anion raises acidity: halogens withdraw charge inductively (CF₃CO₂H, pKa 0.23, against 4.76 for acetic acid), and in Table 20.4 p-NO₂ makes benzoic acid stronger (3.41) and p-OCH₃ weaker (4.46) than benzoic acid itself (4.19).",
  "limits": "Every acid is measured against acetic acid by proton transfer to acetate, as separated ions in a continuum model of water.",
  "zero": "each",
@@ -85,8 +85,8 @@
       "609225c2fdf5-water",
       "b00014bedbab-water"
      ],
-     "kcal": -2.9,
-     "g": -3.4
+     "kcal": -2.8,
+     "g": -2.7
     }
    ],
    "profile": "profile-1"
@@ -118,8 +118,8 @@
       "1dcc5011c8f8-water",
       "b00014bedbab-water"
      ],
-     "kcal": -9.0,
-     "g": -9.1
+     "kcal": -9.3,
+     "g": -9.3
     }
    ],
    "profile": "profile-2"
@@ -152,7 +152,7 @@
       "b00014bedbab-water"
      ],
      "kcal": -13.8,
-     "g": -14.3
+     "g": -13.6
     }
    ],
    "profile": "profile-3"
@@ -184,8 +184,8 @@
       "7ee87e6c31ec-water",
       "b00014bedbab-water"
      ],
-     "kcal": -14.9,
-     "g": -15.5
+     "kcal": -14.8,
+     "g": -14.8
     }
    ],
    "profile": "profile-4"
@@ -218,7 +218,7 @@
       "b00014bedbab-water"
      ],
      "kcal": -2.3,
-     "g": -2.9
+     "g": -2.2
     }
    ],
    "profile": "profile-5"
@@ -250,8 +250,8 @@
       "a5bbb709ee46-water",
       "b00014bedbab-water"
      ],
-     "kcal": -3.5,
-     "g": -3.6
+     "kcal": -3.4,
+     "g": -2.9
     }
    ],
    "profile": "profile-6"
@@ -284,11 +284,11 @@
       "b00014bedbab-water"
      ],
      "kcal": -5.0,
-     "g": -4.8
+     "g": -4.2
     }
    ],
    "profile": "profile-7"
   }
  ],
- "reshiki_version": "0.17.1-nightly.20261208.48000426464.1"
+ "reshiki_version": "0.18.0"
 }

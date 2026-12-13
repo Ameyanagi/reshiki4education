@@ -39,7 +39,7 @@ export async function mountRsk(element, rskUrl, { theme = "light", label = "" } 
   let text;
   try {
     // The unmodified package is served from /vendor; its version is in the path, so caches stay right.
-    headless ??= await import(/* @vite-ignore */ `${location.origin}/vendor/reshiki-headless-0.17.1/src/index.js`);
+    headless ??= await import(/* @vite-ignore */ `${location.origin}/vendor/reshiki-headless-0.18.0/src/index.js`);
     await headless.init();
     const response = await fetch(rskUrl);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
