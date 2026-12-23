@@ -2,22 +2,23 @@
 // src/pages/reactions/[id].astro; this adds the figure menus, the zip and the two 3D explorers:
 // canonical orbitals (one view, their energies charted) and localized orbitals (one panel each).
 import { atomShare, orbitalLabel } from "./orbitals.js";
-import { cached, cancelBackground, orbitalMesh } from "./orbital-client.js";
 import { GEOMS, GEOM_NAMES, GEOM_TITLES, byCharacter, dataUrl, esc, letter, minus, niceTicks, num, shortName } from "./chem.js";
 import { onThemeChange, reducedMotion } from "./dom.js";
-import { bindLook, createPanels, createStage, createView, PAIRS } from "./stage.js";
+import { bindLook, createPanels, PAIRS } from "./explorer-controls.js";
 import { figures as setupFigures } from "./figures.js";
 import { animate, playbackSettings } from "./playback.js";
 
 const $ = (id) => document.getElementById(id);
 const GEOM_SHORT = { reactant: "R", ts: "TS‡", product: "P" };
 const TRACK_PREFIX = { reactant: "Reactant", ts: "TS", product: "Product" };
+const RESHIKI_LESSONS = new Set(["sn2-chloride-bromomethane", "diels-alder-butadiene-ethylene"]);
 const list = (items) => (items.length < 3 ? items.join(" and ") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
 
 const id = $("reaction").dataset.id;
+const useReshiki = RESHIKI_LESSONS.has(id);
 const file = (name) => dataUrl(id, name);
 // The computed path, shared by both explorers.
-let manifest, frames, energies, stationFrame, path, ibo;
+let manifest, frames, energies, stationFrame, path, ibo, runtime;
 const MAX_PANELS = 6;
 
 const json = async (name) => {
@@ -28,6 +29,20 @@ const json = async (name) => {
 
 async function main() {
   figures();
+  const runtimePromise = useReshiki
+    ? Promise.all([import("./reshiki-stage.js"), import("./lesson-scenes.js")]).then(([stageMod, scenesMod]) => ({
+        createView: stageMod.createView,
+        createStage: stageMod.createStage,
+        hold: stageMod.hold,
+        createLessonScenes: scenesMod.createLessonScenes,
+      }))
+    : Promise.all([import("./stage.js"), import("./orbital-client.js")]).then(([stageMod, clientMod]) => ({
+        createView: stageMod.createView,
+        createStage: stageMod.createStage,
+        cached: clientMod.cached,
+        cancelBackground: clientMod.cancelBackground,
+        orbitalMesh: clientMod.orbitalMesh,
+      }));
   manifest = await json("manifest.json");
   const xyz = await (await fetch(file("irc.xyz"))).text();
   frames = parseXyz(xyz).slice(0, manifest.irc_kcal.length);
@@ -35,6 +50,7 @@ async function main() {
   stationFrame = { reactant: 0, ts: energies.indexOf(Math.max(...energies)), product: energies.length - 1 };
   if (manifest.path_orbitals) path = await json(manifest.path_orbitals).catch(() => null);
   if (manifest.ibo_path && $("explore-ibo")) ibo = await json(manifest.ibo_path).catch(() => null);
+  runtime = await runtimePromise;
   const canonical = explorer($("explore"), "mo");
   if (ibo) explorer($("explore-ibo"), "ibo");
   // "Turn it in 3D" under a ReShiki orbital picture: follow that orbital in the canonical explorer.
@@ -102,19 +118,21 @@ const atomName = (i) => `${frames[0][i].el}${i + 1}`;
 function explorer(root, mode) {
   const el = (name) => root.querySelector(`[data-el="${name}"]`);
   const state = { frame: 0, ibos: new Set(), track: -1, iso: 0.04, playing: false, waiting: false };
-  const view = createView();
+  const view = runtime.createView();
+  const scenes = runtime.createLessonScenes?.(path, ibo, manifest.charge, MAX_PANELS) ?? null;
+  if (scenes) addEventListener("pagehide", (e) => { if (!e.persisted) scenes.close(); });
   let prep = null, geo = null, wanted = "", cancel = () => {}, pausedAt = -1;
   const playback = playbackSettings(root);
 
   // IRC frame index of each structure the orbitals were computed at.
   const samples = () => (mode === "ibo" ? ibo.frames.map((f) => f.frame) : path?.frames ?? []);
 
-  function nearestSample(frame) {
-    const at = samples();
+  const nearestIndex = (at, frame) => {
     let best = 0;
     at.forEach((f, k) => { if (Math.abs(f - frame) < Math.abs(at[best] - frame)) best = k; });
     return best;
-  }
+  };
+  const nearestSample = (frame) => nearestIndex(samples(), frame);
 
   // The surfaces to draw at one sampled structure: each ticked localized orbital, or the followed one.
   function jobsAt(sample) {
@@ -138,12 +156,13 @@ function explorer(root, mode) {
 
   // Compute the shown orbitals at every sampled structure ahead of playback.
   function prepare() {
-    cancelBackground(mode);
+    if (scenes) return;
+    runtime.cancelBackground(mode);
     prep = null;
     if (!jobsAt(0).length) return;
     const p = (prep = { done: samples().map(() => false), ready: 0 });
     p.done.forEach((_, k) =>
-      Promise.all(jobsAt(k).map((job) => orbitalMesh(job))).then((meshes) => {
+      Promise.all(jobsAt(k).map((job) => runtime.orbitalMesh(job))).then((meshes) => {
         if (prep !== p || meshes.includes(null)) return;
         p.done[k] = true;
         p.ready++;
@@ -154,6 +173,53 @@ function explorer(root, mode) {
 
   /* Rendering */
 
+  // ReShiki's scenes: one request is drawn at a time, to the picture on the page, and only the newest other one
+  // waits. `drawing` resolves when none is left; `shown` is the request on the page.
+  let asked = null, drawing = null, shown = null;
+  const DRAWING = ["Drawing the orbital…", "Drawing the orbitals…"];
+  const rest = () => runtime.hold?.(view, state.playing || !!drawing);
+
+  function draw(request) {
+    if (!drawing && request.key === shown?.key) return;
+    asked = request;
+    el("status").textContent = request.bare ? "" : DRAWING[Number(request.items.length > 1)];
+    drawing ??= (async () => {
+      while (asked) {
+        const next = asked;
+        asked = null;
+        await drawOne(next);
+      }
+      if (DRAWING.includes(el("status").textContent)) el("status").textContent = "";
+      drawing = null;
+      rest();
+    })();
+    rest();
+  }
+
+  async function drawOne(request) {
+    const { items, selection } = request;
+    const open = ({ atoms, job, colors }) => scenes.get(atoms, job, colors);
+    try {
+      // The scenes on the page stay the newest in the cache, so none is closed before it is replaced.
+      shown?.items.forEach(open);
+      const ready = [];
+      for (const item of items) {
+        if (asked) return;
+        ready.push(await open(item));
+      }
+      // While scrubbing, a structure passed on the way is shown, but never another orbital, level or look.
+      if (asked && asked.selection !== selection) return;
+      shown = request;
+      await Promise.all(items.map((item, i) => item.stage.setScene(ready[i])));
+    } catch (err) {
+      if (asked) return;
+      // The picture on the page belongs to another request. This one is not tried again until something changes.
+      shown = { ...request, items: [] };
+      items.forEach((item) => item.stage.setScene(null));
+      el("status").textContent = `The orbital could not be drawn (${err.message}).`;
+    }
+  }
+
   function render() {
     const jobs = samples().length ? jobsAt(nearestSample(state.frame)) : [];
     const sample = jobs.length ? jobs[0].sample : -1;
@@ -163,30 +229,43 @@ function explorer(root, mode) {
     const stages = mode === "ibo" ? panels(jobs.map((job) => ({ key: job.ibo, label: `${swatch(job.ibo)}${esc(ibo.ibos[job.ibo].name)}` }))) : [];
     const panelled = stages.length > 0;
     if (!panelled) stages.push(stage);
-    stages.forEach((s) => s.setAtoms(atoms, manifest.changing_bonds ?? []));
-    const key = JSON.stringify(jobs);
-    wanted = key;
-    // Each localized orbital in its own panel and colour pair; a canonical orbital in the two phase colours.
-    const show = (meshes) => {
-      if (panelled) meshes.forEach((mesh, i) => stages[i].setSurfaces([{ mesh, pair: jobs[i].ibo }]));
-      else stage.setSurfaces(meshes.map((mesh) => ({ mesh })));
-    };
-    const ready = jobs.map(cached);
-    if (ready.every(Boolean)) {
-      show(ready);
-      el("status").textContent = "";
+    // With "Structure only", or no orbital picked, the canonical view draws the IRC frame itself.
+    const bare = !jobs.length || view.look.style === "none";
+    if (scenes) {
+      if (panelled) stage.setScene(null);
+      const bareJob = { sample: path?.frames?.length ? nearestIndex(path.frames, state.frame) : 0 };
+      draw({
+        bare,
+        key: JSON.stringify([jobs, bare && (sample < 0 || mode === "mo") ? state.frame : bare]),
+        selection: JSON.stringify([jobs.map((job) => ({ ...job, sample: 0 })), bare]),
+        items: stages.map((s, i) => ({ stage: s, atoms, job: bare ? bareJob : jobs[i], colors: !bare && mode === "ibo" ? PAIRS[jobs[i].ibo % PAIRS.length] : undefined })),
+      });
     } else {
-      // The surfaces of a neighbouring frame stay up until these arrive.
-      el("status").textContent = "Drawing the orbital…";
-      Promise.all(jobs.map((job) => orbitalMesh(job, { urgent: true }))).then((meshes) => {
-        if (wanted !== key || meshes.includes(null)) return;
-        show(meshes);
-        stages.forEach((s) => s.render());
+      stages.forEach((s) => s.setAtoms(atoms, manifest.changing_bonds ?? []));
+      const key = JSON.stringify(jobs);
+      wanted = key;
+      // Each localized orbital in its own panel and colour pair; a canonical orbital in the two phase colours.
+      const show = (meshes) => {
+        if (panelled) meshes.forEach((mesh, i) => stages[i].setSurfaces([{ mesh, pair: jobs[i].ibo }]));
+        else stage.setSurfaces(meshes.map((mesh) => ({ mesh })));
+      };
+      const ready = jobs.map(runtime.cached);
+      if (ready.every(Boolean)) {
+        show(ready);
         el("status").textContent = "";
-      }).catch((err) => { if (wanted === key) el("status").textContent = `The orbital could not be drawn (${err.message}).`; });
+      } else {
+        // The surfaces of a neighbouring frame stay up until these arrive.
+        el("status").textContent = "Drawing the orbital…";
+        Promise.all(jobs.map((job) => runtime.orbitalMesh(job, { urgent: true }))).then((meshes) => {
+          if (wanted !== key || meshes.includes(null)) return;
+          show(meshes);
+          stages.forEach((s) => s.render());
+          el("status").textContent = "";
+        }).catch((err) => { if (wanted === key) el("status").textContent = `The orbital could not be drawn (${err.message}).`; });
+      }
+      stages.forEach((s) => s.render());
     }
-    stages.forEach((s) => s.render());
-    renderReadout(sample);
+    renderReadout(sample, bare);
     updateCursor();
     const geom = stationAt(state.frame);
     el("stations").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.geom === geom)));
@@ -194,7 +273,14 @@ function explorer(root, mode) {
     el("isoControl").hidden = !jobs.length;
   }
 
-  function renderReadout(sample) {
+  // Where ReShiki's picture was computed: the orbitals exist only at some steps of the path.
+  function sampledAt(sample, bare) {
+    if (!scenes || sample < 0) return "";
+    const what = mode === "ibo" ? "3D view" : bare ? "Orbital energy" : "3D view and orbital energy";
+    return `<p>${what} from step ${samples()[sample] + 1}, the nearest of ${samples().length} computed structures.</p>`;
+  }
+
+  function renderReadout(sample, bare) {
     const where = stationAt(state.frame);
     const place = where ? `the ${GEOM_NAMES[where]}` : `the path, step ${state.frame + 1} of ${energies.length}`;
     let html;
@@ -202,7 +288,7 @@ function explorer(root, mode) {
       const shown = [...state.ibos].sort((a, b) => a - b);
       html = `<p class="ro-name"><b>${shown.length ? "Localized orbitals" : where ? GEOM_TITLES[where] : "On the path"}</b>${shown.length ? ` at ${place}` : ""}</p>
         <p class="ro-meta">${num(energies[state.frame], 1, true)} kcal/mol relative to the reactant</p>
-        <p class="ro-caption">${shown.map((i) => `<span class="ro-ibo">${swatch(i)}${esc(ibo.ibos[i].name)}</span>`).join("")}</p>`;
+        <p class="ro-caption">${shown.map((i) => `<span class="ro-ibo">${swatch(i)}${esc(ibo.ibos[i].name)}</span>`).join("")}</p>${sampledAt(sample, bare)}`;
     } else if (sample < 0) {
       html = `<p class="ro-name"><b>${where ? GEOM_TITLES[where] : "On the path"}</b>${where ? "" : `, step ${state.frame + 1} of ${energies.length}`}</p>
         <p class="ro-meta">${num(energies[state.frame], 1, true)} kcal/mol relative to the reactant</p>`;
@@ -215,7 +301,7 @@ function explorer(root, mode) {
       html = `<p class="ro-name"><b>${orbitalLabel(index, path.homo)}</b> of ${place}</p>
         <p class="ro-meta">${num(track.energies_ev[sample], 2)} eV, ${index <= path.homo ? "filled" : "empty"}</p>
         <p class="ro-caption">${away ? `Followed along the path from ${esc(trackOrigin(track))}: ` : ""}${esc(track.caption)}</p>
-        <p>${Math.round(share * 100)}% of its weight sits on the atoms whose bonds change.</p>`;
+        <p>${Math.round(share * 100)}% of its weight sits on the atoms whose bonds change.</p>${sampledAt(sample, bare)}`;
     }
     if (el("readout").innerHTML !== html) el("readout").innerHTML = html;
   }
@@ -404,18 +490,23 @@ function explorer(root, mode) {
     updatePlay();
     const n = energies.length;
     // Play from the reactant, unless resuming where it was paused.
-    if (state.frame !== pausedAt) state.frame = 0;
+    const at = state.frame === pausedAt ? pausedAt : 0;
     pausedAt = -1;
+    rest();
     // Without motion (reduced motion), step through a few structures instead.
     const stops = reducedMotion() ? [...new Set(Array.from({ length: 7 }, (_, i) => Math.round((i * (n - 1)) / 6)).concat(stationFrame.ts))].sort((a, b) => a - b) : null;
-    cancel = animate(playback, { n, at: state.frame, duration: 6500, stops,
-      onFrame: (pos) => { const frame = Math.round(pos); if (frame !== state.frame) { state.frame = frame; render(); } },
+    // ReShiki's pictures set the pace: the path moves on once the one for this frame is up.
+    // Orbitals are shown at every structure they were computed at, in order.
+    const visit = () => (scenes && jobsAt(0).length && view.look.style !== "none" ? samples() : null);
+    cancel = animate(playback, { n, at, duration: 6500, stops, visit,
+      onFrame: (pos) => { const frame = Math.round(pos); if (frame !== state.frame) { state.frame = frame; render(); } return drawing; },
       onEnd: stop });
   }
 
   function stop() {
     cancel();
     state.playing = state.waiting = false;
+    rest();
     updatePlay();
   }
 
@@ -430,6 +521,7 @@ function explorer(root, mode) {
       : !path ? ""
       : path.tracks.some(byCharacter) && !path.tracks.every(byCharacter) ? "Pick an orbital to follow. In the lower graph, solid lines are the HOMO and LUMO by energy order; dashed lines follow one orbital by its character."
       : "Pick an orbital to follow; the lower graph shows its energy along the path.";
+    if (scenes && samples().length) el("chartNote").textContent += ` The orbitals are drawn at the ${samples().length} structures marked on the path axis, and playback waits for each picture.`;
   }
 
   /* Events */
@@ -449,8 +541,11 @@ function explorer(root, mode) {
       render();
     });
     el("iso").addEventListener("change", () => { stop(); prepare(); drawChart(); });
-    el("resetView").addEventListener("click", () => { stage.fit(frames[stationFrame.ts], manifest.reacting_atoms); view.stages.forEach((s) => s.render()); });
-    onThemeChange(() => view.stages.forEach((s) => { s.retheme(); s.render(); }));
+    el("resetView").addEventListener("click", () => {
+      stage.fit(frames[stationFrame.ts], manifest.reacting_atoms);
+      if (!scenes) view.stages.forEach((s) => s.render());
+    });
+    onThemeChange(() => view.stages.forEach((s) => { s.retheme(); if (!scenes) s.render(); }));
 
     // Drag anywhere on the chart to move along the path; click a line to follow that orbital.
     const svg = el("chartSvg");
@@ -478,9 +573,9 @@ function explorer(root, mode) {
   /* Start */
 
   el("grid").hidden = false;
-  const stage = createStage(el("viewer"), view);
-  const panels = mode === "ibo" ? createPanels(el("iboGrid"), el("viewer"), view) : null;
-  bindLook(root, view);
+  const stage = runtime.createStage(el("viewer"), view);
+  const panels = mode === "ibo" ? createPanels(el("iboGrid"), el("viewer"), view, runtime.createStage) : null;
+  bindLook(root, view, () => { if (scenes) render(); });
   renderStations();
   if (mode === "ibo") {
     // Start with the localized orbitals that move electrons (at least 0.1 e; up to three).
@@ -499,13 +594,15 @@ function explorer(root, mode) {
   wire();
   stage.fit(frames[stationFrame.ts], manifest.reacting_atoms);
   new ResizeObserver(drawChart).observe(el("chart"));
-  // Orbitals along the whole path are computed once the explorer comes near the screen.
-  new IntersectionObserver((entries, seen) => {
-    if (!entries.some((e) => e.isIntersecting)) return;
-    seen.disconnect();
-    prepare();
-    drawChart();
-  }, { rootMargin: "300px" }).observe(root);
+  if (!scenes) {
+    // Orbitals along the whole path are computed once the explorer comes near the screen.
+    new IntersectionObserver((entries, seen) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      seen.disconnect();
+      prepare();
+      drawChart();
+    }, { rootMargin: "300px" }).observe(root);
+  }
   render();
 
   return {

@@ -87,6 +87,8 @@ const groups: [name: string, cards: Card[]][] = [
     .flatMap(([file, title, text]): Card[] => (file ? [{ title, text, links: [[file, "JSON"]] }] : []))],
 ];
 const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo_path] : [])])];
+const reshikiLesson = id === "sn2-chloride-bromomethane" || id === "diels-alder-butadiene-ethylene";
+const surfaceDefaults = reshikiLesson ? { alpha: 0.5, alphaMin: 0.2, iso: 0.04 } : {};
 ---
 
 <StarlightPage frontmatter={{ title: m.title, description: m.summary, tableOfContents: false }}>
@@ -132,7 +134,7 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
 
     </div>
 
-    <Explorer id="explore" mode="mo" title="Canonical orbitals">
+    <Explorer id="explore" mode="mo" title="Canonical orbitals" {...surfaceDefaults}>
       Canonical orbitals can extend across the whole reacting system. Pick an orbital and move the slider to follow its shape and energy along the path.
       {orbitals && (
         <div class="figures" slot="figure">
@@ -153,7 +155,7 @@ const zipFiles = [...new Set([...files, "manifest.json", ...(m.ibo_path ? [m.ibo
     </Explorer>
 
     {m.ibo_path && (
-      <Explorer id="explore-ibo" mode="ibo" title="Localized orbitals">
+      <Explorer id="explore-ibo" mode="ibo" title="Localized orbitals" {...surfaceDefaults}>
         Each localized orbital represents an electron pair, often in a bond or a lone pair. Follow the selected pairs to see where their electron density shifts. The labels describe the main contributions and can differ from a curved-arrow drawing. Select orbitals below to compare them in 3D.
         {iboPictures && (
           <div class="figures" slot="figure">

@@ -49,7 +49,25 @@ bun install --frozen-lockfile
 bunx astro build                         # writes site/dist
 ```
 
-Orbital surfaces are not precomputed. Web workers (`site/src/scripts/orbital-worker.js`) evaluate the chosen MO on a grid from ReShiki's basis and coefficients (`site/src/scripts/orbitals.js`, following ReShiki's AO contract), using each path frame's own g-xTB contraction coefficients, and build the isosurface mesh, which three.js draws in ReShiki's orbital style (its figure colours, banded shading and outline). Figures are ReShiki's own SVG/PNG exports; "Zoom (live drawing)" in a figure's menu loads the `.rsk` with the vendored `@ameyanagi/reshiki-headless` package (`site/public/vendor/`).
+The SN2 (chloride and bromomethane) and Diels–Alder (butadiene and ethylene)
+explorers use `openScene` from the npm version of `@ameyanagi/reshiki-headless`
+pinned in [site/package.json](site/package.json). ReShiki meshes and draws
+the orbital in a worker. The [scene adapter](site/src/scripts/lesson-scenes.js)
+pairs each signed coefficient row with the geometry and g-xTB basis from
+the same calculation. It shares the [Molden writer](site/src/lib/molden.ts)
+with the figure pipeline.
+
+The slider follows the full reaction path. The canonical explorer can show
+every geometry in **Structure only**. Orbital pictures use the nearest of
+32 canonical or 30 localized samples, identified below the plot. The localized
+orbitals come from a separate run and use its own coordinates. The first
+playback waits for each surface to appear. A second pass can reuse one
+path of meshes per panel. While dragging a localized orbital, the other
+panels follow when the pointer is released.
+
+Other explorers still use the site's [orbital worker](site/src/scripts/orbital-worker.js)
+and three.js. Figures are ReShiki's SVG and PNG exports. “Zoom (live drawing)”
+in a figure's menu opens the `.rsk` with the vendored package in `site/public/vendor/`.
 
 ## License
 

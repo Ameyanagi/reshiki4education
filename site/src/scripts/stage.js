@@ -3,6 +3,9 @@
 // stick model. Colours are written as sRGB values straight to the canvas, as ReShiki computes them.
 import * as THREE from "three";
 import { theme as currentTheme } from "./dom.js";
+import { PAIRS, bindLook, createPanels as createPanelsWith } from "./explorer-controls.js";
+
+export { PAIRS, bindLook };
 
 // surface/draw.rs figure_colors: positive, negative.
 const PHASES = { light: [[58, 120, 189], [218, 122, 48]], dark: [[112, 169, 230], [245, 160, 89]] };
@@ -12,12 +15,6 @@ const ELEMENTS = {
   H: [238, 240, 242], C: [118, 123, 129], N: [63, 111, 214], O: [224, 72, 61], S: [227, 181, 46],
   F: [95, 191, 79], Cl: [47, 148, 58], Br: [196, 53, 79], P: [239, 138, 47],
 };
-// Colour pairs for several localized orbitals at once: one hue each, strong for the positive
-// phase and pale for the negative. The first two hues are ReShiki's phase colours.
-export const PAIRS = [
-  [[58, 120, 189], [171, 201, 232]], [[218, 122, 48], [243, 203, 168]], [[62, 150, 81], [174, 216, 182]],
-  [[132, 94, 184], [207, 190, 230]], [[200, 70, 80], [238, 176, 180]], [[38, 150, 160], [164, 216, 220]],
-];
 const GREY = [153, 153, 153];
 const STICK_RADIUS = 0.16; // Å, models3d.rs
 const BALL_RADIUS = { Cl: 0.4, Br: 0.44, F: 0.3, O: 0.31, N: 0.32, S: 0.4, I: 0.48 }; // atoms with no bond
@@ -64,55 +61,9 @@ export function createView() {
   return { quaternion: new THREE.Quaternion(), zoom: 1, radius: 5, centre: new THREE.Vector3(), stages: new Set(), look: { style: "surface", alpha: 0.8 } };
 }
 
-// The explorer's "Show" buttons and opacity slider (Explorer.astro) set the look of every stage in `view`.
-export function bindLook(section, view) {
-  const el = (name) => section.querySelector(`[data-el="${name}"]`);
-  const buttons = el("look")?.querySelectorAll("button[data-style]") ?? [];
-  const alpha = el("alpha");
-  const sync = () => {
-    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.style === view.look.style)));
-    alpha.disabled = view.look.style === "none";
-    el("iso").disabled = view.look.style === "none";
-    el("alphaValue").textContent = `${Math.round(view.look.alpha * 100)}%`;
-    view.stages.forEach((s) => s.restyle());
-  };
-  buttons.forEach((b) => b.addEventListener("click", () => { view.look.style = b.dataset.style; sync(); }));
-  alpha?.addEventListener("input", () => { view.look.alpha = Number(alpha.value); sync(); });
-  if (alpha) sync();
-}
-
-// Several stages side by side in `grid` (Explorer.astro's panel grid), one per item, all turned and
-// zoomed by `view`; the lone viewer `single` shows instead when there are none. sync([{ key, label }])
-// keeps one panel per key in the given order and returns their stages.
-const NARROW = matchMedia("(max-width: 559px)");
-export function createPanels(grid, single, view) {
-  const panels = new Map();
-  let last = [];
-  NARROW.addEventListener("change", () => sync(last));
-  function sync(items) {
-    last = items;
-    const keys = items.map((item) => item.key);
-    for (const [key, panel] of panels) if (!keys.includes(key)) { panel.stage.dispose(); panel.el.remove(); panels.delete(key); }
-    items.forEach(({ key, label }, k) => {
-      let panel = panels.get(key);
-      if (!panel) {
-        const div = document.createElement("div");
-        div.className = "ibo-panel";
-        div.innerHTML = `<p class="ibo-label">${label}</p>`;
-        panel = { el: div, stage: createStage(div, view) };
-        panels.set(key, panel);
-      }
-      if (grid.children[k] !== panel.el) grid.insertBefore(panel.el, grid.children[k] ?? null);
-    });
-    // Two columns on a phone, three wider; the frame takes the grid's shape so the panels stay square.
-    const n = items.length, cols = Math.min(n, NARROW.matches ? 2 : 3), rows = Math.ceil(n / cols);
-    grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
-    single.closest(".viewer-frame").style.aspectRatio = n > 1 ? `${cols} / ${rows}` : "";
-    grid.hidden = !n;
-    single.hidden = n > 0;
-    return keys.map((key) => panels.get(key).stage);
-  }
-  return sync;
+// Preserve the 3-arg signature for non-reaction pages that import createPanels from stage.js.
+export function createPanels(grid, single, view, makeStage = createStage) {
+  return createPanelsWith(grid, single, view, makeStage);
 }
 
 export function createStage(element, view = createView()) {

@@ -5,6 +5,7 @@
     "": {
       "name": "reaction-orbitals",
       "dependencies": {
+        "@ameyanagi/reshiki-headless": "0.18.1-0.web.51395524455",
         "@astrojs/starlight": "0.42.2",
         "astro": "7.3.3",
         "three": "0.160.0",
@@ -17,6 +18,8 @@
     },
   },
   "packages": {
+    "@ameyanagi/reshiki-headless": ["@ameyanagi/reshiki-headless@0.18.1-0.web.51395524455", "", {}, "sha512-480jpJmFYkkS1eiXRFCG3LAWVjzk4KYvM+ZcknF9YTYq0eWrZMEk9tn4u5fUmPEoJNr+XB6PqNAG6pyC/bI3LA=="],
+
     "@astrojs/astro2tsx": ["@astrojs/astro2tsx@0.1.5", "", { "dependencies": { "@emnapi/core": "1.11.3", "@emnapi/runtime": "1.11.3", "@napi-rs/wasm-runtime": "1.2.4" } }, "sha512-nr5F1A+mQK5jJifwVNMXrfEDd9cGT+cZfG2+ceMYqubuAdHsr6dX0wzEF1m+zaajqyYyS7XaHDK2Y5x1AzTzmA=="],
 
     "@astrojs/check": ["@astrojs/check@0.9.10", "", { "dependencies": { "@astrojs/language-server": "^2.16.7", "chokidar": "^4.0.3", "kleur": "^4.1.5", "yargs": "^18.0.0" }, "peerDependencies": { "typescript": "^5.0.0 || ^6.0.0" }, "bin": { "astro-check": "./bin/astro-check.js" } }, "sha512-zgx/UQMozdjOa3bOxjgeCFdtpE3c9rRX6xHwa+2QXvy8z8Akifu2AtubHyv/zzC2znO8dl8fFWL4K+Ba9kS8HQ=="],
