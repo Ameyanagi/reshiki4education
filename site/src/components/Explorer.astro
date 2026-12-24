@@ -5,8 +5,15 @@
 // (`orbitals`: one panel per ticked orbital); on a conformation page (conformation.js), the computed structures and their energies (`scan`).
 // Parts are found by data-el within the section. The "figure" slot holds the section's still pictures, shown
 // without JavaScript too; the 3D part appears when the script runs.
-interface Props { id: string; mode: "mo" | "ibo" | "orbitals" | "scan"; title: string }
-const { id, mode, title } = Astro.props;
+interface Props {
+  id: string;
+  mode: "mo" | "ibo" | "orbitals" | "scan";
+  title: string;
+  alpha?: number;
+  alphaMin?: number;
+  iso?: number;
+}
+const { id, mode, title, alpha = 0.8, alphaMin = 0.15, iso = 0.04 } = Astro.props;
 const reaction = mode === "mo" || mode === "ibo";
 ---
 
@@ -40,12 +47,12 @@ const reaction = mode === "mo" || mode === "ibo";
           <details class="surface-more">
             <summary>Opacity and surface level</summary>
             <label class="iso">
-              <span>Opacity <output data-el="alphaValue">80%</output></span>
-              <input type="range" data-el="alpha" min="0.15" max="1" step="0.05" value="0.8" />
+              <span>Opacity <output data-el="alphaValue">{Math.round(alpha * 100)}%</output></span>
+              <input type="range" data-el="alpha" min={alphaMin} max="1" step="0.05" value={alpha} />
             </label>
             <label class="iso" data-el="isoControl">
-              <span>Surface at |ψ| = <output data-el="isoValue">0.040</output></span>
-              <input type="range" data-el="iso" min="0.01" max="0.1" step="0.005" value="0.04" />
+              <span>Surface at |ψ| = <output data-el="isoValue">{iso.toFixed(3)}</output></span>
+              <input type="range" data-el="iso" min="0.01" max="0.1" step="0.005" value={iso} />
             </label>
           </details>
         </div>
